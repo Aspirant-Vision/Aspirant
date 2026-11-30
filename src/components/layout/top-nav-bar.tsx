@@ -28,6 +28,7 @@ function TopNavBarContent() {
   const isHomeActive = pathname === "/";
   const isCollegesActive = pathname.startsWith("/colleges");
   const isCoursesActive = pathname.startsWith("/courses");
+  const isMentorDeskActive = pathname === "/mentor-desk" || pathname.startsWith("/mentor-desk/");
 
   // Reset navigation indicator whenever route or query params change
   useEffect(() => {
@@ -159,14 +160,17 @@ function TopNavBarContent() {
       ],
     },
     {
-      name: "Admissions",
-      href: "/#journey",
+      name: "Mentor Desk",
+      href: "/mentor-desk",
+      active: isMentorDeskActive,
       hasDropdown: true,
       subItems: [
-        { label: "Admission Journey", href: "/#journey" },
-        { label: "Eligibility Calculator", href: "/#finder" },
-        { label: "Financial Aid & Concessions", href: "/#finder" },
-        { label: "Direct Admissions", href: "/#journey" },
+        { label: "Engineering & Technology", href: "/mentor-desk" },
+        { label: "Medical & Healthcare", href: "/mentor-desk" },
+        { label: "Management & MBA", href: "/mentor-desk" },
+        { label: "Law & Legal Studies", href: "/mentor-desk" },
+        { label: "Design & Architecture", href: "/mentor-desk" },
+        { label: "✦ Book Free Mentor Session", href: "/mentor-desk" },
       ],
     },
   ];

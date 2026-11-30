@@ -196,13 +196,13 @@ export function HeroSection() {
           sizes="100vw"
           className="object-cover object-[64%_top] sm:object-[82%_center]"
         />
-        {/* Left-to-right gradient so headline text always pops */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/60 to-transparent sm:from-white/85 sm:via-white/50 sm:to-transparent" />
       </div>
 
       {/* 2. HERO CONTENT LAYER (no z-index on wrapper so z-30 search box sits above z-20 stats bar while stats bar sits above z-0 bg) */}
       <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-16 lg:py-20">
         <div className="max-w-2xl space-y-3.5 sm:space-y-5">
+          {/* Soft localized text backdrop — only behind the headline area, not the full hero */}
+          <div className="absolute -inset-x-4 -inset-y-2 sm:-inset-x-8 sm:-inset-y-4 bg-gradient-to-r from-white/80 via-white/50 to-transparent rounded-3xl pointer-events-none -z-[1]" />
           {/* Eyebrow Trust Badge & Mobile Student Metric Row */}
           <div className="relative z-10 flex flex-wrap items-center gap-2">
             <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#E7E9F0] text-[11px] sm:text-xs font-bold text-[#E31E2B] shadow-2xs">
@@ -221,7 +221,7 @@ export function HeroSection() {
           </div>
 
           {/* Main Headline - crystal clear contrast over light campus background */}
-          <h1 className="relative z-10 font-display text-[29px] sm:text-5xl lg:text-[56px] font-extrabold text-[#15182D] leading-[1.14] tracking-tight drop-shadow-[0_1px_3px_rgba(255,255,255,0.7)]">
+          <h1 className="relative z-10 font-display text-[29px] sm:text-5xl lg:text-[56px] font-extrabold text-[#15182D] leading-[1.14] tracking-tight">
             Discover. Compare. Apply. <br />
             <span className="text-[#E31E2B]">
               Get Admitted.
@@ -229,7 +229,7 @@ export function HeroSection() {
           </h1>
 
           {/* Supporting Copy - bold, crisp, completely readable without any enclosing card */}
-          <p className="relative z-10 font-body text-xs sm:text-lg text-[#15182D] font-bold leading-relaxed max-w-xl drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+          <p className="relative z-10 font-body text-xs sm:text-lg text-[#15182D] font-bold leading-relaxed max-w-xl">
             Find the right college, explore top courses, and get expert counselling to complete your admission journey — all in one place.
           </p>
 
