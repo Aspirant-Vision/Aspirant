@@ -385,7 +385,7 @@ export function CollegeDetailClientView({
             >
               <span>Programs &amp; Fees</span>
               <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-red-100 text-[#E31E2B] font-extrabold">
-                {offeredCourses.length}
+                {offeredCourses.length + (Array.isArray((college as any).programs) ? (college as any).programs.length : 0)}
               </span>
             </button>
             <button
@@ -693,6 +693,122 @@ export function CollegeDetailClientView({
                 </div>
               )}
             </section>
+
+            {/* SECTION 2b: ADMIN-ADDED PROGRAMS WITH FEES */}
+            {Array.isArray((college as any).programs) && (college as any).programs.length > 0 && (
+              <section
+                id="fee-structure"
+                className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-6 sm:p-8 space-y-5"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
+                  <div>
+                    <h2 className="font-display text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+                      <IndianRupee className="w-5 h-5 text-[#E31E2B]" />
+                      <span>Fee Structure &amp; Programs</span>
+                    </h2>
+                    <p className="text-xs text-gray-500 mt-0.5">
+                      Official program fees as published by the institution.
+                    </p>
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-50 text-[#E31E2B] border border-red-200 self-start sm:self-auto">
+                    {(college as any).programs.length} Programs Listed
+                  </span>
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden sm:block overflow-x-auto rounded-xl border border-gray-200">
+                  <table className="min-w-full text-sm">
+                    <thead>
+                      <tr className="bg-gray-50 text-xs font-bold text-gray-600 uppercase tracking-wide">
+                        <th className="px-4 py-3 text-left">#</th>
+                        <th className="px-4 py-3 text-left">Program / Course</th>
+                        <th className="px-4 py-3 text-left">Degree</th>
+                        <th className="px-4 py-3 text-left">Specialization</th>
+                        <th className="px-4 py-3 text-left">Duration</th>
+                        <th className="px-4 py-3 text-left">Total Fee</th>
+                        <th className="px-4 py-3 text-left">Seats</th>
+                        <th className="px-4 py-3 text-left">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100">
+                      {((college as any).programs as Array<{
+                        title: string;
+                        degreeType: string;
+                        specialization?: string;
+                        duration?: string;
+                        fee: string;
+                        seats?: string;
+                      }>).map((prog, i) => (
+                        <tr key={i} className="hover:bg-[#FAFBFD] transition-colors">
+                          <td className="px-4 py-3.5 text-xs text-gray-400 font-medium">{i + 1}</td>
+                          <td className="px-4 py-3.5 font-semibold text-gray-900 max-w-[200px] leading-snug">{prog.title}</td>
+                          <td className="px-4 py-3.5">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
+                              {prog.degreeType}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3.5 text-xs text-gray-600">{prog.specialization || "—"}</td>
+                          <td className="px-4 py-3.5 text-xs text-gray-600">{prog.duration || "—"}</td>
+                          <td className="px-4 py-3.5">
+                            <span className="text-sm font-extrabold text-gray-900">{prog.fee}</span>
+                          </td>
+                          <td className="px-4 py-3.5 text-xs text-gray-600">{prog.seats || "—"}</td>
+                          <td className="px-4 py-3.5">
+                            <CounselingTriggerButton
+                              collegeName={`${college.name} - ${prog.title}`}
+                              variant="primary"
+                              size="sm"
+                              label="Apply"
+                              showIcon={false}
+                              className="text-xs font-bold px-3 py-1.5 bg-[#E31E2B] hover:bg-[#c91824] text-white"
+                            />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Mobile Cards */}
+                <div className="sm:hidden space-y-3">
+                  {((college as any).programs as Array<{
+                    title: string;
+                    degreeType: string;
+                    specialization?: string;
+                    duration?: string;
+                    fee: string;
+                    seats?: string;
+                  }>).map((prog, i) => (
+                    <div key={i} className="border border-gray-200 rounded-xl p-4 space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
+                            {prog.degreeType}
+                          </span>
+                          <h3 className="font-bold text-sm text-gray-900 mt-1 leading-snug">{prog.title}</h3>
+                          {prog.specialization && (
+                            <p className="text-xs text-gray-500">{prog.specialization}</p>
+                          )}
+                        </div>
+                        <span className="text-base font-extrabold text-gray-900 shrink-0">{prog.fee}</span>
+                      </div>
+                      <div className="flex items-center gap-4 text-xs text-gray-500">
+                        {prog.duration && <span>⏱ {prog.duration}</span>}
+                        {prog.seats && <span>🎓 {prog.seats} Seats</span>}
+                      </div>
+                      <CounselingTriggerButton
+                        collegeName={`${college.name} - ${prog.title}`}
+                        variant="primary"
+                        size="sm"
+                        label="Apply for Admission"
+                        showIcon={false}
+                        className="w-full text-xs font-bold py-2 bg-[#E31E2B] hover:bg-[#c91824] text-white justify-center"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* SECTION 3: ADMISSION OVERVIEW & ELIGIBILITY ROADMAP */}
             <section

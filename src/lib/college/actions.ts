@@ -74,6 +74,7 @@ export async function createCollegeAction(
     const { data: inserted, error: insertError } = await supabase
       .from("colleges")
       .insert({
+        programs: (data.programs || []) as any,
         name: data.name,
         slug: targetSlug,
         short_description: data.shortDescription,
@@ -132,6 +133,7 @@ export async function createCollegeAction(
         publication_status: data.publicationStatus,
         is_featured: data.isFeatured,
         published_at: publishedAt,
+        programs: (data.programs || []) as any,
         created_by: adminUser.id,
         updated_by: adminUser.id,
       })
@@ -294,6 +296,7 @@ export async function updateCollegeAction(
         publication_status: data.publicationStatus,
         is_featured: data.isFeatured,
         published_at: publishedAt,
+        programs: (data.programs || []) as any,
         updated_by: adminUser.id,
       })
       .eq("id", id);
@@ -785,3 +788,4 @@ export async function getPublicCollegesAction(params: {
     };
   }
 }
+

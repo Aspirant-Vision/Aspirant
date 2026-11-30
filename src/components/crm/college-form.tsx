@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowLeft,
@@ -24,6 +24,9 @@ import {
   X,
   RefreshCw,
   ExternalLink,
+  GraduationCap,
+  Trash2,
+  BookOpen,
 } from "lucide-react";
 import {
   collegeSchema,
@@ -171,6 +174,9 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
 
     publicationStatus: initialData?.publication_status ?? "draft",
     isFeatured: initialData?.is_featured ?? false,
+    programs: Array.isArray((initialData as any)?.programs)
+      ? (initialData as any).programs
+      : [],
   };
 
   const {
@@ -185,6 +191,11 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
     defaultValues: defaultValues as any,
   });
 
+  // Programs field array
+  const { fields: programFields, append: appendProgram, remove: removeProgram } = useFieldArray({
+    control,
+    name: "programs" as any,
+  });
   const watchedName = watch("name");
   const watchedSlug = watch("slug");
   const watchedLogoUrl = watch("logoUrl");
@@ -1163,6 +1174,186 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
                 </span>
               </label>
             </div>
+          </div>
+
+          {/* SECTION J: Programs & Courses */}
+          <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+              <div className="flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 text-[#E31E2B]" />
+                <h2 className="text-sm font-bold text-gray-900">J. Programs &amp; Courses Offered</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  appendProgram({
+                    title: "",
+                    degreeType: "",
+                    specialization: "",
+                    duration: "",
+                    fee: "",
+                    seats: "",
+                  } as any)
+                }
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E31E2B] hover:bg-[#c91824] text-white text-xs font-semibold transition-colors"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Add Program
+              </button>
+            </div>
+
+            {programFields.length === 0 && (
+              <div className="flex flex-col items-center justify-center py-8 text-center border-2 border-dashed border-gray-200 rounded-xl">
+                <BookOpen className="w-8 h-8 text-gray-300 mb-2" />
+                <p className="text-xs font-semibold text-gray-500">No programs added yet</p>
+                <p className="text-xs text-gray-400 mt-0.5">Click &quot;Add Program&quot; to list courses with fees</p>
+              </div>
+            )}
+
+            <div className="space-y-3">
+              {programFields.map((field, index) => (
+                <div
+                  key={field.id}
+                  className="relative border border-gray-200 rounded-xl p-4 bg-gray-50 space-y-3"
+                >
+                  {/* Program header */}
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-gray-700 uppercase tracking-wide">
+                      Program #{index + 1}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeProgram(index)}
+                      className="p-1 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                      title="Remove program"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {/* Program Title */}
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                        Program / Course Title <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        {...register(`programs.${index}.title` as any)}
+                        placeholder="e.g. Bachelor of Technology (B.Tech)"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                      />
+                    </div>
+
+                    {/* Degree Type */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                        Degree Type <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        {...register(`programs.${index}.degreeType` as any)}
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                      >
+                        <option value="">Select degree</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="B.E.">B.E.</option>
+                        <option value="MBA">MBA</option>
+                        <option value="PGDM">PGDM</option>
+                        <option value="BBA">BBA</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="M.Sc">M.Sc</option>
+                        <option value="B.Com">B.Com</option>
+                        <option value="M.Com">M.Com</option>
+                        <option value="BA">BA</option>
+                        <option value="MA">MA</option>
+                        <option value="MBBS">MBBS</option>
+                        <option value="MD">MD</option>
+                        <option value="B.Pharm">B.Pharm</option>
+                        <option value="LLB">LLB</option>
+                        <option value="LLM">LLM</option>
+                        <option value="Ph.D">Ph.D</option>
+                        <option value="Diploma">Diploma</option>
+                        <option value="Certificate">Certificate</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+
+                    {/* Specialization */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                        Specialization <span className="text-gray-400">(optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        {...register(`programs.${index}.specialization` as any)}
+                        placeholder="e.g. Computer Science & Engineering"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                      />
+                    </div>
+
+                    {/* Duration */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                        Duration <span className="text-gray-400">(optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        {...register(`programs.${index}.duration` as any)}
+                        placeholder="e.g. 4 Years / 2 Years"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                      />
+                    </div>
+
+                    {/* Total Fee */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                        Total Fee <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        {...register(`programs.${index}.fee` as any)}
+                        placeholder="e.g. ₹4.5 LPA or ₹12,00,000"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                      />
+                    </div>
+
+                    {/* Seats */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                        Total Seats <span className="text-gray-400">(optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        {...register(`programs.${index}.seats` as any)}
+                        placeholder="e.g. 120"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {programFields.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  appendProgram({
+                    title: "",
+                    degreeType: "",
+                    specialization: "",
+                    duration: "",
+                    fee: "",
+                    seats: "",
+                  } as any)
+                }
+                className="w-full py-2.5 border-2 border-dashed border-gray-300 hover:border-[#E31E2B] rounded-xl text-xs font-semibold text-gray-500 hover:text-[#E31E2B] transition-colors flex items-center justify-center gap-1.5"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Add Another Program
+              </button>
+            )}
           </div>
         </div>
       </div>

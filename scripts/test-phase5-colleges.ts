@@ -95,6 +95,16 @@ async function runPhase5Tests() {
     noIndex: false,
     publicationStatus: "published",
     isFeatured: true,
+    programs: [
+      {
+        title: "Bachelor of Technology (B.Tech)",
+        degreeType: "B.Tech",
+        specialization: "Computer Science & Engineering",
+        duration: "4 Years",
+        fee: "₹1,20,000/year",
+        seats: "120",
+      },
+    ],
   };
 
   const validParse = collegeSchema.safeParse(validCollege);

@@ -168,6 +168,20 @@ export const collegeSchema = z.object({
   // SECTION I: Publishing Settings
   publicationStatus: z.enum(PUBLICATION_STATUSES).default("draft"),
   isFeatured: z.boolean().default(false),
+
+  // SECTION J: Programs & Courses
+  programs: z
+    .array(
+      z.object({
+        title: z.string().min(1, "Program title is required"),
+        degreeType: z.string().min(1, "Degree type is required"),
+        specialization: z.string().optional().nullable(),
+        duration: z.string().optional().nullable(),
+        fee: z.string().min(1, "Fee is required"),
+        seats: z.string().optional().nullable(),
+      })
+    )
+    .default([]),
 });
 
 export type CollegeInput = z.infer<typeof collegeSchema>;

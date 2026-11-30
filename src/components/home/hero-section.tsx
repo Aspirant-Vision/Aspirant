@@ -196,6 +196,8 @@ export function HeroSection() {
           sizes="100vw"
           className="object-cover object-[64%_top] sm:object-[82%_center]"
         />
+        {/* Left-to-right gradient so headline text always pops */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/60 to-transparent sm:from-white/85 sm:via-white/50 sm:to-transparent" />
       </div>
 
       {/* 2. HERO CONTENT LAYER (no z-index on wrapper so z-30 search box sits above z-20 stats bar while stats bar sits above z-0 bg) */}
@@ -219,7 +221,7 @@ export function HeroSection() {
           </div>
 
           {/* Main Headline - crystal clear contrast over light campus background */}
-          <h1 className="relative z-10 font-display text-[29px] sm:text-5xl lg:text-[56px] font-extrabold text-[#15182D] leading-[1.14] tracking-tight">
+          <h1 className="relative z-10 font-display text-[29px] sm:text-5xl lg:text-[56px] font-extrabold text-[#15182D] leading-[1.14] tracking-tight drop-shadow-[0_1px_3px_rgba(255,255,255,0.7)]">
             Discover. Compare. Apply. <br />
             <span className="text-[#E31E2B]">
               Get Admitted.
@@ -227,7 +229,7 @@ export function HeroSection() {
           </h1>
 
           {/* Supporting Copy - bold, crisp, completely readable without any enclosing card */}
-          <p className="relative z-10 font-body text-xs sm:text-lg text-[#15182D] font-bold leading-relaxed max-w-xl">
+          <p className="relative z-10 font-body text-xs sm:text-lg text-[#15182D] font-bold leading-relaxed max-w-xl drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
             Find the right college, explore top courses, and get expert counselling to complete your admission journey — all in one place.
           </p>
 
