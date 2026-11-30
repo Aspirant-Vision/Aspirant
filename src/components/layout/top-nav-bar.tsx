@@ -60,9 +60,10 @@ function TopNavBarContent() {
   const isSubItemActive = (subHref: string): boolean => {
     if (!pathname) return false;
 
-    // Direct hash links
+    // Direct hash links — never show active checkmark since multiple items
+    // can point to the same section anchor (e.g. /#exams, /#journey).
     if (subHref.startsWith("/#")) {
-      return pathname === "/" && typeof window !== "undefined" && window.location.hash === subHref.slice(1);
+      return false;
     }
 
     // Pure path without query string

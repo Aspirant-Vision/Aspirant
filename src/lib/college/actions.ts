@@ -134,6 +134,7 @@ export async function createCollegeAction(
         is_featured: data.isFeatured,
         published_at: publishedAt,
         programs: (data.programs || []) as any,
+        programs: data.programs || [],
         created_by: adminUser.id,
         updated_by: adminUser.id,
       })
@@ -297,6 +298,7 @@ export async function updateCollegeAction(
         is_featured: data.isFeatured,
         published_at: publishedAt,
         programs: (data.programs || []) as any,
+        programs: data.programs || [],
         updated_by: adminUser.id,
       })
       .eq("id", id);
