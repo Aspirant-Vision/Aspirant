@@ -517,16 +517,16 @@ export function MentorDeskClient() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          {/* Balanced dark editorial gradient so photography stays visible yet text & cards stay razor sharp */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0C1029]/92 via-[#121738]/82 to-[#121738]/65" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0C1029]/70 via-transparent to-[#0C1029]/30" />
+          {/* Crisp valid Tailwind v3 dark gradient scrim so hero text stays 100% legible */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0C1029]/95 via-[#121738]/85 to-[#121738]/65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C1029]/75 via-transparent to-[#0C1029]/30" />
         </div>
 
-        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 lg:pb-24">
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 lg:pb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* LEFT HERO COPY (7 COLS) */}
             <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md text-xs font-bold text-white">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-xs font-bold text-white">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 <span>Mentor Desk • 100% Free 1-on-1 Course Advisory</span>
               </div>
@@ -536,7 +536,7 @@ export function MentorDeskClient() {
                 <span className="text-[#FF4D58]">Every Course</span> &amp; Career Goal.
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-white/85 leading-relaxed max-w-xl font-normal">
+              <p className="text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed max-w-xl font-normal">
                 Compare B.Tech, MBA / PGDM, MBBS, Law, or Design programs directly with senior
                 counselors — get honest fee audits, entrance roadmaps, and verified shortlists.
               </p>
@@ -551,7 +551,7 @@ export function MentorDeskClient() {
                 </a>
                 <a
                   href="#counselors"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-sm font-semibold transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white text-sm font-semibold transition-all"
                 >
                   <Users className="w-4 h-4" />
                   <span>Meet Counselors</span>
@@ -559,9 +559,9 @@ export function MentorDeskClient() {
               </div>
             </div>
 
-            {/* RIGHT STREAMLINED MENTOR MATCH CARD (5 COLS) */}
+            {/* RIGHT STREAMLINED MENTOR MATCH CARD (5 COLS — SOLID WHITE SURFACE) */}
             <div className="lg:col-span-5">
-              <div className="bg-white/98 backdrop-blur-md rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-[#15182D] shadow-2xl border border-white/40 max-w-md lg:ml-auto">
+              <div className="bg-white rounded-2xl p-5 sm:p-6 text-[#15182D] shadow-2xl border border-[#E7E9F0] max-w-md lg:ml-auto">
                 {!heroSubmitted ? (
                   <form onSubmit={handleHeroSubmit} className="space-y-4">
                     <div className="flex items-center justify-between gap-2 pb-3 border-b border-gray-100">
@@ -581,7 +581,7 @@ export function MentorDeskClient() {
 
                     {/* Stream Selector */}
                     <div>
-                      <label className="block text-[11px] font-bold text-[#687086] mb-1.5">
+                      <label className="block text-xs font-bold text-[#15182D] mb-1.5">
                         Desired Stream
                       </label>
                       <div className="grid grid-cols-3 gap-1.5">
@@ -594,7 +594,7 @@ export function MentorDeskClient() {
                               "flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-[11px] font-bold border transition-all cursor-pointer",
                               heroStream === tab.id
                                 ? "bg-red-50 border-[#E31E2B] text-[#E31E2B]"
-                                : "bg-[#F7F8FC] border-[#E7E9F0] text-[#687086] hover:text-[#15182D]"
+                                : "bg-[#F8FAFC] border-[#E7E9F0] text-[#475569] hover:text-[#15182D] hover:bg-gray-100"
                             )}
                           >
                             {tab.icon}
@@ -606,13 +606,13 @@ export function MentorDeskClient() {
 
                     {/* Program Selector */}
                     <div>
-                      <label className="block text-[11px] font-bold text-[#687086] mb-1.5">
+                      <label className="block text-xs font-bold text-[#15182D] mb-1.5">
                         Desired Course / Program
                       </label>
                       <select
                         value={heroProgram}
                         onChange={(e) => setHeroProgram(e.target.value)}
-                        className="w-full px-3 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] text-[#15182D] outline-none focus:border-[#E31E2B] focus:bg-white transition-colors"
+                        className="w-full px-3 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] outline-none focus:border-[#E31E2B] focus:bg-white transition-colors"
                       >
                         {heroProgramsForStream.map((p) => (
                           <option key={p.id} value={p.title}>
@@ -633,7 +633,7 @@ export function MentorDeskClient() {
                         value={heroName}
                         onChange={(e) => setHeroName(e.target.value)}
                         placeholder="Full Name *"
-                        className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white"
+                        className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white font-medium"
                       />
                       <input
                         type="tel"
@@ -641,7 +641,7 @@ export function MentorDeskClient() {
                         value={heroPhone}
                         onChange={(e) => setHeroPhone(e.target.value)}
                         placeholder="Mobile Number *"
-                        className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white"
+                        className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white font-medium"
                       />
                     </div>
 
@@ -952,13 +952,13 @@ export function MentorDeskClient() {
             </div>
 
             <div className="flex flex-wrap gap-1.5">
-              {STREAM_TABS.slice(0, 5).map((tab) => (
+              {STREAM_TABS.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setCounselorFilter(tab.id)}
                   className={cn(
-                    "px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer",
+                    "px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer",
                     counselorFilter === tab.id
                       ? "bg-[#15182D] text-white border-[#15182D]"
                       : "bg-[#F7F8FC] text-[#687086] border-[#E7E9F0] hover:text-[#15182D]"

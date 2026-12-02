@@ -54,7 +54,7 @@ export function ExamsDirectoryClient({ exams }: ExamsDirectoryClientProps) {
         </div>
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-4">
-          <span className="inline-block px-3 py-1 rounded-full bg-white/12 border border-white/20 text-xs font-bold text-white">
+          <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-white">
             2026–27 National &amp; State Entrance Guide
           </span>
           <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight max-w-3xl leading-[1.12]">
