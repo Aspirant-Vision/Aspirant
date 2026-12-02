@@ -504,10 +504,10 @@ export function MentorDeskClient() {
   return (
     <div className="bg-[#F7F8FC] min-h-screen text-[#15182D]">
       {/* ================================================================= */}
-      {/* 1. CLEAN EDITORIAL HERO WITH REAL CAMPUS BACKGROUND PHOTO         */}
+      {/* 1. CLEAN, UNCLUTTERED EDITORIAL HERO                              */}
       {/* ================================================================= */}
-      <section className="relative overflow-hidden bg-[#121633] text-white">
-        {/* Background Campus Photography */}
+      <section className="relative overflow-hidden bg-[#0E1330] text-white">
+        {/* Soft Atmospheric Campus Background */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/images/auth/campus_modern.jpg"
@@ -515,125 +515,119 @@ export function MentorDeskClient() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-center opacity-55"
           />
-          {/* Crisp valid Tailwind v3 dark gradient scrim so hero text stays 100% legible */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0C1029]/95 via-[#121738]/85 to-[#121738]/65" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0C1029]/75 via-transparent to-[#0C1029]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F26]/95 via-[#0E1330]/90 to-[#0E1330]/75" />
         </div>
 
-        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 lg:pb-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* LEFT HERO COPY (7 COLS) */}
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-xs font-bold text-white">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>Mentor Desk • 100% Free 1-on-1 Course Advisory</span>
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 lg:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* LEFT HERO COPY (7 COLS — BREATHABLE & FOCUSED) */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-amber-300">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Mentor Desk • Free 1-on-1 Advisory</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.1] tracking-tight">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-white leading-[1.12] tracking-tight">
                 Personalized Mentorship for{" "}
-                <span className="text-[#FF4D58]">Every Course</span> &amp; Career Goal.
+                <span className="text-[#FF4D58]">Your Career Path.</span>
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed max-w-xl font-normal">
-                Compare B.Tech, MBA / PGDM, MBBS, Law, or Design programs directly with senior
-                counselors — get honest fee audits, entrance roadmaps, and verified shortlists.
+              <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-lg">
+                Connect directly with domain specialists for transparent fee audits, entrance
+                strategies, and verified B.Tech, MBA, MBBS &amp; Law shortlists.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-5 pt-2">
                 <a
                   href="#programs"
                   className="tactile-btn-red inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-sm font-bold"
                 >
-                  <span>Explore Course Mentorship</span>
+                  <span>Explore Program Tracks</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href="#counselors"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white text-sm font-semibold transition-all"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-white/85 hover:text-white transition-colors"
                 >
-                  <Users className="w-4 h-4" />
-                  <span>Meet Counselors</span>
+                  <Users className="w-4 h-4 text-[#FF4D58]" />
+                  <span>Meet Our Counselors</span>
                 </a>
               </div>
             </div>
 
-            {/* RIGHT STREAMLINED MENTOR MATCH CARD (5 COLS — SOLID WHITE SURFACE) */}
+            {/* RIGHT MINIMAL QUICK CONNECT CARD (5 COLS — CLEAN WHITE SURFACE) */}
             <div className="lg:col-span-5">
-              <div className="bg-white rounded-2xl p-5 sm:p-6 text-[#15182D] shadow-2xl border border-[#E7E9F0] max-w-md lg:ml-auto">
+              <div className="bg-white rounded-2xl p-6 text-[#15182D] shadow-2xl border border-[#E7E9F0] max-w-md lg:ml-auto">
                 {!heroSubmitted ? (
                   <form onSubmit={handleHeroSubmit} className="space-y-4">
                     <div className="flex items-center justify-between gap-2 pb-3 border-b border-gray-100">
                       <div>
-                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
-                          Instant Mentor Desk
-                        </span>
                         <h2 className="font-display text-lg font-extrabold text-[#15182D]">
-                          Match With a Counselor
+                          Quick Counselor Match
                         </h2>
+                        <p className="text-xs text-[#687086]">
+                          Takes 20 seconds • Zero spam guarantee
+                        </p>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold shrink-0">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        Live Today
+                        Live Now
                       </span>
                     </div>
 
-                    {/* Stream Selector */}
-                    <div>
-                      <label className="block text-xs font-bold text-[#15182D] mb-1.5">
-                        Desired Stream
-                      </label>
-                      <div className="grid grid-cols-3 gap-1.5">
-                        {STREAM_TABS.filter((t) => t.id !== "all").map((tab) => (
-                          <button
-                            key={tab.id}
-                            type="button"
-                            onClick={() => handleHeroStreamChange(tab.id as Exclude<StreamId, "all">)}
-                            className={cn(
-                              "flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-[11px] font-bold border transition-all cursor-pointer",
-                              heroStream === tab.id
-                                ? "bg-red-50 border-[#E31E2B] text-[#E31E2B]"
-                                : "bg-[#F8FAFC] border-[#E7E9F0] text-[#475569] hover:text-[#15182D] hover:bg-gray-100"
-                            )}
-                          >
-                            {tab.icon}
-                            <span className="truncate">{tab.shortLabel}</span>
-                          </button>
-                        ))}
+                    {/* Clean Stream & Program Selectors */}
+                    <div className="space-y-3">
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#687086] mb-1">
+                          Stream
+                        </label>
+                        <select
+                          value={heroStream}
+                          onChange={(e) =>
+                            handleHeroStreamChange(e.target.value as Exclude<StreamId, "all">)
+                          }
+                          className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] outline-none focus:border-[#E31E2B] focus:bg-white transition-colors"
+                        >
+                          {STREAM_TABS.filter((t) => t.id !== "all").map((tab) => (
+                            <option key={tab.id} value={tab.id}>
+                              {tab.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#687086] mb-1">
+                          Course / Program
+                        </label>
+                        <select
+                          value={heroProgram}
+                          onChange={(e) => setHeroProgram(e.target.value)}
+                          className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] outline-none focus:border-[#E31E2B] focus:bg-white transition-colors"
+                        >
+                          {heroProgramsForStream.map((p) => (
+                            <option key={p.id} value={p.title}>
+                              {p.title}
+                            </option>
+                          ))}
+                          <option value="Undecided — Help Me Compare">
+                            Undecided — Help Me Compare
+                          </option>
+                        </select>
                       </div>
                     </div>
 
-                    {/* Program Selector */}
-                    <div>
-                      <label className="block text-xs font-bold text-[#15182D] mb-1.5">
-                        Desired Course / Program
-                      </label>
-                      <select
-                        value={heroProgram}
-                        onChange={(e) => setHeroProgram(e.target.value)}
-                        className="w-full px-3 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] outline-none focus:border-[#E31E2B] focus:bg-white transition-colors"
-                      >
-                        {heroProgramsForStream.map((p) => (
-                          <option key={p.id} value={p.title}>
-                            {p.title}
-                          </option>
-                        ))}
-                        <option value="Undecided — Help Me Compare">
-                          Undecided — Help Me Compare
-                        </option>
-                      </select>
-                    </div>
-
                     {/* Name & Phone */}
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <input
                         type="text"
                         required
                         value={heroName}
                         onChange={(e) => setHeroName(e.target.value)}
                         placeholder="Full Name *"
-                        className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white font-medium"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white font-medium"
                       />
                       <input
                         type="tel"
@@ -641,40 +635,23 @@ export function MentorDeskClient() {
                         value={heroPhone}
                         onChange={(e) => setHeroPhone(e.target.value)}
                         placeholder="Mobile Number *"
-                        className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white font-medium"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white font-medium"
                       />
-                    </div>
-
-                    {/* Matched Counselor Line */}
-                    <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0]">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div
-                          className={cn(
-                            "w-8 h-8 rounded-lg bg-gradient-to-br text-white font-extrabold text-[11px] flex items-center justify-center shrink-0",
-                            matchedHeroMentor.accentClass
-                          )}
-                        >
-                          {matchedHeroMentor.initials}
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-[10px] font-semibold text-[#687086]">Lead Mentor</div>
-                          <div className="text-xs font-extrabold text-[#15182D] truncate">
-                            {matchedHeroMentor.name}
-                          </div>
-                        </div>
-                      </div>
-                      <span className="text-[11px] font-bold text-amber-600 shrink-0">
-                        ★ {matchedHeroMentor.rating}
-                      </span>
                     </div>
 
                     <button
                       type="submit"
-                      className="tactile-btn-red w-full py-3 rounded-xl text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+                      className="tactile-btn-red w-full py-3 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Phone className="w-4 h-4" />
                       <span>Book Free 1-on-1 Call</span>
                     </button>
+
+                    <p className="text-[11px] text-[#687086] text-center">
+                      Lead Specialist:{" "}
+                      <span className="font-bold text-[#15182D]">{matchedHeroMentor.name}</span>{" "}
+                      <span className="text-amber-600 font-bold">★ {matchedHeroMentor.rating}</span>
+                    </p>
                   </form>
                 ) : (
                   <div className="py-3 space-y-4 text-center">
