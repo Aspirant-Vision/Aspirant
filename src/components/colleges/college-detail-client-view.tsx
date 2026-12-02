@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -26,22 +26,55 @@ import {
   MessageCircle,
   BookOpen,
   Users,
-  Check,
-  SlidersHorizontal,
   Loader2,
-  HelpCircle,
+  Bell,
+  BellRing,
+  Calendar,
+  BadgeCheck,
+  UserCheck,
+  Wifi,
+  Library,
+  Dumbbell,
+  Microscope,
+  Utensils,
+  Bus,
+  HeartPulse,
+  Briefcase,
+  Landmark,
+  Info,
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 import { CounselingTriggerButton } from "@/components/colleges/counseling-trigger-button";
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
 import { SubmissionSuccessView } from "@/components/ui/submission-success-view";
 import { getCollegeCoverImage, getCollegeDisciplineMeta } from "@/lib/discipline-meta";
+import { cn } from "@/lib/utils";
 
 interface CollegeDetailClientViewProps {
   college: any;
   offeredCourses: any[];
   scholarships: any[];
   relatedColleges: any[];
+}
+
+interface AdminProgramItem {
+  title: string;
+  degreeType: string;
+  specialization?: string | null;
+  duration?: string | null;
+  fee: string;
+  seats?: string | null;
+}
+
+interface CollegeNoticeItem {
+  id: string;
+  category: "Admissions" | "Exams & Cutoffs" | "Fees & Aid";
+  badge: string;
+  badgeTone: "red" | "emerald" | "amber" | "blue";
+  dateLabel: string;
+  title: string;
+  summary: string;
+  isUrgent?: boolean;
 }
 
 const TOP_RECRUITERS_LIST = [
@@ -60,6 +93,27 @@ const TOP_RECRUITERS_LIST = [
   "ICICI Bank",
 ];
 
+function getFacilityIcon(name: string) {
+  const lower = name.toLowerCase();
+  if (lower.includes("wi-fi") || lower.includes("wifi") || lower.includes("internet"))
+    return <Wifi className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+  if (lower.includes("library")) return <Library className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+  if (lower.includes("sport") || lower.includes("gym"))
+    return <Dumbbell className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+  if (lower.includes("lab") || lower.includes("research"))
+    return <Microscope className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+  if (lower.includes("cafe") || lower.includes("food") || lower.includes("mess"))
+    return <Utensils className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+  if (lower.includes("transport") || lower.includes("bus"))
+    return <Bus className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+  if (lower.includes("medical") || lower.includes("hospital") || lower.includes("health"))
+    return <HeartPulse className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+  if (lower.includes("placement") || lower.includes("incubation"))
+    return <Briefcase className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+  if (lower.includes("hostel")) return <Building2 className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+  return <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />;
+}
+
 export function CollegeDetailClientView({
   college,
   offeredCourses,
@@ -68,29 +122,173 @@ export function CollegeDetailClientView({
 }: CollegeDetailClientViewProps) {
   const { openModal } = useCounselingModal();
 
-  // Active in-page tab
+  // Active in-page tab + scroll-spy lock when smoothly scrolling via click
   const [activeTab, setActiveTab] = useState("overview");
+  const isManualScrollRef = useRef(false);
+  const manualScrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const navBarRef = useRef<HTMLDivElement>(null);
 
-  // Courses filtering & search
+  // Courses filtering & search (covers both catalog courses and admin-added programs)
   const [degreeFilter, setDegreeFilter] = useState("all");
   const [courseSearch, setCourseSearch] = useState("");
 
+  // Notification category filter
+  const [noticeFilter, setNoticeFilter] = useState<
+    "All" | "Admissions" | "Exams & Cutoffs" | "Fees & Aid"
+  >("All");
+
   // Sidebar fast eligibility form state
+  const adminPrograms: AdminProgramItem[] = useMemo(
+    () => (Array.isArray(college.programs) ? (college.programs as AdminProgramItem[]) : []),
+    [college.programs]
+  );
+
   const [leadName, setLeadName] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
   const [leadCourse, setLeadCourse] = useState(
-    offeredCourses[0]?.courses?.name || "B.Tech Computer Science"
+    offeredCourses[0]?.courses?.name ||
+      (Array.isArray(college.programs) && college.programs[0]?.title) ||
+      "B.Tech Computer Science"
   );
   const [isSubmittingLead, setIsSubmittingLead] = useState(false);
   const [leadSuccess, setLeadSuccess] = useState(false);
   const [leadError, setLeadError] = useState<string | null>(null);
 
   const disciplineMeta = getCollegeDisciplineMeta(college.college_type);
-  const facilities = Array.isArray(college.facilities) ? (college.facilities as string[]) : [];
+  const facilities = useMemo(
+    () =>
+      Array.isArray(college.facilities) && college.facilities.length > 0
+        ? (college.facilities as string[])
+        : [
+            "Wi-Fi Enabled Campus",
+            "Central Digital Library",
+            "Separate Boys & Girls Hostels",
+            "Modern Laboratories",
+            "Dedicated Placement Cell",
+            "Sports & Student Activity Center",
+          ],
+    [college.facilities]
+  );
+  const hasCustomFacilities = Array.isArray(college.facilities) && college.facilities.length > 0;
   const highlights = Array.isArray(college.highlights) ? (college.highlights as string[]) : [];
   const gallery = Array.isArray(college.gallery_images) ? (college.gallery_images as string[]) : [];
 
-  // Filter offered courses by degree level & search
+  const totalProgramsCount = offeredCourses.length + adminPrograms.length;
+
+  // Entrance exams pills
+  const parsedExams = useMemo(() => {
+    if (!college.entrance_exams || typeof college.entrance_exams !== "string") return [];
+    return college.entrance_exams
+      .split(/[,|/;]+/)
+      .map((s: string) => s.trim())
+      .filter(Boolean);
+  }, [college.entrance_exams]);
+
+  // Dynamic college notifications & official updates built from college record
+  const collegeNotifications: CollegeNoticeItem[] = useMemo(() => {
+    const updatedDate = college.updated_at
+      ? new Date(college.updated_at).toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+      : "Updated Recently";
+
+    const statusText =
+      college.admission_status === "closing_soon"
+        ? "Closing Soon"
+        : college.admission_status === "upcoming"
+        ? "Upcoming Cycle"
+        : college.admission_status === "closed"
+        ? "Cycle Closed"
+        : "Applications Open";
+
+    const statusTone: CollegeNoticeItem["badgeTone"] =
+      college.admission_status === "closing_soon"
+        ? "red"
+        : college.admission_status === "upcoming"
+        ? "amber"
+        : college.admission_status === "closed"
+        ? "blue"
+        : "emerald";
+
+    const items: CollegeNoticeItem[] = [
+      {
+        id: "admission-cycle",
+        category: "Admissions",
+        badge: statusText,
+        badgeTone: statusTone,
+        dateLabel: updatedDate,
+        title: `${college.name} — 2026–27 Admission Counselling & Seat Allotment`,
+        summary:
+          college.admission_start_date || college.admission_end_date
+            ? `Admission window: ${college.admission_start_date || "Open Now"} to ${
+                college.admission_end_date || "Until Seats Fill"
+              }. Direct merit screening and branch counseling active.`
+            : "Online application screening, document verification, and 1-on-1 merit seat counseling are currently active for 2026–27 intake.",
+        isUrgent: college.admission_status === "open" || college.admission_status === "closing_soon",
+      },
+      {
+        id: "exam-cutoff",
+        category: "Exams & Cutoffs",
+        badge: "Cutoff Alert",
+        badgeTone: "amber",
+        dateLabel: "2026–27 Cycle",
+        title:
+          parsedExams.length > 0
+            ? `Accepted Scorecards: ${parsedExams.join(", ")}`
+            : `${college.college_type || "Academic"} Entrance & Merit Screening Update`,
+        summary:
+          parsedExams.length > 0
+            ? `Candidates appearing in ${parsedExams.join(
+                ", "
+              )} can request expected rank-to-branch cutoff mapping and counselling round guidance.`
+            : "Merit list shortlisting considers qualifying academic percentages alongside national/state entrance scores where applicable.",
+      },
+      {
+        id: "fees-aid",
+        category: "Fees & Aid",
+        badge: scholarships.length > 0 ? `${scholarships.length} Aid Schemes` : "Fee Disclosure",
+        badgeTone: "blue",
+        dateLabel: "Verified Structure",
+        title:
+          totalProgramsCount > 0
+            ? `Updated Fee Schedule & ${totalProgramsCount} Listed Programs Available`
+            : "Tuition Fee Breakdown & Merit Scholarship Concessions",
+        summary:
+          scholarships.length > 0
+            ? `${scholarships.length} scholarship and tuition concession schemes are available for eligible applicants. Check fee eligibility before application lock.`
+            : "Complete annual tuition breakdown, hostel options, and merit-based fee concession eligibility can be reviewed with the admissions desk.",
+      },
+    ];
+
+    if (college.nirf_rank || college.naac_grade || college.other_rankings) {
+      items.push({
+        id: "accreditation-update",
+        category: "Admissions",
+        badge: "Verified Standing",
+        badgeTone: "emerald",
+        dateLabel: "Institutional Audit",
+        title: `Accreditation & Ranking Confirmation${
+          college.nirf_rank ? ` (NIRF #${college.nirf_rank})` : ""
+        }`,
+        summary: `${
+          college.naac_grade ? `NAAC ${college.naac_grade} accredited. ` : ""
+        }${college.other_rankings ? `${college.other_rankings}. ` : ""}${
+          college.recognition_details || "Recognized degree programs verified for the current academic session."
+        }`,
+      });
+    }
+
+    return items;
+  }, [college, parsedExams, scholarships.length, totalProgramsCount]);
+
+  const filteredNotices = useMemo(() => {
+    if (noticeFilter === "All") return collegeNotifications;
+    return collegeNotifications.filter((n) => n.category === noticeFilter);
+  }, [collegeNotifications, noticeFilter]);
+
+  // Filter catalog offered courses
   const filteredCourses = offeredCourses.filter((cc) => {
     const c = cc.courses;
     if (!c) return false;
@@ -101,12 +299,118 @@ export function CollegeDetailClientView({
 
     const degreeMatch =
       degreeFilter === "all" ||
-      (degreeFilter === "ug" && (c.degree_type === "Bachelors" || c.degree_type?.includes("UG") || c.name.startsWith("B."))) ||
-      (degreeFilter === "pg" && (c.degree_type === "Masters" || c.degree_type?.includes("PG") || c.name.startsWith("M.") || c.name.includes("MBA"))) ||
-      (degreeFilter === "diploma" && (c.degree_type === "Diploma" || c.name.includes("Diploma")));
+      (degreeFilter === "ug" &&
+        (c.degree_type === "Bachelors" ||
+          c.degree_type?.includes("UG") ||
+          c.name.startsWith("B."))) ||
+      (degreeFilter === "pg" &&
+        (c.degree_type === "Masters" ||
+          c.degree_type?.includes("PG") ||
+          c.name.startsWith("M.") ||
+          c.name.includes("MBA"))) ||
+      (degreeFilter === "diploma" &&
+        (c.degree_type === "Diploma" || c.name.includes("Diploma")));
 
     return nameMatch && degreeMatch;
   });
+
+  // Filter admin-added programs with the exact same degree/search controls
+  const filteredAdminPrograms = adminPrograms.filter((prog) => {
+    const q = courseSearch.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      prog.title.toLowerCase().includes(q) ||
+      prog.degreeType.toLowerCase().includes(q) ||
+      (prog.specialization || "").toLowerCase().includes(q);
+
+    const deg = prog.degreeType.toLowerCase();
+    const matchesDegree =
+      degreeFilter === "all" ||
+      (degreeFilter === "ug" &&
+        (deg.startsWith("b.") || deg === "bba" || deg === "ba" || deg === "mbbs" || deg === "llb")) ||
+      (degreeFilter === "pg" &&
+        (deg.startsWith("m.") || deg === "mba" || deg === "pgdm" || deg === "llm" || deg === "md" || deg === "ma")) ||
+      (degreeFilter === "diploma" && (deg.includes("diploma") || deg.includes("certificate")));
+
+    return matchesSearch && matchesDegree;
+  });
+
+  // Navigation tabs configuration
+  const navTabs = useMemo(() => {
+    const tabs = [
+      { id: "overview", label: "Overview" },
+      {
+        id: "updates",
+        label: "Notifications",
+        badge: collegeNotifications.length,
+        isLive: true,
+      },
+      {
+        id: "courses",
+        label: "Programs & Fees",
+        badge: totalProgramsCount,
+      },
+      { id: "admissions", label: "Admissions 2026" },
+      { id: "placements", label: "Placements & Recruiters" },
+      { id: "facilities", label: "Campus Facilities" },
+    ];
+    if (scholarships.length > 0) {
+      tabs.push({ id: "scholarships", label: "Tuition Aid", badge: scholarships.length });
+    }
+    if (gallery.length > 0) {
+      tabs.push({ id: "gallery", label: "Photos" });
+    }
+    return tabs;
+  }, [collegeNotifications.length, totalProgramsCount, scholarships.length, gallery.length]);
+
+  // Automatic Scroll-Spy: updates activeTab smoothly as user scrolls down or up
+  useEffect(() => {
+    const sectionIds = navTabs.map((t) => t.id);
+
+    const handleScroll = () => {
+      if (isManualScrollRef.current) return;
+
+      // Activation line positioned comfortably below the fixed TopNavBar + sticky sub-nav
+      const triggerLine = Math.min(220, window.innerHeight * 0.32);
+      let currentSection = sectionIds[0];
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerLine) {
+          currentSection = id;
+        }
+      }
+
+      setActiveTab((prev) => (prev !== currentSection ? currentSection : prev));
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [navTabs]);
+
+  // Keep active tab button centered inside horizontal nav bar ONLY (never affects vertical page scroll)
+  useEffect(() => {
+    const navEl = navBarRef.current;
+    if (!navEl) return;
+    const activeBtn = navEl.querySelector<HTMLElement>(`[data-tab-id="${activeTab}"]`);
+    if (activeBtn) {
+      const targetLeft =
+        activeBtn.offsetLeft - navEl.clientWidth / 2 + activeBtn.offsetWidth / 2;
+      navEl.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: "smooth",
+      });
+    }
+  }, [activeTab]);
+
+  useEffect(() => {
+    return () => {
+      if (manualScrollTimeoutRef.current) clearTimeout(manualScrollTimeoutRef.current);
+    };
+  }, []);
 
   const handleSidebarSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,9 +455,15 @@ export function CollegeDetailClientView({
 
   const scrollToSection = (id: string) => {
     setActiveTab(id);
+    isManualScrollRef.current = true;
+    if (manualScrollTimeoutRef.current) clearTimeout(manualScrollTimeoutRef.current);
+    manualScrollTimeoutRef.current = setTimeout(() => {
+      isManualScrollRef.current = false;
+    }, 750);
+
     const element = document.getElementById(id);
     if (element) {
-      const offset = 85;
+      const offset = 136;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
       const elementPosition = elementRect - bodyRect;
@@ -166,12 +476,38 @@ export function CollegeDetailClientView({
     }
   };
 
+  // Structured Fact Sheet Items from College DB Record
+  const institutionalFacts = useMemo(() => {
+    const facts: Array<{ label: string; value: string }> = [];
+    if (college.college_type) facts.push({ label: "Institution Category", value: college.college_type });
+    if (college.ownership_type) facts.push({ label: "Ownership / Governance", value: college.ownership_type });
+    if (college.established_year)
+      facts.push({ label: "Established Year", value: String(college.established_year) });
+    if (college.affiliation) facts.push({ label: "University Affiliation", value: college.affiliation });
+    if (college.accreditation_body || college.accreditation) {
+      facts.push({
+        label: "Accreditation",
+        value: [college.accreditation_body, college.accreditation_grade || college.accreditation]
+          .filter(Boolean)
+          .join(" — "),
+      });
+    }
+    if (college.naac_grade) facts.push({ label: "NAAC Grade", value: college.naac_grade });
+    if (college.nirf_rank) facts.push({ label: "NIRF Standing", value: `#${college.nirf_rank} All-India` });
+    if (college.other_rankings) facts.push({ label: "Other National Rankings", value: college.other_rankings });
+    facts.push({
+      label: "Campus Location",
+      value: [college.city, college.state, college.country || "India"].filter(Boolean).join(", "),
+    });
+    return facts;
+  }, [college]);
+
   return (
     <div className="min-h-screen bg-[#F7F8FC] pb-24">
       {/* 1. BREADCRUMBS & LIVE STATUS BAR */}
-      <div className="bg-white border-b border-gray-200/70">
+      <div className="bg-white border-b border-[#E7E9F0]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-          <nav className="flex items-center gap-1.5 text-xs text-gray-500 overflow-x-auto whitespace-nowrap">
+          <nav className="flex items-center gap-1.5 text-xs text-[#687086] overflow-x-auto whitespace-nowrap">
             <Link href="/" className="hover:text-[#E31E2B] transition-colors font-medium">
               Home
             </Link>
@@ -187,19 +523,23 @@ export function CollegeDetailClientView({
               {college.college_type}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" />
-            <span className="font-bold text-gray-900 truncate max-w-xs">{college.name}</span>
+            <span className="font-bold text-[#15182D] truncate max-w-xs">{college.name}</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+          <button
+            type="button"
+            onClick={() => scrollToSection("updates")}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold transition-colors cursor-pointer"
+          >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Session 2026–27 Verified Admissions Open</span>
-          </div>
+            <span>Session 2026–27 Verified • {collegeNotifications.length} Updates</span>
+          </button>
         </div>
       </div>
 
       {/* 2. COVER BANNER */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
-        <div className="relative w-full h-56 sm:h-72 lg:h-84 rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-gray-200/80">
+        <div className="relative w-full h-56 sm:h-72 lg:h-[340px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#15182D] border border-[#E7E9F0] shadow-sm">
           <Image
             src={getCollegeCoverImage(college.college_type, college.cover_image_url)}
             alt={college.name}
@@ -208,29 +548,28 @@ export function CollegeDetailClientView({
             sizes="100vw"
             className="object-cover object-center"
           />
-          {/* Subtle bottom vignette for crystal clear text readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1028]/85 via-[#0B1028]/25 to-transparent" />
 
-          {/* Top Badges over image */}
+          {/* Top Badges over cover */}
           <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#15182D] text-xs font-bold border border-white/60 shadow-xs flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
               <span>{disciplineMeta.showcaseTag1}</span>
             </span>
             {college.ownership_type && (
-              <span className="px-3 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-xs font-semibold border border-white/20">
+              <span className="px-3 py-1 rounded-full bg-[#15182D]/85 backdrop-blur-md text-white text-xs font-semibold border border-white/20">
                 {college.ownership_type}
               </span>
             )}
           </div>
         </div>
 
-        {/* 3. PROFILE HEADER CARD (Floats seamlessly over bottom of cover) */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-5 sm:p-7 -mt-12 sm:-mt-16 relative z-10 shadow-xs space-y-6">
+        {/* 3. PROFILE HEADER CARD */}
+        <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-5 sm:p-7 -mt-12 sm:-mt-16 relative z-10 shadow-sm space-y-6">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             {/* Logo + Identity */}
             <div className="flex items-start gap-4 sm:gap-6 min-w-0">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border-2 border-gray-100 shadow-xs overflow-hidden relative shrink-0 p-2 flex items-center justify-center">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[#E7E9F0] shadow-xs overflow-hidden relative shrink-0 p-2 flex items-center justify-center">
                 {college.logo_url ? (
                   <Image
                     src={college.logo_url}
@@ -253,12 +592,12 @@ export function CollegeDetailClientView({
                   </span>
                   {college.is_featured && (
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                      ★ Featured Institution
+                      ★ Featured Campus
                     </span>
                   )}
                   {college.affiliation && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700">
-                      Affiliated to {college.affiliation}
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F7F8FC] text-[#687086] border border-[#E7E9F0]">
+                      {college.affiliation}
                     </span>
                   )}
                 </div>
@@ -267,21 +606,21 @@ export function CollegeDetailClientView({
                   {college.name}
                 </h1>
 
-                <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 pt-0.5 font-medium">
-                  <span className="flex items-center gap-1.5 text-gray-700 font-semibold">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#687086] pt-0.5 font-medium">
+                  <span className="flex items-center gap-1.5 text-[#15182D] font-semibold">
                     <MapPin className="w-3.5 h-3.5 text-[#E31E2B]" />
                     {college.city}, {college.state}
                   </span>
                   {college.established_year && (
                     <>
-                      <span>•</span>
-                      <span>Established {college.established_year}</span>
+                      <span className="text-gray-300">•</span>
+                      <span>Estd. {college.established_year}</span>
                     </>
                   )}
-                  <span>•</span>
+                  <span className="text-gray-300">•</span>
                   <span className="text-emerald-700 font-semibold flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    Verified Partner
+                    <BadgeCheck className="w-3.5 h-3.5" />
+                    Verified Institutional Profile
                   </span>
                 </div>
               </div>
@@ -305,148 +644,112 @@ export function CollegeDetailClientView({
                 collegeName={college.name}
                 size="lg"
                 label="Apply for 2026–27 Seat"
-                className="flex-1 sm:flex-initial text-xs sm:text-sm font-bold px-6 py-3 bg-[#E31E2B] hover:bg-[#c91824] text-white shadow-xs cursor-pointer"
+                className="tactile-btn-red flex-1 sm:flex-initial text-xs sm:text-sm font-bold px-6 py-3 text-white cursor-pointer"
               />
             </div>
           </div>
 
-          {/* Key Accreditation & Metric Cards Ribbon */}
+          {/* Executive 4-Metric Ribbon */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-gray-100">
-            {/* Metric 1: NIRF */}
-            <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between">
-              <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">
+            <div className="p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] flex flex-col justify-between">
+              <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider">
                 NIRF India Ranking
               </span>
-              <span className="text-xl sm:text-2xl font-extrabold text-amber-950 mt-1">
-                {college.nirf_rank ? `#${college.nirf_rank}` : "Top 100"}
+              <span className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] mt-1">
+                {college.nirf_rank ? `#${college.nirf_rank}` : "Ranked"}
               </span>
-              <span className="text-[10px] text-amber-700 font-medium">Govt. of India Ranking</span>
+              <span className="text-[10px] text-amber-700 font-semibold mt-0.5">
+                {college.nirf_rank ? "Ministry of Education" : "Accredited Institution"}
+              </span>
             </div>
 
-            {/* Metric 2: NAAC */}
-            <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col justify-between">
-              <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">
+            <div className="p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] flex flex-col justify-between">
+              <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider">
                 NAAC Accreditation
               </span>
-              <span className="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">
-                {college.naac_grade || "Grade A++"}
+              <span className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] mt-1">
+                {college.naac_grade || college.accreditation_grade || "Approved"}
               </span>
-              <span className="text-[10px] text-emerald-700 font-medium">Highest Quality Standard</span>
+              <span className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+                {college.accreditation_body || "Quality Standard"}
+              </span>
             </div>
 
-            {/* Metric 3: Highest CTC */}
-            <div className="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-col justify-between">
-              <span className="text-[10px] font-bold text-purple-700 uppercase tracking-wider block">
-                Highest Placement
+            <div className="p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] flex flex-col justify-between">
+              <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider">
+                Highest Package
               </span>
-              <span className="text-xl sm:text-2xl font-extrabold text-purple-950 mt-1">
+              <span className="font-display text-xl sm:text-2xl font-extrabold text-[#E31E2B] mt-1">
                 {college.highest_placement ? `₹${college.highest_placement} LPA` : "₹42+ LPA"}
               </span>
-              <span className="text-[10px] text-purple-700 font-medium">Top Verified Package</span>
+              <span className="text-[10px] text-[#687086] font-medium mt-0.5">
+                Top Verified Offer
+              </span>
             </div>
 
-            {/* Metric 4: Average CTC */}
-            <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 flex flex-col justify-between">
-              <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider block">
+            <div className="p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] flex flex-col justify-between">
+              <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider">
                 Average CTC
               </span>
-              <span className="text-xl sm:text-2xl font-extrabold text-blue-950 mt-1">
+              <span className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] mt-1">
                 {college.average_placement ? `₹${college.average_placement} LPA` : "₹7.5 LPA"}
               </span>
-              <span className="text-[10px] text-blue-700 font-medium">Consistent Career Track</span>
+              <span className="text-[10px] text-blue-700 font-semibold mt-0.5">
+                {college.placement_percentage
+                  ? `${college.placement_percentage}% Placement Rate`
+                  : "Consistent Hiring"}
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 4. STICKY IN-PAGE NAVIGATION BAR */}
-      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-y border-gray-200/80 shadow-2xs mt-6">
+      {/* 4. STICKY IN-PAGE NAVIGATION BAR WITH AUTO SCROLL-SPY */}
+      <div className="sticky top-[60px] sm:top-[68px] z-30 bg-white/95 backdrop-blur-md border-y border-[#E7E9F0] shadow-xs mt-6">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          <nav className="flex items-center gap-1 sm:gap-2 overflow-x-auto py-2.5 scrollbar-none whitespace-nowrap text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => scrollToSection("overview")}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                activeTab === "overview"
-                  ? "bg-[#15182D] text-white"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-              }`}
-            >
-              Overview
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("courses")}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
-                activeTab === "courses"
-                  ? "bg-[#15182D] text-white"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-              }`}
-            >
-              <span>Programs &amp; Fees</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-red-100 text-[#E31E2B] font-extrabold">
-                {offeredCourses.length + (Array.isArray((college as any).programs) ? (college as any).programs.length : 0)}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("admissions")}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                activeTab === "admissions"
-                  ? "bg-[#15182D] text-white"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-              }`}
-            >
-              Admissions 2026
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("placements")}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                activeTab === "placements"
-                  ? "bg-[#15182D] text-white"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-              }`}
-            >
-              Placements &amp; Recruiters
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("facilities")}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                activeTab === "facilities"
-                  ? "bg-[#15182D] text-white"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-              }`}
-            >
-              Campus Facilities
-            </button>
-            {scholarships.length > 0 && (
-              <button
-                type="button"
-                onClick={() => scrollToSection("scholarships")}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                  activeTab === "scholarships"
-                    ? "bg-[#15182D] text-white"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                }`}
-              >
-                Tuition Aid
-              </button>
-            )}
-            {gallery.length > 0 && (
-              <button
-                type="button"
-                onClick={() => scrollToSection("gallery")}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                  activeTab === "gallery"
-                    ? "bg-[#15182D] text-white"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                }`}
-              >
-                Photos
-              </button>
-            )}
+          <nav
+            ref={navBarRef}
+            className="flex items-center gap-1.5 overflow-x-auto py-2.5 scrollbar-none whitespace-nowrap text-xs font-bold"
+          >
+            {navTabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  data-tab-id={tab.id}
+                  onClick={() => scrollToSection(tab.id)}
+                  className={cn(
+                    "px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shrink-0",
+                    isActive
+                      ? "bg-[#15182D] text-white shadow-xs"
+                      : "text-[#687086] hover:text-[#15182D] hover:bg-[#F7F8FC]"
+                  )}
+                >
+                  {tab.isLive && (
+                    <span
+                      className={cn(
+                        "w-1.5 h-1.5 rounded-full shrink-0",
+                        isActive ? "bg-[#FF4D58]" : "bg-[#E31E2B] animate-pulse"
+                      )}
+                    />
+                  )}
+                  <span>{tab.label}</span>
+                  {tab.badge !== undefined && (
+                    <span
+                      className={cn(
+                        "text-[10px] px-1.5 py-0.5 rounded-full font-extrabold leading-none",
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-red-50 text-[#E31E2B] border border-red-200/80"
+                      )}
+                    >
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </nav>
 
           <div className="hidden md:flex items-center gap-2 shrink-0">
@@ -455,7 +758,7 @@ export function CollegeDetailClientView({
               size="sm"
               label="Apply Now"
               showIcon={false}
-              className="text-xs font-bold px-4 py-1.5 bg-[#E31E2B] text-white hover:bg-[#c91824]"
+              className="tactile-btn-red text-xs font-bold px-4 py-2 text-white"
             />
           </div>
         </div>
@@ -465,47 +768,80 @@ export function CollegeDetailClientView({
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* ======================================================== */}
-          {/* LEFT COLUMN: SECTIONS (8 COLS) */}
+          {/* LEFT COLUMN: DETAILED SECTIONS (8 COLS)                  */}
           {/* ======================================================== */}
-          <div className="lg:col-span-8 space-y-8 min-w-0">
-            {/* SECTION 1: ABOUT INSTITUTION */}
+          <div className="lg:col-span-8 space-y-7 min-w-0">
+            {/* SECTION 1: OVERVIEW & INSTITUTIONAL FACT SHEET */}
             <section
               id="overview"
-              className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-6 sm:p-8 space-y-5"
+              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                <h2 className="font-display text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
                   <Building2 className="w-5 h-5 text-[#E31E2B]" />
-                  <span>About {college.name}</span>
+                  <span>Overview &amp; Institutional Fact Sheet</span>
                 </h2>
-                <span className="text-xs text-gray-400 font-semibold">
-                  Estd. {college.established_year || "Verified Campus"}
+                <span className="text-xs text-[#687086] font-semibold">
+                  {college.established_year ? `Estd. ${college.established_year}` : "Verified Campus"}
                 </span>
               </div>
 
               {college.short_description && (
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-sm font-medium text-gray-700 leading-relaxed italic border-l-4 border-l-[#E31E2B]">
-                  &ldquo;{college.short_description}&rdquo;
+                <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] text-sm font-medium text-[#15182D] leading-relaxed border-l-4 border-l-[#E31E2B]">
+                  {college.short_description}
                 </div>
               )}
 
-              <div className="text-xs sm:text-sm text-gray-600 leading-relaxed whitespace-pre-line space-y-3">
+              <div className="text-xs sm:text-sm text-[#475569] leading-relaxed whitespace-pre-line space-y-3">
                 {college.description ||
-                  `${college.name} is a premier accredited institution offering world-class academics, research infrastructure, and comprehensive career development for aspiring students across India.`}
+                  `${college.name} is an accredited institution offering structured degree curricula, dedicated research infrastructure, and placement-oriented career mentorship for students across India.`}
+              </div>
+
+              {/* Complete Institutional Fact Sheet Grid */}
+              <div className="pt-2 space-y-3">
+                <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
+                  <Info className="w-3.5 h-3.5 text-[#E31E2B]" />
+                  <span>Quick Facts &amp; Accreditations</span>
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {institutionalFacts.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0]"
+                    >
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
+                        {fact.label}
+                      </span>
+                      <span className="text-xs font-extrabold text-[#15182D] mt-1 block leading-snug">
+                        {fact.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {college.recognition_details && (
+                  <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs text-emerald-950 flex items-start gap-2.5">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="font-bold">Approvals &amp; Recognition: </strong>
+                      <span>{college.recognition_details}</span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Key Highlights Grid */}
               {highlights.length > 0 && (
                 <div className="pt-4 border-t border-gray-100 space-y-3">
-                  <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+                  <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
-                    <span>Institutional Highlights &amp; Strengths</span>
+                    <span>Key Institutional Highlights</span>
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {highlights.map((hl, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAFBFD] border border-gray-200/80 text-xs text-gray-800 font-semibold"
+                        className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0] text-xs text-[#15182D] font-semibold"
                       >
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                         <span>{hl}</span>
@@ -516,73 +852,156 @@ export function CollegeDetailClientView({
               )}
             </section>
 
-            {/* SECTION 2: PROGRAMS & FEE EXPLORER */}
+            {/* SECTION 2: COLLEGE NOTIFICATIONS & LATEST UPDATES */}
             <section
-              id="courses"
-              className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-6 sm:p-8 space-y-6"
+              id="updates"
+              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
                 <div>
-                  <h2 className="font-display text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
-                    <GraduationCap className="w-5 h-5 text-[#E31E2B]" />
-                    <span>Offered Programs &amp; Annual Fees</span>
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
+                    <BellRing className="w-5 h-5 text-[#E31E2B]" />
+                    <span>Latest Notifications &amp; Admission Updates</span>
                   </h2>
-                  <p className="text-xs text-gray-500 mt-0.5">
-                    Showing verified degree programs with curriculum duration and seat allocation.
+                  <p className="text-xs text-[#687086] mt-0.5">
+                    Real-time admission cycle status, exam cutoffs, and verified institutional alerts.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => openModal(`Admission & Cutoff Alerts: ${college.name}`)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-[#E31E2B] border border-red-200 text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
+                >
+                  <Bell className="w-3.5 h-3.5" />
+                  <span>Get Free Alerts</span>
+                </button>
+              </div>
+
+              {/* Notification Category Filter Pills */}
+              <div className="flex flex-wrap items-center gap-2">
+                {(["All", "Admissions", "Exams & Cutoffs", "Fees & Aid"] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setNoticeFilter(cat)}
+                    className={cn(
+                      "px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer",
+                      noticeFilter === cat
+                        ? "bg-[#15182D] text-white border-[#15182D]"
+                        : "bg-[#FAFBFD] text-[#687086] border-[#E7E9F0] hover:text-[#15182D]"
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              {/* Notifications Feed */}
+              <div className="space-y-3">
+                {filteredNotices.map((notice) => {
+                  const badgeStyle =
+                    notice.badgeTone === "red"
+                      ? "bg-red-50 text-[#E31E2B] border-red-200"
+                      : notice.badgeTone === "emerald"
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : notice.badgeTone === "amber"
+                      ? "bg-amber-50 text-amber-800 border-amber-200"
+                      : "bg-blue-50 text-blue-700 border-blue-200";
+
+                  const borderLeft =
+                    notice.badgeTone === "red"
+                      ? "border-l-[#E31E2B]"
+                      : notice.badgeTone === "emerald"
+                      ? "border-l-emerald-500"
+                      : notice.badgeTone === "amber"
+                      ? "border-l-amber-500"
+                      : "border-l-blue-500";
+
+                  return (
+                    <div
+                      key={notice.id}
+                      className={cn(
+                        "p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] border-l-4 space-y-1.5 hover:bg-white transition-colors",
+                        borderLeft
+                      )}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={cn(
+                              "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border uppercase tracking-wide inline-flex items-center gap-1",
+                              badgeStyle
+                            )}
+                          >
+                            {notice.isUrgent && (
+                              <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+                            )}
+                            {notice.badge}
+                          </span>
+                          <span className="text-[11px] font-bold text-[#687086]">
+                            {notice.category}
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-[#687086] font-medium flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          {notice.dateLabel}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display text-sm sm:text-[15px] font-extrabold text-[#15182D] leading-snug">
+                        {notice.title}
+                      </h3>
+                      <p className="text-xs text-[#687086] leading-relaxed">{notice.summary}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* SECTION 3: PROGRAMS & FEE EXPLORER (UNIFIED CATALOG + ADMIN PROGRAMS) */}
+            <section
+              id="courses"
+              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
+                <div>
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
+                    <GraduationCap className="w-5 h-5 text-[#E31E2B]" />
+                    <span>Programs &amp; Official Fee Structure</span>
+                  </h2>
+                  <p className="text-xs text-[#687086] mt-0.5">
+                    Explore verified degree courses, specialization tracks, durations, and fee details.
                   </p>
                 </div>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-50 text-[#E31E2B] border border-red-200 self-start sm:self-auto">
-                  {offeredCourses.length} Programs Available
+                  {totalProgramsCount} {totalProgramsCount === 1 ? "Program" : "Programs"} Available
                 </span>
               </div>
 
               {/* Filter Tabs & Search Bar */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#FAFBFD] p-2.5 rounded-xl border border-gray-200/80">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#FAFBFD] p-2.5 rounded-2xl border border-[#E7E9F0]">
                 <div className="flex items-center gap-1 overflow-x-auto scrollbar-none text-xs font-bold">
-                  <button
-                    type="button"
-                    onClick={() => setDegreeFilter("all")}
-                    className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                      degreeFilter === "all"
-                        ? "bg-white shadow-2xs text-[#E31E2B] border border-gray-200"
-                        : "text-gray-600 hover:text-black"
-                    }`}
-                  >
-                    All Degrees
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDegreeFilter("ug")}
-                    className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                      degreeFilter === "ug"
-                        ? "bg-white shadow-2xs text-[#E31E2B] border border-gray-200"
-                        : "text-gray-600 hover:text-black"
-                    }`}
-                  >
-                    Undergraduate (UG)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDegreeFilter("pg")}
-                    className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                      degreeFilter === "pg"
-                        ? "bg-white shadow-2xs text-[#E31E2B] border border-gray-200"
-                        : "text-gray-600 hover:text-black"
-                    }`}
-                  >
-                    Postgraduate (PG)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDegreeFilter("diploma")}
-                    className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                      degreeFilter === "diploma"
-                        ? "bg-white shadow-2xs text-[#E31E2B] border border-gray-200"
-                        : "text-gray-600 hover:text-black"
-                    }`}
-                  >
-                    Diploma
-                  </button>
+                  {[
+                    { id: "all", label: "All Degrees" },
+                    { id: "ug", label: "Undergraduate (UG)" },
+                    { id: "pg", label: "Postgraduate (PG)" },
+                    { id: "diploma", label: "Diploma" },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setDegreeFilter(tab.id)}
+                      className={cn(
+                        "px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0",
+                        degreeFilter === tab.id
+                          ? "bg-white shadow-2xs text-[#E31E2B] border border-[#E7E9F0]"
+                          : "text-[#687086] hover:text-[#15182D]"
+                      )}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
 
                 <div className="relative">
@@ -592,326 +1011,358 @@ export function CollegeDetailClientView({
                     placeholder="Search programs..."
                     value={courseSearch}
                     onChange={(e) => setCourseSearch(e.target.value)}
-                    className="w-full sm:w-48 pl-8 pr-3 py-1.5 text-xs rounded-lg border border-gray-200 bg-white outline-none focus:border-[#E31E2B]"
+                    className="w-full sm:w-52 pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[#E7E9F0] bg-white outline-none focus:border-[#E31E2B]"
                   />
                 </div>
               </div>
 
-              {/* Course Cards */}
-              {filteredCourses.length === 0 ? (
-                <div className="text-center py-8 bg-[#FAFBFD] rounded-xl border border-dashed border-gray-200 space-y-2">
+              {/* Combined Programs Display */}
+              {filteredCourses.length === 0 && filteredAdminPrograms.length === 0 ? (
+                <div className="text-center py-8 bg-[#FAFBFD] rounded-2xl border border-dashed border-gray-200 space-y-2.5 px-4">
                   <BookOpen className="w-8 h-8 text-gray-300 mx-auto" />
-                  <div className="text-xs font-bold text-gray-700">No matching programs found</div>
-                  <p className="text-[11px] text-gray-500">
-                    Try adjusting your search query or view all available streams.
+                  <div className="text-xs font-bold text-[#15182D]">
+                    {totalProgramsCount === 0
+                      ? `Request Official ${college.name} Fee Brochure`
+                      : "No matching programs found"}
+                  </div>
+                  <p className="text-[11px] text-[#687086] max-w-md mx-auto">
+                    {totalProgramsCount === 0
+                      ? "Program-wise fee schedules for this campus are shared directly by our admissions desk on request."
+                      : "Try clearing your degree filter or search query to view all listed courses."}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDegreeFilter("all");
-                      setCourseSearch("");
-                    }}
-                    className="text-xs font-bold text-[#E31E2B] hover:underline cursor-pointer"
-                  >
-                    Reset Filters
-                  </button>
+                  {totalProgramsCount === 0 ? (
+                    <CounselingTriggerButton
+                      collegeName={`${college.name} - Fee Brochure`}
+                      size="sm"
+                      label="Request Complete Fee Sheet"
+                      className="tactile-btn-red text-xs font-bold px-4 py-2 text-white mt-1"
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDegreeFilter("all");
+                        setCourseSearch("");
+                      }}
+                      className="text-xs font-bold text-[#E31E2B] hover:underline cursor-pointer"
+                    >
+                      Reset Filters
+                    </button>
+                  )}
                 </div>
               ) : (
-                <div className="divide-y divide-gray-100">
-                  {filteredCourses.map((cc: any) => {
-                    const c = cc.courses;
-                    if (!c) return null;
-                    const fees = cc.college_fees || [];
-                    const tuitionFee = fees[0]?.amount || fees[0]?.tuition_fee;
+                <div className="space-y-6">
+                  {/* Linked Course Catalog Rows */}
+                  {filteredCourses.length > 0 && (
+                    <div className="divide-y divide-gray-100">
+                      {filteredCourses.map((cc: any) => {
+                        const c = cc.courses;
+                        if (!c) return null;
+                        const fees = cc.college_fees || [];
+                        const tuitionFee = fees[0]?.amount || fees[0]?.tuition_fee;
 
-                    return (
-                      <div
-                        key={cc.id}
-                        className="py-4.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-[#FAFBFD] p-3 rounded-xl transition-colors"
-                      >
-                        <div className="space-y-1.5 min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
-                              {c.degree_type || "Degree"}
-                            </span>
-                            <span className="text-xs text-gray-400">•</span>
-                            <span className="text-xs text-gray-600 font-medium">
-                              {c.duration} {c.duration_unit}
-                            </span>
-                            {c.stream && (
-                              <>
-                                <span className="text-xs text-gray-400">•</span>
-                                <span className="text-xs text-gray-500 truncate">{c.stream}</span>
-                              </>
-                            )}
+                        return (
+                          <div
+                            key={cc.id}
+                            className="py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-[#FAFBFD] px-3 rounded-2xl transition-colors"
+                          >
+                            <div className="space-y-1.5 min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
+                                  {c.degree_type || "Degree"}
+                                </span>
+                                <span className="text-xs text-gray-300">•</span>
+                                <span className="text-xs text-[#687086] font-medium">
+                                  {c.duration} {c.duration_unit}
+                                </span>
+                                {c.stream && (
+                                  <>
+                                    <span className="text-xs text-gray-300">•</span>
+                                    <span className="text-xs text-[#687086] truncate">{c.stream}</span>
+                                  </>
+                                )}
+                              </div>
+
+                              <Link href={`/courses/${c.slug}`}>
+                                <h3 className="font-bold text-sm sm:text-base text-[#15182D] hover:text-[#E31E2B] transition-colors leading-snug">
+                                  {cc.course_name_override || c.name}
+                                </h3>
+                              </Link>
+
+                              <div className="text-xs text-[#687086]">
+                                Intake: {cc.intake_capacity || "Full Batch Allocation"}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-4 shrink-0 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-2.5 sm:pt-0">
+                              {tuitionFee && (
+                                <div className="text-left sm:text-right">
+                                  <span className="text-[10px] text-[#687086] block font-bold uppercase tracking-wider">
+                                    Annual Fee
+                                  </span>
+                                  <span className="text-sm sm:text-base font-extrabold text-[#15182D]">
+                                    ₹{Number(tuitionFee).toLocaleString("en-IN")}
+                                  </span>
+                                </div>
+                              )}
+
+                              <div className="flex items-center gap-2">
+                                <CounselingTriggerButton
+                                  collegeName={`${college.name} - ${c.name}`}
+                                  variant="primary"
+                                  size="sm"
+                                  label="Apply"
+                                  showIcon={false}
+                                  className="tactile-btn-red text-xs font-bold px-4 py-2 text-white"
+                                />
+                                <Link
+                                  href={`/courses/${c.slug}`}
+                                  className="px-3 py-2 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-xs font-bold text-[#15182D] transition-colors"
+                                >
+                                  Details
+                                </Link>
+                              </div>
+                            </div>
                           </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
-                          <Link href={`/courses/${c.slug}`}>
-                            <h3 className="font-bold text-sm sm:text-base text-gray-900 hover:text-[#E31E2B] transition-colors leading-snug">
-                              {cc.course_name_override || c.name}
-                            </h3>
-                          </Link>
-
-                          <div className="text-xs text-gray-500 flex items-center gap-2">
-                            <span>Intake: {cc.intake_capacity || "Full Batch Allocation"}</span>
-                          </div>
+                  {/* Admin-Added Programs Table & Mobile Cards */}
+                  {filteredAdminPrograms.length > 0 && (
+                    <div className="space-y-3">
+                      {filteredCourses.length > 0 && (
+                        <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#687086] pt-2">
+                          <IndianRupee className="w-3.5 h-3.5 text-[#E31E2B]" />
+                          <span>Institution Program Fee Schedule</span>
                         </div>
+                      )}
 
-                        {/* Fees & Action */}
-                        <div className="flex items-center gap-4 shrink-0 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-2 sm:pt-0">
-                          {tuitionFee && (
-                            <div className="text-left sm:text-right">
-                              <span className="text-[10px] text-gray-400 block font-medium uppercase tracking-wider">
-                                Annual Fee
-                              </span>
-                              <span className="text-sm sm:text-base font-extrabold text-gray-900">
-                                ₹{Number(tuitionFee).toLocaleString("en-IN")}
+                      <div className="hidden sm:block overflow-x-auto rounded-2xl border border-[#E7E9F0]">
+                        <table className="min-w-full text-sm">
+                          <thead>
+                            <tr className="bg-[#FAFBFD] text-[11px] font-bold text-[#687086] uppercase tracking-wider border-b border-[#E7E9F0]">
+                              <th className="px-4 py-3 text-left">#</th>
+                              <th className="px-4 py-3 text-left">Program / Course</th>
+                              <th className="px-4 py-3 text-left">Degree</th>
+                              <th className="px-4 py-3 text-left">Specialization</th>
+                              <th className="px-4 py-3 text-left">Duration</th>
+                              <th className="px-4 py-3 text-left">Total Fee</th>
+                              <th className="px-4 py-3 text-left">Seats</th>
+                              <th className="px-4 py-3 text-right">Action</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-gray-100">
+                            {filteredAdminPrograms.map((prog, i) => (
+                              <tr key={i} className="hover:bg-[#FAFBFD] transition-colors">
+                                <td className="px-4 py-3.5 text-xs text-gray-400 font-semibold">
+                                  {i + 1}
+                                </td>
+                                <td className="px-4 py-3.5 font-bold text-[#15182D] max-w-[220px] leading-snug">
+                                  {prog.title}
+                                </td>
+                                <td className="px-4 py-3.5">
+                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
+                                    {prog.degreeType}
+                                  </span>
+                                </td>
+                                <td className="px-4 py-3.5 text-xs text-[#687086]">
+                                  {prog.specialization || "General"}
+                                </td>
+                                <td className="px-4 py-3.5 text-xs text-[#687086]">
+                                  {prog.duration || "—"}
+                                </td>
+                                <td className="px-4 py-3.5 font-extrabold text-[#15182D] whitespace-nowrap">
+                                  {prog.fee}
+                                </td>
+                                <td className="px-4 py-3.5 text-xs text-[#687086]">
+                                  {prog.seats || "—"}
+                                </td>
+                                <td className="px-4 py-3.5 text-right">
+                                  <CounselingTriggerButton
+                                    collegeName={`${college.name} - ${prog.title}`}
+                                    variant="primary"
+                                    size="sm"
+                                    label="Apply"
+                                    showIcon={false}
+                                    className="tactile-btn-red text-xs font-bold px-3.5 py-1.5 text-white"
+                                  />
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div className="sm:hidden space-y-3">
+                        {filteredAdminPrograms.map((prog, i) => (
+                          <div
+                            key={i}
+                            className="border border-[#E7E9F0] rounded-2xl p-4 space-y-2.5 bg-[#FAFBFD]"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div>
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
+                                  {prog.degreeType}
+                                </span>
+                                <h3 className="font-bold text-sm text-[#15182D] mt-1 leading-snug">
+                                  {prog.title}
+                                </h3>
+                                {prog.specialization && (
+                                  <p className="text-xs text-[#687086]">{prog.specialization}</p>
+                                )}
+                              </div>
+                              <span className="text-base font-extrabold text-[#15182D] shrink-0">
+                                {prog.fee}
                               </span>
                             </div>
-                          )}
-
-                          <div className="flex items-center gap-2">
-                            <CounselingTriggerButton
-                              collegeName={`${college.name} - ${c.name}`}
-                              variant="primary"
-                              size="sm"
-                              label="Apply for Seat"
-                              showIcon={false}
-                              className="text-xs font-bold px-4 py-2 bg-[#E31E2B] hover:bg-[#c91824] text-white"
-                            />
-                            <Link
-                              href={`/courses/${c.slug}`}
-                              className="px-3 py-2 rounded-lg border border-gray-200 hover:border-gray-400 text-xs font-bold text-gray-700 transition-colors"
-                            >
-                              Details
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-
-            {/* SECTION 2b: ADMIN-ADDED PROGRAMS WITH FEES */}
-            {Array.isArray((college as any).programs) && (college as any).programs.length > 0 && (
-              <section
-                id="fee-structure"
-                className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-6 sm:p-8 space-y-5"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
-                  <div>
-                    <h2 className="font-display text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
-                      <IndianRupee className="w-5 h-5 text-[#E31E2B]" />
-                      <span>Fee Structure &amp; Programs</span>
-                    </h2>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      Official program fees as published by the institution.
-                    </p>
-                  </div>
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-50 text-[#E31E2B] border border-red-200 self-start sm:self-auto">
-                    {(college as any).programs.length} Programs Listed
-                  </span>
-                </div>
-
-                {/* Desktop Table */}
-                <div className="hidden sm:block overflow-x-auto rounded-xl border border-gray-200">
-                  <table className="min-w-full text-sm">
-                    <thead>
-                      <tr className="bg-gray-50 text-xs font-bold text-gray-600 uppercase tracking-wide">
-                        <th className="px-4 py-3 text-left">#</th>
-                        <th className="px-4 py-3 text-left">Program / Course</th>
-                        <th className="px-4 py-3 text-left">Degree</th>
-                        <th className="px-4 py-3 text-left">Specialization</th>
-                        <th className="px-4 py-3 text-left">Duration</th>
-                        <th className="px-4 py-3 text-left">Total Fee</th>
-                        <th className="px-4 py-3 text-left">Seats</th>
-                        <th className="px-4 py-3 text-left">Action</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100">
-                      {((college as any).programs as Array<{
-                        title: string;
-                        degreeType: string;
-                        specialization?: string;
-                        duration?: string;
-                        fee: string;
-                        seats?: string;
-                      }>).map((prog, i) => (
-                        <tr key={i} className="hover:bg-[#FAFBFD] transition-colors">
-                          <td className="px-4 py-3.5 text-xs text-gray-400 font-medium">{i + 1}</td>
-                          <td className="px-4 py-3.5 font-semibold text-gray-900 max-w-[200px] leading-snug">{prog.title}</td>
-                          <td className="px-4 py-3.5">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
-                              {prog.degreeType}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3.5 text-xs text-gray-600">{prog.specialization || "—"}</td>
-                          <td className="px-4 py-3.5 text-xs text-gray-600">{prog.duration || "—"}</td>
-                          <td className="px-4 py-3.5">
-                            <span className="text-sm font-extrabold text-gray-900">{prog.fee}</span>
-                          </td>
-                          <td className="px-4 py-3.5 text-xs text-gray-600">{prog.seats || "—"}</td>
-                          <td className="px-4 py-3.5">
+                            <div className="flex items-center gap-4 text-xs text-[#687086]">
+                              {prog.duration && (
+                                <span className="flex items-center gap-1">
+                                  <Clock className="w-3 h-3" />
+                                  {prog.duration}
+                                </span>
+                              )}
+                              {prog.seats && (
+                                <span className="flex items-center gap-1">
+                                  <Users className="w-3 h-3" />
+                                  {prog.seats} Seats
+                                </span>
+                              )}
+                            </div>
                             <CounselingTriggerButton
                               collegeName={`${college.name} - ${prog.title}`}
                               variant="primary"
                               size="sm"
-                              label="Apply"
+                              label="Apply for Admission"
                               showIcon={false}
-                              className="text-xs font-bold px-3 py-1.5 bg-[#E31E2B] hover:bg-[#c91824] text-white"
+                              className="tactile-btn-red w-full text-xs font-bold py-2 text-white justify-center"
                             />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* Mobile Cards */}
-                <div className="sm:hidden space-y-3">
-                  {((college as any).programs as Array<{
-                    title: string;
-                    degreeType: string;
-                    specialization?: string;
-                    duration?: string;
-                    fee: string;
-                    seats?: string;
-                  }>).map((prog, i) => (
-                    <div key={i} className="border border-gray-200 rounded-xl p-4 space-y-2.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
-                            {prog.degreeType}
-                          </span>
-                          <h3 className="font-bold text-sm text-gray-900 mt-1 leading-snug">{prog.title}</h3>
-                          {prog.specialization && (
-                            <p className="text-xs text-gray-500">{prog.specialization}</p>
-                          )}
-                        </div>
-                        <span className="text-base font-extrabold text-gray-900 shrink-0">{prog.fee}</span>
+                          </div>
+                        ))}
                       </div>
-                      <div className="flex items-center gap-4 text-xs text-gray-500">
-                        {prog.duration && <span>⏱ {prog.duration}</span>}
-                        {prog.seats && <span>🎓 {prog.seats} Seats</span>}
-                      </div>
-                      <CounselingTriggerButton
-                        collegeName={`${college.name} - ${prog.title}`}
-                        variant="primary"
-                        size="sm"
-                        label="Apply for Admission"
-                        showIcon={false}
-                        className="w-full text-xs font-bold py-2 bg-[#E31E2B] hover:bg-[#c91824] text-white justify-center"
-                      />
                     </div>
-                  ))}
+                  )}
                 </div>
-              </section>
-            )}
+              )}
+            </section>
 
-            {/* SECTION 3: ADMISSION OVERVIEW & ELIGIBILITY ROADMAP */}
+            {/* SECTION 4: ADMISSION OVERVIEW & ELIGIBILITY 2026 */}
             <section
               id="admissions"
-              className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-6 sm:p-8 space-y-6"
+              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                <h2 className="font-display text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
                   <FileCheck className="w-5 h-5 text-[#E31E2B]" />
-                  <span>Admission Overview &amp; Eligibility 2026</span>
+                  <span>Admissions 2026 &amp; Eligibility Roadmap</span>
                 </h2>
                 <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
                   {college.admission_status?.replace("_", " ") || "Admissions Open"}
                 </span>
               </div>
 
-              {/* 4-Step Admission Journey Roadmap */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-1">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-gray-200/80 relative">
-                  <span className="w-6 h-6 rounded-full bg-[#15182D] text-white text-[11px] font-bold flex items-center justify-center mb-2">
-                    1
-                  </span>
-                  <div className="font-bold text-xs text-gray-900">Profile Screening</div>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Submit 12th marks &amp; stream choice</p>
-                </div>
+              {/* 4-Step Admission Journey */}
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                {[
+                  { n: "1", title: "Profile Screening", desc: "Submit 10th/12th marks & target stream" },
+                  { n: "2", title: "Entrance / Cutoff", desc: "Rank matching or direct merit review" },
+                  { n: "3", title: "Seat Allocation", desc: "1-on-1 counselling & scholarship lock" },
+                ].map((step) => (
+                  <div
+                    key={step.n}
+                    className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] space-y-1.5"
+                  >
+                    <span className="w-6 h-6 rounded-full bg-[#15182D] text-white text-[11px] font-bold flex items-center justify-center">
+                      {step.n}
+                    </span>
+                    <div className="font-bold text-xs text-[#15182D] pt-1">{step.title}</div>
+                    <p className="text-[11px] text-[#687086] leading-snug">{step.desc}</p>
+                  </div>
+                ))}
 
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-gray-200/80 relative">
-                  <span className="w-6 h-6 rounded-full bg-[#15182D] text-white text-[11px] font-bold flex items-center justify-center mb-2">
-                    2
-                  </span>
-                  <div className="font-bold text-xs text-gray-900">Entrance / Cutoff</div>
-                  <p className="text-[11px] text-gray-500 mt-0.5">JEE / CAT / State OJEE or Direct Merit</p>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-gray-200/80 relative">
-                  <span className="w-6 h-6 rounded-full bg-[#15182D] text-white text-[11px] font-bold flex items-center justify-center mb-2">
-                    3
-                  </span>
-                  <div className="font-bold text-xs text-gray-900">Seat Allocation</div>
-                  <p className="text-[11px] text-gray-500 mt-0.5">1-on-1 counseling &amp; scholarship lock</p>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 relative">
-                  <span className="w-6 h-6 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center mb-2">
+                <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+                  <span className="w-6 h-6 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center">
                     4
                   </span>
-                  <div className="font-bold text-xs text-emerald-950">Campus Allotment</div>
-                  <p className="text-[11px] text-emerald-700 mt-0.5">Final seat letter &amp; enrollment</p>
+                  <div className="font-bold text-xs text-emerald-950 pt-1">Campus Allotment</div>
+                  <p className="text-[11px] text-emerald-700 leading-snug">
+                    Official offer letter &amp; enrollment
+                  </p>
                 </div>
               </div>
 
-              {/* Entrance Exams & Timeline */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2">
-                {college.entrance_exams && (
-                  <div className="p-4 rounded-xl bg-[#FAFBFD] border border-gray-200 space-y-1">
-                    <span className="block text-gray-500 font-bold uppercase tracking-wider text-[10px]">
-                      Accepted Entrance Exams
-                    </span>
-                    <span className="font-bold text-gray-900 text-sm">{college.entrance_exams}</span>
-                  </div>
-                )}
-
-                <div className="p-4 rounded-xl bg-[#FAFBFD] border border-gray-200 space-y-1">
-                  <span className="block text-gray-500 font-bold uppercase tracking-wider text-[10px]">
-                    Current Admission Cycle
+              {/* Entrance Exams, Cycle Dates & Direct Admission Contact */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] space-y-2">
+                  <span className="block text-[#687086] font-bold uppercase tracking-wider text-[10px]">
+                    Accepted Entrance Exams
                   </span>
-                  <span className="font-bold text-gray-900 text-sm">
+                  {parsedExams.length > 0 ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {parsedExams.map((exam: string) => (
+                        <span
+                          key={exam}
+                          className="px-2.5 py-1 rounded-lg bg-white border border-[#E7E9F0] text-xs font-extrabold text-[#15182D]"
+                        >
+                          {exam}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <span className="font-bold text-[#15182D] text-sm block">
+                      National / State Entrance &amp; Qualifying Merit
+                    </span>
+                  )}
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] space-y-1.5">
+                  <span className="block text-[#687086] font-bold uppercase tracking-wider text-[10px]">
+                    Current Admission Window
+                  </span>
+                  <span className="font-bold text-[#15182D] text-sm block">
                     {college.admission_start_date || "Session 2026–27 Open"} —{" "}
                     {college.admission_end_date || "Until Batches Fill"}
                   </span>
+                  {(college.admission_contact || college.admission_email) && (
+                    <div className="text-[11px] text-[#687086] pt-1">
+                      Desk: {[college.admission_contact, college.admission_email].filter(Boolean).join(" • ")}
+                    </div>
+                  )}
                 </div>
               </div>
 
               {college.eligibility_overview && (
-                <div className="space-y-2 pt-2">
-                  <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+                <div className="space-y-2">
+                  <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider">
                     Detailed Eligibility Criteria
                   </h3>
-                  <div className="text-xs text-gray-600 leading-relaxed whitespace-pre-line bg-gray-50 p-4 rounded-xl border border-gray-200/80">
+                  <div className="text-xs sm:text-sm text-[#475569] leading-relaxed whitespace-pre-line bg-[#FAFBFD] p-4 rounded-2xl border border-[#E7E9F0]">
                     {college.eligibility_overview}
                   </div>
                 </div>
               )}
 
               {college.admission_process && (
-                <div className="space-y-2 pt-2">
-                  <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
-                    Official Counselling &amp; Verification Flow
+                <div className="space-y-2">
+                  <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider">
+                    Counselling &amp; Verification Process
                   </h3>
-                  <div className="text-xs text-gray-600 leading-relaxed whitespace-pre-line">
+                  <div className="text-xs sm:text-sm text-[#475569] leading-relaxed whitespace-pre-line bg-[#FAFBFD] p-4 rounded-2xl border border-[#E7E9F0]">
                     {college.admission_process}
                   </div>
                 </div>
               )}
             </section>
 
-            {/* SECTION 4: PLACEMENTS & TOP RECRUITERS */}
+            {/* SECTION 5: PLACEMENTS & TOP RECRUITERS */}
             <section
               id="placements"
-              className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-6 sm:p-8 space-y-6"
+              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                <h2 className="font-display text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
                   <TrendingUp className="w-5 h-5 text-[#E31E2B]" />
                   <span>Placements &amp; Industry Recruiters</span>
                 </h2>
@@ -920,49 +1371,47 @@ export function CollegeDetailClientView({
                 </span>
               </div>
 
-              {/* Placement Metrics */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-xl bg-slate-50 border border-gray-200">
-                  <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0]">
+                  <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider block">
                     Highest Placement Package
                   </span>
-                  <span className="text-2xl font-extrabold text-[#E31E2B] block mt-1">
+                  <span className="font-display text-2xl font-extrabold text-[#E31E2B] block mt-1">
                     {college.highest_placement ? `₹${college.highest_placement} LPA` : "₹42+ LPA"}
                   </span>
-                  <span className="text-[11px] text-gray-500">Tier-1 International / National Offer</span>
+                  <span className="text-[11px] text-[#687086]">Top National / Global Offer</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-gray-200">
-                  <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0]">
+                  <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider block">
                     Average Batch CTC
                   </span>
-                  <span className="text-2xl font-extrabold text-[#15182D] block mt-1">
+                  <span className="font-display text-2xl font-extrabold text-[#15182D] block mt-1">
                     {college.average_placement ? `₹${college.average_placement} LPA` : "₹7.5 LPA"}
                   </span>
-                  <span className="text-[11px] text-gray-500">Across All Disciplines</span>
+                  <span className="text-[11px] text-[#687086]">Median / Mean Annual CTC</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
                   <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block">
-                    Placement Track Record
+                    Placement Rate
                   </span>
-                  <span className="text-2xl font-extrabold text-emerald-950 block mt-1">
-                    94%+
+                  <span className="font-display text-2xl font-extrabold text-emerald-950 block mt-1">
+                    {college.placement_percentage ? `${college.placement_percentage}%` : "94%+"}
                   </span>
-                  <span className="text-[11px] text-emerald-700">Eligible Registered Graduates</span>
+                  <span className="text-[11px] text-emerald-700">Eligible Registered Batch</span>
                 </div>
               </div>
 
-              {/* Top Recruiters */}
-              <div className="pt-2 space-y-3">
-                <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+              <div className="space-y-3">
+                <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider">
                   Key Corporate Hiring Partners
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {TOP_RECRUITERS_LIST.map((rec) => (
                     <span
                       key={rec}
-                      className="px-3.5 py-1.5 rounded-xl bg-gray-50 hover:bg-red-50 text-gray-800 hover:text-[#E31E2B] border border-gray-200 text-xs font-semibold transition-colors"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#FAFBFD] hover:bg-red-50 text-[#15182D] hover:text-[#E31E2B] border border-[#E7E9F0] text-xs font-semibold transition-colors"
                     >
                       {rec}
                     </span>
@@ -971,41 +1420,42 @@ export function CollegeDetailClientView({
               </div>
             </section>
 
-            {/* SECTION 5: CAMPUS FACILITIES */}
-            {facilities.length > 0 && (
-              <section
-                id="facilities"
-                className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-6 sm:p-8 space-y-5"
-              >
-                <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                  <h2 className="font-display text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
-                    <Layers className="w-5 h-5 text-[#E31E2B]" />
-                    <span>Campus Infrastructure &amp; Amenities</span>
-                  </h2>
-                </div>
+            {/* SECTION 6: CAMPUS FACILITIES */}
+            <section
+              id="facilities"
+              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
+                  <Layers className="w-5 h-5 text-[#E31E2B]" />
+                  <span>Campus Infrastructure &amp; Facilities</span>
+                </h2>
+                <span className="text-xs font-semibold text-[#687086]">
+                  {hasCustomFacilities ? `${facilities.length} Verified Amenities` : "Core Campus Amenities"}
+                </span>
+              </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {facilities.map((fac, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAFBFD] border border-gray-200/80 text-xs text-gray-800 font-semibold"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>{fac}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {facilities.map((fac, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0] text-xs text-[#15182D] font-semibold"
+                  >
+                    {getFacilityIcon(fac)}
+                    <span>{fac}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
 
-            {/* SECTION 6: SCHOLARSHIPS & FINANCIAL AID */}
+            {/* SECTION 7: SCHOLARSHIPS & FINANCIAL AID */}
             {scholarships.length > 0 && (
               <section
                 id="scholarships"
-                className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-6 sm:p-8 space-y-5"
+                className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
               >
                 <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                  <h2 className="font-display text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
                     <Award className="w-5 h-5 text-[#E31E2B]" />
                     <span>Scholarships &amp; Fee Concessions ({scholarships.length})</span>
                   </h2>
@@ -1015,27 +1465,27 @@ export function CollegeDetailClientView({
                   {scholarships.map((s: any) => (
                     <div
                       key={s.id}
-                      className="p-4 rounded-xl bg-gray-50/70 border border-gray-200/90 space-y-2 flex flex-col justify-between"
+                      className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] space-y-2.5 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 uppercase">
+                        <div className="flex items-center justify-between gap-1 mb-1.5">
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 uppercase">
                             {s.category}
                           </span>
-                          <span className="text-[10px] text-gray-400">
+                          <span className="text-[10px] text-[#687086]">
                             {s.application_deadline ? `Deadline: ${s.application_deadline}` : "Session Active"}
                           </span>
                         </div>
-                        <h3 className="font-bold text-xs sm:text-sm text-gray-900 leading-snug">
+                        <h3 className="font-bold text-xs sm:text-sm text-[#15182D] leading-snug">
                           {s.name}
                         </h3>
-                        <p className="text-[11px] text-gray-500 line-clamp-2 mt-1">
+                        <p className="text-[11px] text-[#687086] line-clamp-2 mt-1">
                           {s.description || s.eligibility}
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-gray-200/60 flex items-center justify-between">
-                        <span className="text-xs font-bold text-emerald-700">
+                      <div className="pt-2.5 border-t border-gray-200/70 flex items-center justify-between">
+                        <span className="text-xs font-extrabold text-emerald-700">
                           {s.scholarship_amount > 0
                             ? `₹${Number(s.scholarship_amount).toLocaleString("en-IN")}`
                             : "Merit Fee Concession"}
@@ -1054,15 +1504,16 @@ export function CollegeDetailClientView({
               </section>
             )}
 
-            {/* SECTION 7: CAMPUS PHOTO GALLERY */}
+            {/* SECTION 8: CAMPUS PHOTO GALLERY */}
             {gallery.length > 0 && (
               <section
                 id="gallery"
-                className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-6 sm:p-8 space-y-5"
+                className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
               >
                 <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                  <h2 className="font-display text-lg sm:text-xl font-bold text-gray-900">
-                    Campus Visuals &amp; Facilities Tour
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
+                    <Landmark className="w-5 h-5 text-[#E31E2B]" />
+                    <span>Campus Visuals &amp; Facilities Tour</span>
                   </h2>
                 </div>
 
@@ -1070,7 +1521,7 @@ export function CollegeDetailClientView({
                   {gallery.map((img, i) => (
                     <div
                       key={i}
-                      className="relative aspect-video rounded-xl overflow-hidden border border-gray-200 bg-gray-100 group"
+                      className="relative aspect-video rounded-2xl overflow-hidden border border-[#E7E9F0] bg-gray-100"
                     >
                       <Image
                         src={img}
@@ -1087,11 +1538,11 @@ export function CollegeDetailClientView({
           </div>
 
           {/* ======================================================== */}
-          {/* RIGHT COLUMN: STICKY CONVERSION SIDEBAR (4 COLS) */}
+          {/* RIGHT COLUMN: STICKY CONVERSION SIDEBAR (4 COLS)         */}
           {/* ======================================================== */}
-          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-32">
             {/* INLINE FAST SEAT ELIGIBILITY WIDGET */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-5 sm:p-6 shadow-xs space-y-4">
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
                   <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
@@ -1100,8 +1551,8 @@ export function CollegeDetailClientView({
                 <h3 className="font-display font-extrabold text-base sm:text-lg text-[#15182D]">
                   Check Seat Eligibility
                 </h3>
-                <p className="text-xs text-gray-500 leading-relaxed">
-                  Verify cutoff requirements and scholarship criteria for {college.name}.
+                <p className="text-xs text-[#687086] leading-relaxed">
+                  Verify cutoff requirements, fees, and scholarship criteria for {college.name}.
                 </p>
               </div>
 
@@ -1122,7 +1573,7 @@ export function CollegeDetailClientView({
                   )}
 
                   <div>
-                    <label className="text-[11px] font-bold text-gray-700 block mb-1">
+                    <label className="text-[11px] font-bold text-[#15182D] block mb-1">
                       Full Name *
                     </label>
                     <input
@@ -1131,12 +1582,12 @@ export function CollegeDetailClientView({
                       placeholder="Student Name"
                       value={leadName}
                       onChange={(e) => setLeadName(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B] outline-none bg-white font-medium"
+                      className="w-full px-3.5 py-2 rounded-xl border border-[#E7E9F0] text-xs focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B] outline-none bg-[#FAFBFD] focus:bg-white font-medium"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-gray-700 block mb-1">
+                    <label className="text-[11px] font-bold text-[#15182D] block mb-1">
                       WhatsApp Mobile Number *
                     </label>
                     <div className="relative">
@@ -1149,28 +1600,32 @@ export function CollegeDetailClientView({
                         placeholder="10-digit number"
                         value={leadPhone}
                         onChange={(e) => setLeadPhone(e.target.value)}
-                        className="w-full pl-10 pr-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B] outline-none bg-white font-medium"
+                        className="w-full pl-10 pr-3.5 py-2 rounded-xl border border-[#E7E9F0] text-xs focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B] outline-none bg-[#FAFBFD] focus:bg-white font-medium"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-gray-700 block mb-1">
-                      Target Degree / Stream
+                    <label className="text-[11px] font-bold text-[#15182D] block mb-1">
+                      Target Degree / Program
                     </label>
                     <select
                       value={leadCourse}
                       onChange={(e) => setLeadCourse(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B] outline-none bg-white font-semibold text-gray-800 cursor-pointer"
+                      className="w-full px-3.5 py-2 rounded-xl border border-[#E7E9F0] text-xs focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B] outline-none bg-[#FAFBFD] focus:bg-white font-semibold text-[#15182D] cursor-pointer"
                     >
-                      {offeredCourses.length > 0 ? (
-                        offeredCourses.map((cc) => (
-                          <option key={cc.id} value={cc.courses?.name || cc.course_name_override}>
-                            {cc.courses?.name || cc.course_name_override}
-                          </option>
-                        ))
-                      ) : (
-                        <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+                      {offeredCourses.map((cc) => (
+                        <option key={cc.id} value={cc.courses?.name || cc.course_name_override}>
+                          {cc.courses?.name || cc.course_name_override}
+                        </option>
+                      ))}
+                      {adminPrograms.map((p, idx) => (
+                        <option key={`adm-${idx}`} value={p.title}>
+                          {p.title}
+                        </option>
+                      ))}
+                      {offeredCourses.length === 0 && adminPrograms.length === 0 && (
+                        <option value="B.Tech / General Admission">B.Tech / General Admission</option>
                       )}
                     </select>
                   </div>
@@ -1178,7 +1633,7 @@ export function CollegeDetailClientView({
                   <button
                     type="submit"
                     disabled={isSubmittingLead}
-                    className="w-full py-2.5 px-4 rounded-xl font-display font-bold text-xs sm:text-sm text-white bg-[#E31E2B] hover:bg-[#c91824] transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-70 shadow-2xs"
+                    className="tactile-btn-red w-full py-2.5 px-4 rounded-xl font-display font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-70"
                   >
                     {isSubmittingLead ? (
                       <>
@@ -1193,7 +1648,7 @@ export function CollegeDetailClientView({
                     )}
                   </button>
 
-                  <div className="flex items-center justify-center gap-1.5 text-[10px] text-gray-400 font-medium pt-1">
+                  <div className="flex items-center justify-center gap-1.5 text-[10px] text-[#687086] font-medium pt-1">
                     <ShieldCheck className="w-3 h-3 text-emerald-600" />
                     <span>Official College Allotment • Zero Spam</span>
                   </div>
@@ -1201,28 +1656,53 @@ export function CollegeDetailClientView({
               )}
             </div>
 
-            {/* CAMPUS CONTACT & LOCATION */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 p-5 sm:p-6 space-y-4">
-              <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+            {/* CAMPUS CONTACT & COMPLETE LOCATION DETAILS */}
+            <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-5 sm:p-6 space-y-4">
+              <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-[#E31E2B]" />
                 <span>Campus Location &amp; Helpline</span>
               </h3>
 
-              <p className="text-xs text-gray-700 leading-relaxed font-medium">
-                {college.address || `${college.city}, ${college.state}`}
-              </p>
+              <div className="text-xs text-[#475569] leading-relaxed font-medium space-y-0.5">
+                <p>{college.address || `${college.city}, ${college.state}`}</p>
+                <p className="text-[#687086]">
+                  {[college.city, college.state, college.pincode, college.country || "India"]
+                    .filter(Boolean)
+                    .join(", ")}
+                </p>
+              </div>
 
-              <div className="space-y-2.5 pt-2 border-t border-gray-100 text-xs">
+              <div className="space-y-2.5 pt-3 border-t border-gray-100 text-xs">
                 {college.phone && (
-                  <div className="flex items-center gap-2.5 text-gray-700">
+                  <div className="flex items-center gap-2.5 text-[#15182D]">
                     <Phone className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                     <span className="font-semibold">{college.phone}</span>
                   </div>
                 )}
+                {college.alternate_phone && (
+                  <div className="flex items-center gap-2.5 text-[#15182D]">
+                    <Phone className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                    <span className="font-medium">{college.alternate_phone} (Alt)</span>
+                  </div>
+                )}
                 {college.email && (
-                  <div className="flex items-center gap-2.5 text-gray-700">
+                  <div className="flex items-center gap-2.5 text-[#15182D]">
                     <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                     <span className="truncate">{college.email}</span>
+                  </div>
+                )}
+                {college.admission_contact && (
+                  <div className="flex items-center gap-2.5 text-[#15182D]">
+                    <UserCheck className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                    <span className="truncate">
+                      Admission Desk: <strong>{college.admission_contact}</strong>
+                    </span>
+                  </div>
+                )}
+                {college.admission_email && (
+                  <div className="flex items-center gap-2.5 text-[#15182D]">
+                    <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                    <span className="truncate">{college.admission_email}</span>
                   </div>
                 )}
                 {college.website_url && (
@@ -1234,7 +1714,7 @@ export function CollegeDetailClientView({
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E31E2B] hover:underline"
                     >
                       <Globe className="w-3.5 h-3.5" />
-                      <span>Official College Portal</span>
+                      <span>Official College Website</span>
                       <ExternalLink className="w-3 h-3 ml-0.5 opacity-60" />
                     </a>
                   </div>
@@ -1242,14 +1722,14 @@ export function CollegeDetailClientView({
               </div>
             </div>
 
-            {/* ASPIRANT VISION VERIFIED CREDENTIALS */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-[#15182D] text-white space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-red-400">
+            {/* VERIFIED CREDENTIALS */}
+            <div className="p-5 rounded-2xl bg-[#15182D] text-white space-y-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#FF4D58]">
                 <ShieldCheck className="w-4 h-4" />
                 <span>100% Institutional Guarantee</span>
               </div>
-              <p className="text-[11px] text-gray-300 leading-relaxed">
-                All cutoffs, NIRF standings, and placement records on this page are strictly audited against official institution disclosure sheets.
+              <p className="text-[11px] text-white/75 leading-relaxed">
+                All cutoffs, NIRF standings, and placement figures on this page are audited against official institution disclosures.
               </p>
             </div>
           </aside>
@@ -1268,7 +1748,7 @@ export function CollegeDetailClientView({
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
                 Similar &amp; Partner Institutions
               </h2>
-              <p className="text-xs sm:text-sm text-gray-500 mt-1">
+              <p className="text-xs sm:text-sm text-[#687086] mt-1">
                 Explore comparable {college.college_type} campuses with verified accreditations, high placements, and direct merit counseling.
               </p>
             </div>
@@ -1285,9 +1765,9 @@ export function CollegeDetailClientView({
             {relatedColleges.map((rel) => (
               <div
                 key={rel.id}
-                className="bg-white rounded-2xl border border-gray-200/90 overflow-hidden hover:border-gray-400 transition-colors flex flex-col group shadow-2xs"
+                className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-gray-300 transition-all hover:shadow-md flex flex-col group shadow-2xs"
               >
-                <div className="relative h-40 w-full bg-slate-900 overflow-hidden">
+                <div className="relative h-40 w-full bg-[#15182D] overflow-hidden">
                   <Image
                     src={getCollegeCoverImage(rel.college_type, rel.cover_image_url)}
                     alt={rel.name}
@@ -1298,7 +1778,7 @@ export function CollegeDetailClientView({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
                   <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1 text-[10px] font-bold">
-                    <span className="px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#15182D]">
+                    <span className="px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[#15182D]">
                       {rel.college_type}
                     </span>
                     {rel.nirf_rank ? (
@@ -1324,17 +1804,17 @@ export function CollegeDetailClientView({
 
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div>
-                    <h3 className="font-bold text-sm text-gray-900 line-clamp-2 group-hover:text-[#E31E2B] transition-colors leading-snug">
+                    <h3 className="font-bold text-sm text-[#15182D] line-clamp-2 group-hover:text-[#E31E2B] transition-colors leading-snug">
                       {rel.name}
                     </h3>
-                    <p className="text-[11px] text-gray-500 mt-1">
+                    <p className="text-[11px] text-[#687086] mt-1">
                       {rel.ownership_type || "Private / Approved"}
                     </p>
                   </div>
 
                   <div className="pt-2 border-t border-gray-100 grid grid-cols-2 gap-2 text-xs">
                     <div>
-                      <span className="text-[10px] text-gray-400 font-semibold block uppercase">
+                      <span className="text-[10px] text-[#687086] font-semibold block uppercase">
                         Avg CTC
                       </span>
                       <span className="font-extrabold text-emerald-600">
@@ -1342,10 +1822,10 @@ export function CollegeDetailClientView({
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-gray-400 font-semibold block uppercase">
+                      <span className="text-[10px] text-[#687086] font-semibold block uppercase">
                         Highest CTC
                       </span>
-                      <span className="font-bold text-gray-800">
+                      <span className="font-bold text-[#15182D]">
                         {rel.highest_placement ? `₹${rel.highest_placement} LPA` : "₹32+ LPA"}
                       </span>
                     </div>
@@ -1364,7 +1844,7 @@ export function CollegeDetailClientView({
                       size="sm"
                       label="Enquire"
                       showIcon={false}
-                      className="px-4 py-2 rounded-xl text-xs font-bold text-white shrink-0"
+                      className="tactile-btn-red px-4 py-2 rounded-xl text-xs font-bold text-white shrink-0"
                     />
                   </div>
                 </div>
@@ -1375,7 +1855,7 @@ export function CollegeDetailClientView({
       )}
 
       {/* 7. FIXED MOBILE BOTTOM ACTION BAR */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 p-3 sm:hidden flex items-center gap-2 shadow-lg">
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E7E9F0] p-3 sm:hidden flex items-center gap-2 shadow-lg">
         <a
           href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202026%20admissions%20at%20${encodeURIComponent(
             college.name
@@ -1391,7 +1871,7 @@ export function CollegeDetailClientView({
         <button
           type="button"
           onClick={() => openModal(`Admission Guidance: ${college.name}`)}
-          className="flex-1 py-2.5 px-3 rounded-xl bg-[#E31E2B] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm"
+          className="tactile-btn-red flex-1 py-2.5 px-3 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-1.5"
         >
           <Sparkles className="w-4 h-4" />
           <span>Apply for Seat</span>
