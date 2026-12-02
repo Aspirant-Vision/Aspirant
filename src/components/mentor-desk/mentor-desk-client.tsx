@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   GraduationCap,
@@ -20,13 +21,9 @@ import {
   ShieldCheck,
   Phone,
   Sparkles,
-  Target,
   Search,
   Calendar,
   Video,
-  Award,
-  IndianRupee,
-  Landmark,
   ChevronDown,
   ChevronUp,
   X,
@@ -36,6 +33,7 @@ import {
   UserCheck,
   Layers,
   BadgeCheck,
+  Landmark,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -56,16 +54,14 @@ interface ProgramMentorship {
   id: string;
   stream: Exclude<StreamId, "all">;
   streamLabel: string;
-  degreeBadge: string;
-  title: string;
   duration: string;
+  title: string;
   feeRange: string;
   avgOutcome: string;
   exams: string[];
   specializations: string[];
   mentorshipFocus: string;
   leadMentor: string;
-  topCampuses: string[];
   popular?: boolean;
 }
 
@@ -101,11 +97,11 @@ const STREAM_TABS: Array<{
 }> = [
   { id: "all", label: "All Streams", shortLabel: "All", icon: <Layers className="w-4 h-4" /> },
   { id: "engineering", label: "Engineering & Tech", shortLabel: "Engineering", icon: <Code2 className="w-4 h-4" /> },
-  { id: "management", label: "MBA / PGDM & BBA", shortLabel: "MBA & Mgmt", icon: <Briefcase className="w-4 h-4" /> },
+  { id: "management", label: "MBA / PGDM & BBA", shortLabel: "MBA / PGDM", icon: <Briefcase className="w-4 h-4" /> },
   { id: "medical", label: "Medical & Allied", shortLabel: "Medical", icon: <Stethoscope className="w-4 h-4" /> },
   { id: "law", label: "Law & Legal", shortLabel: "Law", icon: <Scale className="w-4 h-4" /> },
-  { id: "design", label: "Design & Architecture", shortLabel: "Design", icon: <Palette className="w-4 h-4" /> },
-  { id: "commerce", label: "Commerce, IT & Science", shortLabel: "Commerce & IT", icon: <TrendingUp className="w-4 h-4" /> },
+  { id: "design", label: "Design & Arch", shortLabel: "Design", icon: <Palette className="w-4 h-4" /> },
+  { id: "commerce", label: "Commerce & IT", shortLabel: "Commerce", icon: <TrendingUp className="w-4 h-4" /> },
 ];
 
 const PROGRAM_CATALOG: ProgramMentorship[] = [
@@ -113,139 +109,130 @@ const PROGRAM_CATALOG: ProgramMentorship[] = [
     id: "btech-cse",
     stream: "engineering",
     streamLabel: "Engineering & Tech",
-    degreeBadge: "UG • 4 Years",
-    title: "B.Tech in Computer Science & AI / ML",
-    duration: "4 Years (8 Semesters)",
-    feeRange: "₹6L – ₹18L Total",
+    duration: "4 Years • B.Tech",
+    title: "Computer Science, AI & Machine Learning",
+    feeRange: "₹6L – ₹18L",
     avgOutcome: "₹7.5 – ₹24 LPA",
-    exams: ["JEE Main", "JEE Adv", "KIITEE", "BITSAT", "VITEEE"],
-    specializations: ["Artificial Intelligence", "Data Science", "Cloud & DevOps", "Cyber Security"],
-    mentorshipFocus: "Rank-to-branch mapping, JoSAA/state counselling strategy & ROI comparison across IITs, NITs and top private campuses.",
+    exams: ["JEE Main", "KIITEE", "BITSAT"],
+    specializations: ["AI & ML", "Data Science", "Cloud & DevOps"],
+    mentorshipFocus:
+      "Rank-to-branch mapping, JoSAA/state counselling strategy & ROI comparison across NITs and top private universities.",
     leadMentor: "Dr. Anirban Roy",
-    topCampuses: ["IIT Delhi", "NIT Rourkela", "KIIT University", "RVCE Bengaluru"],
     popular: true,
   },
   {
     id: "btech-core",
     stream: "engineering",
     streamLabel: "Engineering & Tech",
-    degreeBadge: "UG • 4 Years",
-    title: "B.Tech in ECE, Mechanical & Robotics",
-    duration: "4 Years (8 Semesters)",
-    feeRange: "₹4.5L – ₹15L Total",
+    duration: "4 Years • B.Tech",
+    title: "Electronics, Mechanical & Robotics",
+    feeRange: "₹4.5L – ₹15L",
     avgOutcome: "₹5.5 – ₹16 LPA",
-    exams: ["JEE Main", "OJEE", "WBJEE", "COMEDK"],
-    specializations: ["VLSI & Embedded", "Mechatronics", "EV Systems", "Industrial Automation"],
-    mentorshipFocus: "Selecting core branches with strong PSU/semiconductor & hardware hiring tracks and dual-minor IT flexibility.",
+    exams: ["JEE Main", "OJEE", "WBJEE"],
+    specializations: ["VLSI & Embedded", "EV Systems", "Robotics"],
+    mentorshipFocus:
+      "Choosing core branches with strong semiconductor, PSU & IT-minor career pathways.",
     leadMentor: "Siddharth Mohanty",
-    topCampuses: ["NIT Trichy", "COEP Pune", "SOA University", "CV Raman Global"],
   },
   {
     id: "mba-pgdm",
     stream: "management",
-    streamLabel: "MBA / PGDM & BBA",
-    degreeBadge: "PG • 2 Years",
+    streamLabel: "MBA / PGDM",
+    duration: "2 Years • PG",
     title: "MBA / PGDM (Finance, Marketing, Analytics)",
-    duration: "2 Years Full-Time",
-    feeRange: "₹8L – ₹25L Total",
+    feeRange: "₹8L – ₹25L",
     avgOutcome: "₹10 – ₹34 LPA",
-    exams: ["CAT", "XAT", "SNAP", "NMAT", "CMAT"],
-    specializations: ["Investment Banking", "Product Management", "Business Analytics", "Consulting"],
-    mentorshipFocus: "Percentile shortlisting, GD-PI & WAT mock mentoring, ROI analysis between IIMs, XLRI, SIBM & AICTE PGDM schools.",
+    exams: ["CAT", "XAT", "SNAP"],
+    specializations: ["Finance", "Product Mgmt", "Business Analytics"],
+    mentorshipFocus:
+      "Percentile shortlisting, GD-PI & WAT prep, and transparent ROI audits across IIMs & AICTE PGDM schools.",
     leadMentor: "Meenakshi Iyer",
-    topCampuses: ["IIM Ahmedabad", "XLRI", "SIBM Pune", "XIM Bhubaneswar"],
     popular: true,
   },
   {
     id: "bba-ipm",
     stream: "management",
-    streamLabel: "MBA / PGDM & BBA",
-    degreeBadge: "UG / Dual • 3–5 Years",
+    streamLabel: "Management",
+    duration: "3–5 Years • UG",
     title: "BBA & 5-Year Integrated MBA (IPM)",
-    duration: "3 Years / 5 Years",
-    feeRange: "₹3.5L – ₹18L Total",
+    feeRange: "₹3.5L – ₹18L",
     avgOutcome: "₹6 – ₹18 LPA",
-    exams: ["IPMAT", "CUET", "NPAT", "SET"],
-    specializations: ["Financial Markets", "Digital Business", "Entrepreneurship", "International Trade"],
-    mentorshipFocus: "Guidance for direct-after-12th management tracks, IIM IPM interview prep and top metro BBA admissions.",
+    exams: ["IPMAT", "CUET", "SET"],
+    specializations: ["FinTech", "Digital Business", "Entrepreneurship"],
+    mentorshipFocus:
+      "Direct-after-12th management tracks, IIM IPM interview mentoring & top metro BBA admissions.",
     leadMentor: "Meenakshi Iyer",
-    topCampuses: ["IIM Indore", "NMIMS Mumbai", "Christ University", "Symbiosis Pune"],
   },
   {
     id: "mbbs",
     stream: "medical",
-    streamLabel: "Medical & Allied",
-    degreeBadge: "UG • 5.5 Years",
+    streamLabel: "Medical",
+    duration: "5.5 Years • MBBS",
     title: "MBBS (All-India & State Quota Counselling)",
-    duration: "4.5 Yrs + 1 Yr Internship",
-    feeRange: "₹1L – ₹95L Total",
-    avgOutcome: "₹9 – ₹28 LPA+",
+    feeRange: "₹1L – ₹95L",
+    avgOutcome: "Clinical Track",
     exams: ["NEET UG", "MCC AIQ", "State DME"],
-    specializations: ["Clinical Medicine", "Surgical Pathways", "USMLE / NEXT Readiness"],
-    mentorshipFocus: "Round-by-round MCC AIQ, deemed university & state domicile quota choice filling to prevent seat forfeiture.",
+    specializations: ["Govt Medical", "Deemed Universities", "NEET Choice Filling"],
+    mentorshipFocus:
+      "Round-by-round MCC AIQ, deemed university budget planning & state quota choice locking.",
     leadMentor: "Dr. Nandini Kulkarni",
-    topCampuses: ["AIIMS", "KIMS Bhubaneswar", "IMS & SUM", "KMC Manipal"],
     popular: true,
   },
   {
     id: "bpharm-allied",
     stream: "medical",
-    streamLabel: "Medical & Allied",
-    degreeBadge: "UG • 4 Years",
+    streamLabel: "Allied Health",
+    duration: "4 Years • UG",
     title: "B.Pharm, Pharm.D & B.Sc Nursing",
-    duration: "4 – 6 Years",
-    feeRange: "₹2.8L – ₹9L Total",
+    feeRange: "₹2.8L – ₹9L",
     avgOutcome: "₹4 – ₹12 LPA",
-    exams: ["OJEE", "NEET", "GPAT (PG)", "CUET"],
-    specializations: ["Clinical Pharmacy", "Pharmacovigilance", "Critical Care Nursing", "Biotech"],
-    mentorshipFocus: "High-demand healthcare alternatives with clear licensing, hospital tie-ups & international migration scopes.",
+    exams: ["OJEE", "NEET", "CUET"],
+    specializations: ["Clinical Pharmacy", "Critical Care", "Biotech"],
+    mentorshipFocus:
+      "High-demand healthcare alternatives with hospital tie-ups, licensing clarity & global scope.",
     leadMentor: "Dr. Nandini Kulkarni",
-    topCampuses: ["ICT Mumbai", "Manipal COP", "SOA SPS", "Jamia Hamdard"],
   },
   {
     id: "ba-llb",
     stream: "law",
     streamLabel: "Law & Legal",
-    degreeBadge: "Integrated • 5 Years",
+    duration: "5 Years • Integrated",
     title: "BA LL.B / BBA LL.B (Hons.)",
-    duration: "5 Years Integrated",
-    feeRange: "₹5L – ₹18L Total",
+    feeRange: "₹5L – ₹18L",
     avgOutcome: "₹7 – ₹22 LPA",
-    exams: ["CLAT", "AILET", "SLAT", "MH CET Law"],
-    specializations: ["Corporate & M&A Law", "IP & Tech Law", "Constitutional Litigation", "Arbitration"],
-    mentorshipFocus: "NLU preference order mapping, private law school scholarship tracks & Tier-1 law firm internship roadmaps.",
+    exams: ["CLAT", "AILET", "SLAT"],
+    specializations: ["Corporate Law", "IP & Tech Law", "Arbitration"],
+    mentorshipFocus:
+      "NLU preference order mapping, private law school scholarships & Tier-1 law firm internship roadmaps.",
     leadMentor: "Adv. Raghavendra Sen",
-    topCampuses: ["NLSIU Bengaluru", "NLU Delhi", "Symbiosis Law", "KIIT School of Law"],
   },
   {
     id: "bdes-barch",
     stream: "design",
-    streamLabel: "Design & Architecture",
-    degreeBadge: "UG • 4–5 Years",
+    streamLabel: "Design & Arch",
+    duration: "4–5 Years • UG",
     title: "B.Des (UI/UX, Product) & B.Arch",
-    duration: "4 Yrs (B.Des) / 5 Yrs (B.Arch)",
-    feeRange: "₹5L – ₹19L Total",
+    feeRange: "₹5L – ₹19L",
     avgOutcome: "₹6 – ₹20 LPA",
-    exams: ["UCEED", "NID DAT", "NIFT", "NATA"],
-    specializations: ["Product & UX Design", "Communication Design", "Fashion Tech", "Sustainable Architecture"],
-    mentorshipFocus: "Portfolio critique, studio test preparation & choosing studio-first campuses with strong product design placements.",
+    exams: ["UCEED", "NID DAT", "NATA"],
+    specializations: ["UI/UX Design", "Product Design", "Architecture"],
+    mentorshipFocus:
+      "Portfolio critique, studio test preparation & choosing studio-first campuses with strong design placements.",
     leadMentor: "Kavita Deshmukh",
-    topCampuses: ["IIT Bombay IDC", "NID Ahmedabad", "NIFT Delhi", "MIT ID Pune"],
   },
   {
     id: "bca-mca-bcom",
     stream: "commerce",
-    streamLabel: "Commerce, IT & Science",
-    degreeBadge: "UG / PG • 3 Years",
-    title: "BCA / MCA & B.Com (Hons.) with FinTech",
-    duration: "3 Years (UG) / 2 Years (MCA)",
-    feeRange: "₹2L – ₹7.5L Total",
+    streamLabel: "Commerce & IT",
+    duration: "2–3 Years • UG/PG",
+    title: "BCA / MCA & B.Com (Hons.) FinTech",
+    feeRange: "₹2L – ₹7.5L",
     avgOutcome: "₹4.5 – ₹14 LPA",
-    exams: ["CUET", "NIMCET", "OJEE MCA", "IPU CET"],
-    specializations: ["Full-Stack Cloud", "FinTech & Accounting", "ACCA / CFA Integrated", "Data Analytics"],
-    mentorshipFocus: "Smart high-ROI degree + certification pairings so graduates enter tech and finance roles without heavy debt.",
+    exams: ["CUET", "NIMCET", "OJEE"],
+    specializations: ["Full-Stack Cloud", "FinTech", "ACCA / Analytics"],
+    mentorshipFocus:
+      "High-ROI degree and skill-certification pairings to break into software and finance without heavy tuition debt.",
     leadMentor: "Siddharth Mohanty",
-    topCampuses: ["NIT Warangal (MCA)", "Christ University", "SRCC / DU", "Loyola College"],
   },
 ];
 
@@ -257,61 +244,61 @@ const COUNSELORS: CounselorProfile[] = [
     title: "Principal Engineering & Tech Mentor",
     domain: "engineering",
     domainLabel: "Engineering & Tech",
-    experience: "14+ Years Exp.",
+    experience: "14+ Yrs Exp",
     sessionsCount: "6,400+ Sessions",
     rating: "4.9",
     languages: ["English", "Hindi", "Bengali"],
-    expertise: ["JEE / JoSAA Counselling", "B.Tech CSE & AI ROI", "Private Univ. Merit"],
-    bio: "Ex-admission panel advisor specializing in rank-to-branch optimization across IITs, NITs, IIITs, and top private technical universities.",
-    availability: "Available Today • 3 Slots",
+    expertise: ["JEE & JoSAA Counselling", "B.Tech CSE ROI"],
+    bio: "Specializes in rank-to-branch optimization across IITs, NITs, IIITs, and top private technical universities.",
+    availability: "Available Today",
     accentClass: "from-blue-600 to-indigo-700",
   },
   {
     id: "c2",
     initials: "MI",
     name: "Meenakshi Iyer",
-    title: "Lead MBA / PGDM & Career Strategist",
+    title: "Lead MBA / PGDM Strategist",
     domain: "management",
-    domainLabel: "MBA / PGDM & BBA",
-    experience: "11+ Years Exp.",
+    domainLabel: "MBA / PGDM",
+    experience: "11+ Yrs Exp",
     sessionsCount: "5,100+ Sessions",
     rating: "4.9",
     languages: ["English", "Hindi", "Tamil"],
-    expertise: ["CAT / XAT Shortlisting", "GD-PI-WAT Coaching", "MBA vs PGDM ROI"],
-    bio: "Guided 1,800+ B-School admits into IIMs, XLRI, SIBM, XIMB, and high-placement corporate PGDM institutions across India.",
-    availability: "Available Today • 2 Slots",
+    expertise: ["CAT / XAT Shortlisting", "GD-PI Coaching"],
+    bio: "Guided 1,800+ admits into IIMs, XLRI, SIBM, XIMB, and high-placement corporate PGDM programs.",
+    availability: "Available Today",
     accentClass: "from-[#E31E2B] to-[#9E111B]",
   },
   {
     id: "c3",
     initials: "NK",
     name: "Dr. Nandini Kulkarni",
-    title: "Senior Medical & NEET Counselling Head",
+    title: "Medical & NEET Counselling Head",
     domain: "medical",
     domainLabel: "Medical & Allied",
-    experience: "12+ Years Exp.",
+    experience: "12+ Yrs Exp",
     sessionsCount: "4,800+ Sessions",
     rating: "5.0",
     languages: ["English", "Hindi", "Marathi"],
-    expertise: ["NEET AIQ & State Quota", "Deemed MBBS Budget Plan", "Allied Health Pathways"],
-    bio: "Helps NEET aspirants decode cutoffs, bond rules, fee structures, and round-by-round choice locking without risking seat loss.",
-    availability: "Next Slot • Tomorrow 11 AM",
+    expertise: ["NEET AIQ & State Quota", "Deemed Budget Plan"],
+    bio: "Helps NEET aspirants decode cutoffs, bond rules, fee structures, and round-by-round choice locking.",
+    availability: "Next Slot: Tomorrow",
     accentClass: "from-emerald-600 to-teal-700",
   },
   {
     id: "c4",
     initials: "RS",
     name: "Adv. Raghavendra Sen",
-    title: "Law, Policy & Integrated Humanities Mentor",
+    title: "Law & Policy Mentor",
     domain: "law",
     domainLabel: "Law & Legal",
-    experience: "9+ Years Exp.",
+    experience: "9+ Yrs Exp",
     sessionsCount: "2,900+ Sessions",
     rating: "4.8",
     languages: ["English", "Hindi", "Odia"],
-    expertise: ["CLAT / AILET Strategy", "5-Yr Integrated LL.B", "NLU vs Private Law"],
-    bio: "Guides aspiring advocates and corporate counsel candidates on NLU preferences, scholarships, and moot-court rich campuses.",
-    availability: "Available Today • 4 Slots",
+    expertise: ["CLAT / AILET Strategy", "NLU vs Private Law"],
+    bio: "Guides aspiring corporate counsel and litigators on NLU preferences, scholarships, and moot-court campuses.",
+    availability: "Available Today",
     accentClass: "from-purple-600 to-violet-700",
   },
   {
@@ -320,30 +307,30 @@ const COUNSELORS: CounselorProfile[] = [
     name: "Kavita Deshmukh",
     title: "Design, UX & Architecture Advisor",
     domain: "design",
-    domainLabel: "Design & Architecture",
-    experience: "10+ Years Exp.",
+    domainLabel: "Design & Arch",
+    experience: "10+ Yrs Exp",
     sessionsCount: "2,350+ Sessions",
     rating: "4.9",
     languages: ["English", "Hindi"],
-    expertise: ["UCEED & NID Portfolios", "NATA / B.Arch", "Product & UI/UX Careers"],
-    bio: "Mentors creative students on design portfolios, studio tests, and selecting accredited B.Des & B.Arch programs with strong studio placements.",
-    availability: "Available Today • 2 Slots",
+    expertise: ["UCEED & NID Portfolios", "Product & UX Careers"],
+    bio: "Mentors creative applicants on design portfolios, studio tests, and accredited B.Des & B.Arch admissions.",
+    availability: "Available Today",
     accentClass: "from-rose-600 to-pink-700",
   },
   {
     id: "c6",
     initials: "SM",
     name: "Siddharth Mohanty",
-    title: "Regional & High-ROI Campus Specialist",
+    title: "High-ROI Campus & Fee Specialist",
     domain: "commerce",
-    domainLabel: "Commerce, IT & Core",
-    experience: "10+ Years Exp.",
+    domainLabel: "Commerce & IT",
+    experience: "10+ Yrs Exp",
     sessionsCount: "7,200+ Sessions",
     rating: "4.9",
     languages: ["English", "Hindi", "Odia"],
-    expertise: ["OJEE / Direct Merit", "BCA, MCA & FinTech", "Scholarship & Fee Waivers"],
-    bio: "Known for transparent fee negotiations, state counselling mastery in Odisha/East India, and matching budget-conscious families to accredited colleges.",
-    availability: "Available Today • 5 Slots",
+    expertise: ["OJEE & Direct Merit", "Scholarship Waivers"],
+    bio: "Trusted for transparent fee breakdowns, state counselling support, and budget-aligned college shortlists.",
+    availability: "Available Today",
     accentClass: "from-slate-700 to-[#15182D]",
   },
 ];
@@ -352,25 +339,25 @@ const SESSION_PILLARS = [
   {
     step: "01",
     title: "Profile & Score Audit",
-    desc: "We analyze your 10th/12th marks, entrance score or expected percentile, domicile eligibility, and target budget.",
+    desc: "Evaluate 10th/12th marks, entrance score, domicile eligibility, and target budget.",
     icon: <UserCheck className="w-5 h-5" />,
   },
   {
     step: "02",
     title: "Course & Branch Clarity",
-    desc: "Compare overlapping programs honestly — B.Tech vs BCA, MBA vs PGDM, CSE vs AI-ML — before committing years and fees.",
+    desc: "Compare overlapping paths honestly — B.Tech vs BCA, MBA vs PGDM, CSE vs AI-ML.",
     icon: <Compass className="w-5 h-5" />,
   },
   {
     step: "03",
     title: "Curated 6-College Shortlist",
-    desc: "Receive 2 Dream, 2 Target, and 2 Safe accredited institutions with real placement medians, hostel costs, and scholarship odds.",
+    desc: "Get 2 Dream, 2 Target, and 2 Safe accredited options with verified fee & median CTC data.",
     icon: <Landmark className="w-5 h-5" />,
   },
   {
     step: "04",
-    title: "Application & Seat Execution",
-    desc: "Step-by-step support for forms, counselling choice-filling order, document checklists, and confirmed allotment.",
+    title: "Application & Seat Plan",
+    desc: "Timeline reminders, counselling choice-filling order, and scholarship application help.",
     icon: <CheckCircle2 className="w-5 h-5" />,
   },
 ];
@@ -379,19 +366,22 @@ const STUDENT_STORIES = [
   {
     name: "Rishabh Mishra",
     program: "B.Tech CSE • KIIT University",
-    quote: "I was torn between a tier-3 local college and waiting for state counselling. Dr. Roy mapped my JEE + KIITEE options cleanly and helped me secure a tuition waiver.",
+    quote:
+      "Dr. Roy mapped my JEE and KIITEE options cleanly and helped me apply for a merit tuition waiver on time.",
     tag: "Saved ₹2.4L in Fees",
   },
   {
     name: "Shreya Chatterjee",
     program: "PGDM Finance • SIBM Pune",
-    quote: "Meenakshi ma'am's GD-PI mock sessions and honest ROI comparison between 5 B-schools gave me total clarity. Got converted in my top preference!",
+    quote:
+      "Meenakshi ma'am's GD-PI mock sessions and honest ROI comparison across 5 B-schools made my final call effortless.",
     tag: "Converted Top Choice",
   },
   {
     name: "Aditya Pattnaik",
     program: "MBBS • KIMS Bhubaneswar",
-    quote: "NEET counselling rules are super confusing with AIQ vs State rounds. Our mentor stayed on call through Round 2 choice locking so we didn't lose our seat.",
+    quote:
+      "NEET AIQ vs State round rules are stressful — our mentor guided Round 2 choice locking so we never risked a seat.",
     tag: "Zero Counselling Errors",
   },
 ];
@@ -399,19 +389,19 @@ const STUDENT_STORIES = [
 const MENTOR_FAQS = [
   {
     q: "Is the 1-on-1 Mentor Desk session really free?",
-    a: "Yes. Initial profile evaluation, course selection guidance, college shortlisting, and fee comparison calls with our verified counselors are 100% free with zero hidden charges or obligation.",
+    a: "Yes. Initial profile evaluation, course comparison, college shortlisting, and fee breakdown calls with our verified counselors are 100% free with zero obligation.",
   },
   {
     q: "What if I am confused between two completely different courses?",
-    a: "That's exactly what Mentor Desk is built for! You can discuss B.Tech vs BCA, MBA vs PGDM, or Medical vs Allied Health careers. Your mentor breaks down syllabus difficulty, 5-year salary growth, and budget ROI side by side.",
+    a: "That's exactly what Mentor Desk is built for. Your mentor breaks down syllabus rigor, 5-year salary growth, and budget ROI side by side.",
   },
   {
-    q: "Do mentors help with scholarships and education loans?",
-    a: "Yes. Every shortlist includes merit scholarship thresholds, state/central fee-waiver schemes, and verified tuition breakdowns so families know the net cost before applying.",
+    q: "Do mentors help with scholarships and fee-waiver schemes?",
+    a: "Yes. Every personalized shortlist highlights merit scholarship slabs, state/central fee waivers, and total 4-year net cost.",
   },
   {
-    q: "How quickly will a counselor connect after I submit my preference?",
-    a: "During working hours (9:30 AM – 8:00 PM IST), a domain-matched counselor connects within 15–30 minutes via your chosen mode (Phone, Video, or WhatsApp).",
+    q: "How soon does a counselor connect after booking?",
+    a: "During working hours (9:30 AM – 8:00 PM IST), a domain-matched counselor connects within 15–30 minutes via your chosen mode.",
   },
 ];
 
@@ -422,11 +412,9 @@ const MENTOR_FAQS = [
 export function MentorDeskClient() {
   // Interactive Hero Quick-Match Form (Frontend-only state)
   const [heroStream, setHeroStream] = useState<Exclude<StreamId, "all">>("engineering");
-  const [heroProgram, setHeroProgram] = useState("B.Tech in Computer Science & AI / ML");
-  const [heroMode, setHeroMode] = useState<"Phone Call" | "Video Session" | "WhatsApp Chat">("Phone Call");
+  const [heroProgram, setHeroProgram] = useState("Computer Science, AI & Machine Learning");
   const [heroName, setHeroName] = useState("");
   const [heroPhone, setHeroPhone] = useState("");
-  const [heroBudget, setHeroBudget] = useState("₹5L – ₹12L Total");
   const [heroSubmitted, setHeroSubmitted] = useState(false);
 
   // Program Catalog Filters
@@ -439,7 +427,7 @@ export function MentorDeskClient() {
   // FAQ Accordion
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
-  // Interactive Frontend-Only Booking Drawer / Modal
+  // Interactive Frontend-Only Booking Modal
   const [bookingModal, setBookingModal] = useState<BookingModalState>({
     isOpen: false,
     programTitle: "",
@@ -454,13 +442,11 @@ export function MentorDeskClient() {
   const [modalNotes, setModalNotes] = useState("");
   const [modalBooked, setModalBooked] = useState(false);
 
-  // Filter programs for hero selector
   const heroProgramsForStream = useMemo(
     () => PROGRAM_CATALOG.filter((p) => p.stream === heroStream),
     [heroStream]
   );
 
-  // Sync default program when stream changes in Hero Quick-Match
   const handleHeroStreamChange = (newStream: Exclude<StreamId, "all">) => {
     setHeroStream(newStream);
     const firstMatch = PROGRAM_CATALOG.find((p) => p.stream === newStream);
@@ -473,7 +459,6 @@ export function MentorDeskClient() {
     [heroStream]
   );
 
-  // Filter catalog programs
   const filteredPrograms = useMemo(() => {
     const q = programQuery.trim().toLowerCase();
     return PROGRAM_CATALOG.filter((item) => {
@@ -484,13 +469,11 @@ export function MentorDeskClient() {
         item.title.toLowerCase().includes(q) ||
         item.streamLabel.toLowerCase().includes(q) ||
         item.specializations.some((s) => s.toLowerCase().includes(q)) ||
-        item.exams.some((e) => e.toLowerCase().includes(q)) ||
-        item.topCampuses.some((c) => c.toLowerCase().includes(q))
+        item.exams.some((e) => e.toLowerCase().includes(q))
       );
     });
   }, [activeStreamTab, programQuery]);
 
-  // Filter counselors
   const filteredCounselors = useMemo(() => {
     if (counselorFilter === "all") return COUNSELORS;
     return COUNSELORS.filter((c) => c.domain === counselorFilter);
@@ -499,7 +482,7 @@ export function MentorDeskClient() {
   const openBookingModal = (opts: { programTitle?: string; streamLabel?: string; mentorName?: string }) => {
     setBookingModal({
       isOpen: true,
-      programTitle: opts.programTitle || "General Course & College Shortlisting",
+      programTitle: opts.programTitle || "Course & College Shortlisting",
       streamLabel: opts.streamLabel || "All Streams",
       mentorName: opts.mentorName || matchedHeroMentor.name,
     });
@@ -521,60 +504,44 @@ export function MentorDeskClient() {
   return (
     <div className="bg-[#F7F8FC] min-h-screen text-[#15182D]">
       {/* ================================================================= */}
-      {/* 1. EXECUTIVE SPLIT HERO + INSTANT FRONTEND MENTOR MATCHER          */}
+      {/* 1. CLEAN EDITORIAL HERO WITH REAL CAMPUS BACKGROUND PHOTO         */}
       {/* ================================================================= */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#111536] via-[#171B52] to-[#1E1B3A] text-white">
-        {/* Subtle Architectural Grid & Glow */}
-        <div
-          className="absolute inset-0 opacity-[0.06] pointer-events-none"
-          style={{
-            backgroundImage:
-              "radial-gradient(#ffffff 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full bg-[#E31E2B]/15 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-24 w-[420px] h-[420px] rounded-full bg-indigo-500/15 blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden bg-[#121633] text-white">
+        {/* Background Campus Photography */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/images/auth/campus_modern.jpg"
+            alt="Premier University Campus Lawn"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          {/* Balanced dark editorial gradient so photography stays visible yet text & cards stay razor sharp */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0C1029]/92 via-[#121738]/82 to-[#121738]/65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C1029]/70 via-transparent to-[#0C1029]/30" />
+        </div>
 
-        <div className="relative max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* LEFT CONTENT (7 COLS) */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-bold text-white/95">
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 lg:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* LEFT HERO COPY (7 COLS) */}
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/20 backdrop-blur-md text-xs font-bold text-white">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>Aspirant Vision Mentor Desk • 100% Free 1-on-1 Advisory</span>
+                <span>Mentor Desk • 100% Free 1-on-1 Course Advisory</span>
               </div>
 
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.1] tracking-tight">
                 Personalized Mentorship for{" "}
-                <span className="text-[#FF4D58]">Every Course, Program</span> &amp; Career Path.
+                <span className="text-[#FF4D58]">Every Course</span> &amp; Career Goal.
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-white/75 leading-relaxed max-w-2xl">
-                Unsure between B.Tech CSE, AI/ML, MBA vs PGDM, or NEET state vs AIQ rounds?
-                Pair directly with a domain-specialist senior counselor for honest ROI comparisons,
-                program roadmaps, and verified seat allotment support.
+              <p className="text-sm sm:text-base lg:text-lg text-white/85 leading-relaxed max-w-xl font-normal">
+                Compare B.Tech, MBA / PGDM, MBBS, Law, or Design programs directly with senior
+                counselors — get honest fee audits, entrance roadmaps, and verified shortlists.
               </p>
 
-              {/* Quick Trust Pills */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                {[
-                  "Course & Specialization Mapping",
-                  "Real Fee & Placement Audits",
-                  "Scholarship & Loan Guidance",
-                ].map((pill) => (
-                  <span
-                    key={pill}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.08] border border-white/10 text-xs font-semibold text-white/90"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    {pill}
-                  </span>
-                ))}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#programs"
                   className="tactile-btn-red inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-sm font-bold"
@@ -584,38 +551,38 @@ export function MentorDeskClient() {
                 </a>
                 <a
                   href="#counselors"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-sm font-semibold transition-all"
                 >
                   <Users className="w-4 h-4" />
-                  <span>Meet Senior Counselors</span>
+                  <span>Meet Counselors</span>
                 </a>
               </div>
             </div>
 
-            {/* RIGHT INTERACTIVE QUICK MENTOR MATCH CARD (5 COLS) */}
+            {/* RIGHT STREAMLINED MENTOR MATCH CARD (5 COLS) */}
             <div className="lg:col-span-5">
-              <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-[#15182D] shadow-2xl border border-white/20">
+              <div className="bg-white/98 backdrop-blur-md rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-[#15182D] shadow-2xl border border-white/40 max-w-md lg:ml-auto">
                 {!heroSubmitted ? (
                   <form onSubmit={handleHeroSubmit} className="space-y-4">
-                    <div className="flex items-start justify-between gap-3 pb-3 border-b border-gray-100">
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-gray-100">
                       <div>
                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
                           Instant Mentor Desk
                         </span>
-                        <h2 className="text-base sm:text-lg font-extrabold text-[#15182D] mt-0.5">
-                          Get Matched With a Course Counselor
+                        <h2 className="font-display text-lg font-extrabold text-[#15182D]">
+                          Match With a Counselor
                         </h2>
                       </div>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold shrink-0">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                         Live Today
                       </span>
                     </div>
 
-                    {/* Stream Pill Grid */}
+                    {/* Stream Selector */}
                     <div>
-                      <label className="block text-[11px] font-bold text-[#687086] uppercase tracking-wider mb-1.5">
-                        1. Select Your Desired Stream
+                      <label className="block text-[11px] font-bold text-[#687086] mb-1.5">
+                        Desired Stream
                       </label>
                       <div className="grid grid-cols-3 gap-1.5">
                         {STREAM_TABS.filter((t) => t.id !== "all").map((tab) => (
@@ -626,8 +593,8 @@ export function MentorDeskClient() {
                             className={cn(
                               "flex items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-[11px] font-bold border transition-all cursor-pointer",
                               heroStream === tab.id
-                                ? "bg-red-50 border-[#E31E2B] text-[#E31E2B] shadow-2xs"
-                                : "bg-[#F7F8FC] border-[#E7E9F0] text-[#687086] hover:text-[#15182D] hover:border-gray-300"
+                                ? "bg-red-50 border-[#E31E2B] text-[#E31E2B]"
+                                : "bg-[#F7F8FC] border-[#E7E9F0] text-[#687086] hover:text-[#15182D]"
                             )}
                           >
                             {tab.icon}
@@ -637,10 +604,10 @@ export function MentorDeskClient() {
                       </div>
                     </div>
 
-                    {/* Desired Course / Program Dropdown */}
+                    {/* Program Selector */}
                     <div>
-                      <label className="block text-[11px] font-bold text-[#687086] uppercase tracking-wider mb-1.5">
-                        2. Desired Course / Program
+                      <label className="block text-[11px] font-bold text-[#687086] mb-1.5">
+                        Desired Course / Program
                       </label>
                       <select
                         value={heroProgram}
@@ -652,53 +619,20 @@ export function MentorDeskClient() {
                             {p.title}
                           </option>
                         ))}
-                        <option value="Undecided — Help Me Compare Options">
-                          Undecided — Help Me Compare Options
+                        <option value="Undecided — Help Me Compare">
+                          Undecided — Help Me Compare
                         </option>
                       </select>
                     </div>
 
-                    {/* Budget & Connect Mode */}
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <div>
-                        <label className="block text-[11px] font-bold text-[#687086] uppercase tracking-wider mb-1">
-                          Budget Comfort
-                        </label>
-                        <select
-                          value={heroBudget}
-                          onChange={(e) => setHeroBudget(e.target.value)}
-                          className="w-full px-2.5 py-2 text-xs font-semibold rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] text-[#15182D] outline-none focus:border-[#E31E2B]"
-                        >
-                          <option>Under ₹5L Total</option>
-                          <option>₹5L – ₹12L Total</option>
-                          <option>₹12L – ₹25L Total</option>
-                          <option>Flexible / ROI Focused</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block text-[11px] font-bold text-[#687086] uppercase tracking-wider mb-1">
-                          Session Mode
-                        </label>
-                        <select
-                          value={heroMode}
-                          onChange={(e) => setHeroMode(e.target.value as any)}
-                          className="w-full px-2.5 py-2 text-xs font-semibold rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] text-[#15182D] outline-none focus:border-[#E31E2B]"
-                        >
-                          <option value="Phone Call">Phone Call</option>
-                          <option value="Video Session">Video Session</option>
-                          <option value="WhatsApp Chat">WhatsApp Chat</option>
-                        </select>
-                      </div>
-                    </div>
-
                     {/* Name & Phone */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-2.5">
                       <input
                         type="text"
                         required
                         value={heroName}
                         onChange={(e) => setHeroName(e.target.value)}
-                        placeholder="Your Full Name *"
+                        placeholder="Full Name *"
                         className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white"
                       />
                       <input
@@ -706,32 +640,30 @@ export function MentorDeskClient() {
                         required
                         value={heroPhone}
                         onChange={(e) => setHeroPhone(e.target.value)}
-                        placeholder="Mobile / WhatsApp *"
+                        placeholder="Mobile Number *"
                         className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white"
                       />
                     </div>
 
-                    {/* Auto-Matched Counselor Preview Strip */}
-                    <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0]">
+                    {/* Matched Counselor Line */}
+                    <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0]">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div
                           className={cn(
-                            "w-9 h-9 rounded-xl bg-gradient-to-br text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs",
+                            "w-8 h-8 rounded-lg bg-gradient-to-br text-white font-extrabold text-[11px] flex items-center justify-center shrink-0",
                             matchedHeroMentor.accentClass
                           )}
                         >
                           {matchedHeroMentor.initials}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-[10px] font-bold text-[#687086] uppercase">
-                            Suggested Lead Mentor
-                          </div>
+                          <div className="text-[10px] font-semibold text-[#687086]">Lead Mentor</div>
                           <div className="text-xs font-extrabold text-[#15182D] truncate">
                             {matchedHeroMentor.name}
                           </div>
                         </div>
                       </div>
-                      <span className="text-[10px] font-bold px-2 py-1 rounded-lg bg-white border border-gray-200 text-[#15182D] shrink-0">
+                      <span className="text-[11px] font-bold text-amber-600 shrink-0">
                         ★ {matchedHeroMentor.rating}
                       </span>
                     </div>
@@ -741,57 +673,42 @@ export function MentorDeskClient() {
                       className="tactile-btn-red w-full py-3 rounded-xl text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Phone className="w-4 h-4" />
-                      <span>Request Free Mentorship Session</span>
+                      <span>Book Free 1-on-1 Call</span>
                     </button>
-
-                    <p className="text-[10px] text-center text-[#687086] font-medium">
-                      No spam calls • 100% free career guidance • Instant slot preview
-                    </p>
                   </form>
                 ) : (
-                  /* Frontend-Only Interactive Confirmation Ticket */
-                  <div className="py-4 space-y-4 text-center">
+                  <div className="py-3 space-y-4 text-center">
                     <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
                     <div>
                       <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                        Mentor Match Preview Ready
+                        Frontend Preview Confirmed
                       </span>
                       <h3 className="text-lg font-extrabold text-[#15182D] mt-2">
-                        Session Scheduled, {heroName}!
+                        Request Logged, {heroName}!
                       </h3>
-                      <p className="text-xs text-[#687086] mt-1">
-                        Your mentorship preference has been queued for{" "}
-                        <strong className="text-[#15182D]">{heroMode}</strong>.
-                      </p>
                     </div>
-
-                    <div className="text-left bg-[#F7F8FC] rounded-2xl border border-[#E7E9F0] p-4 space-y-2 text-xs">
+                    <div className="text-left bg-[#F7F8FC] rounded-xl border border-[#E7E9F0] p-3.5 space-y-1.5 text-xs">
                       <div className="flex justify-between gap-2">
-                        <span className="text-[#687086]">Program Focus:</span>
+                        <span className="text-[#687086]">Program:</span>
                         <span className="font-bold text-[#15182D] text-right">{heroProgram}</span>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <span className="text-[#687086]">Assigned Mentor:</span>
+                        <span className="text-[#687086]">Mentor:</span>
                         <span className="font-bold text-[#E31E2B]">{matchedHeroMentor.name}</span>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <span className="text-[#687086]">Target Budget:</span>
-                        <span className="font-bold text-[#15182D]">{heroBudget}</span>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <span className="text-[#687086]">Contact:</span>
+                        <span className="text-[#687086]">Phone:</span>
                         <span className="font-bold text-[#15182D]">{heroPhone}</span>
                       </div>
                     </div>
-
                     <button
                       type="button"
                       onClick={() => setHeroSubmitted(false)}
                       className="tactile-btn-white w-full py-2.5 rounded-xl text-xs font-bold text-[#15182D] cursor-pointer"
                     >
-                      Modify Program or Book Another Session
+                      Check Another Program
                     </button>
                   </div>
                 )}
@@ -802,27 +719,25 @@ export function MentorDeskClient() {
       </section>
 
       {/* ================================================================= */}
-      {/* 2. FLOATING CREDIBILITY STATS BAR                                 */}
+      {/* 2. CLEAN CREDIBILITY METRICS BAR                                  */}
       {/* ================================================================= */}
-      <section className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8">
-        <div className="bg-white rounded-2xl border border-[#E7E9F0] shadow-lg p-4 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <section className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 -mt-7">
+        <div className="bg-white rounded-2xl border border-[#E7E9F0] shadow-md px-5 py-4 sm:px-8 sm:py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {[
-            { icon: <Users className="w-5 h-5 text-[#E31E2B]" />, val: "125+", sub: "Domain-Expert Counselors" },
-            { icon: <GraduationCap className="w-5 h-5 text-[#E31E2B]" />, val: "50,000+", sub: "Students Mentored" },
-            { icon: <Clock className="w-5 h-5 text-[#E31E2B]" />, val: "15 Mins", sub: "Avg Counselor Callback" },
-            { icon: <ShieldCheck className="w-5 h-5 text-[#E31E2B]" />, val: "100% Free", sub: "Zero Advisory Charges" },
+            { icon: <Users className="w-5 h-5 text-[#E31E2B]" />, val: "125+", sub: "Verified Mentors" },
+            { icon: <GraduationCap className="w-5 h-5 text-[#E31E2B]" />, val: "50,000+", sub: "Students Guided" },
+            { icon: <Clock className="w-5 h-5 text-[#E31E2B]" />, val: "15 Mins", sub: "Avg Connect Time" },
+            { icon: <ShieldCheck className="w-5 h-5 text-[#E31E2B]" />, val: "100% Free", sub: "Zero Advisory Fee" },
           ].map((stat) => (
-            <div key={stat.sub} className="flex items-center gap-3.5">
-              <div className="tactile-icon-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+            <div key={stat.sub} className="flex items-center gap-3">
+              <div className="tactile-icon-box w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
                 {stat.icon}
               </div>
               <div>
-                <div className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] leading-none">
+                <div className="font-display text-lg font-extrabold text-[#15182D] leading-none">
                   {stat.val}
                 </div>
-                <div className="text-[11px] sm:text-xs font-medium text-[#687086] mt-1">
-                  {stat.sub}
-                </div>
+                <div className="text-xs font-medium text-[#687086] mt-0.5">{stat.sub}</div>
               </div>
             </div>
           ))}
@@ -830,33 +745,30 @@ export function MentorDeskClient() {
       </section>
 
       {/* ================================================================= */}
-      {/* 3. INTERACTIVE COURSE & PROGRAM MENTORSHIP CATALOG                */}
+      {/* 3. CLEAN COURSE & PROGRAM MENTORSHIP EXPLORER                     */}
       {/* ================================================================= */}
       <section id="programs" className="scroll-mt-24 py-14 sm:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Course-Wise Mentorship</span>
-            </div>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+          <div className="space-y-1.5">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
+              Course-Wise Mentorship
+            </span>
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
-              Choose Your Desired <span className="text-[#E31E2B]">Course &amp; Program</span>
+              Choose Your <span className="text-[#E31E2B]">Program Track</span>
             </h2>
-            <p className="text-sm text-[#687086] max-w-2xl">
-              Explore structured mentorship tracks across degrees. Every card shows typical fee slabs,
-              entrance exams, career outcomes, and your dedicated counselor.
+            <p className="text-sm text-[#687086] max-w-xl">
+              Compare typical tuition brackets, career outcomes, and entrance exams with dedicated domain guidance.
             </p>
           </div>
 
-          {/* Search input */}
-          <div className="relative w-full lg:w-80">
+          <div className="relative w-full lg:w-72">
             <Search className="w-4 h-4 text-[#687086] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={programQuery}
               onChange={(e) => setProgramQuery(e.target.value)}
-              placeholder="Search B.Tech, MBA, MBBS, CLAT..."
-              className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E7E9F0] bg-white text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] shadow-2xs"
+              placeholder="Filter course or exam..."
+              className="w-full pl-10 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E7E9F0] bg-white text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B]"
             />
             {programQuery && (
               <button
@@ -881,7 +793,7 @@ export function MentorDeskClient() {
                 type="button"
                 onClick={() => setActiveStreamTab(tab.id)}
                 className={cn(
-                  "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer",
+                  "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer",
                   active
                     ? "tactile-btn-red text-white"
                     : "tactile-pill text-[#687086] hover:text-[#15182D]"
@@ -894,15 +806,15 @@ export function MentorDeskClient() {
           })}
         </div>
 
-        {/* Program Cards Grid */}
+        {/* Minimalist Program Grid */}
         {filteredPrograms.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-dashed border-gray-300 p-12 text-center space-y-3">
-            <SlidersHorizontal className="w-8 h-8 text-gray-300 mx-auto" />
+          <div className="bg-white rounded-2xl border border-dashed border-gray-300 p-10 text-center space-y-3">
+            <SlidersHorizontal className="w-7 h-7 text-gray-300 mx-auto" />
             <h3 className="text-base font-bold text-[#15182D]">No matching programs found</h3>
-            <p className="text-xs text-[#687086] max-w-md mx-auto">
-              Can&apos;t see your exact niche specialization? Our senior counselors cover 120+ UG, PG &amp; diploma tracks.
+            <p className="text-xs text-[#687086]">
+              Reset filters or ask our counselors about custom UG/PG specializations.
             </p>
-            <div className="flex justify-center gap-2 pt-2">
+            <div className="flex justify-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => {
@@ -923,7 +835,7 @@ export function MentorDeskClient() {
                 }
                 className="tactile-btn-red px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
               >
-                Ask a Mentor Directly
+                Ask a Mentor
               </button>
             </div>
           </div>
@@ -932,91 +844,69 @@ export function MentorDeskClient() {
             {filteredPrograms.map((prog) => (
               <div
                 key={prog.id}
-                className="tactile-card rounded-2xl p-6 flex flex-col justify-between space-y-5 relative overflow-hidden"
+                className="bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#E31E2B]/40 p-6 transition-all hover:shadow-lg flex flex-col justify-between space-y-5"
               >
-                <div className="space-y-4">
-                  {/* Badges Row */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-red-50 text-[#E31E2B] border border-red-200/80 text-[10px] font-extrabold uppercase tracking-wide">
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                    <span className="text-[#E31E2B] uppercase tracking-wider">
                       {prog.streamLabel}
                     </span>
-                    <div className="flex items-center gap-1.5">
-                      {prog.popular && (
-                        <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">
-                          High Demand
-                        </span>
-                      )}
-                      <span className="px-2 py-0.5 rounded-md bg-[#F7F8FC] text-[#687086] border border-[#E7E9F0] text-[10px] font-bold">
-                        {prog.degreeBadge}
-                      </span>
-                    </div>
+                    <span className="text-[#687086] bg-[#F7F8FC] px-2.5 py-0.5 rounded-md border border-[#E7E9F0]">
+                      {prog.duration}
+                    </span>
                   </div>
 
-                  {/* Title & Focus */}
                   <div>
                     <h3 className="font-display text-lg font-extrabold text-[#15182D] leading-snug">
                       {prog.title}
                     </h3>
-                    <p className="text-xs text-[#687086] leading-relaxed mt-2">
+                    <p className="text-xs text-[#687086] leading-relaxed mt-1.5">
                       {prog.mentorshipFocus}
                     </p>
                   </div>
 
-                  {/* Fee & Outcome Strip */}
-                  <div className="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0]">
+                  {/* Clean Hairline Metrics */}
+                  <div className="grid grid-cols-2 gap-4 py-3 border-y border-gray-100">
                     <div>
-                      <div className="text-[10px] font-bold text-[#687086] uppercase flex items-center gap-1">
-                        <IndianRupee className="w-3 h-3 text-[#E31E2B]" />
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#687086]">
                         Fee Bracket
                       </div>
-                      <div className="text-xs font-extrabold text-[#15182D] mt-0.5">
+                      <div className="text-sm font-extrabold text-[#15182D] mt-0.5">
                         {prog.feeRange}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] font-bold text-[#687086] uppercase flex items-center gap-1">
-                        <TrendingUp className="w-3 h-3 text-emerald-600" />
-                        Avg Package
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#687086]">
+                        Avg Outcome
                       </div>
-                      <div className="text-xs font-extrabold text-emerald-700 mt-0.5">
+                      <div className="text-sm font-extrabold text-emerald-700 mt-0.5">
                         {prog.avgOutcome}
                       </div>
                     </div>
                   </div>
 
-                  {/* Specializations */}
-                  <div>
-                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#687086] mb-1.5">
-                      Covered Specializations
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {prog.specializations.map((spec) => (
-                        <span
-                          key={spec}
-                          className="px-2 py-0.5 rounded-md bg-white border border-[#E7E9F0] text-[11px] font-semibold text-[#15182D]"
-                        >
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
+                  {/* Specializations + Exams */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {prog.specializations.map((spec) => (
+                      <span
+                        key={spec}
+                        className="px-2.5 py-1 rounded-lg bg-[#F7F8FC] border border-[#E7E9F0] text-[11px] font-semibold text-[#15182D]"
+                      >
+                        {spec}
+                      </span>
+                    ))}
                   </div>
 
-                  {/* Exams & Campuses */}
-                  <div className="text-[11px] text-[#687086] space-y-1 pt-1 border-t border-gray-100">
-                    <div className="truncate">
-                      <strong className="text-[#15182D]">Exams:</strong> {prog.exams.join(", ")}
-                    </div>
-                    <div className="truncate">
-                      <strong className="text-[#15182D]">Target Campuses:</strong>{" "}
-                      {prog.topCampuses.join(" • ")}
-                    </div>
+                  <div className="text-[11px] text-[#687086]">
+                    <span className="font-semibold text-[#15182D]">Exams:</span>{" "}
+                    {prog.exams.join(" • ")}
                   </div>
                 </div>
 
-                {/* Card Footer CTA */}
-                <div className="pt-2 flex items-center justify-between gap-3 border-t border-gray-100">
-                  <div className="text-[11px]">
-                    <span className="text-[#687086] block leading-tight">Lead Mentor</span>
+                {/* Clean Footer */}
+                <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
+                  <div className="text-xs">
+                    <span className="text-[#687086] block text-[10px]">Mentor</span>
                     <span className="font-bold text-[#15182D]">{prog.leadMentor}</span>
                   </div>
                   <button
@@ -1030,7 +920,7 @@ export function MentorDeskClient() {
                     }
                     className="tactile-btn-red px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                   >
-                    <span>Get Mentorship</span>
+                    <span>Get Guidance</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -1041,7 +931,7 @@ export function MentorDeskClient() {
       </section>
 
       {/* ================================================================= */}
-      {/* 4. MEET OUR SENIOR COUNSELORS (EXPERT ADVISORY PANEL)             */}
+      {/* 4. SENIOR COUNSELORS GRID                                         */}
       {/* ================================================================= */}
       <section
         id="counselors"
@@ -1049,17 +939,15 @@ export function MentorDeskClient() {
       >
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
-                <Award className="w-3.5 h-3.5" />
-                <span>Verified Mentorship Panel</span>
-              </div>
+            <div className="space-y-1.5">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
+                Verified Advisory Panel
+              </span>
               <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
-                Connect 1-on-1 With <span className="text-[#E31E2B]">Senior Counselors</span>
+                Meet Our <span className="text-[#E31E2B]">Senior Counselors</span>
               </h2>
               <p className="text-sm text-[#687086] max-w-xl">
-                Every Aspirant Vision mentor brings 9–14+ years of admission counselling experience
-                across national entrance boards and campus placement cells.
+                Speak 1-on-1 with specialists who track cutoffs, placements, and fee structures year-round.
               </p>
             </div>
 
@@ -1070,7 +958,7 @@ export function MentorDeskClient() {
                   type="button"
                   onClick={() => setCounselorFilter(tab.id)}
                   className={cn(
-                    "px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer",
+                    "px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer",
                     counselorFilter === tab.id
                       ? "bg-[#15182D] text-white border-[#15182D]"
                       : "bg-[#F7F8FC] text-[#687086] border-[#E7E9F0] hover:text-[#15182D]"
@@ -1086,36 +974,31 @@ export function MentorDeskClient() {
             {filteredCounselors.map((mentor) => (
               <div
                 key={mentor.id}
-                className="bg-[#FAFBFD] hover:bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#E31E2B]/30 p-6 transition-all hover:shadow-lg flex flex-col justify-between space-y-5"
+                className="bg-[#FAFBFD] hover:bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#E31E2B]/35 p-6 transition-all hover:shadow-md flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-4">
-                  {/* Profile Top */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3.5">
-                      <div
-                        className={cn(
-                          "w-12 h-12 rounded-2xl bg-gradient-to-br text-white font-display font-extrabold text-base flex items-center justify-center shrink-0 shadow-md",
-                          mentor.accentClass
-                        )}
-                      >
-                        {mentor.initials}
+                  <div className="flex items-center gap-3.5">
+                    <div
+                      className={cn(
+                        "w-12 h-12 rounded-2xl bg-gradient-to-br text-white font-display font-extrabold text-base flex items-center justify-center shrink-0 shadow-xs",
+                        mentor.accentClass
+                      )}
+                    >
+                      {mentor.initials}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <h3 className="font-display text-base font-extrabold text-[#15182D] truncate">
+                          {mentor.name}
+                        </h3>
+                        <BadgeCheck className="w-4 h-4 text-blue-600 shrink-0" />
                       </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="font-display text-base font-extrabold text-[#15182D]">
-                            {mentor.name}
-                          </h3>
-                          <BadgeCheck className="w-4 h-4 text-blue-600 shrink-0" />
-                        </div>
-                        <p className="text-xs font-semibold text-[#E31E2B]">{mentor.title}</p>
-                      </div>
+                      <p className="text-xs font-semibold text-[#E31E2B] truncate">{mentor.title}</p>
                     </div>
                   </div>
 
-                  {/* Bio */}
                   <p className="text-xs text-[#687086] leading-relaxed">{mentor.bio}</p>
 
-                  {/* Metrics Row */}
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
                     <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E7E9F0] text-[#15182D]">
                       {mentor.experience}
@@ -1128,21 +1011,8 @@ export function MentorDeskClient() {
                       {mentor.rating}
                     </span>
                   </div>
-
-                  {/* Expertise Chips */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {mentor.expertise.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-2.5 py-1 rounded-md bg-white border border-[#E7E9F0] text-[11px] font-semibold text-[#15182D]"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                {/* Availability & CTA */}
                 <div className="pt-4 border-t border-gray-200/70 space-y-3">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="text-emerald-700 font-bold flex items-center gap-1.5">
@@ -1166,7 +1036,7 @@ export function MentorDeskClient() {
                     className="tactile-btn-white hover:border-[#E31E2B] hover:text-[#E31E2B] w-full py-2.5 rounded-xl text-xs font-bold text-[#15182D] flex items-center justify-center gap-2 cursor-pointer transition-colors"
                   >
                     <Calendar className="w-3.5 h-3.5" />
-                    <span>Book Free 1-on-1 with {mentor.name.split(" ")[0]}</span>
+                    <span>Book Session with {mentor.name.split(" ")[0]}</span>
                   </button>
                 </div>
               </div>
@@ -1176,20 +1046,18 @@ export function MentorDeskClient() {
       </section>
 
       {/* ================================================================= */}
-      {/* 5. WHAT YOUR MENTORSHIP SESSION COVERS (4-STEP BLUEPRINT)         */}
+      {/* 5. 4-STEP MENTORSHIP SESSION BLUEPRINT                            */}
       {/* ================================================================= */}
       <section className="py-14 sm:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto space-y-2 mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
-            <Target className="w-3.5 h-3.5" />
-            <span>Structured Mentorship Blueprint</span>
-          </div>
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D]">
-            Inside Your 20-Minute <span className="text-[#E31E2B]">Strategy Session</span>
+        <div className="text-center max-w-xl mx-auto space-y-1.5 mb-10">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
+            How It Works
+          </span>
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D]">
+            Inside Your Free <span className="text-[#E31E2B]">Strategy Session</span>
           </h2>
           <p className="text-sm text-[#687086]">
-            No scripted sales pitch — just a structured, data-backed evaluation tailored to your
-            desired degree, entrance status, and family budget.
+            Four structured milestones covered in every 20-minute 1-on-1 call.
           </p>
         </div>
 
@@ -1197,7 +1065,7 @@ export function MentorDeskClient() {
           {SESSION_PILLARS.map((pillar) => (
             <div
               key={pillar.step}
-              className="bg-white rounded-2xl border border-[#E7E9F0] p-6 space-y-4 hover:shadow-md transition-all"
+              className="bg-white rounded-2xl border border-[#E7E9F0] p-6 space-y-3 hover:shadow-md transition-all"
             >
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-red-50 text-[#E31E2B] border border-red-200 flex items-center justify-center">
@@ -1217,26 +1085,23 @@ export function MentorDeskClient() {
       </section>
 
       {/* ================================================================= */}
-      {/* 6. STUDENT OUTCOMES & FAQ ACCORDION                               */}
+      {/* 6. OUTCOMES & FAQ                                                 */}
       {/* ================================================================= */}
-      <section className="py-14 sm:py-20 bg-white border-t border-[#E7E9F0]">
+      <section className="py-14 sm:py-16 bg-white border-t border-[#E7E9F0]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Student Mentorship Stories (7 cols) */}
-          <div className="lg:col-span-7 space-y-5">
-            <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
-                Real Mentorship Outcomes
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] mt-1">
-                Students Guided Through Mentor Desk
-              </h2>
-            </div>
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
+              Student Outcomes
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D]">
+              Guided Through Mentor Desk
+            </h2>
 
-            <div className="space-y-4">
+            <div className="space-y-3.5 pt-1">
               {STUDENT_STORIES.map((story) => (
                 <div
                   key={story.name}
-                  className="bg-[#FAFBFD] rounded-2xl border border-[#E7E9F0] p-5 space-y-3"
+                  className="bg-[#FAFBFD] rounded-2xl border border-[#E7E9F0] p-5 space-y-2.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -1255,18 +1120,15 @@ export function MentorDeskClient() {
             </div>
           </div>
 
-          {/* Interactive FAQ (5 cols) */}
-          <div className="lg:col-span-5 space-y-5">
-            <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
-                Common Questions
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] mt-1">
-                Mentor Desk FAQs
-              </h2>
-            </div>
+          <div className="lg:col-span-5 space-y-4">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
+              Quick Answers
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D]">
+              Mentor Desk FAQs
+            </h2>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5 pt-1">
               {MENTOR_FAQS.map((faq, idx) => {
                 const isOpen = openFaqIdx === idx;
                 return (
@@ -1302,21 +1164,19 @@ export function MentorDeskClient() {
       </section>
 
       {/* ================================================================= */}
-      {/* 7. EXECUTIVE BOTTOM CTA                                           */}
+      {/* 7. CLEAN BOTTOM CTA                                               */}
       {/* ================================================================= */}
       <section className="py-12 sm:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#15182D] via-[#1C214A] to-[#281938] p-8 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Dedicated Admission Mentorship • 2026–27 Intake</span>
-            </div>
+        <div className="rounded-3xl bg-[#15182D] p-8 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF4D58]">
+              2026–27 Admissions Open
+            </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-              Ready to Lock Your Course &amp; College Shortlist?
+              Need Help Finalizing Your Course or College?
             </h2>
-            <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-              Book a zero-cost 1-on-1 consultation with an Aspirant Vision senior mentor and walk away
-              with a clear program roadmap, scholarship options, and entrance timeline.
+            <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+              Reserve a free 1-on-1 mentor call and get a personalized program roadmap with verified fee comparisons.
             </p>
           </div>
 
@@ -1332,13 +1192,13 @@ export function MentorDeskClient() {
               className="tactile-btn-red px-6 py-3.5 rounded-xl text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
             >
               <Phone className="w-4 h-4" />
-              <span>Book Free Mentor Call</span>
+              <span>Book Free Call</span>
             </button>
             <Link
               href="/colleges"
               className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
             >
-              <span>Browse Colleges</span>
+              <span>Explore Colleges</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -1346,7 +1206,7 @@ export function MentorDeskClient() {
       </section>
 
       {/* ================================================================= */}
-      {/* 8. FRONTEND-ONLY MENTOR SESSION BOOKING MODAL                     */}
+      {/* 8. FRONTEND-ONLY MENTOR BOOKING MODAL                             */}
       {/* ================================================================= */}
       {bookingModal.isOpen && (
         <div
@@ -1376,12 +1236,11 @@ export function MentorDeskClient() {
                     {bookingModal.programTitle}
                   </h3>
                   <p className="text-xs text-[#687086] mt-1">
-                    Assigned Counselor:{" "}
+                    Counselor:{" "}
                     <strong className="text-[#15182D]">{bookingModal.mentorName}</strong>
                   </p>
                 </div>
 
-                {/* Preferred Mode */}
                 <div>
                   <label className="block text-[11px] font-bold text-[#687086] uppercase tracking-wider mb-1.5">
                     Consultation Mode
@@ -1412,10 +1271,9 @@ export function MentorDeskClient() {
                   </div>
                 </div>
 
-                {/* Time Slot */}
                 <div>
                   <label className="block text-[11px] font-bold text-[#687086] uppercase tracking-wider mb-1.5">
-                    Preferred Time Slot
+                    Preferred Slot
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     {[
@@ -1442,7 +1300,6 @@ export function MentorDeskClient() {
                   </div>
                 </div>
 
-                {/* Student Fields */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-[11px] font-bold text-[#687086] mb-1">
@@ -1474,7 +1331,7 @@ export function MentorDeskClient() {
 
                 <div>
                   <label className="block text-[11px] font-bold text-[#687086] mb-1">
-                    City / State &amp; Entrance Status (Optional)
+                    City &amp; Entrance Status (Optional)
                   </label>
                   <input
                     type="text"
@@ -1487,13 +1344,13 @@ export function MentorDeskClient() {
 
                 <div>
                   <label className="block text-[11px] font-bold text-[#687086] mb-1">
-                    Specific Questions for Counselor (Optional)
+                    Questions for Counselor (Optional)
                   </label>
                   <textarea
                     rows={2}
                     value={modalNotes}
                     onChange={(e) => setModalNotes(e.target.value)}
-                    placeholder="e.g. Comparing B.Tech CSE fees and scholarship eligibility..."
+                    placeholder="e.g. Comparing fees and scholarship eligibility..."
                     className="w-full px-3 py-2 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none resize-none"
                   />
                 </div>
@@ -1503,7 +1360,7 @@ export function MentorDeskClient() {
                   className="tactile-btn-red w-full py-3 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>Confirm Free Mentorship Slot</span>
+                  <span>Confirm Free Slot</span>
                 </button>
               </form>
             ) : (
@@ -1513,13 +1370,13 @@ export function MentorDeskClient() {
                 </div>
                 <div>
                   <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">
-                    Frontend Demo Preview Confirmed
+                    Frontend Preview Confirmed
                   </span>
                   <h3 className="font-display text-xl font-extrabold text-[#15182D] mt-2">
                     Your Mentor Slot Is Reserved!
                   </h3>
                   <p className="text-xs text-[#687086] mt-1">
-                    Thank you, <strong>{modalStudentName}</strong>. Here is your mentorship summary:
+                    Thank you, <strong>{modalStudentName}</strong>. Here is your summary:
                   </p>
                 </div>
 
