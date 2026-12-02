@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { SanityExamDocument } from "@/lib/exams/data";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
+import { BlogContentRenderer } from "@/components/blogs/portable-text-renderer";
 import { cn } from "@/lib/utils";
 
 interface ExamDetailClientViewProps {
@@ -764,6 +765,12 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                   </a>
                 ))}
               </div>
+
+              {Array.isArray(exam.richEditorialBody) && exam.richEditorialBody.length > 0 && (
+                <div className="pt-2 border-t border-[#F1F3F7]">
+                  <BlogContentRenderer sanityBody={exam.richEditorialBody} />
+                </div>
+              )}
 
               {exam.faqs.length > 0 && (
                 <div className="space-y-2.5 pt-2">

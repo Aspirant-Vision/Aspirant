@@ -4,15 +4,20 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, BookOpen } from "lucide-react";
-import { EXAMS_MOCK_CATALOG } from "@/lib/exams/data";
+import { EXAMS_MOCK_CATALOG, type SanityExamDocument } from "@/lib/exams/data";
 import { cn } from "@/lib/utils";
 
-export function UpcomingExams() {
+export function UpcomingExams({
+  exams = EXAMS_MOCK_CATALOG,
+}: {
+  exams?: SanityExamDocument[];
+}) {
   const [selectedFilter, setSelectedFilter] = useState<
     "all" | "engineering" | "management" | "medical" | "law"
   >("all");
 
-  const filteredExams = EXAMS_MOCK_CATALOG.filter(
+  const activeExams = exams.length > 0 ? exams : EXAMS_MOCK_CATALOG;
+  const filteredExams = activeExams.filter(
     (e) => selectedFilter === "all" || e.category === selectedFilter
   );
 
@@ -48,7 +53,7 @@ export function UpcomingExams() {
         {/* Category Filter Tabs */}
         <div className="flex flex-wrap items-center gap-2 mb-6">
           {[
-            { id: "all", label: `All Exams (${EXAMS_MOCK_CATALOG.length})` },
+            { id: "all", label: `All Exams (${activeExams.length})` },
             { id: "engineering", label: "Engineering (JEE / BITSAT / OJEE)" },
             { id: "management", label: "Management (CAT)" },
             { id: "medical", label: "Medical (NEET UG)" },

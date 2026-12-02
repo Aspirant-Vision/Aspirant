@@ -19,12 +19,18 @@ import { FinalCounsellingCta } from "@/components/home/final-counselling-cta";
 import { MinimalLeadForm } from "@/components/home/minimal-lead-form";
 
 import { getPublicCollegesAction } from "@/lib/college/actions";
+import { getAllExams } from "@/lib/exams/data";
+import { getAllBlogs } from "@/lib/blogs/data";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function HomePage() {
-  const featuredRes = await getPublicCollegesAction({ isFeatured: true, pageSize: 8 });
+  const [featuredRes, liveExams, liveBlogs] = await Promise.all([
+    getPublicCollegesAction({ isFeatured: true, pageSize: 8 }),
+    getAllExams(),
+    getAllBlogs(),
+  ]);
   const liveFeaturedColleges = featuredRes.success ? featuredRes.data.colleges : [];
 
   return (
@@ -79,7 +85,7 @@ export default async function HomePage() {
       <WhyAspirantVision />
 
       {/* SECTION 10: Upcoming Entrance Exams & Application Deadlines */}
-      <UpcomingExams />
+      <UpcomingExams exams={liveExams} />
 
       {/* MINIMALIST FORM 03: 1-on-1 Exam Strategy & Backup Admission */}
       <MinimalLeadForm
@@ -111,7 +117,7 @@ export default async function HomePage() {
       <FindIdealCollege />
 
       {/* SECTION 15: Blogs & Admission Guides (Editorial Magazine Layout) */}
-      <BlogsMagazine />
+      <BlogsMagazine blogs={liveBlogs} />
 
       {/* SECTION 16: Ready to Start Your Admission Journey? (Final Tactile CTA Banner) */}
       <FinalCounsellingCta />

@@ -27,6 +27,8 @@ import {
   UserCheck2,
   TrendingUp,
   Bell,
+  FileText,
+  Layers,
 } from "lucide-react";
 
 interface CrmSidebarProps {
@@ -175,6 +177,24 @@ export function CrmSidebar({
           title: "Scholarships",
           href: "/admin/scholarships",
           icon: GraduationCap,
+          allowed: hasPermission(primaryRole, "canManageColleges"),
+        },
+      ],
+    },
+    {
+      label: "SANITY EDITORIAL CMS",
+      items: [
+        {
+          title: "Exams & Blogs CMS",
+          href: "/admin/content",
+          icon: Layers,
+          badge: "Sanity",
+          allowed: hasPermission(primaryRole, "canManageColleges"),
+        },
+        {
+          title: "Open Sanity Studio",
+          href: "/studio",
+          icon: FileText,
           allowed: hasPermission(primaryRole, "canManageColleges"),
         },
       ],

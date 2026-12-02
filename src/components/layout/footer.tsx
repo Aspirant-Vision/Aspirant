@@ -146,8 +146,8 @@ export function Footer() {
               Student Resources
             </h4>
             <nav className="flex flex-col gap-2 text-xs">
-              <Link href="#exams" className="text-gray-300 hover:text-white transition-colors">
-                Admission Calendar
+              <Link href="/exams" className="text-gray-300 hover:text-white transition-colors">
+                Entrance Exams &amp; Calendar
               </Link>
               <Link href="#journey" className="text-gray-300 hover:text-white transition-colors">
                 4-Step Journey Roadmap
@@ -158,8 +158,8 @@ export function Footer() {
               <Link href="#finder" className="text-gray-300 hover:text-white transition-colors">
                 College Finder Tool
               </Link>
-              <Link href="#blog" className="text-gray-300 hover:text-white transition-colors">
-                Blogs & Guides
+              <Link href="/blogs" className="text-gray-300 hover:text-white transition-colors">
+                Blogs &amp; Admission Guides
               </Link>
               <Link href="#why" className="text-gray-300 hover:text-white transition-colors">
                 Why Aspirant Vision

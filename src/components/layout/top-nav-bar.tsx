@@ -167,6 +167,11 @@ function TopNavBarContent() {
       href: "/mentor-desk",
       active: isMentorDeskActive,
     },
+    {
+      name: "Blogs",
+      href: "/blogs",
+      active: pathname === "/blogs" || pathname.startsWith("/blogs/"),
+    },
   ];
 
   return (

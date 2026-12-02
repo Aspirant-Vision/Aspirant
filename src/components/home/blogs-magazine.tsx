@@ -2,54 +2,37 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import { useCounselingModal } from "@/components/forms/counseling-modal-context";
+import { BLOGS_MOCK_CATALOG, type BlogArticleDocument } from "@/lib/blogs/data";
 
-interface ArticleItem {
-  id: string;
-  title: string;
-  category: string;
-  categoryStyle: string;
-  date: string;
-  readTime: string;
-  image: string;
+function getCategoryStyle(category: string): string {
+  switch (category) {
+    case "Admission Guide":
+      return "bg-red-50 text-[#E31E2B] border border-red-100";
+    case "Career":
+      return "bg-amber-50 text-amber-700 border border-amber-200";
+    case "Counselling":
+      return "bg-blue-50 text-[#171B52] border border-blue-100";
+    case "Exam Strategy":
+      return "bg-emerald-50 text-emerald-700 border border-emerald-200";
+    default:
+      return "bg-slate-50 text-[#15182D] border border-slate-200";
+  }
 }
 
-const ARTICLES: ArticleItem[] = [
-  {
-    id: "choose-college",
-    title: "How to Choose the Right College for Your Career Goals",
-    category: "Admission Guide",
-    categoryStyle: "bg-red-50 text-[#E31E2B] border border-red-100",
-    date: "Nov 18, 2026",
-    readTime: "5 min read",
-    image: "/images/ss_crops/blog_1.png",
-  },
-  {
-    id: "top-courses",
-    title: "Top Courses After 12th: A Complete Guide",
-    category: "Career",
-    categoryStyle: "bg-amber-50 text-amber-700 border border-amber-200",
-    date: "Nov 15, 2026",
-    readTime: "6 min read",
-    image: "/images/ss_crops/blog_2.png",
-  },
-  {
-    id: "mistakes-admission",
-    title: "Mistakes to Avoid During the Admission Process",
-    category: "Counselling",
-    categoryStyle: "bg-blue-50 text-[#171B52] border border-blue-100",
-    date: "Nov 12, 2026",
-    readTime: "4 min read",
-    image: "/images/ss_crops/blog_3.png",
-  },
-];
-
-export function BlogsMagazine() {
-  const { openModal } = useCounselingModal();
+export function BlogsMagazine({
+  blogs = BLOGS_MOCK_CATALOG,
+}: {
+  blogs?: BlogArticleDocument[];
+}) {
+  const articles = (blogs.length > 0 ? blogs : BLOGS_MOCK_CATALOG).slice(0, 3);
 
   return (
-    <section id="blog" className="py-8 sm:py-12 lg:py-14 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="blog"
+      className="py-8 sm:py-12 lg:py-14 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
+    >
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 sm:mb-8 gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-5">
         <div>
@@ -64,36 +47,38 @@ export function BlogsMagazine() {
           </p>
         </div>
 
-        <button
-          onClick={() => openModal("All Educational Articles")}
+        <Link
+          href="/blogs"
           className="tactile-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#E31E2B] text-xs font-bold transition-all"
         >
           <span>View All Blogs</span>
           <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        </Link>
       </div>
 
-      {/* 3-Card Editorial Magazine Layout matching screenshot */}
+      {/* 3-Card Editorial Magazine Layout (Sanity-backed) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-        {ARTICLES.map((art) => (
-          <article
-            key={art.id}
-            onClick={() => openModal(`Article: ${art.title}`)}
-            className="tactile-card rounded-2xl sm:rounded-3xl overflow-hidden group cursor-pointer flex flex-col justify-between"
+        {articles.map((art) => (
+          <Link
+            key={art._id}
+            href={`/blogs/${art.slug}`}
+            className="tactile-card rounded-2xl sm:rounded-3xl overflow-hidden group flex flex-col justify-between bg-white"
           >
             <div>
               {/* Cover Image */}
               <div className="relative h-44 w-full bg-gray-100 overflow-hidden">
                 <Image
-                  src={art.image}
-                  alt={art.title}
+                  src={art.coverImage}
+                  alt={art.coverAlt || art.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute top-3 left-3">
                   <span
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold shadow-xs ${art.categoryStyle}`}
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold shadow-xs ${getCategoryStyle(
+                      art.category
+                    )}`}
                   >
                     {art.category}
                   </span>
@@ -105,22 +90,30 @@ export function BlogsMagazine() {
                 <h3 className="font-display font-bold text-sm sm:text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug line-clamp-2">
                   {art.title}
                 </h3>
+                <p className="text-xs text-[#687086] line-clamp-2 leading-relaxed">
+                  {art.excerpt}
+                </p>
               </div>
             </div>
 
             {/* Bottom Meta */}
-            <div className="px-4 pb-4 pt-1 flex items-center gap-3 text-xs text-[#687086]">
-              <span className="flex items-center gap-1 text-[11px]">
-                <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                {art.date}
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1 text-[11px]">
-                <Clock className="w-3.5 h-3.5 text-gray-400" />
-                {art.readTime}
+            <div className="px-4 pb-4 pt-1 flex items-center justify-between text-xs text-[#687086]">
+              <div className="flex items-center gap-2.5">
+                <span className="flex items-center gap-1 text-[11px]">
+                  <Calendar className="w-3.5 h-3.5 text-gray-400" />
+                  {art.formattedDate}
+                </span>
+                <span>•</span>
+                <span className="flex items-center gap-1 text-[11px]">
+                  <Clock className="w-3.5 h-3.5 text-gray-400" />
+                  {art.readTime}
+                </span>
+              </div>
+              <span className="font-bold text-[#E31E2B] text-[11px] inline-flex items-center gap-1">
+                Read <ArrowRight className="w-3 h-3" />
               </span>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>

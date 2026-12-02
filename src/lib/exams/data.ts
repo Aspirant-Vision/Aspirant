@@ -1,7 +1,10 @@
+import { isSanityConfigured } from "@/sanity/env";
+import { sanityFetch } from "@/sanity/lib/client";
+
 /**
  * Sanity-structured Entrance Exam Catalog & GROQ Adapter.
  * Uses configured Sanity CMS (`NEXT_PUBLIC_SANITY_PROJECT_ID`) if provided,
- * and falls back seamlessly to curated AI-mocked exam data for now.
+ * and falls back seamlessly to curated exam data when Sanity is unconfigured.
  */
 
 export type ExamCategory = "engineering" | "management" | "medical" | "law";
@@ -90,6 +93,7 @@ export interface SanityExamDocument {
   };
   acceptingColleges: ExamAcceptingCollege[];
   preparationHighlights: string[];
+  richEditorialBody?: unknown[];
   faqs: ExamFaqItem[];
   lastSyncedSource: "sanity" | "mock";
 }
@@ -657,27 +661,83 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
 
 /**
  * Fetches all exams from Sanity CMS if `NEXT_PUBLIC_SANITY_PROJECT_ID` is configured,
- * otherwise returns the curated Sanity-structured AI mock dataset.
+ * otherwise returns the curated Sanity-structured catalog.
  */
 export async function getAllExams(): Promise<SanityExamDocument[]> {
-  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-  const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
+  if (isSanityConfigured()) {
+    const query = `*[_type == "exam"] | order(year asc, month asc) {
+      _id,
+      "slug": slug.current,
+      shortName,
+      title,
+      category,
+      streamLabel,
+      conductingBody,
+      academicCycle,
+      status,
+      countdown,
+      month,
+      day,
+      year,
+      appOpen,
+      deadline,
+      examDate,
+      "heroImage": coalesce(heroImage.asset->url, heroImageUrl, "/images/disciplines/engineering.jpg"),
+      summary,
+      overviewDetails,
+      examMode,
+      duration,
+      totalMarks,
+      applicationFee,
+      languages,
+      frequency,
+      importantDates,
+      eligibility,
+      examPattern,
+      syllabus,
+      cutoffTrends,
+      officialLinks,
+      acceptingColleges,
+      preparationHighlights,
+      richEditorialBody[] {
+        ...,
+        "assetUrl": asset->url,
+        "gifFileUrl": gifFile.asset->url
+      },
+      faqs
+    }`;
 
-  if (projectId && projectId !== "your-sanity-project-id") {
-    try {
-      const groq = encodeURIComponent(
-        `*[_type == "exam"] | order(year asc, month asc) { ..., "slug": slug.current, "heroImage": heroImage.asset->url }`
-      );
-      const url = `https://${projectId}.api.sanity.io/v2024-03-01/data/query/${dataset}?query=${groq}`;
-      const res = await fetch(url, { next: { revalidate: 120 } });
-      if (res.ok) {
-        const json = await res.json();
-        if (Array.isArray(json?.result) && json.result.length > 0) {
-          return json.result.map((doc: any) => ({ ...doc, lastSyncedSource: "sanity" as const }));
-        }
-      }
-    } catch {
-      // Fallback cleanly to curated mock data
+    const results = await sanityFetch<SanityExamDocument[]>({
+      query,
+      revalidate: 60,
+      tags: ["exam"],
+    });
+
+    if (Array.isArray(results) && results.length > 0) {
+      return results.map((doc) => ({
+        ...doc,
+        importantDates: doc.importantDates || [],
+        examPattern: doc.examPattern || [],
+        syllabus: doc.syllabus || [],
+        cutoffTrends: doc.cutoffTrends || [],
+        acceptingColleges: doc.acceptingColleges || [],
+        preparationHighlights: doc.preparationHighlights || [],
+        faqs: doc.faqs || [],
+        officialLinks: doc.officialLinks || {
+          officialPortal: "https://aspirantvision.com",
+          registrationPortal: "https://aspirantvision.com",
+          syllabusPdf: "https://aspirantvision.com",
+          counselingPortal: "https://aspirantvision.com",
+        },
+        eligibility: doc.eligibility || {
+          qualification: "10+2 / Bachelor's as applicable",
+          minMarks: "Minimum qualifying aggregate required",
+          ageLimit: "As per official brochure",
+          attempts: "As per regulatory authority",
+          notes: "Refer official portal brochure for category relaxations.",
+        },
+        lastSyncedSource: "sanity" as const,
+      }));
     }
   }
 

@@ -31,10 +31,11 @@ export function PublicShell({ children }: PublicShellProps) {
 
   const isAdminPortal = pathname?.startsWith("/admin");
   const isStudentPortal = pathname?.startsWith("/student");
+  const isSanityStudio = pathname?.startsWith("/studio");
   const isAuthPage = authRoutes.some(
     (route) => pathname === route || pathname?.startsWith(route + "/")
   );
-  const isDedicatedPortal = isAdminPortal || isStudentPortal || isAuthPage;
+  const isDedicatedPortal = isAdminPortal || isStudentPortal || isSanityStudio || isAuthPage;
 
   if (isDedicatedPortal) {
     return <div className="min-h-screen w-full bg-[#F8FAFC]">{children}</div>;
