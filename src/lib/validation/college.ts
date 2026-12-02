@@ -182,6 +182,36 @@ export const collegeSchema = z.object({
       })
     )
     .default([]),
+
+  // SECTION K: Detailed Campus Infrastructure & Facilities (with images & descriptions)
+  detailedFacilities: z
+    .array(
+      z.object({
+        title: z.string().min(1, "Facility title is required"),
+        category: z.string().min(1, "Facility category is required"),
+        description: z.string().min(1, "Facility description is required"),
+        capacityOrSpecs: z.string().optional().nullable(),
+        imageUrl: z.string().optional().nullable(),
+      })
+    )
+    .default([]),
+
+  // SECTION L: College Notifications & Admission Updates
+  notifications: z
+    .array(
+      z.object({
+        title: z.string().min(1, "Notification title is required"),
+        category: z.enum(["Admissions", "Exams & Cutoffs", "Fees & Aid", "General"]).default("Admissions"),
+        badge: z.string().min(1, "Status badge is required"),
+        dateLabel: z.string().min(1, "Date label is required"),
+        summary: z.string().min(1, "Update summary is required"),
+        isUrgent: z.boolean().default(false),
+      })
+    )
+    .default([]),
+
+  // SECTION M: Top Recruiters
+  topRecruiters: z.array(z.string()).default([]),
 });
 
 export type CollegeInput = z.infer<typeof collegeSchema>;

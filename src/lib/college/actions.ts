@@ -71,6 +71,13 @@ export async function createCollegeAction(
     const nowIso = new Date().toISOString();
     const publishedAt = data.publicationStatus === "published" ? nowIso : null;
 
+    const extrasJson = {
+      programs: data.programs || [],
+      detailedFacilities: data.detailedFacilities || [],
+      notifications: data.notifications || [],
+      topRecruiters: data.topRecruiters || [],
+    };
+
     const { data: inserted, error: insertError } = await supabase
       .from("colleges")
       .insert({
@@ -132,7 +139,7 @@ export async function createCollegeAction(
         publication_status: data.publicationStatus,
         is_featured: data.isFeatured,
         published_at: publishedAt,
-        programs: (data.programs || []) as any,
+        ranking_information: extrasJson as any,
         created_by: adminUser.id,
         updated_by: adminUser.id,
       })
@@ -222,10 +229,10 @@ export async function updateCollegeAction(
       };
     }
 
-    // Get current publication status
+    // Get current publication status and ranking_information
     const { data: current } = await supabase
       .from("colleges")
-      .select("publication_status, published_at, slug")
+      .select("publication_status, published_at, slug, ranking_information")
       .eq("id", id)
       .single();
 
@@ -233,6 +240,19 @@ export async function updateCollegeAction(
     if (data.publicationStatus === "published" && current?.publication_status !== "published") {
       publishedAt = new Date().toISOString();
     }
+
+    const existingInfo =
+      current?.ranking_information && typeof current.ranking_information === "object"
+        ? (current.ranking_information as Record<string, any>)
+        : {};
+
+    const updatedExtrasJson = {
+      ...existingInfo,
+      programs: data.programs || [],
+      detailedFacilities: data.detailedFacilities || [],
+      notifications: data.notifications || [],
+      topRecruiters: data.topRecruiters || [],
+    };
 
     const { error: updateError } = await supabase
       .from("colleges")
@@ -295,7 +315,7 @@ export async function updateCollegeAction(
         publication_status: data.publicationStatus,
         is_featured: data.isFeatured,
         published_at: publishedAt,
-        programs: (data.programs || []) as any,
+        ranking_information: updatedExtrasJson as any,
         updated_by: adminUser.id,
       })
       .eq("id", id);

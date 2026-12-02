@@ -1219,7 +1219,7 @@ export function MbaPageClient({ dbMbaColleges = [] }: { dbMbaColleges?: any[] })
               <span className="inline-block px-3 py-1 rounded-full bg-red-600/30 text-red-300 text-xs font-bold uppercase tracking-wider">
                 Direct Merit & Profile Evaluation
               </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white leading-tight">
                 Didn&apos;t Score 95+ in CAT? Don&apos;t Lose an Academic Year.
               </h2>
               <p className="text-xs sm:text-base text-slate-300 leading-relaxed max-w-2xl">
@@ -1519,7 +1519,7 @@ export function MbaPageClient({ dbMbaColleges = [] }: { dbMbaColleges?: any[] })
           <span className="px-3 py-1 rounded-full bg-red-600/30 text-red-300 text-xs font-bold uppercase tracking-wider">
             2,500+ Students Successfully Placed
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-black max-w-2xl mx-auto leading-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-black text-white max-w-2xl mx-auto leading-tight">
             Take the First Confident Step Towards Your Dream B-School
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">

@@ -48,6 +48,12 @@ import { CounselingTriggerButton } from "@/components/colleges/counseling-trigge
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
 import { SubmissionSuccessView } from "@/components/ui/submission-success-view";
 import { getCollegeCoverImage, getCollegeDisciplineMeta } from "@/lib/discipline-meta";
+import {
+  extractCollegeExtras,
+  CollegeProgramItem,
+  DetailedFacilityItem,
+  FACILITY_CATEGORIES,
+} from "@/lib/college/extras";
 import { cn } from "@/lib/utils";
 
 interface CollegeDetailClientViewProps {
@@ -57,24 +63,87 @@ interface CollegeDetailClientViewProps {
   relatedColleges: any[];
 }
 
-interface AdminProgramItem {
-  title: string;
-  degreeType: string;
-  specialization?: string | null;
-  duration?: string | null;
-  fee: string;
-  seats?: string | null;
-}
-
 interface CollegeNoticeItem {
   id: string;
-  category: "Admissions" | "Exams & Cutoffs" | "Fees & Aid";
+  category: "Admissions" | "Exams & Cutoffs" | "Fees & Aid" | "General";
   badge: string;
   badgeTone: "red" | "emerald" | "amber" | "blue";
   dateLabel: string;
   title: string;
   summary: string;
   isUrgent?: boolean;
+}
+
+function resolveFacilityFallbackImage(
+  title: string,
+  category: string,
+  gallery: string[],
+  coverUrl: string | null | undefined,
+  collegeType: string | null | undefined,
+  index: number
+): string {
+  const lower = `${title} ${category}`.toLowerCase();
+  if (lower.includes("library") || lower.includes("book") || lower.includes("digital")) {
+    return "/images/auth/campus_library.jpg";
+  }
+  if (lower.includes("lab") || lower.includes("research") || lower.includes("workshop")) {
+    return "/images/disciplines/engineering.jpg";
+  }
+  if (lower.includes("seminar") || lower.includes("auditorium") || lower.includes("placement")) {
+    return "/images/disciplines/management.jpg";
+  }
+  if (gallery.length > 0) {
+    return gallery[index % gallery.length];
+  }
+  if (lower.includes("campus") || lower.includes("hostel") || lower.includes("sport")) {
+    return "/images/auth/campus_modern.jpg";
+  }
+  return getCollegeCoverImage(collegeType, coverUrl);
+}
+
+function getFacilityDefaultDetail(name: string): {
+  category: string;
+  specs: string;
+  description: string;
+} {
+  const lower = name.toLowerCase();
+  if (lower.includes("library")) {
+    return {
+      category: "Library & Digital",
+      specs: "Digital E-Journals • Quiet Study Zones • Wi-Fi Access",
+      description:
+        "Equipped with academic reference volumes, national/international e-journals, research databases, and dedicated individual & collaborative reading halls.",
+    };
+  }
+  if (lower.includes("lab") || lower.includes("research")) {
+    return {
+      category: "Academics & Labs",
+      specs: "Industry-Standard Equipment • Practical Sessions",
+      description:
+        "Modern departmental laboratories designed for hands-on experimentation, capstone research projects, and industry-aligned skill training.",
+    };
+  }
+  if (lower.includes("hostel") || lower.includes("cafe") || lower.includes("food")) {
+    return {
+      category: "Hostel & Dining",
+      specs: "24x7 Security • Furnished Rooms • Hygienic Mess",
+      description:
+        "Safe, supervised residential blocks and hygienic dining facilities offering balanced meals, study desks, laundry support, and round-the-clock power backup.",
+    };
+  }
+  if (lower.includes("sport") || lower.includes("gym")) {
+    return {
+      category: "Sports & Wellness",
+      specs: "Outdoor Courts • Indoor Fitness • Coaching Support",
+      description:
+        "Dedicated athletic grounds, indoor sports arenas, and modern fitness facilities promoting student health, inter-college tournaments, and recreation.",
+    };
+  }
+  return {
+    category: "Campus Amenities",
+    specs: "Student-First Access • Verified Infrastructure",
+    description: `${name} available across the campus to support daily academic, residential, and co-curricular student needs.`,
+  };
 }
 
 const TOP_RECRUITERS_LIST = [
@@ -134,20 +203,23 @@ export function CollegeDetailClientView({
 
   // Notification category filter
   const [noticeFilter, setNoticeFilter] = useState<
-    "All" | "Admissions" | "Exams & Cutoffs" | "Fees & Aid"
+    "All" | "Admissions" | "Exams & Cutoffs" | "Fees & Aid" | "General"
   >("All");
 
-  // Sidebar fast eligibility form state
-  const adminPrograms: AdminProgramItem[] = useMemo(
-    () => (Array.isArray(college.programs) ? (college.programs as AdminProgramItem[]) : []),
-    [college.programs]
-  );
+  // Facility category filter
+  const [facilityFilter, setFacilityFilter] = useState<string>("All");
+
+  // Extract structured extras stored in ranking_information (plus legacy fallbacks)
+  const collegeExtras = useMemo(() => extractCollegeExtras(college), [college]);
+  const adminPrograms: CollegeProgramItem[] = collegeExtras.programs;
+  const activeRecruiters =
+    collegeExtras.topRecruiters.length > 0 ? collegeExtras.topRecruiters : TOP_RECRUITERS_LIST;
 
   const [leadName, setLeadName] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
   const [leadCourse, setLeadCourse] = useState(
     offeredCourses[0]?.courses?.name ||
-      (Array.isArray(college.programs) && college.programs[0]?.title) ||
+      collegeExtras.programs[0]?.title ||
       "B.Tech Computer Science"
   );
   const [isSubmittingLead, setIsSubmittingLead] = useState(false);
@@ -169,9 +241,56 @@ export function CollegeDetailClientView({
           ],
     [college.facilities]
   );
-  const hasCustomFacilities = Array.isArray(college.facilities) && college.facilities.length > 0;
+  const hasCustomFacilities =
+    (Array.isArray(college.facilities) && college.facilities.length > 0) ||
+    collegeExtras.detailedFacilities.length > 0;
   const highlights = Array.isArray(college.highlights) ? (college.highlights as string[]) : [];
-  const gallery = Array.isArray(college.gallery_images) ? (college.gallery_images as string[]) : [];
+  const gallery = useMemo(
+    () => (Array.isArray(college.gallery_images) ? (college.gallery_images as string[]) : []),
+    [college.gallery_images]
+  );
+
+  // Build visual showcase facility cards (prioritizes admin-entered detailedFacilities with photos)
+  const showcaseFacilities: DetailedFacilityItem[] = useMemo(() => {
+    if (collegeExtras.detailedFacilities.length > 0) {
+      return collegeExtras.detailedFacilities.map((df, idx) => ({
+        ...df,
+        imageUrl:
+          df.imageUrl ||
+          resolveFacilityFallbackImage(
+            df.title,
+            df.category,
+            gallery,
+            college.cover_image_url,
+            college.college_type,
+            idx
+          ),
+      }));
+    }
+
+    return facilities.slice(0, 4).map((fac, idx) => {
+      const defaults = getFacilityDefaultDetail(fac);
+      return {
+        title: fac,
+        category: defaults.category,
+        capacityOrSpecs: defaults.specs,
+        description: defaults.description,
+        imageUrl: resolveFacilityFallbackImage(
+          fac,
+          defaults.category,
+          gallery,
+          college.cover_image_url,
+          college.college_type,
+          idx
+        ),
+      };
+    });
+  }, [collegeExtras.detailedFacilities, facilities, gallery, college.cover_image_url, college.college_type]);
+
+  const filteredShowcaseFacilities = useMemo(() => {
+    if (facilityFilter === "All") return showcaseFacilities;
+    return showcaseFacilities.filter((f) => f.category === facilityFilter);
+  }, [showcaseFacilities, facilityFilter]);
 
   const totalProgramsCount = offeredCourses.length + adminPrograms.length;
 
@@ -280,8 +399,19 @@ export function CollegeDetailClientView({
       });
     }
 
-    return items;
-  }, [college, parsedExams, scholarships.length, totalProgramsCount]);
+    const customItems: CollegeNoticeItem[] = collegeExtras.notifications.map((n, idx) => ({
+      id: `custom-${idx}`,
+      category: n.category || "Admissions",
+      badge: n.badge || "Official Update",
+      badgeTone: n.isUrgent ? "red" : "emerald",
+      dateLabel: n.dateLabel || updatedDate,
+      title: n.title,
+      summary: n.summary,
+      isUrgent: n.isUrgent,
+    }));
+
+    return [...customItems, ...items];
+  }, [college, collegeExtras.notifications, parsedExams, scholarships.length, totalProgramsCount]);
 
   const filteredNotices = useMemo(() => {
     if (noticeFilter === "All") return collegeNotifications;
@@ -504,41 +634,8 @@ export function CollegeDetailClientView({
 
   return (
     <div className="min-h-screen bg-[#F7F8FC] pb-24">
-      {/* 1. BREADCRUMBS & LIVE STATUS BAR */}
-      <div className="bg-white border-b border-[#E7E9F0]">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-          <nav className="flex items-center gap-1.5 text-xs text-[#687086] overflow-x-auto whitespace-nowrap">
-            <Link href="/" className="hover:text-[#E31E2B] transition-colors font-medium">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" />
-            <Link href="/colleges" className="hover:text-[#E31E2B] transition-colors font-medium">
-              Colleges
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" />
-            <Link
-              href={`/colleges?type=${encodeURIComponent(college.college_type || "Engineering")}`}
-              className="hover:text-[#E31E2B] transition-colors font-medium"
-            >
-              {college.college_type}
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" />
-            <span className="font-bold text-[#15182D] truncate max-w-xs">{college.name}</span>
-          </nav>
-
-          <button
-            type="button"
-            onClick={() => scrollToSection("updates")}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold transition-colors cursor-pointer"
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Session 2026–27 Verified • {collegeNotifications.length} Updates</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 2. COVER BANNER */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+      {/* 1. COVER BANNER */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7">
         <div className="relative w-full h-56 sm:h-72 lg:h-[340px] rounded-2xl overflow-hidden bg-[#15182D] border border-[#E7E9F0] shadow-sm">
           <Image
             src={getCollegeCoverImage(college.college_type, college.cover_image_url)}
@@ -551,16 +648,27 @@ export function CollegeDetailClientView({
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B1028]/85 via-[#0B1028]/25 to-transparent" />
 
           {/* Top Badges over cover */}
-          <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#15182D] text-xs font-bold border border-white/60 shadow-xs flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
-              <span>{disciplineMeta.showcaseTag1}</span>
-            </span>
-            {college.ownership_type && (
-              <span className="px-3 py-1 rounded-full bg-[#15182D]/85 backdrop-blur-md text-white text-xs font-semibold border border-white/20">
-                {college.ownership_type}
+          <div className="absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#15182D] text-xs font-bold border border-white/60 shadow-xs flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
+                <span>{disciplineMeta.showcaseTag1}</span>
               </span>
-            )}
+              {college.ownership_type && (
+                <span className="px-3 py-1 rounded-full bg-[#15182D]/85 backdrop-blur-md text-white text-xs font-semibold border border-white/20">
+                  {college.ownership_type}
+                </span>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("updates")}
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-white/70 text-[#15182D] text-xs font-bold shadow-xs transition-colors cursor-pointer"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Session 2026–27 • {collegeNotifications.length} Updates</span>
+            </button>
           </div>
         </div>
 
@@ -885,7 +993,7 @@ export function CollegeDetailClientView({
 
               {/* Segmented Filter Control */}
               <div className="inline-flex flex-wrap items-center gap-1 bg-[#F4F6FA] p-1 rounded-xl border border-[#E7E9F0]">
-                {(["All", "Admissions", "Exams & Cutoffs", "Fees & Aid"] as const).map((cat) => (
+                {(["All", "Admissions", "Exams & Cutoffs", "Fees & Aid", "General"] as const).map((cat) => (
                   <button
                     key={cat}
                     type="button"
@@ -1398,7 +1506,7 @@ export function CollegeDetailClientView({
                   Key Corporate Hiring Partners
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {TOP_RECRUITERS_LIST.map((rec) => (
+                  {activeRecruiters.map((rec) => (
                     <span
                       key={rec}
                       className="px-3.5 py-1.5 rounded-xl bg-[#FAFBFD] hover:bg-red-50 text-[#15182D] hover:text-[#E31E2B] border border-[#E7E9F0] text-xs font-semibold transition-colors"
@@ -1410,34 +1518,125 @@ export function CollegeDetailClientView({
               </div>
             </section>
 
-            {/* SECTION 6: CAMPUS FACILITIES */}
+            {/* SECTION 6: DETAILED CAMPUS INFRASTRUCTURE & FACILITIES (WITH PHOTOS) */}
             <section
               id="facilities"
-              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
-                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-[#E31E2B]" />
-                  <span>Campus Infrastructure &amp; Facilities</span>
-                </h2>
-                <span className="text-xs font-semibold text-[#687086]">
-                  {hasCustomFacilities ? `${facilities.length} Verified Amenities` : "Core Campus Amenities"}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
+                <div>
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
+                    <Layers className="w-5 h-5 text-[#E31E2B]" />
+                    <span>Campus Infrastructure &amp; Facilities</span>
+                  </h2>
+                  <p className="text-xs text-[#687086] mt-0.5">
+                    Detailed overview of academic labs, digital library, residential hostels, and student amenities.
+                  </p>
+                </div>
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAFBFD] border border-[#E7E9F0] text-[#15182D] self-start sm:self-auto">
+                  {hasCustomFacilities
+                    ? `${Math.max(facilities.length, showcaseFacilities.length)} Verified Facilities`
+                    : "Core Campus Infrastructure"}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {facilities.map((fac, i) => (
+              {/* Infrastructure Category Filter */}
+              <div className="inline-flex flex-wrap items-center gap-1 bg-[#F4F6FA] p-1 rounded-xl border border-[#E7E9F0]">
+                {(["All", ...FACILITY_CATEGORIES] as const).map((cat) => {
+                  const count =
+                    cat === "All"
+                      ? showcaseFacilities.length
+                      : showcaseFacilities.filter((f) => f.category === cat).length;
+                  if (cat !== "All" && count === 0) return null;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setFacilityFilter(cat)}
+                      className={cn(
+                        "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                        facilityFilter === cat
+                          ? "bg-white text-[#15182D] shadow-2xs"
+                          : "text-[#687086] hover:text-[#15182D]"
+                      )}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Detailed Photo Infrastructure Showcase Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {filteredShowcaseFacilities.map((item, idx) => (
                   <div
-                    key={i}
-                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] text-xs text-[#15182D] font-semibold"
+                    key={`${item.title}-${idx}`}
+                    className="rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD] overflow-hidden flex flex-col hover:border-gray-300 transition-all hover:shadow-sm"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-white border border-[#E7E9F0] flex items-center justify-center shrink-0">
-                      {getFacilityIcon(fac)}
+                    {item.imageUrl && (
+                      <div className="relative w-full aspect-[16/9] bg-[#15182D] overflow-hidden">
+                        <Image
+                          src={item.imageUrl}
+                          alt={item.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 380px"
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-sm text-[10px] font-extrabold text-[#15182D] border border-white/60">
+                          {item.category}
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="p-4 sm:p-5 space-y-2 flex-1 flex flex-col justify-between bg-white">
+                      <div className="space-y-1.5">
+                        <div className="flex items-start gap-2.5">
+                          <div className="w-7 h-7 rounded-lg bg-[#FAFBFD] border border-[#E7E9F0] flex items-center justify-center shrink-0 mt-0.5">
+                            {getFacilityIcon(item.title)}
+                          </div>
+                          <div>
+                            <h3 className="font-display text-sm sm:text-[15px] font-extrabold text-[#15182D] leading-snug">
+                              {item.title}
+                            </h3>
+                            {item.capacityOrSpecs && (
+                              <p className="text-[11px] font-semibold text-[#E31E2B] mt-0.5">
+                                {item.capacityOrSpecs}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        <p className="text-xs text-[#687086] leading-relaxed pt-1">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                    <span className="leading-snug">{fac}</span>
                   </div>
                 ))}
               </div>
+
+              {/* Complete Amenities Tag Checklist */}
+              {facilities.length > 0 && (
+                <div className="pt-4 border-t border-gray-100 space-y-3">
+                  <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider">
+                    Complete Campus Amenities Checklist
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    {facilities.map((fac, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0] text-xs text-[#15182D] font-semibold"
+                      >
+                        <div className="w-7 h-7 rounded-lg bg-white border border-[#E7E9F0] flex items-center justify-center shrink-0">
+                          {getFacilityIcon(fac)}
+                        </div>
+                        <span className="leading-snug">{fac}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
 
             {/* SECTION 7: SCHOLARSHIPS & FINANCIAL AID */}

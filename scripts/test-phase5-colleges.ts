@@ -105,6 +105,9 @@ async function runPhase5Tests() {
         seats: "120",
       },
     ],
+    detailedFacilities: [],
+    notifications: [],
+    topRecruiters: [],
   };
 
   const validParse = collegeSchema.safeParse(validCollege);

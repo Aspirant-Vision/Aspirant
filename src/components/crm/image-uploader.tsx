@@ -10,7 +10,7 @@ interface SingleImageUploaderProps {
   label: string;
   description?: string;
   currentValue?: string | null;
-  category: "logo" | "cover";
+  category: "logo" | "cover" | "facility";
   collegeId?: string;
   onImageUploaded: (url: string) => void;
   onImageRemoved: () => void;
@@ -85,7 +85,7 @@ export function SingleImageUploader({
               src={currentValue}
               alt={label}
               fill
-              className="object-contain p-2"
+              className={aspectRatio === "banner" ? "object-cover" : "object-contain p-2"}
               sizes="(max-width: 640px) 100vw, 320px"
             />
           </div>
