@@ -200,6 +200,7 @@ export type Database = {
           gallery_images: string[];
           facilities: string[];
           highlights: string[];
+          programs?: Json;
           latitude: number | null;
           longitude: number | null;
           alternate_phone: string | null;
@@ -259,6 +260,7 @@ export type Database = {
           gallery_images?: string[];
           facilities?: string[];
           highlights?: string[];
+          programs?: Json;
           latitude?: number | null;
           longitude?: number | null;
           alternate_phone?: string | null;
@@ -318,6 +320,7 @@ export type Database = {
           gallery_images?: string[];
           facilities?: string[];
           highlights?: string[];
+          programs?: Json;
           latitude?: number | null;
           longitude?: number | null;
           alternate_phone?: string | null;

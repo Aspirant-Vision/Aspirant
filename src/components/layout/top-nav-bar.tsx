@@ -163,15 +163,6 @@ function TopNavBarContent() {
       name: "Mentor Desk",
       href: "/mentor-desk",
       active: isMentorDeskActive,
-      hasDropdown: true,
-      subItems: [
-        { label: "Engineering & Technology", href: "/mentor-desk" },
-        { label: "Medical & Healthcare", href: "/mentor-desk" },
-        { label: "Management & MBA", href: "/mentor-desk" },
-        { label: "Law & Legal Studies", href: "/mentor-desk" },
-        { label: "Design & Architecture", href: "/mentor-desk" },
-        { label: "✦ Book Free Mentor Session", href: "/mentor-desk" },
-      ],
     },
   ];
 
