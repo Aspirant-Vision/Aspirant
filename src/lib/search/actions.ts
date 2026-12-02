@@ -53,7 +53,7 @@ const POPULAR_EXAMS = [
     fullName: "Common Admission Test (IIMs & Top Business Schools)",
     category: "Management",
     keywords: ["cat", "iim", "mba", "pgdm", "management"],
-    href: "/mba",
+    href: "/exams/cat",
   },
   {
     id: "jee-main",
@@ -61,7 +61,7 @@ const POPULAR_EXAMS = [
     fullName: "Joint Entrance Examination for B.Tech Admissions",
     category: "Engineering",
     keywords: ["jee", "jee main", "engineering", "btech", "b.tech", "iit", "nit"],
-    href: "/colleges?type=Engineering",
+    href: "/exams/jee-main",
   },
   {
     id: "neet-ug",
@@ -69,7 +69,7 @@ const POPULAR_EXAMS = [
     fullName: "National Eligibility cum Entrance Test (MBBS / BDS)",
     category: "Medical",
     keywords: ["neet", "neet ug", "mbbs", "bds", "medical", "doctor"],
-    href: "/colleges?type=Medical",
+    href: "/exams/neet-ug",
   },
   {
     id: "ojee",
@@ -77,7 +77,7 @@ const POPULAR_EXAMS = [
     fullName: "Odisha Joint Entrance Examination (B.Tech / MBA / MCA)",
     category: "State Entrance",
     keywords: ["ojee", "odisha", "centurion", "cgu", "bhubaneswar"],
-    href: "/colleges?search=Odisha",
+    href: "/exams/ojee",
   },
   {
     id: "xat",
@@ -109,7 +109,7 @@ const POPULAR_EXAMS = [
     fullName: "Common Law Admission Test (NLUs & Top Law Colleges)",
     category: "Law",
     keywords: ["clat", "law", "llb", "ba llb", "legal"],
-    href: "/colleges?type=Law",
+    href: "/exams/clat",
   },
   {
     id: "bitsat",
@@ -117,7 +117,7 @@ const POPULAR_EXAMS = [
     fullName: "Birla Institute of Technology and Science Admission Test",
     category: "Engineering",
     keywords: ["bitsat", "bits", "pilani", "engineering"],
-    href: "/colleges?type=Engineering",
+    href: "/exams/bitsat",
   },
 ];
 

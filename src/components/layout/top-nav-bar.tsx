@@ -149,14 +149,17 @@ function TopNavBarContent() {
     },
     {
       name: "Exams",
-      href: "/#exams",
+      href: "/exams",
+      active: pathname === "/exams" || pathname.startsWith("/exams/"),
       hasDropdown: true,
       subItems: [
-        { label: "JEE Main 2026", href: "/#exams" },
-        { label: "CAT 2025 / 2026", href: "/mba" },
-        { label: "NEET UG", href: "/#exams" },
-        { label: "OJEE / WBJEE", href: "/#exams" },
-        { label: "BITSAT", href: "/#exams" },
+        { label: "All Entrance Exams", href: "/exams" },
+        { label: "JEE Main 2026", href: "/exams/jee-main" },
+        { label: "CAT 2025 / 2026", href: "/exams/cat" },
+        { label: "NEET UG 2026", href: "/exams/neet-ug" },
+        { label: "BITSAT 2026", href: "/exams/bitsat" },
+        { label: "OJEE 2026", href: "/exams/ojee" },
+        { label: "CLAT 2026", href: "/exams/clat" },
       ],
     },
     {
@@ -200,19 +203,45 @@ function TopNavBarContent() {
                 )}
               >
                 {item.special ? (
-                  /* Clean, natural MBA | PGDM typography without wires or sparkle icons */
-                  <span className="flex items-center">
-                    <span>MBA</span>
-                    <span className="text-gray-300 font-light mx-1">|</span>
-                    <span className="font-extrabold text-[#E31E2B] group-hover:text-[#B5121B] transition-colors duration-150 inline-block">
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1.5 px-3 py-1 rounded-full border transition-all text-[12.5px]",
+                      item.active
+                        ? "bg-[#E31E2B] text-white border-[#E31E2B] shadow-xs"
+                        : "bg-[#FFF5F5] hover:bg-red-50 text-[#15182D] border-red-200/80 hover:border-[#E31E2B]/50"
+                    )}
+                  >
+                    <span className="font-bold tracking-tight">MBA</span>
+                    <span
+                      className={cn(
+                        "font-light text-xs",
+                        item.active ? "text-white/65" : "text-red-300"
+                      )}
+                    >
+                      |
+                    </span>
+                    <span
+                      className={cn(
+                        "font-extrabold tracking-tight",
+                        item.active ? "text-white" : "text-[#E31E2B]"
+                      )}
+                    >
                       PGDM
+                    </span>
+                    <span
+                      className={cn(
+                        "px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider leading-none",
+                        item.active ? "bg-white text-[#E31E2B]" : "bg-[#E31E2B] text-white"
+                      )}
+                    >
+                      {item.badge || "2026"}
                     </span>
                   </span>
                 ) : (
                   <span>{item.name}</span>
                 )}
 
-                {item.badge && (
+                {!item.special && item.badge && (
                   <span className="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-[#E31E2B] text-white uppercase tracking-wider shadow-xs">
                     {item.badge}
                   </span>
@@ -222,7 +251,7 @@ function TopNavBarContent() {
                   <ChevronDown className="w-3.5 h-3.5 text-[#687086] group-hover:text-[#E31E2B] group-hover:rotate-180 transition-transform duration-150 mt-0.5" />
                 )}
 
-                {item.active && (
+                {item.active && !item.special && (
                   <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E31E2B] rounded-full" />
                 )}
               </Link>
