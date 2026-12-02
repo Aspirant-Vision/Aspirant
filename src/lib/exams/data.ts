@@ -36,6 +36,7 @@ export interface ExamAcceptingCollege {
   location: string;
   highlight: string;
   collegeHref: string;
+  image?: string;
 }
 
 export interface ExamFaqItem {
@@ -173,10 +174,10 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
       counselingPortal: "https://josaa.nic.in/",
     },
     acceptingColleges: [
-      { name: "NIT Trichy & Top NITs", location: "Pan India", highlight: "NIRF Top 20 • JoSAA", collegeHref: "/colleges?type=Engineering" },
-      { name: "RV College of Engineering (RVCE)", location: "Bengaluru, Karnataka", highlight: "High ROI • CSE Top Pick", collegeHref: "/colleges?search=RV" },
-      { name: "KIIT Deemed University", location: "Bhubaneswar, Odisha", highlight: "JEE + KIITEE Accepted", collegeHref: "/colleges?search=KIIT" },
-      { name: "SOA University (ITER)", location: "Bhubaneswar, Odisha", highlight: "NIRF Ranked • Direct Counselling", collegeHref: "/colleges?search=SOA" },
+      { name: "NIT Trichy & Top NITs", location: "Pan India", highlight: "NIRF Top 20 • JoSAA", collegeHref: "/colleges?type=Engineering", image: "/images/auth/campus_modern.jpg" },
+      { name: "RV College of Engineering (RVCE)", location: "Bengaluru, Karnataka", highlight: "High ROI • CSE Top Pick", collegeHref: "/colleges?search=RV", image: "/images/campuses/rvce.png" },
+      { name: "KIIT Deemed University", location: "Bhubaneswar, Odisha", highlight: "JEE + KIITEE Accepted", collegeHref: "/colleges?search=KIIT", image: "/images/campuses/kiit.png" },
+      { name: "SOA University (ITER)", location: "Bhubaneswar, Odisha", highlight: "NIRF Ranked • Direct Counselling", collegeHref: "/colleges?search=SOA", image: "/images/campuses/soa.png" },
     ],
     preparationHighlights: [
       "Prioritize NCERT line-by-line mastery for Inorganic and Organic Chemistry.",
@@ -271,13 +272,13 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
       officialPortal: "https://iimcat.ac.in/",
       registrationPortal: "https://iimcat.ac.in/",
       syllabusPdf: "https://iimcat.ac.in/",
-      counselingPortal: "/mba",
+      counselingPortal: "https://iimcat.ac.in/",
     },
     acceptingColleges: [
-      { name: "IIM Ahmedabad", location: "Ahmedabad, Gujarat", highlight: "NIRF #1 • ₹34.36 LPA Avg", collegeHref: "/colleges?search=IIM" },
-      { name: "Symbiosis Institute (SIBM)", location: "Pune, Maharashtra", highlight: "SNAP / Premier B-School", collegeHref: "/colleges?search=SIBM" },
-      { name: "Indian School of Business (ISB)", location: "Hyderabad & Mohali", highlight: "FT Global #31", collegeHref: "/colleges?search=ISB" },
-      { name: "Explore All MBA / PGDM Campuses", location: "Pan India", highlight: "Cutoffs, Fees & Direct Merit", collegeHref: "/mba" },
+      { name: "IIM Ahmedabad", location: "Ahmedabad, Gujarat", highlight: "NIRF #1 • ₹34.36 LPA Avg", collegeHref: "/colleges?search=IIM", image: "/images/campuses/iim.png" },
+      { name: "Symbiosis Institute (SIBM)", location: "Pune, Maharashtra", highlight: "SNAP / Premier B-School", collegeHref: "/colleges?search=SIBM", image: "/images/campuses/sibm.png" },
+      { name: "Indian School of Business (ISB)", location: "Hyderabad & Mohali", highlight: "FT Global #31", collegeHref: "/colleges?search=ISB", image: "/images/campuses/isb.png" },
+      { name: "Explore All MBA / PGDM Campuses", location: "Pan India", highlight: "Cutoffs, Fees & Direct Merit", collegeHref: "/mba", image: "/images/disciplines/management.jpg" },
     ],
     preparationHighlights: [
       "Sectional balance matters: clear 75–85+ percentile in every section for IIM calls.",
@@ -371,13 +372,13 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
     officialLinks: {
       officialPortal: "https://neet.nta.nic.in/",
       registrationPortal: "https://neet.nta.nic.in/",
-      syllabusPdf: "https://nmc.org.in/",
+      syllabusPdf: "https://www.nmc.org.in/",
       counselingPortal: "https://mcc.nic.in/",
     },
     acceptingColleges: [
-      { name: "KIMS Bhubaneswar (KIIT Medical)", location: "Bhubaneswar, Odisha", highlight: "MCC Deemed MBBS • Top Infrastructure", collegeHref: "/colleges?type=Medical" },
-      { name: "IMS & SUM Hospital (SOA)", location: "Bhubaneswar, Odisha", highlight: "NIRF Top Medical • 1,600+ Beds", collegeHref: "/colleges?search=SOA" },
-      { name: "Explore All Medical Campuses", location: "Pan India", highlight: "Govt, Deemed & Allied Health", collegeHref: "/colleges?type=Medical" },
+      { name: "KIMS Bhubaneswar (KIIT Medical)", location: "Bhubaneswar, Odisha", highlight: "MCC Deemed MBBS • Top Infrastructure", collegeHref: "/colleges?type=Medical", image: "/images/campuses/kiit.png" },
+      { name: "IMS & SUM Hospital (SOA)", location: "Bhubaneswar, Odisha", highlight: "NIRF Top Medical • 1,600+ Beds", collegeHref: "/colleges?search=SOA", image: "/images/campuses/soa.png" },
+      { name: "Explore All Medical Campuses", location: "Pan India", highlight: "Govt, Deemed & Allied Health", collegeHref: "/colleges?type=Medical", image: "/images/disciplines/medical.jpg" },
     ],
     preparationHighlights: [
       "95%+ of Biology questions originate strictly from Class 11 & 12 NCERT diagrams and text.",
@@ -471,8 +472,8 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
       counselingPortal: "https://www.bitsadmission.com/",
     },
     acceptingColleges: [
-      { name: "BITS Pilani (Pilani, Goa, Hyderabad)", location: "Rajasthan • Goa • Telangana", highlight: "Zero Reservation • Pure Merit", collegeHref: "/colleges?type=Engineering" },
-      { name: "Compare Top Engineering Campuses", location: "Pan India", highlight: "CSE Placements & Fees", collegeHref: "/colleges?type=Engineering" },
+      { name: "BITS Pilani (Pilani, Goa, Hyderabad)", location: "Rajasthan • Goa • Telangana", highlight: "Zero Reservation • Pure Merit", collegeHref: "/colleges?type=Engineering", image: "/images/auth/campus_modern.jpg" },
+      { name: "Compare Top Engineering Campuses", location: "Pan India", highlight: "CSE Placements & Fees", collegeHref: "/colleges?type=Engineering", image: "/images/disciplines/engineering.jpg" },
     ],
     preparationHighlights: [
       "Speed is decisive: solve 130 questions in 180 minutes (~83 seconds per question).",
@@ -558,9 +559,9 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
       counselingPortal: "https://ojee.nic.in/",
     },
     acceptingColleges: [
-      { name: "C.V. Raman Global University (CGU)", location: "Bhubaneswar, Odisha", highlight: "NIRF #100 • OJEE & JEE", collegeHref: "/colleges?search=Raman" },
-      { name: "Centurion University (CUTM)", location: "Bhubaneswar, Odisha", highlight: "NAAC A+ • Skill University", collegeHref: "/colleges?search=Centurion" },
-      { name: "Siksha 'O' Anusandhan (SOA)", location: "Bhubaneswar, Odisha", highlight: "NIRF Top 30 • Multiple Tracks", collegeHref: "/colleges?search=SOA" },
+      { name: "C.V. Raman Global University (CGU)", location: "Bhubaneswar, Odisha", highlight: "NIRF #100 • OJEE & JEE", collegeHref: "/colleges?search=Raman", image: "/images/campuses/cv-raman.png" },
+      { name: "Centurion University (CUTM)", location: "Bhubaneswar, Odisha", highlight: "NAAC A+ • Skill University", collegeHref: "/colleges?search=Centurion", image: "/images/campuses/centurion.png" },
+      { name: "Siksha 'O' Anusandhan (SOA)", location: "Bhubaneswar, Odisha", highlight: "NIRF Top 30 • Multiple Tracks", collegeHref: "/colleges?search=SOA", image: "/images/campuses/soa.png" },
     ],
     preparationHighlights: [
       "Keep income & nativity certificates ready early to qualify for TFW (zero-tuition) quota.",
@@ -637,8 +638,8 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
       counselingPortal: "https://consortiumofnlus.ac.in/",
     },
     acceptingColleges: [
-      { name: "KIIT School of Law", location: "Bhubaneswar, Odisha", highlight: "CLAT & KIITEE • 5-Yr Honours", collegeHref: "/colleges?type=Law" },
-      { name: "Explore Law Campuses", location: "Pan India", highlight: "BA LL.B & BBA LL.B", collegeHref: "/colleges?type=Law" },
+      { name: "KIIT School of Law", location: "Bhubaneswar, Odisha", highlight: "CLAT & KIITEE • 5-Yr Honours", collegeHref: "/colleges?type=Law", image: "/images/campuses/kiit.png" },
+      { name: "Explore Law Campuses", location: "Pan India", highlight: "BA LL.B & BBA LL.B", collegeHref: "/colleges?type=Law", image: "/images/disciplines/law.jpg" },
     ],
     preparationHighlights: [
       "Read newspaper editorials daily to build 120-minute passage reading stamina.",

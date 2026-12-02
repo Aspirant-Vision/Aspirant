@@ -43,7 +43,7 @@ export function PublicShell({ children }: PublicShellProps) {
   return (
     <CounselingModalProvider>
       <TopNavBar />
-      <main className="flex-grow pt-[64px] sm:pt-[72px] overflow-x-hidden w-full">{children}</main>
+      <main className="flex-grow pt-[64px] sm:pt-[72px] overflow-x-clip w-full">{children}</main>
       <Footer />
       <FloatingWhatsApp />
       <StickyConsultationTab />
