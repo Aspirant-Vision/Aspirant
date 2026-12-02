@@ -351,16 +351,27 @@ export function BlogContentRenderer({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="divide-y divide-[#F1F3F7]">
       {fallbackSections.map((sec, idx) => (
-        <section key={idx} className="space-y-3.5">
+        <section
+          key={idx}
+          className={idx === 0 ? "pb-7 space-y-4" : "py-7 space-y-4 first:pt-0 last:pb-0"}
+        >
+          {sec.eyebrow && (
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E31E2B] block">
+              {sec.eyebrow}
+            </span>
+          )}
           {sec.heading && (
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] tracking-tight">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] tracking-tight leading-snug">
               {sec.heading}
             </h2>
           )}
           {sec.paragraphs.map((p, pIdx) => (
-            <p key={pIdx} className="text-sm sm:text-base text-[#334155] leading-relaxed">
+            <p
+              key={pIdx}
+              className="text-[15px] sm:text-base text-[#334155] leading-[1.75]"
+            >
               {p}
             </p>
           ))}
@@ -369,13 +380,53 @@ export function BlogContentRenderer({
               {sec.bullets.map((b, bIdx) => (
                 <li
                   key={bIdx}
-                  className="flex items-start gap-2.5 text-sm sm:text-base text-[#334155] bg-[#FAFBFD] border border-[#E7E9F0] rounded-xl px-4 py-3"
+                  className="flex items-start gap-3 text-sm sm:text-[15px] text-[#15182D] bg-[#FAFBFD] border border-[#E7E9F0] rounded-xl px-4 py-3 leading-relaxed"
                 >
                   <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-1" />
                   <span>{b}</span>
                 </li>
               ))}
             </ul>
+          )}
+          {sec.table && sec.table.rows.length > 0 && (
+            <div className="mt-4 rounded-2xl border border-[#E7E9F0] overflow-hidden bg-white shadow-2xs">
+              {sec.table.heading && (
+                <div className="px-4 py-3 bg-[#15182D] text-white text-xs font-extrabold uppercase tracking-wider">
+                  {sec.table.heading}
+                </div>
+              )}
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#FAFBFD] border-b border-[#E7E9F0] text-[#687086] text-[11px] uppercase">
+                      {sec.table.columns.map((col, cIdx) => (
+                        <th key={cIdx} className="py-3 px-4 font-bold">
+                          {col}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {sec.table.rows.map((row, rIdx) => (
+                      <tr key={rIdx} className="hover:bg-[#FAFBFD]/60">
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={`py-3 px-4 ${
+                              cIdx === 0
+                                ? "font-bold text-[#15182D]"
+                                : "text-[#475569] font-medium"
+                            }`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           )}
           {sec.callout && (
             <div className="rounded-2xl bg-[#15182D] text-white p-5 sm:p-6 space-y-2 mt-4">

@@ -9,10 +9,18 @@ export type BlogCategory =
   | "College Reviews"
   | "Scholarships";
 
+export interface BlogFallbackTable {
+  heading?: string;
+  columns: string[];
+  rows: string[][];
+}
+
 export interface BlogFallbackSection {
+  eyebrow?: string;
   heading?: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: BlogFallbackTable;
   callout?: {
     title: string;
     body: string;
@@ -34,6 +42,7 @@ export interface BlogArticleDocument {
   authorRole: string;
   featured: boolean;
   tags: string[];
+  keyTakeaways?: string[];
   body?: unknown[];
   fallbackSections?: BlogFallbackSection[];
   seoTitle?: string;
@@ -63,36 +72,61 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     excerpt:
       "Beyond brand hype and headline packages: evaluate accreditation, curriculum flexibility, median CTC, alumni density, and total 4-year ROI before locking your admission seat.",
     category: "Admission Guide",
-    coverImage: "/images/ss_crops/blog_1.png",
-    coverAlt: "Students reviewing university placement records on campus",
+    coverImage: "/images/blogs/guide-college.jpg",
+    coverAlt: "Students walking across a modern university courtyard",
     publishedAt: "2026-11-18T10:00:00Z",
     formattedDate: "Nov 18, 2026",
-    readTime: "5 min read",
+    readTime: "6 min read",
     authorName: "Dr. Anirban Roy",
     authorRole: "Lead Engineering & Tech Mentor",
     featured: true,
     tags: ["College Selection", "ROI Audit", "NIRF Ranking", "Placements"],
+    keyTakeaways: [
+      "Always benchmark median CTC against 4-year total tuition + hostel cost rather than headline international offers.",
+      "Verify active NAAC (A/A+/A++) and program-level NBA validity before paying seat-lock fees.",
+      "Prioritize autonomous or deemed campuses that update electives yearly and credit full-semester internships.",
+    ],
     fallbackSections: [
       {
-        heading: "1. Look Beyond the Highest Package Headline",
+        eyebrow: "01 / Beyond Brochure Numbers",
+        heading: "Look Past the Highest Package Headline",
         paragraphs: [
-          "Most university brochures highlight a single highest international or PPO salary offer achieved by one graduate out of hundreds. Instead, inspect the median CTC and percentage of eligible students actually placed across core engineering or management roles.",
-          "Ask admissions teams for the exact recruiter split — distinguishing product startups and core domain firms from mass IT hiring — so you understand realistic Day-1 outcomes.",
+          "Most university brochures highlight a single highest international or off-campus PPO salary earned by one graduate out of hundreds. While inspiring, that single data point hides what 80% of the graduating batch actually receives on campus.",
+          "Before finalising your preference order, ask admissions officers for the verified median CTC, placement percentage among eligible students, and the exact mix between core domain companies, product startups, and mass IT recruiters.",
         ],
         bullets: [
-          "Compare median CTC vs 4-year total tuition + hostel expenditure.",
-          "Check NAAC accreditation grade (A/A+/A++) and NBA program-level validity.",
-          "Verify faculty PhD ratio and active funded research laboratories.",
+          "Calculate 4-Year Total Outflow (Tuition + Hostel + Mess + Exam Fees) divided by realistic Median CTC.",
+          "Inspect NAAC Institutional Grade and NBA accreditation dates specific to your chosen branch.",
+          "Review alumni career trajectories on LinkedIn from recent 2022–2025 graduating cohorts.",
         ],
       },
       {
-        heading: "2. Curriculum Agility & Internship Integration",
+        eyebrow: "02 / Evaluation Rubric",
+        heading: "Side-by-Side Campus Evaluation Scorecard",
         paragraphs: [
-          "Industries shift faster than traditional 4-year syllabi. Prioritize institutions that allow minor specializations (such as CS students taking FinTech minors or Mechanical students specializing in EV & Robotics) and award academic credits for full-semester industry internships.",
+          "Use this five-point framework to compare Tier-1 public institutes alongside emerging private and deemed universities without getting swayed by marketing claims.",
+        ],
+        table: {
+          heading: "5-Factor College Comparison Matrix",
+          columns: ["Evaluation Criterion", "What to Check", "Red Flag to Avoid"],
+          rows: [
+            ["Accreditation", "NAAC A/A+ & NBA program validity", "Unverified autonomous claims without UGC/AICTE listing"],
+            ["Placement Reality", "3-year median package trend & core recruiters", "Only publishing top-1 highest offer without cohort %,"],
+            ["Curriculum", "Minor tracks in AI/FinTech & semester-long internships", "Outdated rigid syllabus unchanged over 5+ years"],
+            ["Hostel & Campus", "Published hostel fee sheet & lab ratios", "Mandatory hidden security deposits or sudden fee hikes"],
+          ],
+        },
+      },
+      {
+        eyebrow: "03 / Curriculum Agility",
+        heading: "Interdisciplinary Tracks & Industry Apprenticeships",
+        paragraphs: [
+          "Industries evolve far faster than rigid legacy degree structures. Campuses that permit Computer Science majors to pick Management/FinTech minors—or Mechanical students to graduate with EV & Robotics credentials—deliver dramatically higher Day-1 employability.",
+          "Equally critical is whether the academic calendar embeds a 6-month credit-bearing industry internship in the final year, allowing top performers to convert internships directly into Pre-Placement Offers (PPOs).",
         ],
         callout: {
           title: "Mentor Rule of Thumb",
-          body: "Never finalize a campus solely on advertising slogans. Shortlist 3–5 universities, compare fee structure transparently including hostel charges, and speak with at least two current final-year students.",
+          body: "Shortlist 3–5 realistic universities spanning reach, target, and safety tiers. Verify refund policies in writing and always pay fees exclusively through official institutional portals.",
         },
       },
     ],
@@ -103,34 +137,64 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     slug: "top-courses-after-12th",
     title: "Top Courses After 12th: A Complete Stream & Career Guide",
     excerpt:
-      "Confused between B.Tech CSE, Data Science, Integrated MBA, MBBS, and Design? Explore entry exams, average starting compensation, and long-term industry demand.",
+      "Confused between B.Tech CSE, Data Science, Integrated MBA, MBBS, and Design? Explore entry exams, realistic starting compensation, and long-term industry demand.",
     category: "Career",
-    coverImage: "/images/ss_crops/blog_2.png",
-    coverAlt: "Graduating students discussing future career tracks",
+    coverImage: "/images/blogs/guide-courses.jpg",
+    coverAlt: "Students collaborating around laptops in an academic studio",
     publishedAt: "2026-11-15T10:00:00Z",
     formattedDate: "Nov 15, 2026",
-    readTime: "6 min read",
+    readTime: "7 min read",
     authorName: "Prof. Meera Nair",
     authorRole: "Senior Career & Stream Strategist",
     featured: false,
     tags: ["After 12th", "B.Tech vs BBA", "Career Streams", "Entrance Exams"],
+    keyTakeaways: [
+      "Interdisciplinary degrees (AI + Economics, BBA + Business Analytics, Law + Tech) now command the fastest fresher hiring growth.",
+      "National and private university entrance registration windows cluster between November and April—missing early deadlines narrows college options.",
+      "Choose your undergraduate stream for skill compounding over 10 years, not short-term peer pressure.",
+    ],
     fallbackSections: [
       {
+        eyebrow: "01 / Stream Breakdown",
         heading: "High-Growth Tracks Across Science, Commerce & Humanities",
         paragraphs: [
-          "Choosing your undergraduate major determines your foundational skill set for the next decade. Today, interdisciplinary degree programs often outperform rigid legacy courses when paired with hands-on portfolio projects.",
+          "Choosing your undergraduate degree right after Class 12 sets your foundational toolkit for the next decade. Rather than defaulting blindly to crowded general degrees, look closely at specialized pathways where verified talent shortages exist across Indian and global employers.",
+          "Students who align their natural aptitude (analytical problem-solving, clinical empathy, structured communication, or visual systems thinking) with growing sectors outperform forced career choices within three years of graduation.",
         ],
         bullets: [
-          "PCM Students: B.Tech CSE (AI/ML & Cloud), ECE (VLSI & Semiconductors), B.Arch, Commercial Data Analytics.",
-          "PCB Students: MBBS, BDS, B.Pharm (Clinical Research), Biotechnology & Biomedical Engineering.",
-          "Commerce / Humanities: Integrated BBA+MBA (IPM), BA LL.B (Hons), Economics (Hons), Communication & UX Design.",
+          "PCM Track: B.Tech CSE (AI/ML & Systems), ECE (Semiconductors & VLSI), B.Arch, Computational Data Science.",
+          "PCB Track: MBBS, BDS, B.Pharm (Clinical Trials & Pharma Management), Biotechnology & Biomedical Tech.",
+          "Commerce & Humanities: 5-Yr Integrated BBA+MBA (IPM), BA LL.B (Hons) Corporate Law, Economics (Hons), Communication & UX Design.",
         ],
       },
       {
-        heading: "Mapping Entrance Timelines Early",
+        eyebrow: "02 / Career ROI Snapshot",
+        heading: "Degree Duration, Entry Exams & Typical Outcomes",
         paragraphs: [
-          "Deadlines for national and university entrance exams like JEE Main, BITSAT, OJEE, NEET UG, and CLAT cluster between November and May. Missing a single application window forces students into limited backup choices.",
+          "Comparing duration, primary entrance gateways, and initial career trajectories helps parents and students budget both preparation time and 4-to-5 year tuition commitments realistically.",
         ],
+        table: {
+          heading: "Popular Post-12th Degree Tracks Compared",
+          columns: ["Program", "Duration", "Key Entrance Exams", "Avg Starter CTC Range"],
+          rows: [
+            ["B.Tech CSE / AI & ECE", "4 Years", "JEE Main, BITSAT, OJEE, VITEEE", "₹6.5L – ₹16L LPA"],
+            ["Integrated BBA + MBA (IPM)", "5 Years", "IPMAT, SET, NPAT, CUET", "₹8L – ₹18L LPA"],
+            ["MBBS / Clinical Sciences", "5.5 Years", "NEET UG", "Residency / PG Track"],
+            ["BA / BBA LL.B (Hons)", "5 Years", "CLAT, AILET, SLAT", "₹7L – ₹15L LPA (Tier-1)"],
+            ["B.Des (UI/UX & Product)", "4 Years", "UCEED, NID DAT, NIFT", "₹6L – ₹12L LPA"],
+          ],
+        },
+      },
+      {
+        eyebrow: "03 / Timeline Strategy",
+        heading: "Why Mapping Two Entrance Tiers Protects Your Academic Year",
+        paragraphs: [
+          "National counseling cycles such as JoSAA, MCC, and CLAT Consortium run high-stakes cutoffs where a small rank fluctuation decides allotment. Writing both national benchmarks and strong autonomous university exams (such as BITSAT, OJEE, or private merit tests) ensures you hold confirmed backup offers before Class 12 results stabilize.",
+        ],
+        callout: {
+          title: "Stream Selection Tip",
+          body: "Still torn between B.Tech vs Integrated Management vs Law? Book a free 15-minute stream evaluation session to review your Class 11–12 subject strengths alongside 2026 exam calendars.",
+        },
       },
     ],
     lastSyncedSource: "mock",
@@ -140,32 +204,44 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     slug: "mistakes-to-avoid-during-admission",
     title: "5 Costly Mistakes to Avoid During College Counselling & Admission",
     excerpt:
-      "From locking the wrong JoSAA/OJEE choice order to ignoring refund rules and hidden hostel deposits—learn how to protect your seat and finances.",
+      "From locking the wrong JoSAA/OJEE choice order to ignoring refund rules and hidden hostel deposits—learn how to protect both your academic seat and finances.",
     category: "Counselling",
-    coverImage: "/images/ss_crops/blog_3.png",
-    coverAlt: "Student counseling desk session reviewing admission forms",
+    coverImage: "/images/blogs/guide-counselling.jpg",
+    coverAlt: "Senior academic advisor discussing college admission brochure with student",
     publishedAt: "2026-11-12T10:00:00Z",
     formattedDate: "Nov 12, 2026",
-    readTime: "4 min read",
+    readTime: "5 min read",
     authorName: "Rohan Deshmukh",
     authorRole: "Head of Admissions & Counselling",
     featured: false,
     tags: ["Counselling Rounds", "Choice Filling", "Zero Donation", "Fee Refund"],
+    keyTakeaways: [
+      "Choice-filling order in JoSAA/OJEE matters far more than raw rank—never list low-preference branches above target safety campuses.",
+      "Always verify official UGC refund policies before depositing Phase-1 seat-lock amounts.",
+      "Keep scanned originals + 4 notarized sets ready before Physical Reporting to avoid last-hour cancellation.",
+    ],
     fallbackSections: [
       {
-        heading: "1. Waiting Until Final Results Before Shortlisting",
+        eyebrow: "01 / Choice Filling Traps",
+        heading: "Mistake #1: Locking Disordered Branch & Campus Preferences",
         paragraphs: [
-          "Many premier private universities allocate scholarships and preferred CSE/MBA branches in early merit rounds before national counselling even begins. Preparing a Tier-1, Tier-2, and backup list in advance preserves both seat security and tuition fee waivers.",
+          "Centralized counseling algorithms upgrade strictly upwards on your submitted preference list. Placing an unwanted branch from a famous campus above your genuine preferred stream (such as CSE or ECE) at a strong Tier-2 institute can permanently freeze you out of your desired career field.",
+        ],
+        bullets: [
+          "Rank choices strictly by genuine willingness to attend—not by previous year closing rank alone.",
+          "Include realistic target, match, and safety options across at least 25–40 filled rows.",
+          "Use Slide, Float, and Freeze options intentionally after understanding exact forfeiture rules.",
         ],
       },
       {
-        heading: "2. Ignoring Official UGC / AICTE Fee Refund Timelines",
+        eyebrow: "02 / Financial & Fee Protection",
+        heading: "Mistake #2: Overlooking UGC Fee Refund Windows & Portal Safety",
         paragraphs: [
-          "Always confirm written institutional refund policies and make every tuition payment strictly into the college's official designated bank portal—never through unauthorized middlemen.",
+          "When accepting an early provisional offer while waiting on national round upgrades, read the university's written UGC withdrawal cutoff dates carefully. Legitimate institutions publish refund schedules openly and accept payments solely inside verified college banking gateways.",
         ],
         callout: {
           title: "100% Zero-Donation Checklist",
-          body: "Verify your allotment letter directly on the university's official admission domain and insist on official stamped receipts for every fee installment.",
+          body: "Verify your provisional allotment letter directly on the college's official domain and insist on itemized stamped receipts for tuition, registration, and hostel bookings.",
         },
       },
     ],
@@ -176,27 +252,33 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     slug: "jee-main-vs-bitsat-strategy",
     title: "JEE Main vs BITSAT 2026: Speed, Negative Marking & Cutoff Strategy",
     excerpt:
-      "How question volume, bonus sections, and topic distribution differ between NTA JEE Main and BITS Pilani's BITSAT—plus a 60-day score booster plan.",
+      "How question volume, bonus sections, and topic distribution differ between NTA JEE Main and BITS Pilani's BITSAT—plus a practical 60-day score booster plan.",
     category: "Exam Strategy",
     coverImage: "/images/disciplines/engineering.jpg",
-    coverAlt: "Engineering laboratory and computing preparation workspace",
+    coverAlt: "Engineering students working with precision hardware in laboratory",
     publishedAt: "2026-11-08T10:00:00Z",
     formattedDate: "Nov 08, 2026",
-    readTime: "5 min read",
+    readTime: "6 min read",
     authorName: "Vikramaditya Sen",
     authorRole: "IIT Kanpur Alumnus & Exam Coach",
     featured: false,
     tags: ["JEE Main 2026", "BITSAT", "Mock Tests", "Engineering Entrance"],
+    keyTakeaways: [
+      "JEE Main rewards multi-concept depth across 75 questions; BITSAT rewards fast recall across 130 questions + 12 bonus problems.",
+      "Line-by-line NCERT Chemistry mastery boosts percentile disproportionately in both exams.",
+      "Weekly error-log reviews eliminate careless negative marking faster than reading new theory books.",
+    ],
     fallbackSections: [
       {
-        heading: "Depth vs Speed: The Core Strategic Difference",
+        eyebrow: "01 / Structural Differences",
+        heading: "Depth vs Speed: Adapting Your Attempt Order",
         paragraphs: [
-          "While JEE Main tests deeper multi-concept problem solving across 75 questions in 180 minutes, BITSAT rewards rapid accuracy across 130 questions (including English & Logical Reasoning) plus 12 unlockable bonus questions.",
+          "Many strong JEE aspirants drop unexpected marks in BITSAT simply because they attempt at a slow 2.5-minute-per-question pace, leaving 35+ straightforward questions unread. Conversely, guessing wildly in JEE Main triggers steep -1 penalties that erase hard-earned Chemistry accuracy.",
         ],
         bullets: [
-          "Maintain strict NCERT mastery for Chemistry in both examinations.",
-          "Practice timer-based mock blocks of 45 questions in 45 minutes for BITSAT speed.",
-          "Analyze accuracy vs attempt ratio weekly so negative marking does not erase hard-earned gains.",
+          "Solve Chemistry in 30–35 minutes flat to bank rapid confidence marks early.",
+          "Master English Proficiency & Logical Reasoning drills—these contribute ~90 easy marks in BITSAT.",
+          "Attempt timed 45-question mixed blocks twice weekly under strict zero-distraction conditions.",
         ],
       },
     ],
@@ -207,10 +289,10 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     slug: "mba-vs-pgdm-roi-guide",
     title: "MBA vs PGDM in 2026: Which Offers Better Industry Recognition & ROI?",
     excerpt:
-      "Understand UGC vs AICTE autonomy, corporate placement parity, fees ranging from ₹6L to ₹28L, and how B-schools shortlist non-engineers.",
+      "Understand UGC degree vs AICTE autonomous diploma parity, tuition tiers from ₹6L to ₹28L, and how premier B-schools shortlist non-engineers.",
     category: "College Reviews",
     coverImage: "/images/disciplines/management.jpg",
-    coverAlt: "Business school auditorium and management seminar",
+    coverAlt: "Business school auditorium and corporate strategy seminar",
     publishedAt: "2026-11-04T10:00:00Z",
     formattedDate: "Nov 04, 2026",
     readTime: "6 min read",
@@ -218,11 +300,17 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     authorRole: "IIM Alumna & MBA/PGDM Mentor",
     featured: false,
     tags: ["MBA vs PGDM", "CAT 2026", "B-School ROI", "GD-PI Prep"],
+    keyTakeaways: [
+      "Corporates treat AIU-recognized PGDM diplomas and university MBA degrees identically during final placements.",
+      "Autonomous PGDM schools update finance, analytics, and product electives yearly without senate delays.",
+      "Compare net fee minus realistic merit waiver against median verified domestic CTC before accepting an offer.",
+    ],
     fallbackSections: [
       {
-        heading: "Degree vs Diploma: Why Corporates Treat Them Equally",
+        eyebrow: "01 / Degree vs Autonomous Diploma",
+        heading: "Why Recruiters Value Curriculum Autonomy",
         paragraphs: [
-          "Autonomous AICTE-approved institutes (including IIMs historically before the IIM Act, plus XLRI, MDI, SPJIMR, and IMT) offer PGDM programs because autonomous boards can update case studies and electives every single academic year without waiting on university senate approvals.",
+          "Autonomous AICTE-approved institutes (including XLRI, MDI, SPJIMR, and IMT) confer PGDM diplomas because independent academic boards can rewrite electives every year around AI Product Management, Quantitative Finance, and Consulting casework.",
         ],
       },
     ],
@@ -233,10 +321,10 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     slug: "education-loan-and-merit-scholarships-2026",
     title: "Merit Scholarships & 0% Stress Education Loans for 2026 Admissions",
     excerpt:
-      "How Vidyalakshmi, institutional tuition waivers, and collateral-free bank loans reduce out-of-pocket college expenses by up to 60%.",
+      "How Vidyalakshmi, institutional tuition waivers, and collateral-free public bank loans reduce out-of-pocket college expenses by up to 60%.",
     category: "Scholarships",
     coverImage: "/images/auth/campus_library.jpg",
-    coverAlt: "University research library and study hall",
+    coverAlt: "Modern university academic library and study space",
     publishedAt: "2026-10-29T10:00:00Z",
     formattedDate: "Oct 29, 2026",
     readTime: "5 min read",
@@ -244,11 +332,17 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     authorRole: "Student Finance & Scholarship Specialist",
     featured: false,
     tags: ["Scholarships", "Education Loans", "Fee Waiver", "Financial Aid"],
+    keyTakeaways: [
+      "Combine early institutional merit scholarships (up to 100% tuition waiver) with central interest-subsidy schemes.",
+      "Public sector banks sanction collateral-free education loans up to ₹7.5L (and ₹20L–₹40L at premier institutes).",
+      "Request official Bonafide Fee Estimate letters early to fast-track loan sanction before reporting deadlines.",
+    ],
     fallbackSections: [
       {
+        eyebrow: "01 / Financing Playbook",
         heading: "Stacking Institutional Waivers With Public Bank Subsidies",
         paragraphs: [
-          "High percentile holders in JEE Main, CAT, or Class 12 Boards frequently qualify for 25% to 100% first-year tuition waivers at top private and deemed universities—and renewal simply requires maintaining a minimum CGPA threshold.",
+          "High percentile holders in JEE Main, CAT, or Class 12 Boards frequently qualify for 25% to 100% first-year tuition waivers at premier private and deemed universities—and renewal simply requires maintaining an achievable CGPA threshold.",
         ],
       },
     ],
@@ -268,7 +362,7 @@ export async function getAllBlogs(): Promise<BlogArticleDocument[]> {
       title,
       excerpt,
       category,
-      "coverImage": coalesce(coverImage.asset->url, coverImageUrl, "/images/ss_crops/blog_1.png"),
+      "coverImage": coalesce(coverImage.asset->url, coverImageUrl, "/images/blogs/guide-college.jpg"),
       "coverAlt": coalesce(coverImage.alt, title),
       publishedAt,
       readTime,

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock, Search, Sparkles, User, X } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Search, X } from "lucide-react";
 import type { BlogArticleDocument } from "@/lib/blogs/data";
 import { cn } from "@/lib/utils";
 
@@ -17,21 +17,10 @@ const CATEGORIES = [
   "Scholarships",
 ];
 
-function getCategoryBadgeStyle(category: string): string {
-  switch (category) {
-    case "Admission Guide":
-      return "bg-red-50 text-[#E31E2B] border-red-200";
-    case "Career":
-      return "bg-amber-50 text-amber-800 border-amber-200";
-    case "Counselling":
-      return "bg-blue-50 text-[#171B52] border-blue-200";
-    case "Exam Strategy":
-      return "bg-emerald-50 text-emerald-700 border-emerald-200";
-    case "Scholarships":
-      return "bg-purple-50 text-purple-800 border-purple-200";
-    default:
-      return "bg-slate-100 text-[#15182D] border-slate-200";
-  }
+function getAuthorInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] || ""}${parts[parts.length - 1][0] || ""}`.toUpperCase();
 }
 
 export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }) {
@@ -60,65 +49,54 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
   }, [blogs, selectedCategory, query]);
 
   return (
-    <div className="bg-[#F7F8FC] min-h-screen text-[#15182D] pb-20">
-      {/* Clean Editorial Header */}
+    <div className="bg-[#FAFBFD] min-h-screen text-[#15182D] pb-20">
+      {/* Editorial Publication Header + Lead Story */}
       <section className="bg-white border-b border-[#E7E9F0]">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <div className="max-w-3xl space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-[#E31E2B] border border-red-100 text-[11px] font-extrabold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
-              Editorial Advisory • Sanity Managed
-            </span>
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[#15182D] tracking-tight leading-tight">
-              Admission Guides,{" "}
-              <span className="text-[#E31E2B]">Exam Playbooks</span> &amp; Career Insights
-            </h1>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-              Practical research, college ROI audits, scholarship checklists, and entrance preparation guides curated by Aspirant Vision mentors.
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#F1F3F7] pb-6">
+            <div className="max-w-2xl space-y-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#E31E2B] block">
+                — Aspirant Vision Journal
+              </span>
+              <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[#15182D] tracking-[-0.025em] leading-[1.08]">
+                Admissions, Cutoffs &amp;{" "}
+                <span className="text-[#E31E2B]">Career Playbooks</span>
+              </h1>
+            </div>
+            <p className="text-sm text-[#475569] max-w-md leading-relaxed">
+              Independent college ROI comparisons, counselling check-lists, and entrance preparation guides curated by senior mentors.
             </p>
           </div>
 
-          {/* Featured Spotlight (clean horizontal card when no search active) */}
+          {/* Lead Featured Story (Asymmetric 7/5 Editorial Spotlight) */}
           {featuredBlog && !query && selectedCategory === "All" && (
             <Link
               href={`/blogs/${featuredBlog.slug}`}
-              className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#FAFBFD] rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#E31E2B]/40 hover:shadow-md transition-all group"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-[#FAFBFD] rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#15182D]/30 hover:shadow-lg transition-all group"
             >
-              <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto min-h-[220px] bg-[#15182D] overflow-hidden">
+              <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-[#15182D] overflow-hidden">
                 <Image
                   src={featuredBlog.coverImage}
                   alt={featuredBlog.coverAlt || featuredBlog.title}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 500px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 760px"
+                  className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
-                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-[#E31E2B] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
-                  Featured Guide
-                </span>
               </div>
 
-              <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-4">
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                    <span
-                      className={cn(
-                        "px-2.5 py-0.5 rounded-full border font-bold text-[11px]",
-                        getCategoryBadgeStyle(featuredBlog.category)
-                      )}
-                    >
-                      {featuredBlog.category}
+              <div className="lg:col-span-5 p-6 sm:p-9 flex flex-col justify-between gap-6 bg-white">
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E31E2B]">
+                      Featured • {featuredBlog.category}
                     </span>
-                    <span className="text-[#687086] flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {featuredBlog.formattedDate}
-                    </span>
-                    <span className="text-[#687086] flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
+                    <span className="text-[#687086] font-semibold">
                       {featuredBlog.readTime}
                     </span>
                   </div>
 
-                  <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug">
+                  <h2 className="font-display text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-[1.2] tracking-tight">
                     {featuredBlog.title}
                   </h2>
 
@@ -127,16 +105,18 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-[#E7E9F0]">
-                  <div className="flex items-center gap-2 text-xs text-[#475569]">
-                    <User className="w-3.5 h-3.5 text-[#E31E2B]" />
-                    <span className="font-bold text-[#15182D]">{featuredBlog.authorName}</span>
-                    <span className="hidden sm:inline text-[#687086]">
-                      • {featuredBlog.authorRole}
+                <div className="flex items-center justify-between pt-4 border-t border-[#F1F3F7]">
+                  <div className="flex items-center gap-2.5 text-xs">
+                    <span className="w-8 h-8 rounded-full bg-[#15182D] text-white font-extrabold text-[10px] flex items-center justify-center">
+                      {getAuthorInitials(featuredBlog.authorName)}
                     </span>
+                    <div>
+                      <div className="font-bold text-[#15182D]">{featuredBlog.authorName}</div>
+                      <div className="text-[11px] text-[#687086]">{featuredBlog.formattedDate}</div>
+                    </div>
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E31E2B]">
-                    <span>Read Full Article</span>
+                    <span>Read Guide</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
@@ -146,28 +126,31 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
         </div>
       </section>
 
-      {/* Filter & Articles Grid */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="lg:sticky lg:top-[84px] z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-[#E7E9F0] shadow-xs p-4 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={cn(
-                  "px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer",
-                  selectedCategory === cat
-                    ? "tactile-btn-red text-white"
-                    : "tactile-pill text-[#687086] hover:text-[#15182D]"
-                )}
-              >
-                {cat}
-              </button>
-            ))}
+      {/* Sticky Editorial Underline Navigation & Search */}
+      <div className="sticky top-[64px] sm:top-[72px] z-30 bg-white/95 backdrop-blur-md border-b border-[#E7E9F0]">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-3 py-2.5">
+          <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+            {CATEGORIES.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={cn(
+                    "px-3.5 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-all cursor-pointer",
+                    active
+                      ? "bg-[#15182D] text-white"
+                      : "text-[#687086] hover:text-[#15182D] hover:bg-[#F1F3F7]"
+                  )}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="relative w-full lg:w-72">
+          <div className="relative w-full md:w-72 shrink-0">
             <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -188,7 +171,10 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
             )}
           </div>
         </div>
+      </div>
 
+      {/* Articles Grid */}
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
         {filteredBlogs.length === 0 ? (
           <div className="bg-white rounded-2xl border border-[#E7E9F0] p-12 text-center space-y-3">
             <p className="text-sm font-semibold text-[#687086]">
@@ -206,12 +192,12 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
             {filteredBlogs.map((post) => (
               <Link
                 key={post._id}
                 href={`/blogs/${post.slug}`}
-                className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#E31E2B]/40 hover:shadow-lg transition-all flex flex-col justify-between group"
+                className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#15182D]/30 hover:-translate-y-0.5 hover:shadow-lg transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="relative aspect-[16/10] bg-[#15182D] overflow-hidden">
@@ -222,27 +208,15 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
                       sizes="(max-width: 768px) 100vw, 420px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    <div className="absolute top-3 left-3">
-                      <span
-                        className={cn(
-                          "px-2.5 py-1 rounded-full text-[11px] font-bold border shadow-xs",
-                          getCategoryBadgeStyle(post.category)
-                        )}
-                      >
-                        {post.category}
-                      </span>
-                    </div>
                   </div>
 
-                  <div className="p-5 space-y-2.5">
-                    <div className="flex items-center gap-3 text-[11px] font-medium text-[#687086]">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                        {post.formattedDate}
+                  <div className="p-5 sm:p-6 space-y-2.5">
+                    <div className="flex items-center justify-between text-[11px] font-bold">
+                      <span className="uppercase tracking-[0.1em] text-[#E31E2B]">
+                        {post.category}
                       </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-gray-400" />
+                      <span className="text-[#687086] flex items-center gap-1 font-medium">
+                        <Clock className="w-3 h-3" />
                         {post.readTime}
                       </span>
                     </div>
@@ -251,16 +225,26 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
                       {post.title}
                     </h2>
 
-                    <p className="text-xs text-[#687086] leading-relaxed line-clamp-3">
+                    <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 pt-3 border-t border-[#F1F3F7] flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[#475569] truncate">
-                    By {post.authorName}
-                  </span>
+                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#F1F3F7] flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-6 h-6 rounded-full bg-[#15182D] text-white text-[9px] font-extrabold flex items-center justify-center shrink-0">
+                      {getAuthorInitials(post.authorName)}
+                    </span>
+                    <span className="font-semibold text-[#15182D] truncate">
+                      {post.authorName}
+                    </span>
+                    <span className="text-[#94A3B8] hidden sm:inline">•</span>
+                    <span className="text-[#687086] text-[11px] hidden sm:inline items-center gap-1">
+                      <Calendar className="w-3 h-3 inline mr-1" />
+                      {post.formattedDate}
+                    </span>
+                  </div>
                   <span className="inline-flex items-center gap-1 font-extrabold text-[#E31E2B] shrink-0">
                     <span>Read</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
