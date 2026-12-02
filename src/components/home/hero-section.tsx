@@ -185,7 +185,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative w-full min-h-0 sm:min-h-[640px] lg:min-h-[720px] flex items-center overflow-visible bg-[#F7F8FC]">
+    <section className="relative w-full min-h-0 sm:min-h-[560px] lg:min-h-[600px] flex items-center overflow-visible bg-[#F7F8FC]">
       {/* 1. CINEMATIC FULL-WIDTH BACKGROUND PHOTOGRAPHY (herobg.png) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <Image
@@ -199,7 +199,7 @@ export function HeroSection() {
       </div>
 
       {/* 2. HERO CONTENT LAYER (no z-index on wrapper so z-30 search box sits above z-20 stats bar while stats bar sits above z-0 bg) */}
-      <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-16 lg:py-20">
+      <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-10 lg:pt-10 lg:pb-16">
         <div className="max-w-2xl space-y-3.5 sm:space-y-5">
           {/* Soft localized text backdrop — only behind the headline area, not the full hero */}
           <div className="absolute -inset-x-4 -inset-y-2 sm:-inset-x-8 sm:-inset-y-4 bg-gradient-to-r from-white/80 via-white/50 to-transparent rounded-3xl pointer-events-none -z-[1]" />
@@ -651,7 +651,7 @@ export function HeroSection() {
         </div>
 
         {/* 3. FLOATING TACTILE BADGE: TOP RIGHT (50,000+ Students Guided) */}
-        <div className="hidden lg:block absolute top-16 right-16 z-20">
+        <div className="hidden lg:block absolute top-10 right-16 z-20">
           <div
             onClick={() => openModal("50,000+ Guided Students Showcase")}
             className="rounded-2xl px-5 py-3 flex items-center gap-3.5 shadow-md bg-white/95 backdrop-blur-md border border-[#E7E9F0] cursor-pointer"
