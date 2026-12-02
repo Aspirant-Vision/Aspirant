@@ -42,6 +42,7 @@ import {
   Briefcase,
   Landmark,
   Info,
+  User,
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 import { CounselingTriggerButton } from "@/components/colleges/counseling-trigger-button";
@@ -217,6 +218,7 @@ export function CollegeDetailClientView({
 
   const [leadName, setLeadName] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
+  const [leadScore, setLeadScore] = useState("");
   const [leadCourse, setLeadCourse] = useState(
     offeredCourses[0]?.courses?.name ||
       collegeExtras.programs[0]?.title ||
@@ -565,7 +567,9 @@ export function CollegeDetailClientView({
         phone: clean,
         email,
         preferredLocation: college.city || "Direct Profile Form",
-        enquiryMessage: `Direct Seat Check: ${college.name} | Target: ${leadCourse}`,
+        enquiryMessage: `Direct Seat Check: ${college.name} | Target: ${leadCourse}${
+          leadScore.trim() ? ` | Score/Boards: ${leadScore.trim()}` : ""
+        }`,
         source: `college_profile_${college.slug}`,
         landingPage: `/colleges/${college.slug}`,
         consentStatus: true,
@@ -1726,214 +1730,271 @@ export function CollegeDetailClientView({
                 </div>
               </section>
             )}
-          </div>
 
-          {/* ======================================================== */}
-          {/* RIGHT COLUMN: STICKY CONVERSION SIDEBAR (4 COLS)         */}
-          {/* ======================================================== */}
-          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-32">
-            {/* INLINE FAST SEAT ELIGIBILITY WIDGET */}
-            <div className="bg-white rounded-2xl border border-[#E7E9F0] p-5 sm:p-6 shadow-xs space-y-4">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
-                  <span>Direct Merit Desk 2026</span>
-                </div>
-                <h3 className="font-display font-extrabold text-base sm:text-lg text-[#15182D]">
-                  Check Seat Eligibility
-                </h3>
-                <p className="text-xs text-[#687086] leading-relaxed">
-                  Verify cutoff requirements, fees, and scholarship criteria for {college.name}.
-                </p>
+            {/* SECTION 9: CAMPUS LOCATION & OFFICIAL ADMISSIONS HELPLINE */}
+            <section
+              id="contact"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-100">
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-[#E31E2B]" />
+                  <span>Campus Address &amp; Admissions Helpline</span>
+                </h2>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  Official Verified Contact
+                </span>
               </div>
 
-              {leadSuccess ? (
-                <SubmissionSuccessView
-                  compact={true}
-                  title="Thank You!"
-                  quote="Your seat request has been received. Our senior advisor will reach out shortly."
-                  onReset={() => setLeadSuccess(false)}
-                  whatsappMessage={`Hello Aspirant Vision, I just checked admission eligibility for ${college.name}.`}
-                />
-              ) : (
-                <form onSubmit={handleSidebarSubmit} className="space-y-3 pt-1">
-                  {leadError && (
-                    <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-[#E31E2B] font-semibold">
-                      {leadError}
-                    </div>
-                  )}
-
-                  <div>
-                    <label className="text-[11px] font-bold text-[#15182D] block mb-1">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Student Name"
-                      value={leadName}
-                      onChange={(e) => setLeadName(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#E7E9F0] text-xs focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B] outline-none bg-[#FAFBFD] focus:bg-white font-medium"
-                    />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] space-y-2">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#687086]">
+                    Campus Location
                   </div>
-
-                  <div>
-                    <label className="text-[11px] font-bold text-[#15182D] block mb-1">
-                      WhatsApp Mobile Number *
-                    </label>
-                    <div className="relative">
-                      <span className="text-xs font-bold text-gray-400 absolute left-3 top-1/2 -translate-y-1/2">
-                        +91
-                      </span>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="10-digit number"
-                        value={leadPhone}
-                        onChange={(e) => setLeadPhone(e.target.value)}
-                        className="w-full pl-10 pr-3.5 py-2 rounded-xl border border-[#E7E9F0] text-xs focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B] outline-none bg-[#FAFBFD] focus:bg-white font-medium"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-bold text-[#15182D] block mb-1">
-                      Target Degree / Program
-                    </label>
-                    <select
-                      value={leadCourse}
-                      onChange={(e) => setLeadCourse(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#E7E9F0] text-xs focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B] outline-none bg-[#FAFBFD] focus:bg-white font-semibold text-[#15182D] cursor-pointer"
-                    >
-                      {offeredCourses.map((cc) => (
-                        <option key={cc.id} value={cc.courses?.name || cc.course_name_override}>
-                          {cc.courses?.name || cc.course_name_override}
-                        </option>
-                      ))}
-                      {adminPrograms.map((p, idx) => (
-                        <option key={`adm-${idx}`} value={p.title}>
-                          {p.title}
-                        </option>
-                      ))}
-                      {offeredCourses.length === 0 && adminPrograms.length === 0 && (
-                        <option value="B.Tech / General Admission">B.Tech / General Admission</option>
-                      )}
-                    </select>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmittingLead}
-                    className="tactile-btn-red w-full py-2.5 px-4 rounded-xl font-display font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-70"
-                  >
-                    {isSubmittingLead ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Checking Allocation...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Get Free Seat Check</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </>
-                    )}
-                  </button>
-
-                  <div className="flex items-center justify-center gap-1.5 text-[10px] text-[#687086] font-medium pt-1">
-                    <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                    <span>Official College Allotment • Zero Spam</span>
-                  </div>
-                </form>
-              )}
-            </div>
-
-            {/* CAMPUS CONTACT & COMPLETE LOCATION DETAILS */}
-            <div className="bg-white rounded-2xl border border-[#E7E9F0] p-5 sm:p-6 space-y-4">
-              <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-[#E31E2B]" />
-                <span>Campus Location &amp; Helpline</span>
-              </h3>
-
-              <div className="text-xs text-[#475569] leading-relaxed font-medium space-y-0.5">
-                <p>{college.address || `${college.city}, ${college.state}`}</p>
-                <p className="text-[#687086]">
-                  {[college.city, college.state, college.pincode, college.country || "India"]
-                    .filter(Boolean)
-                    .join(", ")}
-                </p>
-              </div>
-
-              <div className="space-y-2.5 pt-3 border-t border-gray-100 text-xs">
-                {college.phone && (
-                  <a
-                    href={`tel:${college.phone.replace(/\s+/g, "")}`}
-                    className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                    <span className="font-semibold">{college.phone}</span>
-                  </a>
-                )}
-                {college.alternate_phone && (
-                  <a
-                    href={`tel:${college.alternate_phone.replace(/\s+/g, "")}`}
-                    className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                    <span className="font-medium">{college.alternate_phone} (Alt)</span>
-                  </a>
-                )}
-                {college.email && (
-                  <a
-                    href={`mailto:${college.email}`}
-                    className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                    <span className="truncate">{college.email}</span>
-                  </a>
-                )}
-                {college.admission_contact && (
-                  <div className="flex items-center gap-2.5 text-[#15182D]">
-                    <UserCheck className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                    <span className="truncate">
-                      Admission Desk: <strong>{college.admission_contact}</strong>
-                    </span>
-                  </div>
-                )}
-                {college.admission_email && (
-                  <a
-                    href={`mailto:${college.admission_email}`}
-                    className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                    <span className="truncate">{college.admission_email}</span>
-                  </a>
-                )}
-                {college.website_url && (
-                  <div className="pt-1">
+                  <p className="text-sm font-bold text-[#15182D] leading-snug">
+                    {college.address || `${college.city}, ${college.state}`}
+                  </p>
+                  <p className="text-xs text-[#687086]">
+                    {[college.city, college.state, college.pincode, college.country || "India"]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
+                  {college.website_url && (
                     <a
                       href={college.website_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E31E2B] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E31E2B] hover:underline pt-2"
                     >
                       <Globe className="w-3.5 h-3.5" />
-                      <span>Official College Website</span>
-                      <ExternalLink className="w-3 h-3 ml-0.5 opacity-60" />
+                      <span>Visit Official College Website</span>
+                      <ExternalLink className="w-3 h-3 opacity-70" />
                     </a>
+                  )}
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] space-y-2.5 text-xs">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#687086]">
+                    Direct Contact Channels
                   </div>
+                  {college.phone && (
+                    <a
+                      href={`tel:${college.phone.replace(/\s+/g, "")}`}
+                      className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors font-semibold"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
+                      <span>{college.phone}</span>
+                    </a>
+                  )}
+                  {college.alternate_phone && (
+                    <a
+                      href={`tel:${college.alternate_phone.replace(/\s+/g, "")}`}
+                      className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                      <span>{college.alternate_phone} (Alt)</span>
+                    </a>
+                  )}
+                  {college.email && (
+                    <a
+                      href={`mailto:${college.email}`}
+                      className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                      <span className="truncate">{college.email}</span>
+                    </a>
+                  )}
+                  {college.admission_contact && (
+                    <div className="flex items-center gap-2.5 text-[#15182D]">
+                      <UserCheck className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                      <span className="truncate">
+                        Admission Desk: <strong>{college.admission_contact}</strong>
+                      </span>
+                    </div>
+                  )}
+                  {college.admission_email && (
+                    <a
+                      href={`mailto:${college.admission_email}`}
+                      className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                      <span className="truncate">{college.admission_email}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </section>
+          </div>
+
+          {/* ======================================================== */}
+          {/* RIGHT COLUMN: DEDICATED STICKY ADMISSION FORM (4 COLS)   */}
+          {/* Compact height (~500px) so lg:sticky stays pinned 100%   */}
+          {/* smoothly from Overview to the bottom of the page.        */}
+          {/* ======================================================== */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-[132px] z-20">
+            <div className="bg-white rounded-2xl border border-[#DCE1EC] shadow-xl overflow-hidden">
+              {/* Contrasting Executive Header */}
+              <div className="bg-[#15182D] px-5 py-4 text-white">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                    <Sparkles className="w-3 h-3" />
+                    Direct Merit Desk 2026
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    Live Desk
+                  </span>
+                </div>
+                <h3 className="font-display font-extrabold text-lg text-white leading-snug">
+                  Check Seat &amp; Fee Eligibility
+                </h3>
+                <p className="text-[11px] text-white/75 mt-1 leading-relaxed">
+                  Verified cutoffs, scholarship slabs &amp; exact fee sheet for {college.name}.
+                </p>
+              </div>
+
+              {/* Form Surface */}
+              <div className="p-5">
+                {leadSuccess ? (
+                  <SubmissionSuccessView
+                    compact={true}
+                    title="Request Confirmed!"
+                    quote="Your seat eligibility request has been logged. Our senior advisor will share fee & cutoff details shortly."
+                    onReset={() => setLeadSuccess(false)}
+                    whatsappMessage={`Hello Aspirant Vision, I just checked admission eligibility for ${college.name}.`}
+                  />
+                ) : (
+                  <form onSubmit={handleSidebarSubmit} className="space-y-3.5">
+                    {leadError && (
+                      <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-[#E31E2B] font-semibold">
+                        {leadError}
+                      </div>
+                    )}
+
+                    {/* Full Name */}
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                        Student Name *
+                      </label>
+                      <div className="relative flex items-center">
+                        <User className="w-4 h-4 text-[#687086] absolute left-3 pointer-events-none" />
+                        <input
+                          type="text"
+                          required
+                          placeholder="Enter your full name"
+                          value={leadName}
+                          onChange={(e) => setLeadName(e.target.value)}
+                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    {/* WhatsApp Number with Integrated +91 Prefix Box */}
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                        WhatsApp / Mobile *
+                      </label>
+                      <div className="flex items-stretch rounded-xl border border-[#CBD5E1] bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#E31E2B]/15 focus-within:border-[#E31E2B] transition-all">
+                        <span className="inline-flex items-center px-3 bg-[#F8FAFC] border-r border-[#E2E8F0] text-xs font-extrabold text-[#15182D] select-none shrink-0">
+                          +91
+                        </span>
+                        <input
+                          type="tel"
+                          required
+                          placeholder="10-digit mobile number"
+                          value={leadPhone}
+                          onChange={(e) => setLeadPhone(e.target.value)}
+                          className="w-full px-3 py-2.5 text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] outline-none bg-white font-medium"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Target Program */}
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                        Target Degree / Program
+                      </label>
+                      <div className="relative flex items-center">
+                        <GraduationCap className="w-4 h-4 text-[#687086] absolute left-3 pointer-events-none" />
+                        <select
+                          value={leadCourse}
+                          onChange={(e) => setLeadCourse(e.target.value)}
+                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-semibold cursor-pointer transition-all"
+                        >
+                          {offeredCourses.map((cc) => (
+                            <option key={cc.id} value={cc.courses?.name || cc.course_name_override}>
+                              {cc.courses?.name || cc.course_name_override}
+                            </option>
+                          ))}
+                          {adminPrograms.map((p, idx) => (
+                            <option key={`adm-${idx}`} value={p.title}>
+                              {p.title}
+                            </option>
+                          ))}
+                          {offeredCourses.length === 0 && adminPrograms.length === 0 && (
+                            <option value="B.Tech / General Admission">
+                              B.Tech / General Admission
+                            </option>
+                          )}
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* Optional Entrance Percentile / 12th Marks */}
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                        Entrance Percentile / 12th % <span className="font-normal text-[#94A3B8]">(Optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. 88%ile JEE / 85% Class 12"
+                        value={leadScore}
+                        onChange={(e) => setLeadScore(e.target.value)}
+                        className="w-full px-3.5 py-2 rounded-xl border border-[#CBD5E1] text-xs text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium transition-all"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isSubmittingLead}
+                      className="tactile-btn-red w-full py-3 px-4 rounded-xl font-display font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                    >
+                      {isSubmittingLead ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Checking Allocation...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Get Free Seat &amp; Fee Check</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+
+                    {/* Quick Secondary Actions + Verified Footer */}
+                    <div className="pt-2.5 border-t border-gray-100 space-y-2.5">
+                      <a
+                        href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                          `Hi Aspirant Vision, I need cutoff & fee details for ${college.name} (${leadCourse}).`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Instant WhatsApp Advisor</span>
+                      </a>
+
+                      <div className="flex items-center justify-center gap-1.5 text-[10px] text-[#687086] font-semibold">
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Official Allotment • Zero Donation • 100% Free</span>
+                      </div>
+                    </div>
+                  </form>
                 )}
               </div>
-            </div>
-
-            {/* VERIFIED CREDENTIALS */}
-            <div className="p-5 rounded-2xl bg-[#15182D] text-white space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#FF4D58]">
-                <ShieldCheck className="w-4 h-4" />
-                <span>100% Institutional Guarantee</span>
-              </div>
-              <p className="text-[11px] text-white/75 leading-relaxed">
-                All cutoffs, NIRF standings, and placement figures on this page are audited against official institution disclosures.
-              </p>
             </div>
           </aside>
         </div>
