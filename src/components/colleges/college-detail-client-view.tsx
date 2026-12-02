@@ -539,7 +539,7 @@ export function CollegeDetailClientView({
 
       {/* 2. COVER BANNER */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
-        <div className="relative w-full h-56 sm:h-72 lg:h-[340px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#15182D] border border-[#E7E9F0] shadow-sm">
+        <div className="relative w-full h-56 sm:h-72 lg:h-[340px] rounded-2xl overflow-hidden bg-[#15182D] border border-[#E7E9F0] shadow-sm">
           <Image
             src={getCollegeCoverImage(college.college_type, college.cover_image_url)}
             alt={college.name}
@@ -565,7 +565,7 @@ export function CollegeDetailClientView({
         </div>
 
         {/* 3. PROFILE HEADER CARD */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-5 sm:p-7 -mt-12 sm:-mt-16 relative z-10 shadow-sm space-y-6">
+        <div className="bg-white rounded-2xl border border-[#E7E9F0] p-5 sm:p-7 -mt-12 sm:-mt-16 relative z-10 shadow-sm space-y-6">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             {/* Logo + Identity */}
             <div className="flex items-start gap-4 sm:gap-6 min-w-0">
@@ -774,7 +774,7 @@ export function CollegeDetailClientView({
             {/* SECTION 1: OVERVIEW & INSTITUTIONAL FACT SHEET */}
             <section
               id="overview"
-              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
@@ -787,9 +787,9 @@ export function CollegeDetailClientView({
               </div>
 
               {college.short_description && (
-                <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] text-sm font-medium text-[#15182D] leading-relaxed border-l-4 border-l-[#E31E2B]">
+                <p className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#E7E9F0] text-sm font-medium text-[#15182D] leading-relaxed">
                   {college.short_description}
-                </div>
+                </p>
               )}
 
               <div className="text-xs sm:text-sm text-[#475569] leading-relaxed whitespace-pre-line space-y-3">
@@ -797,34 +797,39 @@ export function CollegeDetailClientView({
                   `${college.name} is an accredited institution offering structured degree curricula, dedicated research infrastructure, and placement-oriented career mentorship for students across India.`}
               </div>
 
-              {/* Complete Institutional Fact Sheet Grid */}
+              {/* Complete Institutional Fact Sheet Table */}
               <div className="pt-2 space-y-3">
                 <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
-                  <Info className="w-3.5 h-3.5 text-[#E31E2B]" />
-                  <span>Quick Facts &amp; Accreditations</span>
+                  <Info className="w-3.5 h-3.5 text-[#687086]" />
+                  <span>Institutional Profile &amp; Accreditations</span>
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {institutionalFacts.map((fact) => (
-                    <div
-                      key={fact.label}
-                      className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0]"
-                    >
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
-                        {fact.label}
-                      </span>
-                      <span className="text-xs font-extrabold text-[#15182D] mt-1 block leading-snug">
-                        {fact.value}
-                      </span>
-                    </div>
-                  ))}
+                <div className="rounded-2xl border border-[#E7E9F0] overflow-hidden bg-white">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 divide-y divide-[#E7E9F0]">
+                    {institutionalFacts.map((fact, idx) => (
+                      <div
+                        key={fact.label}
+                        className={cn(
+                          "px-4 py-3 flex items-center justify-between gap-4 bg-white",
+                          idx % 2 === 0 && "sm:border-r sm:border-[#E7E9F0]"
+                        )}
+                      >
+                        <span className="text-xs font-medium text-[#687086] shrink-0">
+                          {fact.label}
+                        </span>
+                        <span className="text-xs font-bold text-[#15182D] text-right leading-snug">
+                          {fact.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 {college.recognition_details && (
-                  <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs text-emerald-950 flex items-start gap-2.5">
+                  <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E7E9F0] text-xs text-[#15182D] flex items-start gap-2.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
                       <strong className="font-bold">Approvals &amp; Recognition: </strong>
-                      <span>{college.recognition_details}</span>
+                      <span className="text-[#475569]">{college.recognition_details}</span>
                     </div>
                   </div>
                 )}
@@ -855,41 +860,41 @@ export function CollegeDetailClientView({
             {/* SECTION 2: COLLEGE NOTIFICATIONS & LATEST UPDATES */}
             <section
               id="updates"
-              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
                 <div>
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
                     <BellRing className="w-5 h-5 text-[#E31E2B]" />
-                    <span>Latest Notifications &amp; Admission Updates</span>
+                    <span>Notifications &amp; Admission Bulletin</span>
                   </h2>
                   <p className="text-xs text-[#687086] mt-0.5">
-                    Real-time admission cycle status, exam cutoffs, and verified institutional alerts.
+                    Official admission status, exam cutoffs, and verified fee announcements.
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => openModal(`Admission & Cutoff Alerts: ${college.name}`)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-[#E31E2B] border border-red-200 text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
+                  className="tactile-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#15182D] hover:text-[#E31E2B] text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
                 >
-                  <Bell className="w-3.5 h-3.5" />
-                  <span>Get Free Alerts</span>
+                  <Bell className="w-3.5 h-3.5 text-[#E31E2B]" />
+                  <span>Subscribe to Updates</span>
                 </button>
               </div>
 
-              {/* Notification Category Filter Pills */}
-              <div className="flex flex-wrap items-center gap-2">
+              {/* Segmented Filter Control */}
+              <div className="inline-flex flex-wrap items-center gap-1 bg-[#F4F6FA] p-1 rounded-xl border border-[#E7E9F0]">
                 {(["All", "Admissions", "Exams & Cutoffs", "Fees & Aid"] as const).map((cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setNoticeFilter(cat)}
                     className={cn(
-                      "px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer",
+                      "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
                       noticeFilter === cat
-                        ? "bg-[#15182D] text-white border-[#15182D]"
-                        : "bg-[#FAFBFD] text-[#687086] border-[#E7E9F0] hover:text-[#15182D]"
+                        ? "bg-white text-[#15182D] shadow-2xs"
+                        : "text-[#687086] hover:text-[#15182D]"
                     )}
                   >
                     {cat}
@@ -897,62 +902,51 @@ export function CollegeDetailClientView({
                 ))}
               </div>
 
-              {/* Notifications Feed */}
-              <div className="space-y-3">
+              {/* Clean Notice Bulletin List (No colorful side strips) */}
+              <div className="rounded-2xl border border-[#E7E9F0] divide-y divide-[#E7E9F0] overflow-hidden bg-white">
                 {filteredNotices.map((notice) => {
-                  const badgeStyle =
+                  const dotColor =
                     notice.badgeTone === "red"
-                      ? "bg-red-50 text-[#E31E2B] border-red-200"
+                      ? "bg-[#E31E2B]"
                       : notice.badgeTone === "emerald"
-                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      ? "bg-emerald-500"
                       : notice.badgeTone === "amber"
-                      ? "bg-amber-50 text-amber-800 border-amber-200"
-                      : "bg-blue-50 text-blue-700 border-blue-200";
-
-                  const borderLeft =
-                    notice.badgeTone === "red"
-                      ? "border-l-[#E31E2B]"
-                      : notice.badgeTone === "emerald"
-                      ? "border-l-emerald-500"
-                      : notice.badgeTone === "amber"
-                      ? "border-l-amber-500"
-                      : "border-l-blue-500";
+                      ? "bg-amber-500"
+                      : "bg-slate-400";
 
                   return (
                     <div
                       key={notice.id}
-                      className={cn(
-                        "p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] border-l-4 space-y-1.5 hover:bg-white transition-colors",
-                        borderLeft
-                      )}
+                      className="p-4 sm:p-5 hover:bg-[#FAFBFD] transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-3"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={cn(
-                              "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border uppercase tracking-wide inline-flex items-center gap-1",
-                              badgeStyle
-                            )}
-                          >
-                            {notice.isUrgent && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                            )}
+                      <div className="space-y-1.5 flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F4F6FA] border border-[#E7E9F0] font-bold text-[#15182D]">
+                            <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", dotColor)} />
                             {notice.badge}
                           </span>
-                          <span className="text-[11px] font-bold text-[#687086]">
-                            {notice.category}
+                          <span className="font-semibold text-[#687086]">{notice.category}</span>
+                          <span className="text-gray-300">•</span>
+                          <span className="text-[#687086] inline-flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {notice.dateLabel}
                           </span>
                         </div>
-                        <span className="text-[11px] text-[#687086] font-medium flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {notice.dateLabel}
-                        </span>
+
+                        <h3 className="font-display text-sm sm:text-[15px] font-bold text-[#15182D] leading-snug">
+                          {notice.title}
+                        </h3>
+                        <p className="text-xs text-[#687086] leading-relaxed">{notice.summary}</p>
                       </div>
 
-                      <h3 className="font-display text-sm sm:text-[15px] font-extrabold text-[#15182D] leading-snug">
-                        {notice.title}
-                      </h3>
-                      <p className="text-xs text-[#687086] leading-relaxed">{notice.summary}</p>
+                      <button
+                        type="button"
+                        onClick={() => openModal(`Notice Enquiry: ${college.name} — ${notice.title}`)}
+                        className="text-xs font-bold text-[#E31E2B] hover:text-[#B5121B] inline-flex items-center gap-1 shrink-0 self-start sm:mt-1 cursor-pointer"
+                      >
+                        <span>Check Eligibility</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   );
                 })}
@@ -962,7 +956,7 @@ export function CollegeDetailClientView({
             {/* SECTION 3: PROGRAMS & FEE EXPLORER (UNIFIED CATALOG + ADMIN PROGRAMS) */}
             <section
               id="courses"
-              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
                 <div>
@@ -1251,7 +1245,7 @@ export function CollegeDetailClientView({
             {/* SECTION 4: ADMISSION OVERVIEW & ELIGIBILITY 2026 */}
             <section
               id="admissions"
-              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
@@ -1269,28 +1263,24 @@ export function CollegeDetailClientView({
                   { n: "1", title: "Profile Screening", desc: "Submit 10th/12th marks & target stream" },
                   { n: "2", title: "Entrance / Cutoff", desc: "Rank matching or direct merit review" },
                   { n: "3", title: "Seat Allocation", desc: "1-on-1 counselling & scholarship lock" },
+                  { n: "4", title: "Campus Allotment", desc: "Official offer letter & enrollment", final: true },
                 ].map((step) => (
                   <div
                     key={step.n}
                     className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] space-y-1.5"
                   >
-                    <span className="w-6 h-6 rounded-full bg-[#15182D] text-white text-[11px] font-bold flex items-center justify-center">
+                    <span
+                      className={cn(
+                        "w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center",
+                        step.final ? "bg-emerald-600" : "bg-[#15182D]"
+                      )}
+                    >
                       {step.n}
                     </span>
                     <div className="font-bold text-xs text-[#15182D] pt-1">{step.title}</div>
                     <p className="text-[11px] text-[#687086] leading-snug">{step.desc}</p>
                   </div>
                 ))}
-
-                <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-                  <span className="w-6 h-6 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center">
-                    4
-                  </span>
-                  <div className="font-bold text-xs text-emerald-950 pt-1">Campus Allotment</div>
-                  <p className="text-[11px] text-emerald-700 leading-snug">
-                    Official offer letter &amp; enrollment
-                  </p>
-                </div>
               </div>
 
               {/* Entrance Exams, Cycle Dates & Direct Admission Contact */}
@@ -1359,7 +1349,7 @@ export function CollegeDetailClientView({
             {/* SECTION 5: PLACEMENTS & TOP RECRUITERS */}
             <section
               id="placements"
-              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
@@ -1392,14 +1382,14 @@ export function CollegeDetailClientView({
                   <span className="text-[11px] text-[#687086]">Median / Mean Annual CTC</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                  <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block">
+                <div className="p-4 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0]">
+                  <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider block">
                     Placement Rate
                   </span>
-                  <span className="font-display text-2xl font-extrabold text-emerald-950 block mt-1">
+                  <span className="font-display text-2xl font-extrabold text-emerald-700 block mt-1">
                     {college.placement_percentage ? `${college.placement_percentage}%` : "94%+"}
                   </span>
-                  <span className="text-[11px] text-emerald-700">Eligible Registered Batch</span>
+                  <span className="text-[11px] text-[#687086]">Eligible Registered Batch</span>
                 </div>
               </div>
 
@@ -1423,7 +1413,7 @@ export function CollegeDetailClientView({
             {/* SECTION 6: CAMPUS FACILITIES */}
             <section
               id="facilities"
-              className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
@@ -1439,10 +1429,12 @@ export function CollegeDetailClientView({
                 {facilities.map((fac, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0] text-xs text-[#15182D] font-semibold"
+                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] text-xs text-[#15182D] font-semibold"
                   >
-                    {getFacilityIcon(fac)}
-                    <span>{fac}</span>
+                    <div className="w-8 h-8 rounded-xl bg-white border border-[#E7E9F0] flex items-center justify-center shrink-0">
+                      {getFacilityIcon(fac)}
+                    </div>
+                    <span className="leading-snug">{fac}</span>
                   </div>
                 ))}
               </div>
@@ -1452,7 +1444,7 @@ export function CollegeDetailClientView({
             {scholarships.length > 0 && (
               <section
                 id="scholarships"
-                className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
+                className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
               >
                 <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
@@ -1508,7 +1500,7 @@ export function CollegeDetailClientView({
             {gallery.length > 0 && (
               <section
                 id="gallery"
-                className="scroll-mt-36 bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
+                className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
               >
                 <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
@@ -1542,7 +1534,7 @@ export function CollegeDetailClientView({
           {/* ======================================================== */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-32">
             {/* INLINE FAST SEAT ELIGIBILITY WIDGET */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E7E9F0] p-5 sm:p-6 shadow-xs space-y-4">
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
                   <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
@@ -1657,7 +1649,7 @@ export function CollegeDetailClientView({
             </div>
 
             {/* CAMPUS CONTACT & COMPLETE LOCATION DETAILS */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-5 sm:p-6 space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E7E9F0] p-5 sm:p-6 space-y-4">
               <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-[#E31E2B]" />
                 <span>Campus Location &amp; Helpline</span>
@@ -1674,22 +1666,31 @@ export function CollegeDetailClientView({
 
               <div className="space-y-2.5 pt-3 border-t border-gray-100 text-xs">
                 {college.phone && (
-                  <div className="flex items-center gap-2.5 text-[#15182D]">
+                  <a
+                    href={`tel:${college.phone.replace(/\s+/g, "")}`}
+                    className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
+                  >
                     <Phone className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                     <span className="font-semibold">{college.phone}</span>
-                  </div>
+                  </a>
                 )}
                 {college.alternate_phone && (
-                  <div className="flex items-center gap-2.5 text-[#15182D]">
+                  <a
+                    href={`tel:${college.alternate_phone.replace(/\s+/g, "")}`}
+                    className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
+                  >
                     <Phone className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                     <span className="font-medium">{college.alternate_phone} (Alt)</span>
-                  </div>
+                  </a>
                 )}
                 {college.email && (
-                  <div className="flex items-center gap-2.5 text-[#15182D]">
+                  <a
+                    href={`mailto:${college.email}`}
+                    className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
+                  >
                     <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                     <span className="truncate">{college.email}</span>
-                  </div>
+                  </a>
                 )}
                 {college.admission_contact && (
                   <div className="flex items-center gap-2.5 text-[#15182D]">
@@ -1700,10 +1701,13 @@ export function CollegeDetailClientView({
                   </div>
                 )}
                 {college.admission_email && (
-                  <div className="flex items-center gap-2.5 text-[#15182D]">
+                  <a
+                    href={`mailto:${college.admission_email}`}
+                    className="flex items-center gap-2.5 text-[#15182D] hover:text-[#E31E2B] transition-colors"
+                  >
                     <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                     <span className="truncate">{college.admission_email}</span>
-                  </div>
+                  </a>
                 )}
                 {college.website_url && (
                   <div className="pt-1">
