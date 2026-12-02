@@ -506,8 +506,8 @@ export function MentorDeskClient() {
       {/* ================================================================= */}
       {/* 1. CLEAN, UNCLUTTERED EDITORIAL HERO                              */}
       {/* ================================================================= */}
-      <section className="relative overflow-hidden bg-[#0E1330] text-white">
-        {/* Soft Atmospheric Campus Background */}
+      <section className="relative overflow-hidden bg-neutral-900 text-white">
+        {/* Crisp Natural Campus Background */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/images/auth/campus_modern.jpg"
@@ -515,9 +515,9 @@ export function MentorDeskClient() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-55"
+            className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F26]/95 via-[#0E1330]/90 to-[#0E1330]/75" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/15" />
         </div>
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 lg:pb-24">
