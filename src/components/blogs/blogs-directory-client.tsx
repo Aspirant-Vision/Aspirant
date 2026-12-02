@@ -148,7 +148,7 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
 
       {/* Filter & Articles Grid */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="bg-white rounded-2xl border border-[#E7E9F0] p-4 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="lg:sticky lg:top-[84px] z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-[#E7E9F0] shadow-xs p-4 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((cat) => (
               <button
