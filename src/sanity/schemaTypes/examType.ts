@@ -256,6 +256,14 @@ export const examType = defineType({
         }),
       ],
     }),
+    defineField({
+      name: "trackerCutoffSummary",
+      title: "Tracker Target Cutoff Summary (Optional)",
+      description:
+        "One-line cutoff summary displayed in Entrance Exam Trackers (e.g. 95–99.8%ile Tier 1 | 80–90%ile Tier 2).",
+      type: "string",
+      group: "syllabusCutoff",
+    }),
 
     // OFFICIAL LINKS & ACCEPTING COLLEGES
     defineField({

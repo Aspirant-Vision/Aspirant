@@ -33,6 +33,8 @@ export async function POST(req: NextRequest) {
 
     if (!docType || docType === "exam") {
       revalidatePath("/exams");
+      revalidatePath("/mba");
+      revalidatePath("/mba-pgdm");
       if (slug) revalidatePath(`/exams/${slug}`);
     }
 

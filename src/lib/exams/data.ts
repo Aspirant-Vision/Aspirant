@@ -85,6 +85,7 @@ export interface SanityExamDocument {
   examPattern: ExamPatternSection[];
   syllabus: ExamSyllabusModule[];
   cutoffTrends: ExamCutoffTrend[];
+  trackerCutoffSummary?: string;
   officialLinks: {
     officialPortal: string;
     registrationPortal: string;
@@ -696,6 +697,7 @@ export async function getAllExams(): Promise<SanityExamDocument[]> {
       examPattern,
       syllabus,
       cutoffTrends,
+      trackerCutoffSummary,
       officialLinks,
       acceptingColleges,
       preparationHighlights,

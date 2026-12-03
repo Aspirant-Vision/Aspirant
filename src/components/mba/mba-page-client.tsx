@@ -38,6 +38,7 @@ import {
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
 import { SubmissionSuccessView } from "@/components/ui/submission-success-view";
+import type { SanityExamDocument } from "@/lib/exams/data";
 import { cn } from "@/lib/utils";
 
 // --- DATA: TOP B-SCHOOLS ---
@@ -433,8 +434,47 @@ const FAQS = [
   },
 ];
 
-export function MbaPageClient({ dbMbaColleges = [] }: { dbMbaColleges?: any[] }) {
+export function MbaPageClient({
+  dbMbaColleges = [],
+  sanityMbaExams = [],
+}: {
+  dbMbaColleges?: any[];
+  sanityMbaExams?: SanityExamDocument[];
+}) {
   const { openModal } = useCounselingModal();
+
+  // Sync Entrance Exams Tracker from Sanity `exam` (category: "management") when available,
+  // seamlessly falling back to curated tracker rows when Sanity has no management exams yet.
+  const trackerExams = React.useMemo(() => {
+    if (sanityMbaExams && sanityMbaExams.length > 0) {
+      return sanityMbaExams.map((doc) => {
+        const computedCutoff =
+          doc.trackerCutoffSummary ||
+          (doc.cutoffTrends && doc.cutoffTrends.length > 0
+            ? doc.cutoffTrends
+                .slice(0, 2)
+                .map((c) => `${c.percentile} (${c.category})`)
+                .join(" | ")
+            : "Check Official Cutoff Trends");
+
+        return {
+          slug: doc.slug,
+          exam: doc.shortName || doc.title,
+          conductor: doc.conductingBody,
+          period: doc.examDate || doc.deadline || doc.academicCycle,
+          targetCutoff: computedCutoff,
+        };
+      });
+    }
+
+    return EXAMS_DATA.map((item) => ({
+      slug: item.exam.toLowerCase().includes("cat") ? "cat" : undefined,
+      exam: item.exam,
+      conductor: item.conductor,
+      period: item.period,
+      targetCutoff: item.targetCutoff,
+    }));
+  }, [sanityMbaExams]);
 
   // Map database-added MBA / PGDM / Management colleges into BSchool cards
   const allColleges: BSchool[] = React.useMemo(() => {
@@ -1224,12 +1264,21 @@ export function MbaPageClient({ dbMbaColleges = [] }: { dbMbaColleges?: any[] })
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 font-medium">
-              {EXAMS_DATA.map((item, idx) => (
-                <tr key={idx} className="hover:bg-red-50/20 transition-colors">
+              {trackerExams.map((item, idx) => (
+                <tr key={item.slug || idx} className="hover:bg-red-50/20 transition-colors">
                   <td className="p-3.5 sm:p-4 font-extrabold text-[#15182D]">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                      <span>{item.exam}</span>
+                      {item.slug ? (
+                        <Link
+                          href={`/exams/${item.slug}`}
+                          className="hover:text-[#E31E2B] transition-colors"
+                        >
+                          {item.exam}
+                        </Link>
+                      ) : (
+                        <span>{item.exam}</span>
+                      )}
                     </div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-[#475569]">{item.conductor}</td>
@@ -1240,7 +1289,7 @@ export function MbaPageClient({ dbMbaColleges = [] }: { dbMbaColleges?: any[] })
                   <td className="p-3.5 sm:p-4">
                     <button
                       onClick={() => openModal(`Exam Advisory: ${item.exam}`)}
-                      className="text-[#E31E2B] font-bold hover:underline flex items-center gap-1"
+                      className="text-[#E31E2B] font-bold hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>Check Colleges</span>
                       <ArrowRight className="w-3 h-3" />
