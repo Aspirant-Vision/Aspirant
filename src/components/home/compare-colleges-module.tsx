@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -73,7 +73,6 @@ export function CompareCollegesModule({
   const { openModal } = useCounselingModal();
   const [highlightBest, setHighlightBest] = useState(true);
 
-  // Build unified Step-1 Program selector tracks combining live DB courses + core discipline categories
   const programOptions: ProgramTrackOption[] = useMemo(() => {
     const baseTracks: ProgramTrackOption[] = [
       {
@@ -106,14 +105,13 @@ export function CompareCollegesModule({
       },
       {
         id: "cat-all",
-        label: "All Verified Institutions",
+        label: "All Programs & Disciplines",
         shortLabel: "All Disciplines",
         category: "all",
         matchKeywords: [],
       },
     ];
 
-    // Add granular course picks from real `courses` table if available
     const specificCourseOptions: ProgramTrackOption[] = dbCourses.map((c) => ({
       id: `course-${c.id}`,
       label: c.name,
@@ -132,21 +130,26 @@ export function CompareCollegesModule({
   }, [dbCourses]);
 
   const [selectedProgramId, setSelectedProgramId] = useState<string>("cat-engineering");
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   const activeProgram = useMemo(
-    () =>
-      programOptions.find((p) => p.id === selectedProgramId) || programOptions[0],
+    () => programOptions.find((p) => p.id === selectedProgramId) || programOptions[0],
     [programOptions, selectedProgramId]
   );
 
-  // Filter real DB colleges eligible for the chosen Program
+  // Switch program cleanly & reset selection so nothing is pre-populated
+  const handleProgramChange = (nextProgramId: string) => {
+    setSelectedProgramId(nextProgramId);
+    setSelectedIds([]);
+  };
+
+  // Filter colleges matching the chosen Program
   const eligibleColleges = useMemo(() => {
     if (!dbColleges || dbColleges.length === 0) return [];
     if (activeProgram.category === "all") return dbColleges;
 
     const targetCategoryLower = activeProgram.category.toLowerCase();
     const matched = dbColleges.filter((clg) => {
-      // 1. Direct DB college_courses association
       if (activeProgram.courseId) {
         const hasLink = dbCollegeCourses.some(
           (link) =>
@@ -155,7 +158,6 @@ export function CompareCollegesModule({
         if (hasLink) return true;
       }
 
-      // 2. Match college_type (Engineering / Management / Medical / Law) or University offering program in extras
       const clgTypeLower = (clg.college_type || "").toLowerCase();
       if (
         clgTypeLower === targetCategoryLower ||
@@ -165,7 +167,6 @@ export function CompareCollegesModule({
         return true;
       }
 
-      // 3. Match admin-entered programs inside ranking_information
       const extras = extractCollegeExtras(clg);
       if (extras.programs.length > 0) {
         const hitsProgram = extras.programs.some((p) =>
@@ -176,21 +177,12 @@ export function CompareCollegesModule({
         if (hitsProgram) return true;
       }
 
-      // Multi-disciplinary "University" campuses match Engineering/Management/Law as secondary candidates
       if (clgTypeLower === "university") return true;
-
       return false;
     });
 
     return matched.length > 0 ? matched : dbColleges;
   }, [dbColleges, dbCollegeCourses, activeProgram]);
-
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-
-  // When program changes or initial data loads, pick top 3 matching real colleges automatically
-  useEffect(() => {
-    setSelectedIds(eligibleColleges.slice(0, 3).map((c) => c.id));
-  }, [activeProgram.id, eligibleColleges]);
 
   const selectedColleges = useMemo(
     () =>
@@ -224,7 +216,7 @@ export function CompareCollegesModule({
     setSelectedIds((prev) => [...prev, newId]);
   };
 
-  // Compute winners across active columns for smart visual highlights
+  // Winner highlights across selected colleges
   const winners = useMemo(() => {
     const nirfValues = selectedColleges
       .map((c) => c.nirf_rank)
@@ -241,15 +233,9 @@ export function CompareCollegesModule({
       .filter((v): v is number => typeof v === "number" && v > 0);
     const bestHigh = highValues.length > 0 ? Math.max(...highValues) : null;
 
-    const rateValues = selectedColleges
-      .map((c) => c.placement_percentage)
-      .filter((v): v is number => typeof v === "number" && v > 0);
-    const bestRate = rateValues.length > 0 ? Math.max(...rateValues) : null;
-
-    return { bestNirf, bestAvg, bestHigh, bestRate };
+    return { bestNirf, bestAvg, bestHigh };
   }, [selectedColleges]);
 
-  // Helper to resolve program fee/details for a given college + selected program
   const getCollegeProgramSummary = (clg: CollegeRow) => {
     const linkMatch = activeProgram.courseId
       ? dbCollegeCourses.find(
@@ -294,88 +280,82 @@ export function CompareCollegesModule({
   return (
     <section
       id="compare"
-      className="py-10 sm:py-16 bg-[#F7F8FC] border-y border-[#E7E9F0]"
+      className="py-7 sm:py-10 bg-[#F7F8FC] border-y border-[#E7E9F0]"
     >
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Top Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E31E2B]">
-              <ArrowLeftRight className="w-3.5 h-3.5" />
-              Live Database Comparison Matrix
-            </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
-              Compare Real Colleges by <span className="text-[#E31E2B]">Program</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-[#475569] max-w-2xl">
-              Step 1: Choose your target program or course. Step 2: Compare up to 4 verified institutions side-by-side on NIRF ranks, placement CTCs, and admission criteria.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setHighlightBest((prev) => !prev)}
-            className={cn(
-              "inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-bold transition-all self-start lg:self-auto cursor-pointer",
-              highlightBest
-                ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                : "bg-white text-[#687086] border-[#E7E9F0]"
-            )}
-          >
-            <Trophy className={cn("w-3.5 h-3.5", highlightBest ? "text-emerald-600" : "text-gray-400")} />
-            <span>Highlight Best Metrics: {highlightBest ? "ON" : "OFF"}</span>
-          </button>
-        </div>
-
-        {/* STEP 1 BAR: SELECT PROGRAM BEFORE COMPARING */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        {/* Compact Header + Program Selector Toolbar (Fits cleanly in 1 window) */}
         <div className="bg-white rounded-2xl border border-[#E7E9F0] p-4 sm:p-5 shadow-2xs space-y-3.5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#15182D] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">
-                1
-              </span>
-              <span className="text-xs sm:text-sm font-extrabold text-[#15182D]">
-                Select Program / Discipline Before Comparing
-              </span>
-              <span className="hidden sm:inline-block text-xs text-[#687086]">
-                ({eligibleColleges.length} colleges available)
-              </span>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E31E2B]">
+                <ArrowLeftRight className="w-3.5 h-3.5" />
+                <span>Side-by-Side Comparison</span>
+              </div>
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] tracking-tight">
+                Compare Colleges by <span className="text-[#E31E2B]">Program</span>
+              </h2>
             </div>
 
-            {dbCourses.length > 0 && (
-              <div className="flex items-center gap-2 sm:w-80">
-                <GraduationCap className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <select
-                  value={selectedProgramId}
-                  onChange={(e) => setSelectedProgramId(e.target.value)}
-                  aria-label="Choose specific degree program"
-                  className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] text-xs font-bold text-[#15182D] outline-none focus:border-[#E31E2B] focus:bg-white cursor-pointer"
+            <div className="flex flex-wrap items-center gap-2.5">
+              {dbCourses.length > 0 && (
+                <div className="flex items-center gap-2 bg-[#FAFBFD] border border-[#CBD5E1] rounded-xl px-3 py-1.5 min-w-[240px]">
+                  <GraduationCap className="w-4 h-4 text-[#E31E2B] shrink-0" />
+                  <select
+                    value={selectedProgramId}
+                    onChange={(e) => handleProgramChange(e.target.value)}
+                    aria-label="Choose program"
+                    className="w-full bg-transparent text-xs font-bold text-[#15182D] outline-none cursor-pointer"
+                  >
+                    <optgroup label="By Discipline">
+                      {programOptions
+                        .filter((p) => !p.courseId)
+                        .map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.label}
+                          </option>
+                        ))}
+                    </optgroup>
+                    <optgroup label="Specific Degree Programs">
+                      {programOptions
+                        .filter((p) => Boolean(p.courseId))
+                        .map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.label}
+                          </option>
+                        ))}
+                    </optgroup>
+                  </select>
+                </div>
+              )}
+
+              {selectedColleges.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setHighlightBest((prev) => !prev)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer",
+                    highlightBest
+                      ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                      : "bg-white text-[#687086] border-[#E7E9F0]"
+                  )}
                 >
-                  <optgroup label="By Discipline Track">
-                    {programOptions
-                      .filter((p) => !p.courseId)
-                      .map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.label}
-                        </option>
-                      ))}
-                  </optgroup>
-                  <optgroup label="Specific Degree Programs (Database)">
-                    {programOptions
-                      .filter((p) => Boolean(p.courseId))
-                      .map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.label}
-                        </option>
-                      ))}
-                  </optgroup>
-                </select>
-              </div>
-            )}
+                  <Trophy
+                    className={cn(
+                      "w-3.5 h-3.5",
+                      highlightBest ? "text-emerald-600" : "text-gray-400"
+                    )}
+                  />
+                  <span>Highlight Best: {highlightBest ? "ON" : "OFF"}</span>
+                </button>
+              )}
+            </div>
           </div>
 
-          {/* Fast Discipline Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          {/* Step 1 Program Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 scrollbar-none">
+            <span className="text-[11px] font-extrabold text-[#15182D] uppercase tracking-wider shrink-0 mr-1">
+              1. Program:
+            </span>
             {programOptions
               .filter((p) => !p.courseId)
               .map((prog) => {
@@ -384,9 +364,9 @@ export function CompareCollegesModule({
                   <button
                     key={prog.id}
                     type="button"
-                    onClick={() => setSelectedProgramId(prog.id)}
+                    onClick={() => handleProgramChange(prog.id)}
                     className={cn(
-                      "px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer",
+                      "px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-all cursor-pointer",
                       active
                         ? "tactile-btn-red text-white"
                         : "bg-[#FAFBFD] text-[#475569] border border-[#E7E9F0] hover:text-[#15182D] hover:bg-gray-100"
@@ -399,390 +379,389 @@ export function CompareCollegesModule({
           </div>
         </div>
 
-        {/* STEP 2: CLEAN SIDE-BY-SIDE COMPARISON TABLE */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border border-[#DCE1EC]">
-          {/* Sub-header Strip */}
-          <div className="px-4 sm:px-6 py-3 bg-[#15182D] text-white flex flex-wrap items-center justify-between gap-2 text-xs">
+        {/* STEP 2 STAGE: Empty Picker Slots OR Compact Comparison Matrix */}
+        <div className="bg-white rounded-2xl overflow-hidden shadow-md border border-[#DCE1EC]">
+          {/* Compact Navy Bar */}
+          <div className="px-4 sm:px-5 py-2.5 bg-[#15182D] text-white flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-[#E31E2B] text-white text-[10px] font-extrabold flex items-center justify-center">
-                2
-              </span>
-              <span className="font-bold">
-                Comparing <span className="text-amber-300">{selectedColleges.length}</span> Colleges for{" "}
-                <span className="underline decoration-amber-300/60 underline-offset-4">
-                  {activeProgram.shortLabel}
-                </span>
+              <span className="font-bold text-amber-300">2. Select Colleges</span>
+              <span className="text-white/80">
+                for <strong>{activeProgram.shortLabel}</strong> ({eligibleColleges.length} available)
               </span>
             </div>
-            <span className="text-[11px] text-white/75 hidden sm:inline">
-              Use the dropdowns in each column header to swap or add up to 4 institutions
-            </span>
+            {selectedColleges.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedIds([])}
+                className="text-[11px] font-bold text-white/75 hover:text-white underline cursor-pointer"
+              >
+                Clear All ({selectedColleges.length}/4)
+              </button>
+            )}
           </div>
 
-          <div className="overflow-x-auto w-full overscroll-x-contain touch-pan-x">
-            <table className="w-full text-left border-collapse table-fixed min-w-[760px]">
-              <thead>
-                <tr className="border-b border-[#E7E9F0] bg-[#FAFBFD]">
-                  {/* Left Label Header */}
-                  <th className="p-4 sm:p-5 w-44 sm:w-52 align-top border-r border-[#E7E9F0]">
-                    <div className="space-y-1.5">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E31E2B] flex items-center gap-1">
-                        <Layers className="w-3.5 h-3.5" />
-                        <span>Metrics</span>
-                      </span>
-                      <div className="text-sm font-extrabold text-[#15182D]">
-                        Side-by-Side Specs
+          {selectedColleges.length === 0 ? (
+            /* CLEAN EMPTY STATE — NO PRE-FILLED COLLEGES */
+            <div className="p-5 sm:p-7 space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[1, 2, 3].map((slotNum) => (
+                  <div
+                    key={slotNum}
+                    className="rounded-2xl border-2 border-dashed border-[#CBD5E1] hover:border-[#E31E2B] bg-[#FAFBFD] p-5 text-center space-y-3 transition-colors"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-red-50 text-[#E31E2B] flex items-center justify-center mx-auto">
+                      <Plus className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-extrabold text-[#15182D]">
+                        Select College #{slotNum}
                       </div>
-                      <p className="text-[11px] font-normal text-[#687086] leading-snug">
-                        Live data pulled directly from verified campus profiles.
+                      <p className="text-[11px] text-[#687086] mt-0.5">
+                        {slotNum === 1
+                          ? "Pick your first campus to start comparing"
+                          : `Add campus #${slotNum} for side-by-side analysis`}
                       </p>
                     </div>
-                  </th>
+                    <select
+                      value=""
+                      onChange={(e) => e.target.value && addCollege(e.target.value)}
+                      aria-label={`Select College ${slotNum}`}
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#CBD5E1] bg-white text-[#15182D] outline-none focus:border-[#E31E2B] cursor-pointer"
+                    >
+                      <option value="">+ Choose College...</option>
+                      {eligibleColleges.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name} ({c.city})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ))}
+              </div>
 
-                  {/* Selected Real Database Colleges */}
-                  {selectedColleges.map((col) => {
-                    const coverSrc = getCollegeCoverImage(col.college_type, col.cover_image_url);
-                    return (
-                      <th
-                        key={col.id}
-                        className="p-4 w-56 sm:w-64 align-top border-r border-[#E7E9F0] last:border-r-0 bg-white"
-                      >
-                        <div className="space-y-3">
-                          <div className="relative h-24 w-full rounded-xl overflow-hidden bg-[#15182D] border border-[#E7E9F0]">
-                            <Image
-                              src={coverSrc}
-                              alt={col.name}
-                              fill
-                              sizes="260px"
-                              className="object-cover"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                            <button
-                              type="button"
-                              onClick={() => removeCollege(col.id)}
-                              className="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/95 hover:bg-[#E31E2B] text-[#15182D] hover:text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
-                              aria-label={`Remove ${col.name}`}
-                            >
-                              <X className="w-3.5 h-3.5" />
-                            </button>
-                            <span className="absolute bottom-2 left-2.5 px-2 py-0.5 rounded bg-white/95 text-[#15182D] text-[10px] font-extrabold">
-                              {col.college_type}
-                            </span>
+              <div className="text-center text-xs text-[#687086]">
+                Compare NIRF ranking, average &amp; highest placements, program fees, NAAC grade, and accepted entrance exams side-by-side.
+              </div>
+            </div>
+          ) : (
+            /* COMPACT SINGLE-WINDOW COMPARISON MATRIX */
+            <div className="overflow-x-auto w-full overscroll-x-contain touch-pan-x">
+              <table className="w-full text-left border-collapse table-fixed min-w-[740px]">
+                <thead>
+                  <tr className="border-b border-[#E7E9F0] bg-[#FAFBFD]">
+                    <th className="p-3 w-40 sm:w-44 align-middle border-r border-[#E7E9F0]">
+                      <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
+                        <Layers className="w-3.5 h-3.5" />
+                        <span>Metrics</span>
+                      </div>
+                      <p className="text-[11px] font-normal text-[#687086] mt-0.5">
+                        Verified Specs
+                      </p>
+                    </th>
+
+                    {selectedColleges.map((col) => {
+                      const coverSrc = getCollegeCoverImage(col.college_type, col.cover_image_url);
+                      return (
+                        <th
+                          key={col.id}
+                          className="p-3 w-52 sm:w-56 align-top border-r border-[#E7E9F0] last:border-r-0 bg-white"
+                        >
+                          <div className="space-y-2">
+                            <div className="flex items-start gap-2.5">
+                              <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-[#15182D] border border-[#E7E9F0] shrink-0">
+                                <Image
+                                  src={coverSrc}
+                                  alt={col.name}
+                                  fill
+                                  sizes="48px"
+                                  className="object-cover"
+                                />
+                              </div>
+                              <div className="min-w-0 flex-1 pr-5 relative">
+                                <button
+                                  type="button"
+                                  onClick={() => removeCollege(col.id)}
+                                  className="absolute -top-0.5 right-0 text-gray-400 hover:text-[#E31E2B] p-0.5 rounded-full hover:bg-red-50 transition-colors cursor-pointer"
+                                  aria-label={`Remove ${col.name}`}
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                                <Link
+                                  href={`/colleges/${col.slug}`}
+                                  className="font-display font-extrabold text-xs text-[#15182D] hover:text-[#E31E2B] transition-colors line-clamp-2 leading-tight block"
+                                >
+                                  {col.name}
+                                </Link>
+                                <span className="text-[10px] text-[#687086] flex items-center gap-1 mt-0.5 truncate font-medium">
+                                  <MapPin className="w-2.5 h-2.5 text-[#E31E2B] shrink-0" />
+                                  <span className="truncate">
+                                    {col.city}, {col.state}
+                                  </span>
+                                </span>
+                              </div>
+                            </div>
+
+                            {availableToAdd.length > 0 && (
+                              <select
+                                value=""
+                                onChange={(e) => swapCollege(col.id, e.target.value)}
+                                aria-label={`Swap ${col.name}`}
+                                className="w-full text-[11px] border border-[#E7E9F0] rounded-lg px-2 py-1 bg-[#FAFBFD] text-[#475569] font-semibold outline-none hover:border-[#15182D] cursor-pointer"
+                              >
+                                <option value="">Swap college...</option>
+                                {availableToAdd.map((opt) => (
+                                  <option key={opt.id} value={opt.id}>
+                                    {opt.name}
+                                  </option>
+                                ))}
+                              </select>
+                            )}
                           </div>
+                        </th>
+                      );
+                    })}
 
-                          <div>
-                            <Link
-                              href={`/colleges/${col.slug}`}
-                              className="font-display font-extrabold text-sm text-[#15182D] hover:text-[#E31E2B] transition-colors line-clamp-2 leading-snug block"
-                            >
-                              {col.name}
-                            </Link>
-                            <span className="text-[11px] text-[#687086] flex items-center gap-1 mt-1 truncate font-medium">
-                              <MapPin className="w-3 h-3 text-[#E31E2B] shrink-0" />
-                              <span className="truncate">
-                                {col.city}, {col.state}
-                              </span>
-                            </span>
+                    {selectedColleges.length < 4 && (
+                      <th className="p-3 w-48 align-middle bg-[#FAFBFD]/60">
+                        <div className="border-2 border-dashed border-[#CBD5E1] hover:border-[#E31E2B] rounded-xl p-2.5 text-center transition-all bg-white space-y-1.5">
+                          <div className="text-[11px] font-extrabold text-[#15182D] flex items-center justify-center gap-1">
+                            <Plus className="w-3.5 h-3.5 text-[#E31E2B]" />
+                            <span>Add ({selectedColleges.length}/4)</span>
                           </div>
-
-                          {/* Swap College Dropdown */}
-                          {availableToAdd.length > 0 && (
+                          {availableToAdd.length > 0 ? (
                             <select
+                              onChange={(e) => e.target.value && addCollege(e.target.value)}
                               value=""
-                              onChange={(e) => swapCollege(col.id, e.target.value)}
-                              aria-label={`Swap ${col.name} with another college`}
-                              className="w-full text-[11px] border border-[#E7E9F0] rounded-lg px-2.5 py-1.5 bg-[#FAFBFD] text-[#475569] font-semibold outline-none hover:border-[#15182D] cursor-pointer"
+                              aria-label="Add another college"
+                              className="w-full text-[11px] border border-[#CBD5E1] rounded-lg px-2 py-1.5 outline-none font-semibold bg-[#FAFBFD] text-[#15182D] cursor-pointer focus:border-[#E31E2B]"
                             >
-                              <option value="">Swap college...</option>
-                              {availableToAdd.map((opt) => (
-                                <option key={opt.id} value={opt.id}>
-                                  {opt.name}
+                              <option value="">+ Select College...</option>
+                              {availableToAdd.map((c) => (
+                                <option key={c.id} value={c.id}>
+                                  {c.name}
                                 </option>
                               ))}
                             </select>
+                          ) : (
+                            <Link
+                              href="/colleges"
+                              className="text-[11px] font-bold text-[#E31E2B] hover:underline"
+                            >
+                              Browse All
+                            </Link>
                           )}
                         </div>
                       </th>
-                    );
-                  })}
+                    )}
+                  </tr>
+                </thead>
 
-                  {/* Empty Slot to Add College (< 4) */}
-                  {selectedColleges.length < 4 && (
-                    <th className="p-4 w-56 align-middle bg-[#FAFBFD]/60">
-                      <div className="border-2 border-dashed border-[#CBD5E1] hover:border-[#E31E2B] rounded-2xl p-4 text-center transition-all bg-white space-y-2.5">
-                        <div className="w-9 h-9 rounded-full bg-red-50 text-[#E31E2B] flex items-center justify-center mx-auto">
-                          <Plus className="w-5 h-5" />
-                        </div>
-                        <div className="text-xs font-extrabold text-[#15182D]">
-                          Add College ({selectedColleges.length}/4)
-                        </div>
-                        {availableToAdd.length > 0 ? (
-                          <select
-                            onChange={(e) => e.target.value && addCollege(e.target.value)}
-                            value=""
-                            aria-label="Add a college to comparison"
-                            className="w-full text-xs border border-[#CBD5E1] rounded-xl px-2.5 py-2 outline-none font-semibold bg-[#FAFBFD] text-[#15182D] cursor-pointer focus:border-[#E31E2B]"
-                          >
-                            <option value="">+ Choose from DB...</option>
-                            {availableToAdd.map((c) => (
-                              <option key={c.id} value={c.id}>
-                                {c.name}
-                              </option>
-                            ))}
-                          </select>
-                        ) : (
-                          <Link
-                            href="/colleges"
-                            className="text-xs font-bold text-[#E31E2B] hover:underline inline-block"
-                          >
-                            Browse Directory
-                          </Link>
-                        )}
-                      </div>
-                    </th>
-                  )}
-                </tr>
-              </thead>
-
-              <tbody className="divide-y divide-[#E7E9F0] text-xs sm:text-sm">
-                {/* 1. NIRF Rank */}
-                <tr className="hover:bg-[#FAFBFD] transition-colors">
-                  <td className="p-4 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
-                    NIRF National Rank
-                  </td>
-                  {selectedColleges.map((col) => {
-                    const isBest =
-                      highlightBest &&
-                      winners.bestNirf !== null &&
-                      col.nirf_rank === winners.bestNirf &&
-                      selectedColleges.length > 1;
-                    return (
-                      <td
-                        key={col.id}
-                        className="p-4 border-r border-[#E7E9F0] last:border-r-0"
-                      >
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span
-                            className={cn(
-                              "px-2.5 py-1 rounded-lg text-xs font-extrabold border",
-                              isBest
-                                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                : col.nirf_rank
-                                ? "bg-red-50 text-[#E31E2B] border-red-100"
-                                : "bg-gray-50 text-[#687086] border-gray-200"
-                            )}
-                          >
-                            {col.nirf_rank ? `#${col.nirf_rank} NIRF` : "Verified Campus"}
-                          </span>
-                          {isBest && (
-                            <span className="text-[10px] font-extrabold text-emerald-700">
-                              ★ Top Rank
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                    );
-                  })}
-                  {selectedColleges.length < 4 && <td className="p-4 bg-[#FAFBFD]/30" />}
-                </tr>
-
-                {/* 2. Average CTC */}
-                <tr className="hover:bg-[#FAFBFD] transition-colors">
-                  <td className="p-4 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
-                    Average Package (CTC)
-                  </td>
-                  {selectedColleges.map((col) => {
-                    const isBest =
-                      highlightBest &&
-                      winners.bestAvg !== null &&
-                      col.average_placement === winners.bestAvg &&
-                      selectedColleges.length > 1;
-                    return (
-                      <td
-                        key={col.id}
-                        className="p-4 border-r border-[#E7E9F0] last:border-r-0"
-                      >
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span
-                            className={cn(
-                              "font-extrabold text-sm sm:text-base",
-                              isBest ? "text-emerald-600" : "text-[#15182D]"
-                            )}
-                          >
-                            {col.average_placement
-                              ? `₹${col.average_placement} LPA`
-                              : "Placement Cell"}
-                          </span>
-                          {isBest && (
-                            <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-extrabold">
-                              <Check className="w-3 h-3" /> Highest Avg
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                    );
-                  })}
-                  {selectedColleges.length < 4 && <td className="p-4 bg-[#FAFBFD]/30" />}
-                </tr>
-
-                {/* 3. Highest Package */}
-                <tr className="hover:bg-[#FAFBFD] transition-colors">
-                  <td className="p-4 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
-                    Highest Offer
-                  </td>
-                  {selectedColleges.map((col) => {
-                    const isBest =
-                      highlightBest &&
-                      winners.bestHigh !== null &&
-                      col.highest_placement === winners.bestHigh &&
-                      selectedColleges.length > 1;
-                    return (
-                      <td
-                        key={col.id}
-                        className="p-4 border-r border-[#E7E9F0] last:border-r-0"
-                      >
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span
-                            className={cn(
-                              "font-extrabold",
-                              isBest ? "text-[#E31E2B]" : "text-[#15182D]"
-                            )}
-                          >
-                            {col.highest_placement
-                              ? `₹${col.highest_placement} LPA`
-                              : "Verified Offers"}
-                          </span>
-                          {isBest && (
-                            <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold">
-                              ★ Peak Offer
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                    );
-                  })}
-                  {selectedColleges.length < 4 && <td className="p-4 bg-[#FAFBFD]/30" />}
-                </tr>
-
-                {/* 4. Program Track & Fees */}
-                <tr className="hover:bg-[#FAFBFD] transition-colors">
-                  <td className="p-4 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
-                    Program &amp; Fee Info
-                  </td>
-                  {selectedColleges.map((col) => {
-                    const info = getCollegeProgramSummary(col);
-                    return (
-                      <td
-                        key={col.id}
-                        className="p-4 border-r border-[#E7E9F0] last:border-r-0"
-                      >
-                        <div className="font-bold text-[#15182D]">{info.fee}</div>
-                        <div className="text-[11px] text-[#687086] truncate mt-0.5">
-                          {info.tag}
-                        </div>
-                      </td>
-                    );
-                  })}
-                  {selectedColleges.length < 4 && <td className="p-4 bg-[#FAFBFD]/30" />}
-                </tr>
-
-                {/* 5. Accreditation & Governance */}
-                <tr className="hover:bg-[#FAFBFD] transition-colors">
-                  <td className="p-4 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
-                    NAAC &amp; Ownership
-                  </td>
-                  {selectedColleges.map((col) => (
-                    <td
-                      key={col.id}
-                      className="p-4 text-[#475569] font-medium border-r border-[#E7E9F0] last:border-r-0"
-                    >
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {(col.naac_grade || col.accreditation_grade) && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-[#171B52] text-[11px] font-bold">
-                            <Award className="w-3 h-3" />
-                            NAAC {col.naac_grade || col.accreditation_grade}
-                          </span>
-                        )}
-                        <span className="capitalize text-xs font-semibold text-[#15182D]">
-                          {col.ownership_type || "Recognized"}
-                        </span>
-                      </div>
+                <tbody className="divide-y divide-[#E7E9F0] text-xs">
+                  {/* 1. NIRF Rank */}
+                  <tr className="hover:bg-[#FAFBFD] transition-colors">
+                    <td className="py-2.5 px-3 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
+                      NIRF Rank
                     </td>
-                  ))}
-                  {selectedColleges.length < 4 && <td className="p-4 bg-[#FAFBFD]/30" />}
-                </tr>
+                    {selectedColleges.map((col) => {
+                      const isBest =
+                        highlightBest &&
+                        winners.bestNirf !== null &&
+                        col.nirf_rank === winners.bestNirf &&
+                        selectedColleges.length > 1;
+                      return (
+                        <td
+                          key={col.id}
+                          className="py-2.5 px-3 border-r border-[#E7E9F0] last:border-r-0"
+                        >
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              className={cn(
+                                "px-2 py-0.5 rounded text-[11px] font-extrabold border",
+                                isBest
+                                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                  : col.nirf_rank
+                                  ? "bg-red-50 text-[#E31E2B] border-red-100"
+                                  : "bg-gray-50 text-[#687086] border-gray-200"
+                              )}
+                            >
+                              {col.nirf_rank ? `#${col.nirf_rank} NIRF` : "Verified"}
+                            </span>
+                            {isBest && (
+                              <span className="text-[10px] font-extrabold text-emerald-700">
+                                ★ Top
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                      );
+                    })}
+                    {selectedColleges.length < 4 && <td className="py-2.5 px-3 bg-[#FAFBFD]/30" />}
+                  </tr>
 
-                {/* 6. Placement Rate & Entrance Exams */}
-                <tr className="hover:bg-[#FAFBFD] transition-colors">
-                  <td className="p-4 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
-                    Placement % &amp; Exams
-                  </td>
-                  {selectedColleges.map((col) => {
-                    const isBest =
-                      highlightBest &&
-                      winners.bestRate !== null &&
-                      col.placement_percentage === winners.bestRate &&
-                      selectedColleges.length > 1;
-                    return (
+                  {/* 2. Average CTC */}
+                  <tr className="hover:bg-[#FAFBFD] transition-colors">
+                    <td className="py-2.5 px-3 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
+                      Average CTC
+                    </td>
+                    {selectedColleges.map((col) => {
+                      const isBest =
+                        highlightBest &&
+                        winners.bestAvg !== null &&
+                        col.average_placement === winners.bestAvg &&
+                        selectedColleges.length > 1;
+                      return (
+                        <td
+                          key={col.id}
+                          className="py-2.5 px-3 border-r border-[#E7E9F0] last:border-r-0"
+                        >
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              className={cn(
+                                "font-extrabold text-xs sm:text-sm",
+                                isBest ? "text-emerald-600" : "text-[#15182D]"
+                              )}
+                            >
+                              {col.average_placement
+                                ? `₹${col.average_placement} LPA`
+                                : "Placement Cell"}
+                            </span>
+                            {isBest && (
+                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">
+                                <Check className="w-2.5 h-2.5" /> Best
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                      );
+                    })}
+                    {selectedColleges.length < 4 && <td className="py-2.5 px-3 bg-[#FAFBFD]/30" />}
+                  </tr>
+
+                  {/* 3. Highest Offer & Rate */}
+                  <tr className="hover:bg-[#FAFBFD] transition-colors">
+                    <td className="py-2.5 px-3 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
+                      Highest &amp; Rate
+                    </td>
+                    {selectedColleges.map((col) => {
+                      const isBest =
+                        highlightBest &&
+                        winners.bestHigh !== null &&
+                        col.highest_placement === winners.bestHigh &&
+                        selectedColleges.length > 1;
+                      return (
+                        <td
+                          key={col.id}
+                          className="py-2.5 px-3 border-r border-[#E7E9F0] last:border-r-0"
+                        >
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              className={cn(
+                                "font-extrabold",
+                                isBest ? "text-[#E31E2B]" : "text-[#15182D]"
+                              )}
+                            >
+                              {col.highest_placement
+                                ? `₹${col.highest_placement} LPA`
+                                : "Top Offers"}
+                            </span>
+                            {col.placement_percentage && (
+                              <span className="text-[11px] font-semibold text-emerald-700">
+                                • {col.placement_percentage}% Placed
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                      );
+                    })}
+                    {selectedColleges.length < 4 && <td className="py-2.5 px-3 bg-[#FAFBFD]/30" />}
+                  </tr>
+
+                  {/* 4. Program & Fee Info */}
+                  <tr className="hover:bg-[#FAFBFD] transition-colors">
+                    <td className="py-2.5 px-3 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
+                      Program Fee
+                    </td>
+                    {selectedColleges.map((col) => {
+                      const info = getCollegeProgramSummary(col);
+                      return (
+                        <td
+                          key={col.id}
+                          className="py-2.5 px-3 border-r border-[#E7E9F0] last:border-r-0"
+                        >
+                          <div className="font-bold text-[#15182D]">{info.fee}</div>
+                          <div className="text-[10px] text-[#687086] truncate">{info.tag}</div>
+                        </td>
+                      );
+                    })}
+                    {selectedColleges.length < 4 && <td className="py-2.5 px-3 bg-[#FAFBFD]/30" />}
+                  </tr>
+
+                  {/* 5. Accreditation, Type & Exams */}
+                  <tr className="hover:bg-[#FAFBFD] transition-colors">
+                    <td className="py-2.5 px-3 font-bold text-[#15182D] bg-[#FAFBFD] border-r border-[#E7E9F0]">
+                      NAAC &amp; Exams
+                    </td>
+                    {selectedColleges.map((col) => (
                       <td
                         key={col.id}
-                        className="p-4 border-r border-[#E7E9F0] last:border-r-0 space-y-1"
+                        className="py-2.5 px-3 border-r border-[#E7E9F0] last:border-r-0 space-y-0.5"
                       >
-                        <div
-                          className={cn(
-                            "text-xs font-extrabold",
-                            isBest ? "text-emerald-600" : "text-[#15182D]"
+                        <div className="flex flex-wrap items-center gap-1">
+                          {(col.naac_grade || col.accreditation_grade) && (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 text-[#171B52] text-[10px] font-bold">
+                              <Award className="w-2.5 h-2.5" />
+                              NAAC {col.naac_grade || col.accreditation_grade}
+                            </span>
                           )}
-                        >
-                          {col.placement_percentage
-                            ? `${col.placement_percentage}% Placed`
-                            : "Active Placement Drive"}
+                          <span className="capitalize text-[11px] font-semibold text-[#15182D]">
+                            {col.ownership_type || "Recognized"}
+                          </span>
                         </div>
-                        <div className="text-[11px] text-[#687086] line-clamp-2">
+                        <div className="text-[10px] text-[#687086] truncate">
                           {col.entrance_exams || "Direct Merit / National Cutoff"}
                         </div>
                       </td>
-                    );
-                  })}
-                  {selectedColleges.length < 4 && <td className="p-4 bg-[#FAFBFD]/30" />}
-                </tr>
+                    ))}
+                    {selectedColleges.length < 4 && <td className="py-2.5 px-3 bg-[#FAFBFD]/30" />}
+                  </tr>
 
-                {/* 7. Actions Row */}
-                <tr className="bg-[#FAFBFD]">
-                  <td className="p-4 font-bold text-[#15182D] border-r border-[#E7E9F0]">
-                    Explore &amp; Apply
-                  </td>
-                  {selectedColleges.map((col) => (
-                    <td
-                      key={col.id}
-                      className="p-4 border-r border-[#E7E9F0] last:border-r-0"
-                    >
-                      <div className="flex flex-col gap-2">
-                        <Link
-                          href={`/colleges/${col.slug}`}
-                          className="w-full py-2 px-3 rounded-xl bg-[#15182D] hover:bg-[#E31E2B] text-white text-xs font-bold transition-colors text-center flex items-center justify-center gap-1.5"
-                        >
-                          <span>Full Campus Profile</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openModal(`Comparison Check (${activeProgram.shortLabel}): ${col.name}`)
-                          }
-                          className="w-full py-1.5 px-3 rounded-xl border border-[#E7E9F0] hover:border-[#E31E2B] bg-white text-[#E31E2B] text-[11px] font-bold transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                        >
-                          <Sparkles className="w-3 h-3" />
-                          <span>Check Eligibility</span>
-                        </button>
-                      </div>
+                  {/* 6. Actions Row (Side-by-side compact buttons) */}
+                  <tr className="bg-[#FAFBFD]">
+                    <td className="py-2.5 px-3 font-bold text-[#15182D] border-r border-[#E7E9F0]">
+                      Actions
                     </td>
-                  ))}
-                  {selectedColleges.length < 4 && <td className="p-4" />}
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                    {selectedColleges.map((col) => (
+                      <td
+                        key={col.id}
+                        className="py-2.5 px-3 border-r border-[#E7E9F0] last:border-r-0"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <Link
+                            href={`/colleges/${col.slug}`}
+                            className="flex-1 py-1.5 px-2 rounded-lg bg-[#15182D] hover:bg-[#E31E2B] text-white text-[11px] font-bold transition-colors text-center flex items-center justify-center gap-1"
+                          >
+                            <span>Details</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openModal(`Comparison Check (${activeProgram.shortLabel}): ${col.name}`)
+                            }
+                            className="py-1.5 px-2.5 rounded-lg border border-[#E7E9F0] hover:border-[#E31E2B] bg-white text-[#E31E2B] text-[11px] font-bold transition-colors flex items-center justify-center gap-1 cursor-pointer shrink-0"
+                          >
+                            <Sparkles className="w-3 h-3" />
+                            <span>Apply</span>
+                          </button>
+                        </div>
+                      </td>
+                    ))}
+                    {selectedColleges.length < 4 && <td className="py-2.5 px-3" />}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
     </section>
