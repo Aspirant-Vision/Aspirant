@@ -519,10 +519,10 @@ export function PublicCollegeCatalog({
                         </div>
                       )}
 
-                      {/* City & State Tag */}
-                      <div className="absolute bottom-2.5 left-3 text-[11px] text-white/95 font-medium flex items-center gap-1">
+                      {/* City & State Tag (positioned cleanly to the right of the overlapping logo) */}
+                      <div className="absolute bottom-2.5 left-[88px] right-3 text-[11px] text-white/95 font-medium flex items-center gap-1 min-w-0">
                         <MapPin className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                        <span>{college.city}, {college.state}</span>
+                        <span className="truncate">{college.city}, {college.state}</span>
                       </div>
                     </div>
 
@@ -531,7 +531,7 @@ export function PublicCollegeCatalog({
                       <div className="space-y-2">
                         {/* Logo & Name */}
                         <div className="flex items-start gap-3 -mt-10 relative z-10">
-                          <div className="w-14 h-14 rounded-xl bg-white border-2 border-white overflow-hidden relative shrink-0">
+                          <div className="w-14 h-14 rounded-xl bg-white border border-gray-200 shadow-sm overflow-hidden relative shrink-0">
                             {college.logo_url ? (
                               <Image
                                 src={college.logo_url}
