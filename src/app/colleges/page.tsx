@@ -29,6 +29,8 @@ interface CollegesPageProps {
   searchParams?: Promise<{
     type?: string;
     category?: string;
+    state?: string;
+    ownership?: string;
     search?: string;
     q?: string;
   }>;
@@ -37,12 +39,16 @@ interface CollegesPageProps {
 export default async function CollegesPage({ searchParams }: CollegesPageProps) {
   const resolved = searchParams ? await searchParams : {};
   const requestedType = resolved.type || resolved.category || "all";
+  const requestedState = resolved.state || "all";
+  const requestedOwnership = resolved.ownership || "all";
   const requestedSearch = resolved.search || resolved.q || "";
 
   const initialData = await getPublicCollegesAction({
     page: 1,
     pageSize: 12,
     collegeType: requestedType !== "all" ? requestedType : undefined,
+    state: requestedState !== "all" ? requestedState : undefined,
+    ownershipType: requestedOwnership !== "all" ? requestedOwnership : undefined,
     search: requestedSearch || undefined,
   });
   const colleges = initialData.success ? initialData.data.colleges : [];
@@ -181,6 +187,8 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
           initialColleges={colleges}
           initialTotal={totalCount}
           initialType={requestedType}
+          initialState={requestedState}
+          initialOwnership={requestedOwnership}
           initialSearch={requestedSearch}
         />
       </section>

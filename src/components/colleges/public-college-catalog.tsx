@@ -32,6 +32,8 @@ interface PublicCollegeCatalogProps {
   initialColleges: CollegeRow[];
   initialTotal: number;
   initialType?: string;
+  initialState?: string;
+  initialOwnership?: string;
   initialSearch?: string;
 }
 
@@ -67,6 +69,8 @@ export function PublicCollegeCatalog({
   initialColleges,
   initialTotal,
   initialType = "all",
+  initialState = "all",
+  initialOwnership = "all",
   initialSearch = "",
 }: PublicCollegeCatalogProps) {
   const { openModal } = useCounselingModal();
@@ -77,8 +81,8 @@ export function PublicCollegeCatalog({
 
   const [search, setSearch] = useState(initialSearch);
   const [selectedType, setSelectedType] = useState(initialType);
-  const [selectedState, setSelectedState] = useState("all");
-  const [selectedOwnership, setSelectedOwnership] = useState("all");
+  const [selectedState, setSelectedState] = useState(initialState);
+  const [selectedOwnership, setSelectedOwnership] = useState(initialOwnership);
   const [sortBy, setSortBy] = useState<"featured" | "placement" | "name">("featured");
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [page, setPage] = useState(1);
@@ -88,9 +92,11 @@ export function PublicCollegeCatalog({
     setColleges(initialColleges);
     setTotalCount(initialTotal);
     setSelectedType(initialType);
+    setSelectedState(initialState);
+    setSelectedOwnership(initialOwnership);
     setSearch(initialSearch);
     setPage(1);
-  }, [initialColleges, initialTotal, initialType, initialSearch]);
+  }, [initialColleges, initialTotal, initialType, initialState, initialOwnership, initialSearch]);
 
   const fetchFiltered = (
     newSearch = search,
