@@ -32,6 +32,8 @@ import {
   Loader2,
   Check,
   Compass,
+  User,
+  Mail,
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
@@ -487,13 +489,61 @@ export function MbaPageClient({ dbMbaColleges = [] }: { dbMbaColleges?: any[] })
   const [selectedRegion, setSelectedRegion] = useState<string>("All");
   const [searchFilter, setSearchFilter] = useState<string>("");
 
-  // Quick Matcher state
-  const [matcherGrad, setMatcherGrad] = useState("60% - 75%");
-  const [matcherExam, setMatcherExam] = useState("CAT / XAT / CMAT");
-  const [matcherSpec, setMatcherSpec] = useState("Finance & Fintech");
-  const [matcherBudget, setMatcherBudget] = useState("₹10L - ₹18L");
+  // Hero simple inquiry state
+  const [heroName, setHeroName] = useState("");
+  const [heroPhone, setHeroPhone] = useState("");
+  const [heroEmail, setHeroEmail] = useState("");
+  const [heroExam, setHeroExam] = useState("CAT");
+  const [heroSubmitting, setHeroSubmitting] = useState(false);
+  const [heroSubmitted, setHeroSubmitted] = useState(false);
+  const [heroError, setHeroError] = useState<string | null>(null);
 
-  // Inline Lead Form state
+  const handleHeroSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setHeroError(null);
+    const cleanPhone = heroPhone.replace(/[^\d+]/g, "").trim();
+    if (!heroName.trim()) {
+      setHeroError("Please enter your full name.");
+      return;
+    }
+    if (cleanPhone.length < 10) {
+      setHeroError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    setHeroSubmitting(true);
+    try {
+      const email =
+        heroEmail && heroEmail.includes("@")
+          ? heroEmail.trim()
+          : `student_${cleanPhone.replace(/[^0-9]/g, "")}@aspirantvision.in`;
+
+      const res = await submitPublicEnquiryAction({
+        fullName: heroName.trim(),
+        phone: cleanPhone,
+        email,
+        preferredLocation: "MBA Hero Direct Form",
+        enquiryMessage: `MBA / PGDM Inquiry | Appeared Exam: ${heroExam}`,
+        source: "MBA Hero Simple Form",
+        landingPage: "/mba",
+        consentStatus: true,
+      });
+
+      if (res.success) {
+        setHeroSubmitted(true);
+      } else {
+        setHeroError(res.error?.message || "Unable to submit. Please try WhatsApp below.");
+      }
+    } catch (err: any) {
+      setHeroError(err?.message || "Unexpected error. Please try again.");
+    } finally {
+      setHeroSubmitting(false);
+    }
+  };
+
+  // Inline bottom Lead Form state
+  const [matcherGrad] = useState("Graduate");
+  const [matcherBudget] = useState("₹10L - ₹18L");
   const [leadForm, setLeadForm] = useState({
     name: "",
     phone: "",
@@ -560,191 +610,185 @@ export function MbaPageClient({ dbMbaColleges = [] }: { dbMbaColleges?: any[] })
   return (
     <div className="bg-[#FAFBFD] min-h-screen text-[#15182D]">
       {/* ======================================================== */}
-      {/* 1. HERO SECTION: LOOKING FOR MBA | PGDM INTO TOP COLLEGES */}
+      {/* 1. CLEAN HERO SECTION + SIMPLE DIRECT FORM               */}
       {/* ======================================================== */}
-      <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 overflow-hidden border-b border-[#E7E9F0] bg-white">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Breadcrumb & Live Admission Status */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
-            <div className="flex items-center gap-2 text-xs font-semibold text-gray-500">
-              <Link href="/" className="hover:text-[#E31E2B] transition-colors">
-                Home
-              </Link>
-              <span className="text-gray-300">/</span>
-              <span className="text-gray-600">Management Admissions</span>
-              <span className="text-gray-300">/</span>
-              <span className="text-[#E31E2B] font-bold">MBA &amp; PGDM Portal</span>
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-[#E31E2B] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#E31E2B] animate-pulse" />
-              <span>Admissions Open for Session 2026–2028</span>
-            </div>
-          </div>
-
-          {/* Hero Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Column: Headline, Narrative & Key Highlights */}
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
-                <span>Premier B-School Fast-Track Hub</span>
+      <section className="relative py-10 sm:py-14 lg:py-16 overflow-hidden border-b border-[#E7E9F0] bg-white">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column: Minimal, Breathable Editorial Copy */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200/70 text-[#E31E2B] text-xs font-extrabold uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E31E2B] animate-pulse" />
+                <span>MBA | PGDM Admissions 2026–28</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-extrabold text-[#15182D] leading-[1.12] tracking-tight">
-                Looking for <span className="text-[#E31E2B]">MBA | PGDM</span> into Top Colleges?
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-[#15182D] leading-[1.1] tracking-tight">
+                Direct <span className="text-[#E31E2B]">MBA | PGDM</span> Admissions in Top B-Schools
               </h1>
 
-              <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed max-w-2xl font-normal">
-                Direct merit counselling, profile-based admissions, CAT / XAT / CMAT / MAT cutoff analytics, and verified seat allocation across <strong className="text-gray-900 font-bold">350+ premier AICTE &amp; AACSB approved B-Schools</strong> in India and abroad.
+              <p className="text-sm sm:text-base lg:text-lg text-[#475569] leading-relaxed max-w-xl">
+                Compare CAT, XAT, CMAT &amp; MAT cutoffs, verified campus placements, and merit fee waivers across 350+ AICTE &amp; AACSB accredited institutions.
               </p>
 
-              {/* 4 Trust Feature Badges (Flat, Clean, No Shadow) */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-200 transition-colors">
-                  <div className="text-[#15182D] font-extrabold text-lg sm:text-xl">350+</div>
-                  <div className="text-[11px] font-semibold text-gray-500 leading-tight mt-0.5">Partner B-Schools</div>
-                </div>
-                <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-200 transition-colors">
-                  <div className="text-emerald-600 font-extrabold text-lg sm:text-xl">₹34.8 LPA</div>
-                  <div className="text-[11px] font-semibold text-gray-500 leading-tight mt-0.5">Highest Placement</div>
-                </div>
-                <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-200 transition-colors">
-                  <div className="text-amber-600 font-extrabold text-lg sm:text-xl">Up to ₹5L</div>
-                  <div className="text-[11px] font-semibold text-gray-500 leading-tight mt-0.5">Merit Fee Concession</div>
-                </div>
-                <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-200 transition-colors">
-                  <div className="text-[#E31E2B] font-extrabold text-lg sm:text-xl">100%</div>
-                  <div className="text-[11px] font-semibold text-gray-500 leading-tight mt-0.5">Zero-Donation Policy</div>
-                </div>
+              {/* Simple Trust Metrics Line (Clean, No Box Clutter) */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm font-bold text-[#15182D]">
+                <span>350+ Partner B-Schools</span>
+                <span className="text-[#CBD5E1]">•</span>
+                <span className="text-emerald-600">₹34.8 LPA Top Placement</span>
+                <span className="text-[#CBD5E1]">•</span>
+                <span>Zero Donation Policy</span>
               </div>
 
-              {/* CTAs (Flat, Clean, No Shadow) */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  onClick={() => openModal("MBA / PGDM Comprehensive Profile Evaluation")}
-                  className="tactile-btn-red text-white px-7 py-3 rounded-full font-bold text-sm flex items-center gap-2 transition-all cursor-pointer shadow-md"
-                >
-                  <GraduationCap className="w-4 h-4" />
-                  <span>Evaluate My MBA Profile (Free)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#colleges-directory"
-                  className="px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-gray-800 hover:text-[#E31E2B] transition-colors border border-gray-200 bg-white hover:bg-gray-50 flex items-center gap-2"
+                  className="tactile-btn-red text-white px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2"
                 >
-                  <Building2 className="w-4 h-4 text-[#E31E2B]" />
-                  <span>Browse Top B-Schools</span>
+                  <Building2 className="w-4 h-4" />
+                  <span>Explore Top B-Schools</span>
+                  <ArrowRight className="w-4 h-4" />
                 </a>
+
+                <button
+                  type="button"
+                  onClick={() => openModal("MBA / PGDM Profile Evaluation")}
+                  className="text-xs sm:text-sm font-bold text-[#15182D] hover:text-[#E31E2B] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <GraduationCap className="w-4 h-4 text-[#E31E2B]" />
+                  <span>Free Profile Check</span>
+                </button>
               </div>
             </div>
 
-            {/* Right Column: Quick Interactive Matcher & Lead Capture Box (Flat, Clean, No Shadow) */}
+            {/* Right Column: Clean Simple Contact + Appeared Exam Form */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-8 bg-white border border-gray-200 relative overflow-hidden text-[#15182D]">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/5 rounded-bl-full pointer-events-none" />
-
-                <div className="mb-4">
-                  <span className="text-[11px] font-extrabold text-[#E31E2B] uppercase tracking-wider block">
-                    Instant Recommendation
-                  </span>
-                  <h3 className="font-display text-xl sm:text-2xl font-black text-[#15182D] mt-0.5">
-                    Find Your Ideal B-School in 60s
-                  </h3>
-                  <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                    Personalized match based on your graduation marks, exams, and target budget.
-                  </p>
+              <div className="rounded-2xl bg-white border border-[#DCE1EC] shadow-xl overflow-hidden max-w-md lg:ml-auto">
+                <div className="bg-[#15182D] px-5 py-4 text-white">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                      Fast-Track Shortlist
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      2026–28 Open
+                    </span>
+                  </div>
+                  <h2 className="font-display text-lg font-extrabold text-white">
+                    Get Your MBA B-School Shortlist
+                  </h2>
                 </div>
 
-                <div className="space-y-3.5">
-                  <div>
-                    <label className="text-[11px] font-bold text-gray-800 block mb-1">
-                      Expected / Appeared Entrance Exam
-                    </label>
-                    <select
-                      value={matcherExam}
-                      onChange={(e) => setMatcherExam(e.target.value)}
-                      className="w-full text-xs font-semibold px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#E31E2B] focus:bg-white transition-colors cursor-pointer"
-                    >
-                      <option value="CAT (IIMs & Premier Tier 1)">CAT (IIMs &amp; Premier Tier 1)</option>
-                      <option value="XAT (XLRI & Top Private)">XAT (XLRI &amp; Top Private)</option>
-                      <option value="NMAT by GMAC (NMIMS)">NMAT by GMAC (NMIMS)</option>
-                      <option value="SNAP (Symbiosis International)">SNAP (Symbiosis International)</option>
-                      <option value="CMAT / MAT / ATMA">CMAT / MAT / ATMA</option>
-                      <option value="Non-CAT / Direct Merit Profile">Non-CAT / Direct Merit Profile</option>
-                    </select>
-                  </div>
+                <div className="p-5 sm:p-6">
+                  {heroSubmitted ? (
+                    <SubmissionSuccessView
+                      compact={true}
+                      title="Request Logged!"
+                      quote="Our MBA specialist will reach out with verified cutoffs and B-school matches shortly."
+                      onReset={() => setHeroSubmitted(false)}
+                      whatsappMessage={`Hi Aspirant Vision, I need MBA/PGDM shortlist help (Exam: ${heroExam}).`}
+                    />
+                  ) : (
+                    <form onSubmit={handleHeroSubmit} className="space-y-3.5">
+                      {heroError && (
+                        <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-[#E31E2B] font-semibold">
+                          {heroError}
+                        </div>
+                      )}
 
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div>
-                      <label className="text-[11px] font-bold text-gray-800 block mb-1">
-                        Graduation Score %
-                      </label>
-                      <select
-                        value={matcherGrad}
-                        onChange={(e) => setMatcherGrad(e.target.value)}
-                        className="w-full text-xs font-semibold px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#E31E2B] focus:bg-white transition-colors cursor-pointer"
+                      <div>
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                          Full Name *
+                        </label>
+                        <div className="relative flex items-center">
+                          <User className="w-4 h-4 text-[#687086] absolute left-3 pointer-events-none" />
+                          <input
+                            type="text"
+                            required
+                            placeholder="Enter your name"
+                            value={heroName}
+                            onChange={(e) => setHeroName(e.target.value)}
+                            className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                          WhatsApp / Mobile *
+                        </label>
+                        <div className="flex items-stretch rounded-xl border border-[#CBD5E1] bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#E31E2B]/15 focus-within:border-[#E31E2B]">
+                          <span className="inline-flex items-center px-3 bg-[#F8FAFC] border-r border-[#E2E8F0] text-xs font-extrabold text-[#15182D] shrink-0">
+                            +91
+                          </span>
+                          <input
+                            type="tel"
+                            required
+                            placeholder="10-digit mobile number"
+                            value={heroPhone}
+                            onChange={(e) => setHeroPhone(e.target.value)}
+                            className="w-full px-3 py-2.5 text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] outline-none bg-white font-medium"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                          Email Address <span className="font-normal text-[#94A3B8]">(Optional)</span>
+                        </label>
+                        <div className="relative flex items-center">
+                          <Mail className="w-4 h-4 text-[#687086] absolute left-3 pointer-events-none" />
+                          <input
+                            type="email"
+                            placeholder="you@example.com"
+                            value={heroEmail}
+                            onChange={(e) => setHeroEmail(e.target.value)}
+                            className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                          Appeared / Expected Exam *
+                        </label>
+                        <select
+                          value={heroExam}
+                          onChange={(e) => setHeroExam(e.target.value)}
+                          className="w-full text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl bg-white border border-[#CBD5E1] text-[#15182D] outline-none focus:border-[#E31E2B] cursor-pointer"
+                        >
+                          <option value="CAT">CAT (IIMs &amp; Premier B-Schools)</option>
+                          <option value="XAT">XAT (XLRI &amp; Participating Institutes)</option>
+                          <option value="NMAT">NMAT by GMAC (NMIMS &amp; Partners)</option>
+                          <option value="SNAP">SNAP (Symbiosis Schools)</option>
+                          <option value="CMAT / MAT / ATMA">CMAT / MAT / ATMA</option>
+                          <option value="None / Direct Merit">No Exam / Direct Merit Profile</option>
+                        </select>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={heroSubmitting}
+                        className="tactile-btn-red text-white w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                       >
-                        <option value="75%+ (First Class Distinction)">75%+ (Distinction)</option>
-                        <option value="60% - 75% (First Class)">60% - 75% (1st Class)</option>
-                        <option value="50% - 60% (Eligible Minimum)">50% - 60% (Eligible)</option>
-                        <option value="Final Year Appearing">Final Year Appearing</option>
-                      </select>
-                    </div>
+                        {heroSubmitting ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>Submitting...</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>Request Free Callback</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </>
+                        )}
+                      </button>
 
-                    <div>
-                      <label className="text-[11px] font-bold text-gray-800 block mb-1">
-                        Target Total Budget
-                      </label>
-                      <select
-                        value={matcherBudget}
-                        onChange={(e) => setMatcherBudget(e.target.value)}
-                        className="w-full text-xs font-semibold px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#E31E2B] focus:bg-white transition-colors cursor-pointer"
-                      >
-                        <option value="Under ₹10 Lakhs (High ROI)">Under ₹10 Lakhs</option>
-                        <option value="₹10L - ₹18L (Top Private)">₹10L - ₹18L</option>
-                        <option value="₹18L - ₹28L (Tier 1 B-Schools)">₹18L - ₹28L</option>
-                        <option value="₹28L+ (IIMs / ISB / XLRI)">₹28L+ (Premier)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-bold text-gray-800 block mb-1">
-                      Preferred Specialization
-                    </label>
-                    <select
-                      value={matcherSpec}
-                      onChange={(e) => setMatcherSpec(e.target.value)}
-                      className="w-full text-xs font-semibold px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#E31E2B] focus:bg-white transition-colors cursor-pointer"
-                    >
-                      <option value="Finance & Fintech">Finance &amp; Fintech</option>
-                      <option value="Marketing & Digital Strategy">Marketing &amp; Digital Strategy</option>
-                      <option value="Business Analytics & AI">Business Analytics &amp; AI</option>
-                      <option value="Operations & Supply Chain">Operations &amp; Supply Chain</option>
-                      <option value="Human Resources (HR)">Human Resources (HR)</option>
-                      <option value="International Business">International Business</option>
-                    </select>
-                  </div>
-
-                  <button
-                    onClick={() =>
-                      openModal(
-                        `MBA Matcher: ${matcherExam} | Budget: ${matcherBudget} | Spec: ${matcherSpec}`
-                      )
-                    }
-                    className="tactile-btn-red text-white w-full mt-2 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
-                  >
-                    <Compass className="w-4 h-4" />
-                    <span>Get Shortlist for {matcherBudget}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-
-                  <div className="flex items-center justify-center gap-1.5 text-[10px] font-semibold text-gray-500 pt-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>100% Free Consultation • Verified Cutoffs &amp; Fee Structures</span>
-                  </div>
+                      <div className="flex items-center justify-center gap-1.5 text-[10px] font-semibold text-[#687086] pt-0.5">
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>100% Free Consultation • Zero Spam</span>
+                      </div>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>
