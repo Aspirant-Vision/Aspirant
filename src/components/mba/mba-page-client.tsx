@@ -650,36 +650,49 @@ export function MbaPageClient({
   return (
     <div className="bg-[#FAFBFD] min-h-screen text-[#15182D]">
       {/* ======================================================== */}
-      {/* 1. CLEAN HERO SECTION + SIMPLE DIRECT FORM               */}
+      {/* 1. CLEAN HERO SECTION + CAMPUS BACKGROUND PHOTOGRAPHY    */}
       {/* ======================================================== */}
-      <section className="relative py-10 sm:py-14 lg:py-16 overflow-hidden border-b border-[#E7E9F0] bg-white">
+      <section className="relative py-10 sm:py-14 lg:py-16 overflow-hidden border-b border-[#E7E9F0] bg-neutral-900 text-white">
+        {/* Crisp B-School Background Photography + Neutral Charcoal Scrim */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/images/campuses/isb.png"
+            alt="Premier Business School Campus"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
+        </div>
+
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Minimal, Breathable Editorial Copy */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200/70 text-[#E31E2B] text-xs font-extrabold uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E31E2B] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-white text-xs font-extrabold uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D58] animate-pulse" />
                 <span>MBA | PGDM Admissions 2026–28</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-[#15182D] leading-[1.1] tracking-tight">
-                Direct <span className="text-[#E31E2B]">MBA | PGDM</span> Admissions in Top B-Schools
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-white leading-[1.1] tracking-tight">
+                Direct <span className="text-[#FF4D58]">MBA | PGDM</span> Admissions in Top B-Schools
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-[#475569] leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base lg:text-lg text-white/85 leading-relaxed max-w-xl">
                 Compare CAT, XAT, CMAT &amp; MAT cutoffs, verified campus placements, and merit fee waivers across 350+ AICTE &amp; AACSB accredited institutions.
               </p>
 
               {/* Simple Trust Metrics Line (Clean, No Box Clutter) */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm font-bold text-[#15182D]">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm font-bold text-white">
                 <span>350+ Partner B-Schools</span>
-                <span className="text-[#CBD5E1]">•</span>
-                <span className="text-emerald-600">₹34.8 LPA Top Placement</span>
-                <span className="text-[#CBD5E1]">•</span>
+                <span className="text-white/40">•</span>
+                <span className="text-emerald-300">₹34.8 LPA Top Placement</span>
+                <span className="text-white/40">•</span>
                 <span>Zero Donation Policy</span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-5 pt-2">
                 <a
                   href="#colleges-directory"
                   className="tactile-btn-red text-white px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2"
@@ -692,9 +705,9 @@ export function MbaPageClient({
                 <button
                   type="button"
                   onClick={() => openModal("MBA / PGDM Profile Evaluation")}
-                  className="text-xs sm:text-sm font-bold text-[#15182D] hover:text-[#E31E2B] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                  className="text-xs sm:text-sm font-bold text-white/90 hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <GraduationCap className="w-4 h-4 text-[#E31E2B]" />
+                  <GraduationCap className="w-4 h-4 text-[#FF4D58]" />
                   <span>Free Profile Check</span>
                 </button>
               </div>
