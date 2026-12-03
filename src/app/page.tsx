@@ -18,7 +18,7 @@ import { FinalCounsellingCta } from "@/components/home/final-counselling-cta";
 // High-converting minimalist lead capture form
 import { MinimalLeadForm } from "@/components/home/minimal-lead-form";
 
-import { getPublicCollegesAction } from "@/lib/college/actions";
+import { getPublicCollegesAction, getPublicComparisonDatasetAction } from "@/lib/college/actions";
 import { getAllExams } from "@/lib/exams/data";
 import { getAllBlogs } from "@/lib/blogs/data";
 
@@ -26,12 +26,16 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function HomePage() {
-  const [featuredRes, liveExams, liveBlogs] = await Promise.all([
+  const [featuredRes, comparisonRes, liveExams, liveBlogs] = await Promise.all([
     getPublicCollegesAction({ isFeatured: true, pageSize: 8 }),
+    getPublicComparisonDatasetAction(),
     getAllExams(),
     getAllBlogs(),
   ]);
   const liveFeaturedColleges = featuredRes.success ? featuredRes.data.colleges : [];
+  const comparisonData = comparisonRes.success
+    ? comparisonRes.data
+    : { colleges: [], courses: [], collegeCourses: [] };
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F7F8FC] overflow-x-hidden w-full">
@@ -63,7 +67,11 @@ export default async function HomePage() {
       <EducationHubs />
 
       {/* SECTION 07: Compare Colleges Interactive Multi-Column Matrix */}
-      <CompareCollegesModule />
+      <CompareCollegesModule
+        dbColleges={comparisonData.colleges}
+        dbCourses={comparisonData.courses}
+        dbCollegeCourses={comparisonData.collegeCourses}
+      />
 
       {/* MINIMALIST FORM 02: Merit Fee Concession & Aid Desk */}
       <MinimalLeadForm

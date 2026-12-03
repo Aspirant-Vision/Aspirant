@@ -808,3 +808,74 @@ export async function getPublicCollegesAction(params: {
   }
 }
 
+// ------------------------------------------------------------------------------
+// 11. GET PUBLIC COMPARISON DATASET (Published Colleges, Courses & Fee Links)
+// ------------------------------------------------------------------------------
+export async function getPublicComparisonDatasetAction(): Promise<
+  ApiResponse<{
+    colleges: CollegeRow[];
+    courses: Array<{
+      id: string;
+      name: string;
+      slug: string;
+      category: string;
+      degree_type: string | null;
+      stream: string | null;
+      duration: number | null;
+      duration_unit: string | null;
+    }>;
+    collegeCourses: Array<{
+      id: string;
+      college_id: string;
+      course_id: string;
+      course_name_override: string | null;
+      college_fees?: Array<{
+        annual_fee: number | null;
+        total_fee: number | null;
+      }>;
+    }>;
+  }>
+> {
+  try {
+    const supabase = await createClient();
+
+    const [collegesRes, coursesRes, linksRes] = await Promise.all([
+      supabase
+        .from("colleges")
+        .select("*")
+        .eq("publication_status", "published")
+        .is("deleted_at", null)
+        .order("is_featured", { ascending: false })
+        .order("nirf_rank", { ascending: true, nullsFirst: false })
+        .order("name", { ascending: true }),
+      supabase
+        .from("courses")
+        .select("id,name,slug,category,degree_type,stream,duration,duration_unit")
+        .eq("publication_status", "published")
+        .is("deleted_at", null)
+        .order("name", { ascending: true }),
+      supabase
+        .from("college_courses")
+        .select("id,college_id,course_id,course_name_override,college_fees(annual_fee,total_fee)"),
+    ]);
+
+    return {
+      success: true,
+      data: {
+        colleges: collegesRes.data || [],
+        courses: coursesRes.data || [],
+        collegeCourses: (linksRes.data as any[]) || [],
+      },
+    };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: {
+        code: "INTERNAL_ERROR",
+        message: (err as Error).message || "Failed to fetch comparison dataset.",
+      },
+    };
+  }
+}
+
+
