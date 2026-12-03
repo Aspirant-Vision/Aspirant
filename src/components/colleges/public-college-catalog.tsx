@@ -612,7 +612,7 @@ export function PublicCollegeCatalog({
                           type="button"
                           variant="outline"
                           size="sm"
-                          onClick={() => openModal(`Admission Enquiry: ${college.name}`)}
+                          onClick={() => openModal(`Admission Enquiry (${college.college_type}): ${college.name}`)}
                           className="flex-1 text-xs font-bold border-red-200 text-[#E31E2B] hover:bg-red-50 hover:text-[#c91824] cursor-pointer"
                         >
                           Apply Now

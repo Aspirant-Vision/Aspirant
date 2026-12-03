@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   X,
-  CheckCircle2,
   GraduationCap,
   Loader2,
   AlertCircle,
@@ -19,7 +20,6 @@ import {
 } from "lucide-react";
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
 import { SubmissionSuccessView } from "@/components/ui/submission-success-view";
-import { cn } from "@/lib/utils";
 
 interface CounselingModalProps {
   isOpen: boolean;
@@ -27,103 +27,350 @@ interface CounselingModalProps {
   initialCollege?: string;
 }
 
-interface TriggerContext {
-  college: string;
-  course?: string;
-  city?: string;
-  intent?: string;
+type AreaKey =
+  | "management"
+  | "medical"
+  | "pharmacy"
+  | "law"
+  | "design"
+  | "it"
+  | "engineering"
+  | "ug"
+  | "scholarship"
+  | "general";
+
+interface AreaProfile {
+  key: AreaKey;
+  badge: string;
+  headerTitle: string;
+  headerImage: string;
+  defaultCourse: string;
+  scoreLabel: string;
+  scorePlaceholder: string;
 }
 
-/**
- * Sanitizes triggers like "Education Hub: Bhubaneswar", "Apply Now", "Free Consultation", etc.
- * so generic button labels never populate the "Preferred College" field, and locations
- * prefill the location field correctly.
- */
-function sanitizeTriggerContext(raw?: string): TriggerContext {
-  if (!raw) return { college: "" };
-  const trimmed = raw.trim();
+const AREA_PROFILES: Record<AreaKey, AreaProfile> = {
+  management: {
+    key: "management",
+    badge: "Management • 2026–28",
+    headerTitle: "MBA & PGDM Admissions Advisory",
+    headerImage: "/images/disciplines/management.jpg",
+    defaultCourse: "MBA / PGDM Specializations",
+    scoreLabel: "Graduation % / Exam Percentile (Optional)",
+    scorePlaceholder: "e.g. 74% Grad or 92%ile CAT / XAT",
+  },
+  medical: {
+    key: "medical",
+    badge: "Medical • NEET UG",
+    headerTitle: "Medical & Allied Health Admissions",
+    headerImage: "/images/disciplines/medical.jpg",
+    defaultCourse: "Medical / MBBS / BDS / Allied",
+    scoreLabel: "12th PCB % / NEET Score (Optional)",
+    scorePlaceholder: "e.g. 88% PCB or 610/720 NEET UG",
+  },
+  pharmacy: {
+    key: "pharmacy",
+    badge: "Pharmacy • Healthcare",
+    headerTitle: "Pharmacy & Life Sciences Advisory",
+    headerImage: "/images/disciplines/pharmacy.jpg",
+    defaultCourse: "Pharmacy (B.Pharm / M.Pharm)",
+    scoreLabel: "12th Score / State CET Rank (Optional)",
+    scorePlaceholder: "e.g. 80% Class 12 or OJEE Rank",
+  },
+  law: {
+    key: "law",
+    badge: "Legal Studies • CLAT",
+    headerTitle: "Law & Integrated LL.B Admissions",
+    headerImage: "/images/disciplines/law.jpg",
+    defaultCourse: "Integrated Law (BA LLB / BBA LLB)",
+    scoreLabel: "12th Score / CLAT Rank (Optional)",
+    scorePlaceholder: "e.g. 85% Class 12 or CLAT AIR",
+  },
+  design: {
+    key: "design",
+    badge: "Design & Architecture",
+    headerTitle: "Design & Architecture Portfolio Desk",
+    headerImage: "/images/disciplines/design.jpg",
+    defaultCourse: "Design & Architecture (B.Des / B.Arch)",
+    scoreLabel: "12th % / UCEED / NATA Score (Optional)",
+    scorePlaceholder: "e.g. Portfolio ready or UCEED / NATA",
+  },
+  it: {
+    key: "it",
+    badge: "Computer Applications & IT",
+    headerTitle: "BCA / MCA & Tech Admissions",
+    headerImage: "/images/disciplines/engineering.jpg",
+    defaultCourse: "BCA / MCA Software",
+    scoreLabel: "12th / Graduation % or Exam (Optional)",
+    scorePlaceholder: "e.g. 82% Boards or NIMCET",
+  },
+  engineering: {
+    key: "engineering",
+    badge: "Engineering • 2026–27",
+    headerTitle: "B.Tech & Engineering Admissions",
+    headerImage: "/images/disciplines/engineering.jpg",
+    defaultCourse: "B.Tech Computer Science (CSE)",
+    scoreLabel: "12th PCM % / JEE / CET Rank (Optional)",
+    scorePlaceholder: "e.g. 84% PCM or 92%ile JEE Main",
+  },
+  ug: {
+    key: "ug",
+    badge: "Undergraduate Admissions",
+    headerTitle: "BBA / B.Com / B.Sc Advisory",
+    headerImage: "/images/blogs/guide-courses.jpg",
+    defaultCourse: "Undergraduate (BBA / B.Com / B.Sc)",
+    scoreLabel: "12th Board % / CUET Score (Optional)",
+    scorePlaceholder: "e.g. 85% Class 12 or CUET score",
+  },
+  scholarship: {
+    key: "scholarship",
+    badge: "Scholarships & Aid",
+    headerTitle: "Merit Scholarships & Fee Concessions",
+    headerImage: "/images/blogs/guide-college.jpg",
+    defaultCourse: "",
+    scoreLabel: "Board / Entrance Score (Optional)",
+    scorePlaceholder: "e.g. 90% Class 12 or Exam %ile",
+  },
+  general: {
+    key: "general",
+    badge: "Session 2026–27",
+    headerTitle: "Direct Admission & Merit Guidance",
+    headerImage: "/images/blogs/guide-counselling.jpg",
+    defaultCourse: "",
+    scoreLabel: "Latest Score / Entrance Rank (Optional)",
+    scorePlaceholder: "e.g. 85% Boards or Entrance Score",
+  },
+};
 
-  // Known location / education hub triggers
-  if (/^Education Hub:\s*/i.test(trimmed)) {
-    const hubCity = trimmed.replace(/^Education Hub:\s*/i, "").trim();
-    return { college: "", city: hubCity, intent: `hub_${hubCity}` };
-  }
-  if (/^All Educational Hubs/i.test(trimmed)) {
-    return { college: "", intent: "all_hubs" };
-  }
+const STANDARD_PROGRAMS = [
+  "B.Tech Computer Science (CSE)",
+  "B.Tech AI & Data Science",
+  "B.Tech Core (Mechanical / Civil / Electrical)",
+  "MBA / PGDM Specializations",
+  "BCA / MCA Software",
+  "Medical / MBBS / BDS / Allied",
+  "Integrated Law (BA LLB / BBA LLB)",
+  "Pharmacy (B.Pharm / M.Pharm)",
+  "Design & Architecture (B.Des / B.Arch)",
+  "Undergraduate (BBA / B.Com / B.Sc)",
+  "Need Program Guidance",
+];
 
-  const genericLocations = [
-    "bhubaneswar",
-    "bhubaneswar & odisha",
-    "delhi",
-    "delhi ncr",
-    "bangalore",
-    "bangalore & karnataka",
-    "mumbai",
-    "mumbai & pune",
-    "pune",
-    "kolkata",
-    "hyderabad",
-    "chennai",
-  ];
-  if (genericLocations.includes(trimmed.toLowerCase())) {
-    return { college: "", city: trimmed, intent: `location_${trimmed}` };
-  }
+interface ResolvedModalContext {
+  college: string;
+  course: string;
+  city: string;
+  area: AreaProfile;
+}
 
-  const genericPhrases = [
-    "apply now",
-    "apply",
-    "free consultation",
-    "sticky vertical consultation tab",
-    "admission journey banner",
-    "ready to start your journey cta banner",
-    "50,000+ guided students showcase",
-    "admission roadmap guide",
-    "placement report download",
-    "directory sidebar direct evaluation",
-    "all courses & streams",
-    "all educational articles",
-    "blogs",
-    "why aspirant vision - expert guidance",
-    "college comparison",
-    "detailed comparison tool",
-    "add custom college to compare",
-    "full entrance exam calendar",
-    "placement & recruiters report",
-    "career & placement strategy call",
-    "1-on-1 mba direct admission call",
-    "mba fast-track application 2026",
-    "mba entrance exam guidance",
-    "mba colleges shortlisting assistance",
-  ];
+function detectAreaKey(combinedText: string, pathname: string): AreaKey {
+  const txt = `${combinedText} ${pathname}`.toLowerCase();
 
-  if (genericPhrases.includes(trimmed.toLowerCase())) {
-    return { college: "", intent: trimmed };
-  }
-
-  // Course triggers, e.g. "Course Guidance: B.Tech Computer Science (CSE)"
-  if (/^Course Guidance:\s*/i.test(trimmed)) {
-    const course = trimmed.replace(/^Course Guidance:\s*/i, "").trim();
-    return { college: "", course, intent: "course_guidance" };
-  }
-  if (/^Stream:\s*/i.test(trimmed)) {
-    return { college: "", intent: trimmed };
-  }
-
-  // Specific college action triggers
-  let cleanName = trimmed
-    .replace(
-      /^(Admission Guidance:\s*|Admission Enquiry:\s*|Apply for Seat:\s*|Apply:\s*|View College:\s*|Compare:\s*|Apply for MBA \/ PGDM:\s*|MBA Cutoff Inquiry:\s*|MBA Specialization Counselling:\s*|Exam Advisory:\s*|Claim Scholarship:\s*|Success Story:\s*|Recruiter Details:\s*|Article:\s*)/i,
-      ""
+  if (
+    /\b(mba|pgdm|iim|isb|xlri|sibm|nmims|great lakes|tapmi|bimtech|welingkar|ksom|fore|jaipuria|b-school|bschool|xat|cat|nmat|snap|cmat|fintech|marketing & digital|business analytics|supply chain|human resources)\b/.test(
+      txt
     )
-    .trim();
+  ) {
+    return "management";
+  }
+  if (/\b(pharma|pharmacy|b\.pharm|m\.pharm)\b/.test(txt)) {
+    return "pharmacy";
+  }
+  if (/\b(medical|mbbs|bds|neet|allied health|nursing|clinical)\b/.test(txt)) {
+    return "medical";
+  }
+  if (/\b(law|llb|ll\.b|clat|ailet|lsat|nlu|legal)\b/.test(txt)) {
+    return "law";
+  }
+  if (/\b(design|b\.des|b\.arch|architecture|uceed|nid|nift|nata)\b/.test(txt)) {
+    return "design";
+  }
+  if (/\b(bca|mca|computer application)\b/.test(txt)) {
+    return "it";
+  }
+  if (
+    /\b(engineering|b\.tech|btech|b\.e\.|jee|bitsat|ojee|rvce|rv college|iit|nit|cv raman|centurion|kiit|computer science|ai & data science|cse)\b/.test(
+      txt
+    )
+  ) {
+    return "engineering";
+  }
+  if (/\b(bba|b\.com|b\.sc|arts & science|undergraduate)\b/.test(txt)) {
+    return "ug";
+  }
+  if (/\b(scholarship|loan|financial aid|fee concession|waiver)\b/.test(txt)) {
+    return "scholarship";
+  }
+  return "general";
+}
 
-  if (cleanName.includes(" - ")) {
-    const parts = cleanName.split(" - ");
-    return { college: parts[0].trim(), course: parts[1]?.trim() };
+function normalizeToStandardCourse(rawCourse: string, areaKey: AreaKey): string {
+  const trimmed = rawCourse.trim();
+  if (!trimmed) return AREA_PROFILES[areaKey].defaultCourse;
+
+  const lower = trimmed.toLowerCase();
+  if (lower.includes("ai") && (lower.includes("b.tech") || lower.includes("data"))) {
+    return "B.Tech AI & Data Science";
+  }
+  if (lower.includes("computer science") || /\bcse\b/.test(lower)) {
+    return "B.Tech Computer Science (CSE)";
+  }
+  if (lower.includes("mechanical") || lower.includes("civil") || lower.includes("electrical")) {
+    return "B.Tech Core (Mechanical / Civil / Electrical)";
+  }
+  if (lower.includes("mba") || lower.includes("pgdm")) {
+    return trimmed; // Preserve exact MBA specialization or label if specific
+  }
+  if (lower.includes("bca") || lower.includes("mca")) {
+    return "BCA / MCA Software";
+  }
+  if (lower.includes("mbbs") || lower.includes("bds") || lower.includes("medical")) {
+    return "Medical / MBBS / BDS / Allied";
+  }
+  if (lower.includes("llb") || lower.includes("ll.b") || lower.includes("law")) {
+    return "Integrated Law (BA LLB / BBA LLB)";
+  }
+  if (lower.includes("pharm")) {
+    return "Pharmacy (B.Pharm / M.Pharm)";
+  }
+  if (lower.includes("design") || lower.includes("arch") || lower.includes("b.des")) {
+    return "Design & Architecture (B.Des / B.Arch)";
+  }
+  if (lower.includes("bba") || lower.includes("b.com") || lower.includes("b.sc")) {
+    return "Undergraduate (BBA / B.Com / B.Sc)";
+  }
+  if (lower === "engineering") return "B.Tech Computer Science (CSE)";
+  if (lower === "management") return "MBA / PGDM Specializations";
+  return trimmed;
+}
+
+function resolveModalContext(rawTrigger?: string, pathname = "/"): ResolvedModalContext {
+  const trimmed = (rawTrigger || "").trim();
+  let college = "";
+  let explicitCourse = "";
+  let city = "";
+
+  // Extract optional discipline hint embedded inside parens like "Admission Enquiry (Management): X"
+  const parenTypeMatch = trimmed.match(
+    /^\s*(?:Admission (?:Enquiry|Guidance|& Cutoff Alerts)|Notice Enquiry) \(([^)]+)\):\s*(.+)$/i
+  );
+  let extractedTypeHint = "";
+  if (parenTypeMatch) {
+    extractedTypeHint = parenTypeMatch[1].trim();
+    college = parenTypeMatch[2].trim();
+  } else if (/^Comparison Check \(([^)]+)\):\s*(.+)$/i.test(trimmed)) {
+    const m = trimmed.match(/^Comparison Check \(([^)]+)\):\s*(.+)$/i);
+    if (m) {
+      explicitCourse = m[1].trim();
+      college = m[2].trim();
+    }
+  } else if (/^Apply (.+?) for (.+)$/i.test(trimmed)) {
+    const m = trimmed.match(/^Apply (.+?) for (.+)$/i);
+    if (m) {
+      college = m[1].trim();
+      explicitCourse = m[2].trim();
+    }
+  } else if (/^(Course Guidance|Course Admission):\s*/i.test(trimmed)) {
+    explicitCourse = trimmed.replace(/^(Course Guidance|Course Admission):\s*/i, "").trim();
+  } else if (/^Stream:\s*/i.test(trimmed)) {
+    explicitCourse = trimmed.replace(/^Stream:\s*/i, "").trim();
+  } else if (/^MBA Specialization Counselling:\s*/i.test(trimmed)) {
+    const spec = trimmed.replace(/^MBA Specialization Counselling:\s*/i, "").trim();
+    explicitCourse = `MBA (${spec})`;
+  } else if (/^Education Hub:\s*/i.test(trimmed)) {
+    city = trimmed.replace(/^Education Hub:\s*/i, "").trim();
+  } else if (/^(Apply for MBA \/ PGDM|MBA Cutoff Inquiry):\s*/i.test(trimmed)) {
+    college = trimmed.replace(/^(Apply for MBA \/ PGDM|MBA Cutoff Inquiry):\s*/i, "").trim();
+    explicitCourse = "MBA / PGDM Specializations";
+  } else {
+    const genericLocations = [
+      "bhubaneswar",
+      "bhubaneswar & odisha",
+      "delhi",
+      "delhi ncr",
+      "bangalore",
+      "bangalore & karnataka",
+      "mumbai",
+      "mumbai & pune",
+      "pune",
+      "kolkata",
+      "hyderabad",
+      "chennai",
+    ];
+    const genericPhrases = [
+      "apply now",
+      "apply",
+      "free consultation",
+      "sticky vertical consultation tab",
+      "admission journey banner",
+      "ready to start your journey cta banner",
+      "50,000+ guided students showcase",
+      "admission roadmap guide",
+      "placement report download",
+      "directory sidebar direct evaluation",
+      "all courses & streams",
+      "all course catalogs",
+      "all educational articles",
+      "all educational hubs across india",
+      "blogs",
+      "why aspirant vision - expert guidance",
+      "college comparison",
+      "detailed comparison tool",
+      "add custom college to compare",
+      "full entrance exam calendar",
+      "placement & recruiters report",
+      "career & placement strategy call",
+      "career stream mapping session",
+      "1-on-1 mba direct admission call",
+      "mba fast-track application 2026",
+      "mba entrance exam guidance",
+      "mba colleges shortlisting assistance",
+      "mba / pgdm profile evaluation",
+      "scholarship & loan counselling",
+    ];
+
+    if (genericLocations.includes(trimmed.toLowerCase())) {
+      city = trimmed;
+    } else if (trimmed && !genericPhrases.includes(trimmed.toLowerCase())) {
+      const cleaned = trimmed
+        .replace(
+          /^(Admission Guidance:\s*|Admission Enquiry:\s*|Admission & Cutoff Alerts:\s*|Apply for Seat:\s*|Apply:\s*|View College:\s*|Compare:\s*|Notice Enquiry:\s*|Exam Guidance & College Mapping:\s*|College Shortlist via\s*|Exam Advisory:\s*|Claim Scholarship:\s*|Scholarship Enquiry:\s*|Success Story:\s*|Recruiter Details:\s*|Article:\s*|Financial Aid:\s*)/i,
+          ""
+        )
+        .trim();
+
+      if (cleaned.includes(" — ")) {
+        college = cleaned.split(" — ")[0].trim();
+      } else if (cleaned.includes(" - ")) {
+        const parts = cleaned.split(" - ");
+        college = parts[0].trim();
+        explicitCourse = parts[1]?.trim() || "";
+      } else if (!/exam|blog|guide|roadmap|scholarship/i.test(trimmed)) {
+        college = cleaned;
+      } else {
+        explicitCourse = cleaned;
+      }
+    }
   }
 
-  return { college: cleanName };
+  // Extract ?type= / ?category= hints when on catalog routes
+  let urlTypeHint = "";
+  if (typeof window !== "undefined") {
+    const sp = new URLSearchParams(window.location.search);
+    urlTypeHint = sp.get("type") || sp.get("category") || "";
+  }
+
+  const areaKey = detectAreaKey(
+    `${trimmed} ${extractedTypeHint} ${explicitCourse} ${college} ${urlTypeHint}`,
+    pathname
+  );
+  const area = AREA_PROFILES[areaKey];
+
+  const resolvedCourse = explicitCourse
+    ? normalizeToStandardCourse(explicitCourse, areaKey)
+    : area.defaultCourse;
+
+  return { college, course: resolvedCourse, city, area };
 }
 
 export function CounselingModal({
@@ -131,34 +378,49 @@ export function CounselingModal({
   onClose,
   initialCollege = "",
 }: CounselingModalProps) {
+  const pathname = usePathname() || "/";
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const parsedTrigger = sanitizeTriggerContext(initialCollege);
+  const context = useMemo(
+    () => resolveModalContext(initialCollege, pathname),
+    [initialCollege, pathname]
+  );
 
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
-    city: parsedTrigger.city || "",
-    interestedCollege: parsedTrigger.college || "",
-    interestedCourse: parsedTrigger.course || "B.Tech Computer Science (CSE)",
+    city: context.city || "",
+    interestedCollege: context.college || "",
+    interestedCourse: context.course || "",
     score: "",
     consent: true,
     honeypot: "",
   });
 
-  // Keep state in sync when initialCollege prop changes
+  // Always refresh modal context & desired program cleanly whenever opened or trigger changes
   useEffect(() => {
-    const parsed = sanitizeTriggerContext(initialCollege);
+    if (!isOpen) return;
+    setSubmitted(false);
+    setErrorMessage(null);
     setFormData((prev) => ({
       ...prev,
-      city: parsed.city || prev.city,
-      interestedCollege: parsed.college || prev.interestedCollege,
-      interestedCourse: parsed.course || prev.interestedCourse,
+      city: context.city || prev.city,
+      interestedCollege: context.college || "",
+      interestedCourse: context.course || "",
     }));
-  }, [initialCollege]);
+  }, [isOpen, context.city, context.college, context.course]);
+
+  // Include exact custom/triggered course in select dropdown if not in standard list
+  const selectOptions = useMemo(() => {
+    const list = [...STANDARD_PROGRAMS];
+    if (formData.interestedCourse && !list.includes(formData.interestedCourse)) {
+      list.unshift(formData.interestedCourse);
+    }
+    return list;
+  }, [formData.interestedCourse]);
 
   if (!isOpen) return null;
 
@@ -177,10 +439,16 @@ export function CounselingModal({
       return;
     }
 
+    if (!formData.interestedCourse) {
+      setErrorMessage("Please select your target program / stream.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+      const urlParams =
+        typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
       const utmSource = urlParams?.get("utm_source") || null;
       const utmMedium = urlParams?.get("utm_medium") || null;
       const utmCampaign = urlParams?.get("utm_campaign") || null;
@@ -191,8 +459,8 @@ export function CounselingModal({
         fullName: formData.name.trim(),
         email: formData.email.trim(),
         phone: cleanPhone,
-        preferredLocation: formData.city.trim() || parsedTrigger.city || "India",
-        enquiryMessage: `College: ${formData.interestedCollege || "Not specified / Open to counseling"} | Course: ${
+        preferredLocation: formData.city.trim() || context.city || "India",
+        enquiryMessage: `College: ${formData.interestedCollege || "Open to counseling"} | Program: ${
           formData.interestedCourse
         }${formData.city ? ` | Location: ${formData.city}` : ""}${
           formData.score ? ` | Score/Rank: ${formData.score}` : ""
@@ -217,7 +485,9 @@ export function CounselingModal({
       }
     } catch (err: unknown) {
       console.error("[CounselingModal] Submission caught error:", err);
-      setErrorMessage("An unexpected error occurred. Please chat with our counselor on WhatsApp directly.");
+      setErrorMessage(
+        "An unexpected error occurred. Please chat with our counselor on WhatsApp directly."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -232,42 +502,46 @@ export function CounselingModal({
         className="relative w-full max-w-lg bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-gray-100 overflow-hidden text-[#15182D] flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Compact, Clean Header (No harsh top line) */}
-        <div className="px-5 py-4 bg-white border-b border-gray-100 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-100/80 flex items-center justify-center text-[#E31E2B] shrink-0 shadow-2xs">
-              <GraduationCap className="w-4.5 h-4.5" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-sm sm:text-base font-bold text-[#15182D] truncate">
-                  Direct Admission &amp; Merit Guidance
-                </h2>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-red-50 text-[#E31E2B] text-[10px] font-extrabold uppercase tracking-wide shrink-0">
-                  Session 2026–27
-                </span>
-              </div>
-              <p className="text-[11px] text-gray-500 truncate mt-0.5">
-                {parsedTrigger.city
-                  ? `Regional advisory desk for ${parsedTrigger.city}`
-                  : parsedTrigger.college
-                  ? `Verified cutoffs, fees & seat advisory for ${parsedTrigger.college}`
-                  : "Official advisory • Cutoffs, fee waivers & verified institutional seats"}
+        {/* Domain-Specific Simple Visual Header Banner */}
+        <div className="relative h-24 sm:h-28 w-full shrink-0 overflow-hidden bg-[#15182D]">
+          <Image
+            src={context.area.headerImage}
+            alt={context.area.headerTitle}
+            fill
+            sizes="520px"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E132B]/95 via-[#0E132B]/80 to-[#0E132B]/45" />
+
+          <div className="relative z-10 h-full px-5 py-3.5 flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+                {context.area.badge}
+              </span>
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight truncate">
+                {context.area.headerTitle}
+              </h2>
+              <p className="text-[11px] text-white/80 truncate">
+                {context.city
+                  ? `Regional desk for ${context.city}`
+                  : context.college
+                  ? `Verified cutoffs, fees & seat check for ${context.college}`
+                  : "Verified cutoffs, scholarships & zero-donation counseling"}
               </p>
             </div>
-          </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-900 flex items-center justify-center transition-colors shrink-0 ml-2 cursor-pointer"
-            aria-label="Close dialog"
-          >
-            <X className="w-4 h-4" />
-          </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#15182D] flex items-center justify-center transition-colors shrink-0 cursor-pointer border border-white/25"
+              aria-label="Close dialog"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        {/* Modal Body - Clean, elegant, no horizontal scrolling */}
+        {/* Modal Body */}
         <div className="overflow-y-auto overflow-x-hidden p-4 sm:p-5 flex-1 space-y-3.5">
           {submitted ? (
             <SubmissionSuccessView
@@ -284,7 +558,7 @@ export function CounselingModal({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3.5">
               {errorMessage && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-start gap-2 text-xs text-[#E31E2B] animate-shake">
+                <div className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-start gap-2 text-xs text-[#E31E2B]">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
                     <span className="font-bold block">Admissions Notice</span>
@@ -305,19 +579,19 @@ export function CounselingModal({
               />
 
               {/* Context Pill (if triggered by a specific location or college) */}
-              {(parsedTrigger.city || parsedTrigger.college) && (
+              {(context.city || context.college) && (
                 <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
                   <div className="flex items-center gap-2 truncate">
-                    {parsedTrigger.city ? (
+                    {context.city ? (
                       <MapPin className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
                     ) : (
                       <Building2 className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
                     )}
                     <span className="text-gray-500 text-[11px] font-medium">
-                      {parsedTrigger.city ? "Target Location:" : "Selected Campus:"}
+                      {context.city ? "Target Location:" : "Selected Campus:"}
                     </span>
                     <span className="font-bold truncate text-[11.5px] text-[#15182D]">
-                      {parsedTrigger.city || parsedTrigger.college}
+                      {context.city || context.college}
                     </span>
                   </div>
                   <span className="text-[10px] bg-red-50 text-[#E31E2B] border border-red-200 font-extrabold px-2 py-0.5 rounded-md shrink-0 uppercase tracking-wider">
@@ -402,7 +676,7 @@ export function CounselingModal({
                 </div>
               </div>
 
-              {/* Academic Target Row */}
+              {/* Academic Target Row (Dynamically selects triggered program) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
@@ -411,21 +685,19 @@ export function CounselingModal({
                   <div className="relative">
                     <GraduationCap className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <select
+                      required
                       value={formData.interestedCourse}
                       onChange={(e) =>
                         setFormData({ ...formData, interestedCourse: e.target.value })
                       }
                       className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white font-semibold text-gray-800 cursor-pointer"
                     >
-                      <option value="B.Tech Computer Science (CSE)">B.Tech Computer Science (CSE)</option>
-                      <option value="B.Tech AI & Data Science">B.Tech AI & Data Science</option>
-                      <option value="B.Tech Core (Mechanical / Civil / Electrical)">B.Tech Core Engineering</option>
-                      <option value="MBA (Marketing / Finance / HR)">MBA / PGDM Specializations</option>
-                      <option value="BCA / MCA">BCA / MCA Software</option>
-                      <option value="Medical / MBBS / BDS / Allied">MBBS / BDS / Medical & Allied</option>
-                      <option value="Law / BA LLB / BBA LLB">Integrated Law (BA LLB / BBA LLB)</option>
-                      <option value="Pharmacy / B.Pharm">Pharmacy (B.Pharm / M.Pharm)</option>
-                      <option value="BBA / B.Com / Undergraduate">Undergraduate (BBA / B.Com / B.Sc)</option>
+                      <option value="">Select Desired Program...</option>
+                      {selectOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -438,7 +710,7 @@ export function CounselingModal({
                     <Building2 className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
-                      placeholder="e.g. KIIT, SOA, Centurion or Any"
+                      placeholder="e.g. KIIT, IIM, RVCE or Open"
                       value={formData.interestedCollege}
                       onChange={(e) =>
                         setFormData({ ...formData, interestedCollege: e.target.value })
@@ -449,17 +721,17 @@ export function CounselingModal({
                 </div>
               </div>
 
-              {/* Optional Score & Trust Badges */}
+              {/* Context-Specific Score & Trust Badges */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
                 <div>
                   <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
-                    12th Score / Exam Rank (Optional)
+                    {context.area.scoreLabel}
                   </label>
                   <div className="relative">
                     <Award className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
-                      placeholder="e.g. 84% or JEE / NEET rank"
+                      placeholder={context.area.scorePlaceholder}
                       value={formData.score}
                       onChange={(e) => setFormData({ ...formData, score: e.target.value })}
                       className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
@@ -489,7 +761,8 @@ export function CounselingModal({
                   className="mt-0.5 rounded border-gray-300 text-[#E31E2B] focus:ring-[#E31E2B]"
                 />
                 <span>
-                  I authorize senior academic counsellors to share verified cutoff &amp; admission updates via WhatsApp &amp; Call.
+                  I authorize senior academic counsellors to share verified cutoff &amp; admission
+                  updates via WhatsApp &amp; Call.
                 </span>
               </label>
 
@@ -518,7 +791,7 @@ export function CounselingModal({
               <div className="text-center pt-1">
                 <a
                   href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20guidance%20for%20admission%20into%20${encodeURIComponent(
-                    formData.interestedCollege || formData.city || formData.interestedCourse
+                    formData.interestedCollege || formData.city || formData.interestedCourse || "Programs"
                   )}.`}
                   target="_blank"
                   rel="noopener noreferrer"

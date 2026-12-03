@@ -987,7 +987,7 @@ export function CollegeDetailClientView({
 
                 <button
                   type="button"
-                  onClick={() => openModal(`Admission & Cutoff Alerts: ${college.name}`)}
+                  onClick={() => openModal(`Admission & Cutoff Alerts (${college.college_type}): ${college.name}`)}
                   className="tactile-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#15182D] hover:text-[#E31E2B] text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
                 >
                   <Bell className="w-3.5 h-3.5 text-[#E31E2B]" />
@@ -2134,7 +2134,7 @@ export function CollegeDetailClientView({
 
         <button
           type="button"
-          onClick={() => openModal(`Admission Guidance: ${college.name}`)}
+          onClick={() => openModal(`Admission Guidance (${college.college_type}): ${college.name}`)}
           className="tactile-btn-red flex-1 py-2.5 px-3 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-1.5"
         >
           <Sparkles className="w-4 h-4" />
