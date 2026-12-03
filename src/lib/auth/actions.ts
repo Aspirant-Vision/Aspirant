@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
@@ -826,6 +827,9 @@ export async function updateStudentProfileAction(
         location,
       },
     });
+
+    revalidatePath("/profile");
+    revalidatePath("/student/dashboard");
 
     return {
       success: true,

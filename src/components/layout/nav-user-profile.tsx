@@ -42,6 +42,7 @@ export function NavUserProfile() {
   const [isOpen, setIsOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -262,10 +263,12 @@ export function NavUserProfile() {
         aria-label="Student Profile Menu"
         aria-expanded={isOpen}
       >
-        {profile.avatar_url ? (
+        {profile.avatar_url && !avatarError ? (
           <img
             src={profile.avatar_url}
             alt={displayName}
+            referrerPolicy="no-referrer"
+            onError={() => setAvatarError(true)}
             className="w-7 h-7 rounded-full object-cover border border-gray-200"
           />
         ) : (
@@ -294,10 +297,12 @@ export function NavUserProfile() {
               {/* Profile Card Header */}
               <div className="flex items-start justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-3">
-                  {profile.avatar_url ? (
+                  {profile.avatar_url && !avatarError ? (
                     <img
                       src={profile.avatar_url}
                       alt={displayName}
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarError(true)}
                       className="w-12 h-12 rounded-full object-cover border-2 border-red-100 shadow-xs"
                     />
                   ) : (

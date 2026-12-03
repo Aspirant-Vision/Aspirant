@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { requireAuth, getCurrentProfile } from "@/lib/auth/session";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAuth, getCurrentUser, getCurrentProfile } from "@/lib/auth/session";
 import {
   studentProfileSchema,
   StudentProfileInput,
@@ -27,6 +28,8 @@ export type StudentShortlistRow = Database["public"]["Tables"]["student_shortlis
 
 export interface StudentDashboardData {
   profile: ProfileRow;
+  academics: StudentAcademicsRow | null;
+  preferences: StudentPreferencesRow | null;
   profileCompletionPercentage: number;
   missingProfileFields: string[];
   recommendedSteps: Array<{ title: string; description: string; href: string }>;
@@ -47,50 +50,46 @@ export async function getStudentDashboardDataAction(): Promise<
   try {
     const user = await requireAuth("/login");
     const supabase = await createClient();
+    const admin = createAdminClient();
 
-    // Parallel fetch of all student-specific records
+    // Parallel fetch of all core student records
     const [
       profileRes,
       academicsRes,
       preferencesRes,
       shortlistedCollegesRes,
       shortlistedCoursesRes,
-      enquiriesRes,
       applicationsRes,
       notificationsRes,
     ] = await Promise.all([
-      supabase.from("profiles").select("*").eq("id", user.id).single(),
+      admin.from("profiles").select("*").eq("id", user.id).single(),
       supabase.from("student_academics").select("*").eq("student_id", user.id).maybeSingle(),
       supabase.from("student_preferences").select("*").eq("student_id", user.id).maybeSingle(),
-      supabase
+      admin
         .from("student_shortlists")
-        .select("*, college:colleges(id, name, slug, logo_url, city, state, college_type)")
+        .select("*, college:colleges(id, name, slug, logo_url, city, state, college_type, nirf_rank, average_placement)")
         .eq("student_id", user.id)
         .not("college_id", "is", null)
         .order("created_at", { ascending: false }),
-      supabase
+      admin
         .from("student_shortlists")
-        .select("*, course:courses(id, name, slug, duration_years, stream, degree_type)")
+        .select("*, course:courses(id, name, slug, duration, duration_unit, stream, degree_type)")
         .eq("student_id", user.id)
         .not("course_id", "is", null)
         .order("created_at", { ascending: false }),
-      supabase
-        .from("leads")
-        .select("*, college:colleges(name, slug), course:courses(name, slug)")
-        .eq("student_user_id", user.id)
-        .is("deleted_at", null)
-        .order("created_at", { ascending: false }),
-      supabase
+      admin
         .from("applications")
-        .select("*, college:colleges(name, slug), college_course:college_courses(course_name_override)")
+        .select(
+          "*, college:colleges(id, name, slug, logo_url, city, state), college_course:college_courses(id, course_name_override, courses(id, name, degree_type)), assigned_counsellor:profiles!applications_assigned_counsellor_id_fkey(id, full_name, email)"
+        )
         .eq("student_id", user.id)
-        .order("created_at", { ascending: false }),
-      supabase
+        .order("updated_at", { ascending: false }),
+      admin
         .from("notifications")
         .select("*")
         .eq("recipient_id", user.id)
         .order("created_at", { ascending: false })
-        .limit(5),
+        .limit(15),
     ]);
 
     if (!profileRes.data) {
@@ -101,44 +100,100 @@ export async function getStudentDashboardDataAction(): Promise<
     const academics = academicsRes.data;
     const preferences = preferencesRes.data;
 
-    // Profile Completion Logic (100% Deterministic)
+    // Fetch real leads/applications submitted via any public CTA or portal (linked by user ID, email, or 10-digit phone)
+    const emailCandidate = (user.email || profile.email || "").trim().toLowerCase();
+    const phoneDigits = (profile.phone || "").replace(/\D/g, "");
+    const last10Phone = phoneDigits.length >= 10 ? phoneDigits.slice(-10) : "";
+
+    const orClauses = [`student_user_id.eq.${user.id}`];
+    if (emailCandidate) {
+      orClauses.push(`email.ilike.${emailCandidate}`);
+    }
+    if (last10Phone) {
+      orClauses.push(`phone.ilike.%${last10Phone}`);
+    }
+
+    const { data: rawLeads } = await admin
+      .from("leads")
+      .select(
+        "*, college:colleges(id, name, slug, city, state, logo_url), course:courses(id, name, slug), assigned_counsellor:profiles!leads_assigned_counsellor_id_fkey(id, full_name, email)"
+      )
+      .or(orClauses.join(","))
+      .is("deleted_at", null)
+      .order("updated_at", { ascending: false });
+
+    const matchedLeads = rawLeads || [];
+
+    // Backfill student_user_id on matched unlinked public enquiries so Realtime & RLS work automatically
+    const unlinkedLeadIds = matchedLeads
+      .filter((lead) => lead.student_user_id !== user.id)
+      .map((lead) => lead.id);
+
+    if (unlinkedLeadIds.length > 0) {
+      await admin
+        .from("leads")
+        .update({ student_user_id: user.id })
+        .in("id", unlinkedLeadIds);
+    }
+
+    // Profile Completion Logic (100% Deterministic & Editable directly inside /profile)
     let score = 0;
     const missing: string[] = [];
 
-    if (profile.full_name && profile.full_name.trim().length > 2) score += 10;
+    const hasName = Boolean(profile.full_name && profile.full_name.trim().length >= 2);
+    const hasPhone = Boolean(phoneDigits.length >= 10);
+    const hasLocation = Boolean(
+      profile.city && profile.city.trim().length >= 2 && profile.state && profile.state.trim().length >= 2
+    );
+    const hasAcademics = Boolean(
+      academics &&
+        (academics.institution_name?.trim() ||
+          academics.board_or_university?.trim() ||
+          academics.percentage_or_cgpa !== null ||
+          academics.entrance_exam_name?.trim())
+    );
+    const hasPreferences = Boolean(
+      preferences &&
+        (preferences.preferred_stream?.trim() ||
+          preferences.preferred_study_level?.trim() ||
+          preferences.preferred_course_id ||
+          preferences.preferred_state?.trim() ||
+          preferences.entrance_exam_preference?.trim())
+    );
+
+    if (hasName) score += 20;
     else missing.push("Full Name");
 
-    if (profile.phone && profile.phone.trim().length >= 10) score += 10;
+    if (hasPhone) score += 20;
     else missing.push("Mobile Phone");
 
-    if (profile.date_of_birth) score += 10;
-    else missing.push("Date of Birth");
-
-    if (profile.gender) score += 10;
-    else missing.push("Gender");
-
-    if (profile.city && profile.state) score += 10;
+    if (hasLocation) score += 20;
     else missing.push("City & State Location");
 
-    if (profile.avatar_url) score += 10;
-    else missing.push("Profile Photo");
-
-    if (academics && academics.institution_name && academics.percentage_or_cgpa) score += 20;
+    if (hasAcademics) score += 20;
     else missing.push("Academic History & Percentage");
 
-    if (preferences && (preferences.preferred_stream || preferences.preferred_course_id)) score += 20;
+    if (hasPreferences) score += 20;
     else missing.push("Admission Preferences");
 
     const profileCompletionPercentage = Math.min(100, score);
 
-    // Contextual Recommended Steps
+    // Contextual Recommended Steps (All point to real dashboard sections or live catalog)
     const recommendedSteps: Array<{ title: string; description: string; href: string }> = [];
+
+    if (!hasPhone || !hasLocation) {
+      recommendedSteps.push({
+        title: "Verify Contact & Location",
+        description: "Keep your WhatsApp mobile number and city updated for local admission support.",
+        href: "#edit-profile",
+      });
+    }
 
     if (missing.includes("Academic History & Percentage")) {
       recommendedSteps.push({
         title: "Add Academic History",
         description: "Submit 10th/12th scores and entrance ranks for tailored college cutoffs.",
-        href: "/student/academic-details",
+        href: "#academics",
       });
     }
 
@@ -146,23 +201,23 @@ export async function getStudentDashboardDataAction(): Promise<
       recommendedSteps.push({
         title: "Set Admission Preferences",
         description: "Select your preferred degree stream, state, and tuition budget.",
-        href: "/student/preferences",
+        href: "#preferences",
       });
     }
 
     if ((shortlistedCollegesRes.data || []).length === 0) {
       recommendedSteps.push({
         title: "Explore & Shortlist Colleges",
-        description: "Browse 2,500+ verified partner campuses to build your shortlist.",
-        href: "/student/shortlist/colleges",
+        description: "Browse verified partner campuses and bookmark your top choices.",
+        href: "/colleges",
       });
     }
 
-    if ((enquiriesRes.data || []).length === 0) {
+    if (matchedLeads.length === 0 && (applicationsRes.data || []).length === 0) {
       recommendedSteps.push({
-        title: "Request Expert Counselling",
-        description: "Connect directly with experienced counsellors for personalized guidance.",
-        href: "/student/enquiries",
+        title: "Apply or Request Counselling",
+        description: "Submit a campus enquiry to get matched with an admission counsellor.",
+        href: "/colleges",
       });
     }
 
@@ -173,17 +228,19 @@ export async function getStudentDashboardDataAction(): Promise<
       success: true,
       data: {
         profile,
+        academics: academics || null,
+        preferences: preferences || null,
         profileCompletionPercentage,
         missingProfileFields: missing,
         recommendedSteps,
         shortlistedCollegesCount: (shortlistedCollegesRes.data || []).length,
         shortlistedCoursesCount: (shortlistedCoursesRes.data || []).length,
-        activeEnquiriesCount: (enquiriesRes.data || []).length,
+        activeEnquiriesCount: matchedLeads.length,
         applicationsInProgressCount: (applicationsRes.data || []).length,
         unreadNotificationsCount: unreadCount,
-        recentShortlists: (shortlistedCollegesRes.data || []).slice(0, 4),
-        recentEnquiries: (enquiriesRes.data || []).slice(0, 4),
-        recentApplications: (applicationsRes.data || []).slice(0, 4),
+        recentShortlists: (shortlistedCollegesRes.data || []).slice(0, 12),
+        recentEnquiries: matchedLeads.slice(0, 12),
+        recentApplications: (applicationsRes.data || []).slice(0, 12),
         recentNotifications: notificationsRes.data || [],
       },
     };
@@ -316,6 +373,7 @@ export async function updateStudentAcademicsAction(
       return { success: false, error: { code: "UPSERT_FAILED", message: error?.message || "Failed to save academics" } };
     }
 
+    revalidatePath("/profile");
     revalidatePath("/student/academic-details");
     revalidatePath("/student/dashboard");
 
@@ -399,6 +457,7 @@ export async function updateStudentPreferencesAction(
       return { success: false, error: { code: "UPSERT_FAILED", message: error?.message || "Failed to save preferences" } };
     }
 
+    revalidatePath("/profile");
     revalidatePath("/student/preferences");
     revalidatePath("/student/dashboard");
 
@@ -417,11 +476,18 @@ export async function toggleCollegeShortlistAction(
   collegeId: string
 ): Promise<ApiResponse<{ shortlisted: boolean }>> {
   try {
-    const user = await requireAuth("/login");
-    const supabase = await createClient();
+    const user = await getCurrentUser();
+    if (!user) {
+      return {
+        success: false,
+        error: { code: "UNAUTHORIZED", message: "Please sign in to save colleges to your shortlist." },
+      };
+    }
+
+    const admin = createAdminClient();
 
     // Check if already shortlisted
-    const { data: existing } = await supabase
+    const { data: existing } = await admin
       .from("student_shortlists")
       .select("id")
       .eq("student_id", user.id)
@@ -429,17 +495,19 @@ export async function toggleCollegeShortlistAction(
       .maybeSingle();
 
     if (existing) {
-      // Remove from shortlist
-      await supabase.from("student_shortlists").delete().eq("id", existing.id);
+      await admin.from("student_shortlists").delete().eq("id", existing.id);
+      revalidatePath("/profile");
+      revalidatePath("/colleges");
       revalidatePath("/student/shortlist/colleges");
       revalidatePath("/student/dashboard");
       return { success: true, data: { shortlisted: false } };
     } else {
-      // Add to shortlist
-      await supabase.from("student_shortlists").insert({
+      await admin.from("student_shortlists").insert({
         student_id: user.id,
         college_id: collegeId,
       });
+      revalidatePath("/profile");
+      revalidatePath("/colleges");
       revalidatePath("/student/shortlist/colleges");
       revalidatePath("/student/dashboard");
       return { success: true, data: { shortlisted: true } };
@@ -447,6 +515,34 @@ export async function toggleCollegeShortlistAction(
   } catch (err: unknown) {
     const msg = (err as Error).message || "Failed to update shortlist";
     return { success: false, error: { code: "INTERNAL_ERROR", message: msg } };
+  }
+}
+
+export async function getStudentShortlistedCollegeIdsAction(): Promise<ApiResponse<string[]>> {
+  try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return { success: true, data: [] };
+    }
+
+    const admin = createAdminClient();
+    const { data, error } = await admin
+      .from("student_shortlists")
+      .select("college_id")
+      .eq("student_id", user.id)
+      .not("college_id", "is", null);
+
+    if (error) {
+      return { success: true, data: [] };
+    }
+
+    const ids = (data || [])
+      .map((item) => item.college_id)
+      .filter((id): id is string => Boolean(id));
+
+    return { success: true, data: ids };
+  } catch {
+    return { success: true, data: [] };
   }
 }
 
@@ -775,7 +871,7 @@ export async function getStudentApplicationDetailAction(
         college_courses (
           id,
           course_name_override,
-          courses (id, name, slug, stream, degree_type, duration_years)
+          courses (id, name, slug, stream, degree_type, duration, duration_unit)
         ),
         counsellor:profiles!applications_assigned_counsellor_id_fkey (id, full_name, email)
       `

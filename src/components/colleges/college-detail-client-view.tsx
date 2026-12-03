@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   MapPin,
   Building2,
@@ -32,6 +33,7 @@ import {
   Calendar,
   BadgeCheck,
   UserCheck,
+  Bookmark,
   Wifi,
   Library,
   Dumbbell,
@@ -56,6 +58,11 @@ import {
   FACILITY_CATEGORIES,
 } from "@/lib/college/extras";
 import { cn } from "@/lib/utils";
+
+import {
+  toggleCollegeShortlistAction,
+  getStudentShortlistedCollegeIdsAction,
+} from "@/lib/student/actions";
 
 interface CollegeDetailClientViewProps {
   college: any;
@@ -190,7 +197,38 @@ export function CollegeDetailClientView({
   scholarships,
   relatedColleges,
 }: CollegeDetailClientViewProps) {
+  const router = useRouter();
   const { openModal } = useCounselingModal();
+  const [isShortlisted, setIsShortlisted] = useState(false);
+  const [isTogglingShortlist, setIsTogglingShortlist] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    getStudentShortlistedCollegeIdsAction().then((res) => {
+      if (active && res.success) {
+        setIsShortlisted(res.data.includes(college.id));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [college.id]);
+
+  const handleToggleShortlist = async () => {
+    setIsTogglingShortlist(true);
+    try {
+      const res = await toggleCollegeShortlistAction(college.id);
+      if (!res.success) {
+        if (res.error?.code === "UNAUTHORIZED") {
+          router.push(`/login?next=${encodeURIComponent(`/colleges/${college.slug}`)}`);
+        }
+        return;
+      }
+      setIsShortlisted(res.data.shortlisted);
+    } finally {
+      setIsTogglingShortlist(false);
+    }
+  };
 
   // Active in-page tab + scroll-spy lock when smoothly scrolling via click
   const [activeTab, setActiveTab] = useState("overview");
@@ -566,6 +604,7 @@ export function CollegeDetailClientView({
         fullName: leadName.trim(),
         phone: clean,
         email,
+        interestedCollegeId: college.id,
         preferredLocation: college.city || "Direct Profile Form",
         enquiryMessage: `Direct Seat Check: ${college.name} | Target: ${leadCourse}${
           leadScore.trim() ? ` | Score/Boards: ${leadScore.trim()}` : ""
@@ -740,6 +779,20 @@ export function CollegeDetailClientView({
 
             {/* Header Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto shrink-0">
+              <button
+                type="button"
+                onClick={handleToggleShortlist}
+                disabled={isTogglingShortlist}
+                className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                  isShortlisted
+                    ? "bg-red-50 border-red-200 text-[#E31E2B]"
+                    : "bg-white hover:bg-gray-50 border-gray-200 text-[#15182D]"
+                }`}
+              >
+                <Bookmark className={`w-4 h-4 ${isShortlisted ? "fill-[#E31E2B] text-[#E31E2B]" : "text-gray-500"}`} />
+                <span>{isShortlisted ? "Shortlisted" : "Shortlist"}</span>
+              </button>
+
               <a
                 href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202026%20admissions%20at%20${encodeURIComponent(
                   college.name

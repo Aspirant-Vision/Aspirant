@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { requireAdmin, requireCounsellor, getCurrentProfile } from "@/lib/auth/session";
+import { requireAdmin, requireCounsellor, getCurrentProfile, getCurrentUser } from "@/lib/auth/session";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 import {
   publicEnquirySchema,
@@ -82,16 +82,49 @@ export async function submitPublicEnquiryAction(
       };
     }
 
-    // 2. Normalization
+    // 2. Normalization & Logged-in Student Detection
     const normalizedPhone = data.phone.replace(/[^\d+]/g, "").trim();
     const normalizedEmail = data.email.toLowerCase().trim();
     const supabase = createAdminClient();
+    const currentUser = await getCurrentUser();
+
+    // Resolve interested college ID from explicit field, landing page slug (/colleges/<slug>), or enquiry text
+    let resolvedCollegeId: string | null = data.interestedCollegeId || null;
+    if (!resolvedCollegeId && data.landingPage && data.landingPage.startsWith("/colleges/")) {
+      const slugMatch = data.landingPage.replace("/colleges/", "").split(/[/?#]/)[0]?.trim();
+      if (slugMatch) {
+        const { data: matchedBySlug } = await supabase
+          .from("colleges")
+          .select("id")
+          .eq("slug", slugMatch)
+          .maybeSingle();
+        if (matchedBySlug?.id) {
+          resolvedCollegeId = matchedBySlug.id;
+        }
+      }
+    }
+    if (!resolvedCollegeId && data.enquiryMessage) {
+      const nameMatch =
+        data.enquiryMessage.match(/(?:College|Direct Seat Check):\s*([^|]+)/i)?.[1]?.trim() || "";
+      const ignoreNames = ["open to counseling", "open", "any", "general", "not decided"];
+      if (nameMatch.length >= 3 && !ignoreNames.includes(nameMatch.toLowerCase())) {
+        const { data: matchedByName } = await supabase
+          .from("colleges")
+          .select("id")
+          .ilike("name", `%${nameMatch.slice(0, 60)}%`)
+          .limit(1)
+          .maybeSingle();
+        if (matchedByName?.id) {
+          resolvedCollegeId = matchedByName.id;
+        }
+      }
+    }
 
     // 3. Safe Duplicate Detection within 24-Hour Window
     const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
     const { data: existingLeads } = await supabase
       .from("leads")
-      .select("id, full_name, email, phone, status, assigned_counsellor_id")
+      .select("id, full_name, email, phone, status, assigned_counsellor_id, student_user_id, interested_college_id")
       .or(`email.eq.${normalizedEmail},phone.eq.${normalizedPhone}`)
       .gte("created_at", oneDayAgo)
       .limit(1);
@@ -99,6 +132,21 @@ export async function submitPublicEnquiryAction(
     const existingLead = existingLeads?.[0];
 
     if (existingLead) {
+      // Link logged-in student & newly selected college if missing, and touch updated_at
+      const leadPatch: Database["public"]["Tables"]["leads"]["Update"] = {
+        updated_at: new Date().toISOString(),
+      };
+      if (currentUser?.id && !existingLead.student_user_id) {
+        leadPatch.student_user_id = currentUser.id;
+      }
+      if (resolvedCollegeId && !existingLead.interested_college_id) {
+        leadPatch.interested_college_id = resolvedCollegeId;
+      }
+      if (data.enquiryMessage) {
+        leadPatch.enquiry_message = data.enquiryMessage;
+      }
+      await supabase.from("leads").update(leadPatch).eq("id", existingLead.id);
+
       // Append an activity to the existing lead instead of creating a spam duplicate
       const extraMsg = data.enquiryMessage ? ` | Notes: "${data.enquiryMessage}"` : "";
       const locMsg = data.preferredLocation ? ` | Location: ${data.preferredLocation}` : "";
@@ -119,6 +167,10 @@ export async function submitPublicEnquiryAction(
           relatedEntityType: "leads",
           relatedEntityId: existingLead.id,
         });
+      }
+
+      if (currentUser?.id || existingLead.student_user_id) {
+        revalidatePath("/profile");
       }
 
       return {
@@ -175,10 +227,11 @@ export async function submitPublicEnquiryAction(
     const { data: newLead, error: insertError } = await supabase
       .from("leads")
       .insert({
+        student_user_id: currentUser?.id || null,
         full_name: data.fullName.trim(),
         email: normalizedEmail,
         phone: normalizedPhone,
-        interested_college_id: data.interestedCollegeId || null,
+        interested_college_id: resolvedCollegeId,
         interested_course_id: data.interestedCourseId || null,
         preferred_location: data.preferredLocation || null,
         current_qualification: data.currentQualification || null,
@@ -779,6 +832,7 @@ export async function updateLeadAction(
     revalidatePath(`/admin/leads/${leadId}`);
     revalidatePath("/admin/leads");
     revalidatePath("/admin/my-leads");
+    revalidatePath("/profile");
 
     return { success: true, data: { id: leadId } };
   } catch (err: unknown) {
@@ -814,7 +868,7 @@ export async function updateLeadStatusAction(
     // Fetch existing status
     const { data: currentLead } = await supabase
       .from("leads")
-      .select("status, full_name, assigned_counsellor_id")
+      .select("status, full_name, assigned_counsellor_id, student_user_id, college:colleges(name)")
       .eq("id", leadId)
       .single();
 
@@ -832,6 +886,7 @@ export async function updateLeadStatusAction(
         status_reason: reason || null,
         lost_reason: status === "lost" || status === "not_interested" ? reason : null,
         closed_at: isClosed ? new Date().toISOString() : null,
+        updated_at: new Date().toISOString(),
       })
       .eq("id", leadId);
 
@@ -850,6 +905,22 @@ export async function updateLeadStatusAction(
       is_internal: true,
     });
 
+    // Notify student in real-time when their enquiry / counselling status changes
+    if (currentLead.student_user_id) {
+      const collegeTitle = (currentLead.college as { name?: string } | null)?.name || "your admission enquiry";
+      const readableStatus = status.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      await createCrmNotification({
+        recipientId: currentLead.student_user_id,
+        title: `Admission Update: ${readableStatus}`,
+        message: `Counsellor updated ${collegeTitle} status to "${readableStatus}"${reason ? ` — ${reason}` : "."}`,
+        notificationType: "student_lead_status_updated",
+        category: "student",
+        relatedEntityType: "leads",
+        relatedEntityId: leadId,
+        destinationUrl: "/profile",
+      });
+    }
+
     // Notify Counsellor/Admins on conversion
     if (status === "admitted") {
       if (currentLead.assigned_counsellor_id) {
@@ -867,6 +938,7 @@ export async function updateLeadStatusAction(
     revalidatePath(`/admin/leads/${leadId}`);
     revalidatePath("/admin/leads");
     revalidatePath("/admin/my-leads");
+    revalidatePath("/profile");
 
     return { success: true, data: { id: leadId, status } };
   } catch (err: unknown) {
@@ -957,10 +1029,15 @@ export async function assignLeadAction(
     }
 
     // 3. Update Lead Record
-    const { error: leadUpdateError } = await supabase
+    const { data: updatedLead, error: leadUpdateError } = await supabase
       .from("leads")
-      .update({ assigned_counsellor_id: counsellorId || null })
-      .eq("id", leadId);
+      .update({
+        assigned_counsellor_id: counsellorId || null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", leadId)
+      .select("student_user_id")
+      .single();
 
     if (leadUpdateError) {
       return { success: false, error: { code: "UPDATE_FAILED", message: leadUpdateError.message } };
@@ -1000,9 +1077,23 @@ export async function assignLeadAction(
       });
     }
 
+    if (counsellorId && updatedLead?.student_user_id) {
+      await createCrmNotification({
+        recipientId: updatedLead.student_user_id,
+        title: "Counsellor Assigned",
+        message: `${counsellorName} has been assigned as your dedicated admission advisor.`,
+        notificationType: "student_counsellor_assigned",
+        category: "student",
+        relatedEntityType: "leads",
+        relatedEntityId: leadId,
+        destinationUrl: "/profile",
+      });
+    }
+
     revalidatePath(`/admin/leads/${leadId}`);
     revalidatePath("/admin/leads");
     revalidatePath("/admin/my-leads");
+    revalidatePath("/profile");
 
     return { success: true, data: { id: leadId, counsellorId: counsellorId || null } };
   } catch (err: unknown) {

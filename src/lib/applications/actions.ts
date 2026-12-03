@@ -932,13 +932,14 @@ export async function reviewApplicationAction(
       notificationType: `application_${targetStatus}`,
       relatedEntityType: "applications",
       relatedEntityId: applicationId,
-      destinationUrl: `/student/applications/${applicationId}`,
+      destinationUrl: "/profile",
     });
 
     revalidatePath(`/admin/applications/${applicationId}`);
     revalidatePath(`/admin/applications/${applicationId}/review`);
     revalidatePath("/admin/applications");
     revalidatePath(`/student/applications/${applicationId}`);
+    revalidatePath("/profile");
     return { success: true, data: { applicationId, newStatus: targetStatus } };
   } catch (err: unknown) {
     const msg = (err as Error).message || "Failed to review application";

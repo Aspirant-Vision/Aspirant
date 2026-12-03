@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   Search,
   Building2,
@@ -21,8 +22,13 @@ import {
   CheckCircle2,
   Check,
   Filter,
+  Bookmark,
 } from "lucide-react";
 import { CollegeRow, getPublicCollegesAction } from "@/lib/college/actions";
+import {
+  toggleCollegeShortlistAction,
+  getStudentShortlistedCollegeIdsAction,
+} from "@/lib/student/actions";
 import { COLLEGE_TYPES } from "@/lib/validation/college";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 import { Button } from "@/components/ui/button";
@@ -73,11 +79,14 @@ export function PublicCollegeCatalog({
   initialOwnership = "all",
   initialSearch = "",
 }: PublicCollegeCatalogProps) {
+  const router = useRouter();
   const { openModal } = useCounselingModal();
   const [isPending, startTransition] = useTransition();
 
   const [colleges, setColleges] = useState<CollegeRow[]>(initialColleges);
   const [totalCount, setTotalCount] = useState<number>(initialTotal);
+  const [shortlistedIds, setShortlistedIds] = useState<Set<string>>(new Set());
+  const [savingId, setSavingId] = useState<string | null>(null);
 
   const [search, setSearch] = useState(initialSearch);
   const [selectedType, setSelectedType] = useState(initialType);
@@ -87,6 +96,39 @@ export function PublicCollegeCatalog({
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [page, setPage] = useState(1);
   const pageSize = 8;
+
+  useEffect(() => {
+    let active = true;
+    getStudentShortlistedCollegeIdsAction().then((res) => {
+      if (active && res.success) {
+        setShortlistedIds(new Set(res.data));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleToggleShortlist = async (collegeId: string) => {
+    setSavingId(collegeId);
+    try {
+      const res = await toggleCollegeShortlistAction(collegeId);
+      if (!res.success) {
+        if (res.error?.code === "UNAUTHORIZED") {
+          router.push("/login?next=/colleges");
+        }
+        return;
+      }
+      setShortlistedIds((prev) => {
+        const next = new Set(prev);
+        if (res.data.shortlisted) next.add(collegeId);
+        else next.delete(collegeId);
+        return next;
+      });
+    } finally {
+      setSavingId(null);
+    }
+  };
 
   useEffect(() => {
     setColleges(initialColleges);
@@ -519,11 +561,35 @@ export function PublicCollegeCatalog({
                         )}
                       </div>
 
-                      {college.is_featured && (
-                        <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E31E2B] text-white">
-                          Featured
-                        </div>
-                      )}
+                      <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+                        {college.is_featured && (
+                          <div className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E31E2B] text-white">
+                            Featured
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleToggleShortlist(college.id);
+                          }}
+                          disabled={savingId === college.id}
+                          title={shortlistedIds.has(college.id) ? "Remove from Shortlist" : "Save College to Shortlist"}
+                          aria-label={shortlistedIds.has(college.id) ? "Remove from Shortlist" : "Save College to Shortlist"}
+                          className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all cursor-pointer shadow-sm ${
+                            shortlistedIds.has(college.id)
+                              ? "bg-[#E31E2B] border-[#E31E2B] text-white"
+                              : "bg-white/95 border-white/60 text-slate-700 hover:text-[#E31E2B] hover:bg-white"
+                          }`}
+                        >
+                          <Bookmark
+                            className={`w-3.5 h-3.5 ${
+                              shortlistedIds.has(college.id) ? "fill-white" : ""
+                            }`}
+                          />
+                        </button>
+                      </div>
 
                       {/* City & State Tag (positioned cleanly to the right of the overlapping logo) */}
                       <div className="absolute bottom-2.5 left-[88px] right-3 text-[11px] text-white/95 font-medium flex items-center gap-1 min-w-0">
