@@ -161,8 +161,8 @@ export function Footer() {
               <Link href="/blogs" className="text-gray-300 hover:text-white transition-colors">
                 Blogs &amp; Admission Guides
               </Link>
-              <Link href="#why" className="text-gray-300 hover:text-white transition-colors">
-                Why Aspirant Vision
+              <Link href="/about" className="text-gray-300 hover:text-white transition-colors">
+                About Us
               </Link>
             </nav>
           </div>

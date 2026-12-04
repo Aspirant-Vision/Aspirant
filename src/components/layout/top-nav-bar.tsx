@@ -29,6 +29,7 @@ function TopNavBarContent() {
   const isCollegesActive = pathname.startsWith("/colleges");
   const isCoursesActive = pathname.startsWith("/courses");
   const isMentorDeskActive = pathname === "/mentor-desk" || pathname.startsWith("/mentor-desk/");
+  const isAboutActive = pathname === "/about" || pathname.startsWith("/about/");
 
   // Reset navigation indicator whenever route or query params change
   useEffect(() => {
@@ -172,6 +173,11 @@ function TopNavBarContent() {
       href: "/blogs",
       active: pathname === "/blogs" || pathname.startsWith("/blogs/"),
     },
+    {
+      name: "About Us",
+      href: "/about",
+      active: isAboutActive,
+    },
   ];
 
   return (
@@ -193,15 +199,15 @@ function TopNavBarContent() {
         <Logo className="shrink-0" />
 
         {/* Center Navigation */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6">
           {navItems.map((item) => (
-            <div key={item.name} className="relative group py-1">
+            <div key={item.name} className="relative group py-1 shrink-0">
               <Link
                 href={item.href}
                 prefetch={true}
                 onClick={() => handleLinkClick(item.href)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 text-[13.5px] font-semibold tracking-tight transition-colors py-1 relative",
+                  "inline-flex items-center gap-1 text-[13px] xl:text-[13.5px] font-semibold tracking-tight transition-colors py-1 relative whitespace-nowrap",
                   item.active
                     ? "text-[#E31E2B] font-bold"
                     : "text-[#15182D] group-hover:text-[#E31E2B] hover:text-[#E31E2B]"
