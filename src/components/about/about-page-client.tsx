@@ -393,20 +393,22 @@ export function AboutPageClient() {
 
         <div className="relative max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* LEFT (7 cols): Company Identity, Credentials & Contact Details */}
-            <div className="lg:col-span-7 space-y-5">
+            {/* LEFT (7 cols): Company Name, Short Description & Verified Credentials */}
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-[#E31E2B]">
                 <HeartHandshake className="w-3.5 h-3.5 text-[#E31E2B]" />
-                <span>Aspirant Vision Educational Network • Est. 2006</span>
+                <span>Est. 2006 • ISO 9001:2015 Certified</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[#15182D] leading-[1.12] tracking-tight">
-                India&apos;s Student-First{" "}
-                <span className="text-[#E31E2B]">College Admissions</span> Advisory.
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-[#15182D] leading-[1.08] tracking-tight">
+                Aspirant Vision{" "}
+                <span className="block text-[#E31E2B] mt-1">
+                  Educational Network.
+                </span>
               </h1>
 
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl font-medium">
-                Headquartered in <strong>Bhubaneswar, Odisha</strong>, Aspirant Vision is an ISO 9001:2015 aligned educational consultancy connecting students across India with 2,500+ AICTE, UGC &amp; NAAC accredited universities—with audited placement data and zero advisory fees.
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl font-medium">
+                Headquartered in <strong>Bhubaneswar, Odisha</strong>, we are India&apos;s transparent college admissions consultancy—helping students and families choose from 2,500+ AICTE &amp; UGC accredited campuses with audited placement truths and ₹0 advisory fees.
               </p>
 
               {/* 4 Company Proof Cards */}
@@ -464,26 +466,41 @@ export function AboutPageClient() {
               </div>
             </div>
 
-            {/* RIGHT (5 cols): Sleek Simple Consultation Card Form */}
+            {/* RIGHT (5 cols): Sleek Consultation Form With Visual Image Header */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl bg-white border border-[#DCE1EC] shadow-2xl overflow-hidden">
-                {/* Navy Top Bar */}
-                <div className="bg-[#15182D] px-5 py-4 text-white">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">
-                      Free 1-on-1 Advisory
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      2026–27 Open
-                    </span>
+                {/* Visual Campus & Student Header Banner */}
+                <div className="relative h-32 sm:h-36 w-full bg-[#15182D] overflow-hidden">
+                  <Image
+                    src="/images/hero/students-hero.png"
+                    alt="Aspirant Vision Student Mentorship"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C102C]/95 via-[#0C102C]/70 to-[#0C102C]/35" />
+
+                  <div className="relative z-10 h-full p-5 flex flex-col justify-between text-white">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 drop-shadow-xs">
+                        Free 1-on-1 Advisory
+                      </span>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/25 backdrop-blur-xs border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        2026–27 Open
+                      </span>
+                    </div>
+
+                    <div>
+                      <h2 className="font-display font-extrabold text-lg sm:text-xl text-white drop-shadow-xs">
+                        Talk to a Senior Counsellor
+                      </h2>
+                      <p className="text-[11px] text-slate-200 mt-0.5">
+                        Get verified cutoffs, fee details &amp; a personalized shortlist in 15 mins.
+                      </p>
+                    </div>
                   </div>
-                  <h2 className="font-display font-extrabold text-lg sm:text-xl text-white">
-                    Talk to a Senior Counsellor
-                  </h2>
-                  <p className="text-[11px] text-slate-300 mt-0.5">
-                    Get verified cutoffs, fee details &amp; a personalized shortlist in 15 mins.
-                  </p>
                 </div>
 
                 {/* Clean Form Body */}
