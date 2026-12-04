@@ -378,99 +378,101 @@ export function AboutPageClient() {
   return (
     <div className="min-h-screen bg-[#F7F8FC] text-[#15182D] overflow-x-clip w-full max-w-full">
       {/* ================================================================ */}
-      {/* PROLOGUE: WHITE HERO WITH COMPANY DETAILS + CLEAN CALLBACK FORM  */}
+      {/* PROLOGUE: ULTRA-CLEAN WHITE HERO + COMPACT CALLBACK FORM         */}
       {/* ================================================================ */}
-      <section className="relative bg-white text-[#15182D] overflow-x-clip pt-8 sm:pt-12 pb-10 sm:pb-14 border-b border-[#E7E9F0]">
-        {/* Subtle Architectural Grid & Soft Accent Wash */}
+      <section className="relative bg-white text-[#15182D] overflow-x-clip py-10 sm:py-16 lg:py-20 border-b border-[#E7E9F0]">
+        {/* Soft atmospheric corner tint on crisp white */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 8% 15%, rgba(227,30,43,0.05) 0%, transparent 40%), radial-gradient(circle at 92% 85%, rgba(23,27,82,0.05) 0%, transparent 45%), linear-gradient(to right, rgba(21,24,45,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(21,24,45,0.025) 1px, transparent 1px)",
-            backgroundSize: "100% 100%, 100% 100%, 48px 48px, 48px 48px",
+              "radial-gradient(circle at 6% 18%, rgba(227,30,43,0.045) 0%, transparent 40%), radial-gradient(circle at 92% 82%, rgba(23,27,82,0.04) 0%, transparent 45%)",
           }}
         />
 
         <div className="relative max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* LEFT (7 cols): Company Name, Short Description & Verified Credentials */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-[#E31E2B]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            {/* LEFT (7 cols): Minimal, High-Impact Company Identity */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50/90 border border-red-200/70 text-[11px] font-extrabold uppercase tracking-widest text-[#E31E2B]">
                 <HeartHandshake className="w-3.5 h-3.5 text-[#E31E2B]" />
-                <span>Est. 2006 • ISO 9001:2015 Certified</span>
+                <span>Est. 2006 • Bhubaneswar, Odisha</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-[#15182D] leading-[1.08] tracking-tight">
-                Aspirant Vision{" "}
-                <span className="block text-[#E31E2B] mt-1">
-                  Educational Network.
-                </span>
-              </h1>
-
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl font-medium">
-                Headquartered in <strong>Bhubaneswar, Odisha</strong>, we are India&apos;s transparent college admissions consultancy—helping students and families choose from 2,500+ AICTE &amp; UGC accredited campuses with audited placement truths and ₹0 advisory fees.
-              </p>
-
-              {/* 4 Company Proof Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
-                {[
-                  { val: "50,000+", label: "Students Guided", tone: "text-[#15182D]" },
-                  { val: "2,500+", label: "Partner Colleges", tone: "text-[#E31E2B]" },
-                  { val: "20+ Yrs", label: "Advisory Legacy", tone: "text-[#171B52]" },
-                  { val: "₹0 Fee", label: "Student Cost", tone: "text-emerald-600" },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="p-3 sm:p-3.5 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]"
-                  >
-                    <div className={cn("font-display font-black text-lg sm:text-2xl leading-none", item.tone)}>
-                      {item.val}
-                    </div>
-                    <div className="text-[11px] text-[#687086] font-semibold mt-1">
-                      {item.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Direct Company Details & Actions */}
-              <div className="rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#15182D]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
-                    <span>Bhubaneswar, Odisha</span>
+              <div className="space-y-3">
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#15182D] leading-[1.08] tracking-tight">
+                  Aspirant Vision
+                  <span className="block text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#E31E2B] mt-2">
+                    Transparent College Admissions Advisory.
                   </span>
-                  <a
-                    href="tel:+919876543210"
-                    className="inline-flex items-center gap-1.5 hover:text-[#E31E2B] transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
-                    <span>+91 98765 43210</span>
-                  </a>
-                  <a
-                    href="mailto:hello@aspirantvision.com"
-                    className="inline-flex items-center gap-1.5 hover:text-[#E31E2B] transition-colors"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
-                    <span>hello@aspirantvision.com</span>
-                  </a>
-                </div>
+                </h1>
 
+                <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-lg font-medium">
+                  ISO 9001:2015 certified guidance connecting Indian students with 2,500+ verified AICTE &amp; UGC universities—with honest placements and ₹0 counselling fees.
+                </p>
+              </div>
+
+              {/* Clean Unboxed Key Numbers Divider Row */}
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-3 py-4 border-y border-[#E7E9F0] max-w-lg">
+                <div>
+                  <div className="font-display font-black text-2xl text-[#15182D] leading-none">
+                    50,000+
+                  </div>
+                  <div className="text-[11px] text-[#687086] font-semibold mt-1">
+                    Students Guided
+                  </div>
+                </div>
+                <div className="h-7 w-px bg-[#E7E9F0] hidden sm:block" />
+                <div>
+                  <div className="font-display font-black text-2xl text-[#E31E2B] leading-none">
+                    2,500+
+                  </div>
+                  <div className="text-[11px] text-[#687086] font-semibold mt-1">
+                    Verified Campuses
+                  </div>
+                </div>
+                <div className="h-7 w-px bg-[#E7E9F0] hidden sm:block" />
+                <div>
+                  <div className="font-display font-black text-2xl text-emerald-600 leading-none">
+                    ₹0 Fee
+                  </div>
+                  <div className="text-[11px] text-[#687086] font-semibold mt-1">
+                    Always Free
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean Single Action & Contact Row */}
+              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#475569]">
                 <Link
                   href="/colleges"
-                  className="text-xs font-extrabold text-[#E31E2B] hover:underline inline-flex items-center gap-1 shrink-0"
+                  className="tactile-btn-white px-5 py-2.5 rounded-full text-xs font-bold text-[#15182D] inline-flex items-center gap-1.5"
                 >
-                  <span>Browse Colleges</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Explore Colleges</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#E31E2B]" />
                 </Link>
+                <a
+                  href="tel:+919876543210"
+                  className="inline-flex items-center gap-1.5 hover:text-[#E31E2B] transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#E31E2B]" />
+                  <span>+91 98765 43210</span>
+                </a>
+                <a
+                  href="mailto:hello@aspirantvision.com"
+                  className="inline-flex items-center gap-1.5 hover:text-[#E31E2B] transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#E31E2B]" />
+                  <span>hello@aspirantvision.com</span>
+                </a>
               </div>
             </div>
 
-            {/* RIGHT (5 cols): Sleek Consultation Form With Visual Image Header */}
+            {/* RIGHT (5 cols): Clean Photo-Header Consultation Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-white border border-[#DCE1EC] shadow-2xl overflow-hidden">
-                {/* Visual Campus & Student Header Banner */}
-                <div className="relative h-32 sm:h-36 w-full bg-[#15182D] overflow-hidden">
+              <div className="rounded-3xl bg-white border border-[#DCE1EC] shadow-xl overflow-hidden">
+                {/* Crisp Visual Photo Banner */}
+                <div className="relative h-32 w-full bg-[#15182D] overflow-hidden">
                   <Image
                     src="/images/hero/students-hero.png"
                     alt="Aspirant Vision Student Mentorship"
@@ -479,11 +481,11 @@ export function AboutPageClient() {
                     sizes="(max-width: 1024px) 100vw, 480px"
                     className="object-cover object-top"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C102C]/95 via-[#0C102C]/70 to-[#0C102C]/35" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C102C]/90 via-[#0C102C]/55 to-transparent" />
 
                   <div className="relative z-10 h-full p-5 flex flex-col justify-between text-white">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 drop-shadow-xs">
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">
                         Free 1-on-1 Advisory
                       </span>
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/25 backdrop-blur-xs border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
@@ -492,18 +494,13 @@ export function AboutPageClient() {
                       </span>
                     </div>
 
-                    <div>
-                      <h2 className="font-display font-extrabold text-lg sm:text-xl text-white drop-shadow-xs">
-                        Talk to a Senior Counsellor
-                      </h2>
-                      <p className="text-[11px] text-slate-200 mt-0.5">
-                        Get verified cutoffs, fee details &amp; a personalized shortlist in 15 mins.
-                      </p>
-                    </div>
+                    <h2 className="font-display font-extrabold text-lg sm:text-xl text-white">
+                      Talk to a Senior Counsellor
+                    </h2>
                   </div>
                 </div>
 
-                {/* Clean Form Body */}
+                {/* Clean Spacious Form Body */}
                 <div className="p-5 sm:p-6">
                   {heroSuccess ? (
                     <SubmissionSuccessView
@@ -519,7 +516,7 @@ export function AboutPageClient() {
                       whatsappMessage={`Hello Aspirant Vision, I submitted an enquiry for ${heroProgram}.`}
                     />
                   ) : (
-                    <form onSubmit={handleHeroSubmit} className="space-y-3">
+                    <form onSubmit={handleHeroSubmit} className="space-y-3.5">
                       {heroError && (
                         <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-[#E31E2B]">
                           {heroError}
@@ -528,7 +525,7 @@ export function AboutPageClient() {
 
                       <div>
                         <label className="text-[10.5px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
-                          Student Full Name *
+                          Full Name *
                         </label>
                         <div className="relative">
                           <User className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -545,7 +542,7 @@ export function AboutPageClient() {
 
                       <div>
                         <label className="text-[10.5px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
-                          WhatsApp / Mobile Number *
+                          WhatsApp / Mobile *
                         </label>
                         <div className="flex items-stretch rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus-within:bg-white focus-within:border-[#E31E2B] overflow-hidden transition-colors">
                           <span className="inline-flex items-center px-3 bg-[#F1F5F9] border-r border-[#E2E8F0] text-xs font-extrabold text-[#15182D] select-none">
@@ -565,7 +562,7 @@ export function AboutPageClient() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                           <label className="text-[10.5px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
-                            Target Program *
+                            Program *
                           </label>
                           <div className="relative">
                             <GraduationCap className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -603,7 +600,7 @@ export function AboutPageClient() {
                       <button
                         type="submit"
                         disabled={heroSubmitting}
-                        className="tactile-btn-red w-full h-11 rounded-xl text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-1"
+                        className="tactile-btn-red w-full h-11 rounded-xl text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                       >
                         {heroSubmitting ? (
                           <>
@@ -618,7 +615,7 @@ export function AboutPageClient() {
                         )}
                       </button>
 
-                      <div className="flex items-center justify-between gap-2 pt-1 text-[10.5px] text-[#687086] font-semibold">
+                      <div className="flex items-center justify-between gap-2 pt-0.5 text-[10.5px] text-[#687086] font-semibold">
                         <span className="inline-flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                           100% Free • Zero Spam
@@ -638,26 +635,6 @@ export function AboutPageClient() {
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Story Chapter Quick Jump Pills */}
-          <div className="mt-8 pt-5 border-t border-[#E7E9F0] flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#687086] font-bold mr-1">Read by Chapter:</span>
-            {[
-              { label: "01. 2006–2026 Timeline", href: "#our-journey" },
-              { label: "02. Why We Exist", href: "#the-problem" },
-              { label: "03. Real Turning Points", href: "#turning-points" },
-              { label: "04. Zero-Fee Charter", href: "#our-charter" },
-              { label: "05. Our Presence", href: "#footprint" },
-            ].map((ch) => (
-              <a
-                key={ch.href}
-                href={ch.href}
-                className="px-3.5 py-1.5 rounded-full bg-[#F7F8FC] hover:bg-red-50 hover:text-[#E31E2B] border border-[#E7E9F0] hover:border-red-200 text-[#15182D] font-bold transition-colors"
-              >
-                {ch.label}
-              </a>
-            ))}
           </div>
         </div>
       </section>
