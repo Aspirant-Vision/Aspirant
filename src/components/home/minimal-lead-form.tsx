@@ -100,12 +100,12 @@ export function MinimalLeadForm({
   };
 
   return (
-    <section className={cn("py-4 sm:py-6 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 w-full", className)}>
-      <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-4 sm:p-6 lg:p-7 shadow-md">
-        {/* Minimal Impressive Header (Punchy, Less Text) */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3.5 border-b border-gray-100">
+    <section className={cn("py-3 sm:py-6 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 w-full", className)}>
+      <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-3.5 sm:p-6 lg:p-7 shadow-md">
+        {/* Minimal Impressive Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 sm:gap-3 mb-3 sm:mb-4 pb-2.5 sm:pb-3.5 border-b border-gray-100">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 text-[#E31E2B] text-[10.5px] font-extrabold uppercase tracking-wider border border-red-100 mb-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 text-[#E31E2B] text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-wider border border-red-100 mb-1">
               <Sparkles className="w-3 h-3 text-[#E31E2B]" />
               <span>{badge}</span>
             </div>
@@ -113,7 +113,7 @@ export function MinimalLeadForm({
               {title}
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-[#687086] max-w-md font-medium leading-relaxed md:text-right">
+          <p className="text-[11.5px] sm:text-sm text-[#687086] max-w-md font-medium leading-relaxed md:text-right">
             {subtitle}
           </p>
         </div>
@@ -150,7 +150,7 @@ export function MinimalLeadForm({
               autoComplete="off"
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
               {/* Field 1: Full Name */}
               <div className="relative">
                 <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />

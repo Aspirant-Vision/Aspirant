@@ -69,9 +69,9 @@ export function EducationHubs() {
   const [activeHub, setActiveHub] = useState(HUBS[0].id);
 
   return (
-    <section className="py-8 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-6 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 sm:mb-10 gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-5">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-10 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-5">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider mb-2">
             <Compass className="w-3.5 h-3.5" />
@@ -95,7 +95,7 @@ export function EducationHubs() {
       </div>
 
       {/* 4 Interactive Skeuomorphic Hub Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
         {HUBS.map((hub) => {
           const isSelected = activeHub === hub.id;
           return (
@@ -103,36 +103,36 @@ export function EducationHubs() {
               key={hub.id}
               onMouseEnter={() => setActiveHub(hub.id)}
               onClick={() => openModal(`Education Hub: ${hub.city}`)}
-              className={`tactile-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 cursor-pointer flex flex-col justify-between group ${
+              className={`tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 cursor-pointer flex flex-col justify-between group min-w-0 ${
                 isSelected ? "border-[#E31E2B]/50 ring-1 ring-[#E31E2B]/30" : ""
               }`}
             >
-              <div className="space-y-4">
+              <div className="space-y-2.5 sm:space-y-4">
                 {/* Header Tag & Icon */}
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-gray-100 text-[#15182D]">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 sm:py-1 rounded-md bg-gray-100 text-[#15182D]">
                     {hub.collegesCount}
                   </span>
-                  <div className="tactile-icon-box w-10 h-10 rounded-2xl flex items-center justify-center text-[#E31E2B]">
-                    <MapPin className="w-5 h-5 stroke-[2.2]" />
+                  <div className="tactile-icon-box w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center text-[#E31E2B]">
+                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
                   </div>
                 </div>
 
                 {/* Hub City & Tagline */}
                 <div>
-                  <h3 className="font-display font-bold text-xl text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-tight">
+                  <h3 className="font-display font-bold text-base sm:text-xl text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-tight">
                     {hub.city}
                   </h3>
-                  <span className="text-xs text-[#E31E2B] font-semibold block mt-0.5">
+                  <span className="text-[11px] sm:text-xs text-[#E31E2B] font-semibold block mt-0.5">
                     {hub.badge}
                   </span>
-                  <p className="text-xs text-[#687086] mt-2 leading-relaxed">
+                  <p className="text-[11.5px] sm:text-xs text-[#687086] mt-1.5 sm:mt-2 leading-relaxed">
                     {hub.highlight}
                   </p>
                 </div>
 
                 {/* Key Institutions List */}
-                <div className="p-3.5 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]/80 space-y-1.5">
+                <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]/80 space-y-1 sm:space-y-1.5">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-[#687086]">
                     Top Institutions
                   </div>
@@ -150,7 +150,7 @@ export function EducationHubs() {
               </div>
 
               {/* Bottom Metrics & Action */}
-              <div className="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between">
+              <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between">
                 <div>
                   <div className="text-[10px] text-[#687086] font-medium">Avg Package</div>
                   <div className="font-display font-extrabold text-sm text-[#16A34A] flex items-center gap-1">

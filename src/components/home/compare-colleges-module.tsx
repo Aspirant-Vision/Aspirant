@@ -280,25 +280,25 @@ export function CompareCollegesModule({
   return (
     <section
       id="compare"
-      className="py-7 sm:py-10 bg-[#F7F8FC] border-y border-[#E7E9F0]"
+      className="py-6 sm:py-10 bg-[#F7F8FC] border-y border-[#E7E9F0] overflow-x-clip w-full"
     >
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-        {/* Compact Header + Program Selector Toolbar (Fits cleanly in 1 window) */}
-        <div className="bg-white rounded-2xl border border-[#E7E9F0] p-4 sm:p-5 shadow-2xs space-y-3.5">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div className="space-y-0.5">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4 min-w-0">
+        {/* Compact Header + Program Selector Toolbar */}
+        <div className="bg-white rounded-2xl border border-[#E7E9F0] p-3.5 sm:p-5 shadow-2xs space-y-3">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
+            <div className="space-y-0.5 min-w-0">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E31E2B]">
                 <ArrowLeftRight className="w-3.5 h-3.5" />
                 <span>Side-by-Side Comparison</span>
               </div>
-              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] tracking-tight">
+              <h2 className="font-display text-lg sm:text-2xl font-extrabold text-[#15182D] tracking-tight">
                 Compare Colleges by <span className="text-[#E31E2B]">Program</span>
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
               {dbCourses.length > 0 && (
-                <div className="flex items-center gap-2 bg-[#FAFBFD] border border-[#CBD5E1] rounded-xl px-3 py-1.5 min-w-[240px]">
+                <div className="flex items-center gap-2 bg-[#FAFBFD] border border-[#CBD5E1] rounded-xl px-3 py-1.5 w-full sm:w-auto sm:min-w-[240px] min-w-0">
                   <GraduationCap className="w-4 h-4 text-[#E31E2B] shrink-0" />
                   <select
                     value={selectedProgramId}
@@ -402,15 +402,15 @@ export function CompareCollegesModule({
 
           {selectedColleges.length === 0 ? (
             /* CLEAN EMPTY STATE — NO PRE-FILLED COLLEGES */
-            <div className="p-5 sm:p-7 space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-3.5 sm:p-7 space-y-4 sm:space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
                 {[1, 2, 3].map((slotNum) => (
                   <div
                     key={slotNum}
-                    className="rounded-2xl border-2 border-dashed border-[#CBD5E1] hover:border-[#E31E2B] bg-[#FAFBFD] p-5 text-center space-y-3 transition-colors"
+                    className="rounded-2xl border-2 border-dashed border-[#CBD5E1] hover:border-[#E31E2B] bg-[#FAFBFD] p-3.5 sm:p-5 text-center space-y-2.5 sm:space-y-3 transition-colors min-w-0"
                   >
-                    <div className="w-10 h-10 rounded-full bg-red-50 text-[#E31E2B] flex items-center justify-center mx-auto">
-                      <Plus className="w-5 h-5" />
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-red-50 text-[#E31E2B] flex items-center justify-center mx-auto">
+                      <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                     <div>
                       <div className="text-xs font-extrabold text-[#15182D]">
@@ -445,11 +445,11 @@ export function CompareCollegesModule({
             </div>
           ) : (
             /* COMPACT SINGLE-WINDOW COMPARISON MATRIX */
-            <div className="overflow-x-auto w-full overscroll-x-contain touch-pan-x">
-              <table className="w-full text-left border-collapse table-fixed min-w-[740px]">
+            <div className="overflow-x-auto max-w-full w-full overscroll-x-contain touch-pan-x">
+              <table className="w-full text-left border-collapse table-fixed min-w-[640px] sm:min-w-[740px]">
                 <thead>
                   <tr className="border-b border-[#E7E9F0] bg-[#FAFBFD]">
-                    <th className="p-3 w-40 sm:w-44 align-middle border-r border-[#E7E9F0]">
+                    <th className="p-2.5 sm:p-3 w-28 sm:w-44 align-middle border-r border-[#E7E9F0]">
                       <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
                         <Layers className="w-3.5 h-3.5" />
                         <span>Metrics</span>

@@ -52,15 +52,15 @@ export function FinalCounsellingCta() {
   ];
 
   return (
-    <section id="counselling" className="py-8 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="counselling" className="py-6 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* 1. 3 TACTILE GUARANTEE & ASSURANCE CTA CARDS */}
-      <div className="mb-8 sm:mb-10">
+      <div className="mb-6 sm:mb-10">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-6 gap-2 border-b border-[#E7E9F0] pb-3 sm:pb-4">
           <div>
             <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
               — Guaranteed Student Protection
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
+            <h2 className="font-display text-xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
               Our Admission Guarantees to Every Aspirant
             </h2>
           </div>
@@ -69,45 +69,45 @@ export function FinalCounsellingCta() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6">
           {guaranteeCards.map((card, idx) => {
             const Icon = card.icon;
             return (
               <div
                 key={idx}
                 onClick={() => openModal(card.actionQuery)}
-                className="tactile-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-[#E7E9F0] transition-colors duration-200 cursor-pointer flex flex-col justify-between group bg-white"
+                className="tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 border border-[#E7E9F0] transition-colors duration-200 cursor-pointer flex flex-col justify-between group bg-white min-w-0"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="tactile-icon-box w-12 h-12 rounded-2xl flex items-center justify-center text-[#E31E2B]">
-                      <Icon className="w-6 h-6 stroke-[2.2]" />
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
+                    <div className="tactile-icon-box w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-[#E31E2B]">
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
                     </div>
                     <span
-                      className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider border ${card.badgeColor}`}
+                      className={`text-[9.5px] sm:text-[10px] font-extrabold px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider border ${card.badgeColor}`}
                     >
                       {card.badge}
                     </span>
                   </div>
 
-                  <h3 className="font-display font-extrabold text-lg text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug mb-2">
+                  <h3 className="font-display font-extrabold text-base sm:text-lg text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug mb-1.5 sm:mb-2">
                     {card.title}
                   </h3>
 
-                  <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed font-normal mb-4">
+                  <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed font-normal mb-3 sm:mb-4">
                     {card.desc}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                <div className="pt-3 sm:pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#15182D]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>{card.highlight}</span>
                   </div>
 
                   <button
                     type="button"
-                    className="tactile-btn-red text-white px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1 group-hover:shadow-md transition-all"
+                    className="tactile-btn-red text-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 group-hover:shadow-md transition-all shrink-0"
                   >
                     <span>{card.actionText}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -120,16 +120,16 @@ export function FinalCounsellingCta() {
       </div>
 
       {/* 2. FLAGSHIP BANNER: 3D GRADUATION CAP & DIRECT CONSULTATION */}
-      <div className="relative rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-[#9F0712] via-[#E31E2B] to-[#80050D] p-5 sm:p-8 lg:p-12 text-white shadow-2xl overflow-hidden border border-white/20">
+      <div className="relative rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-[#9F0712] via-[#E31E2B] to-[#80050D] p-4 sm:p-8 lg:p-12 text-white shadow-2xl overflow-hidden border border-white/20">
         {/* Ambient lighting & radial gloss */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-black/20 rounded-full blur-2xl pointer-events-none" />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
           {/* Left Column: 3D Graduation Cap Asset & Headlines (8 cols) */}
-          <div className="lg:col-span-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 lg:gap-8 text-center sm:text-left">
+          <div className="lg:col-span-8 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 lg:gap-8 text-center sm:text-left">
             {/* 3D Graduation Cap on Red Academic Books */}
-            <div className="relative w-36 h-28 sm:w-44 sm:h-36 shrink-0 drop-shadow-[0_20px_25px_rgba(0,0,0,0.45)]">
+            <div className="relative w-24 h-20 sm:w-44 sm:h-36 shrink-0 drop-shadow-[0_20px_25px_rgba(0,0,0,0.45)]">
               <Image
                 src="/images/ss_crops/grad_cap_cta.png"
                 alt="3D Graduation Cap and Academic Books"

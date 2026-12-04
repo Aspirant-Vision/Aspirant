@@ -31,10 +31,10 @@ export function BlogsMagazine({
   return (
     <section
       id="blog"
-      className="py-8 sm:py-12 lg:py-14 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
+      className="py-6 sm:py-12 lg:py-14 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 sm:mb-8 gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-5">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-8 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-5">
         <div>
           <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
             — Latest Insights
@@ -57,16 +57,16 @@ export function BlogsMagazine({
       </div>
 
       {/* 3-Card Editorial Magazine Layout (Sanity-backed) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6">
         {articles.map((art) => (
           <Link
             key={art._id}
             href={`/blogs/${art.slug}`}
-            className="tactile-card rounded-2xl sm:rounded-3xl overflow-hidden group flex flex-col justify-between bg-white"
+            className="tactile-card rounded-2xl sm:rounded-3xl overflow-hidden group flex flex-col justify-between bg-white min-w-0"
           >
             <div>
               {/* Cover Image */}
-              <div className="relative h-44 w-full bg-gray-100 overflow-hidden">
+              <div className="relative h-36 sm:h-44 w-full bg-gray-100 overflow-hidden">
                 <Image
                   src={art.coverImage}
                   alt={art.coverAlt || art.title}
@@ -86,7 +86,7 @@ export function BlogsMagazine({
               </div>
 
               {/* Title Content */}
-              <div className="p-4 space-y-2">
+              <div className="p-3.5 sm:p-4 space-y-1.5 sm:space-y-2">
                 <h3 className="font-display font-bold text-sm sm:text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug line-clamp-2">
                   {art.title}
                 </h3>
@@ -97,7 +97,7 @@ export function BlogsMagazine({
             </div>
 
             {/* Bottom Meta */}
-            <div className="px-4 pb-4 pt-1 flex items-center justify-between text-xs text-[#687086]">
+            <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4 pt-1 flex items-center justify-between text-xs text-[#687086]">
               <div className="flex items-center gap-2.5">
                 <span className="flex items-center gap-1 text-[11px]">
                   <Calendar className="w-3.5 h-3.5 text-gray-400" />

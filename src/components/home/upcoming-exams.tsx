@@ -24,11 +24,11 @@ export function UpcomingExams({
   return (
     <section
       id="exams"
-      className="py-10 sm:py-14 lg:py-16 bg-[#171B52]/[0.02] border-y border-[#E7E9F0]"
+      className="py-6 sm:py-14 lg:py-16 bg-[#171B52]/[0.02] border-y border-[#E7E9F0]"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-8 gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-8 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-6">
           <div>
             <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
               — Entrance Examinations Directory
@@ -51,20 +51,20 @@ export function UpcomingExams({
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 mb-6">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-4 sm:mb-6">
           {[
             { id: "all", label: `All Exams (${activeExams.length})` },
-            { id: "engineering", label: "Engineering (JEE / BITSAT / OJEE)" },
-            { id: "management", label: "Management (CAT)" },
-            { id: "medical", label: "Medical (NEET UG)" },
-            { id: "law", label: "Law (CLAT)" },
+            { id: "engineering", label: "Engineering" },
+            { id: "management", label: "Management" },
+            { id: "medical", label: "Medical" },
+            { id: "law", label: "Law" },
           ].map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setSelectedFilter(tab.id as any)}
               className={cn(
-                "px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer",
+                "px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer",
                 selectedFilter === tab.id
                   ? "tactile-btn-red text-white"
                   : "tactile-pill text-[#687086] hover:text-[#15182D]"
@@ -75,20 +75,20 @@ export function UpcomingExams({
           ))}
         </div>
 
-        {/* Clean Interactive Exam Cards (Dedicated Exam Images + Zero Notification Buttons) */}
-        <div className="space-y-3.5 sm:space-y-4">
+        {/* Clean Interactive Exam Cards */}
+        <div className="space-y-3 sm:space-y-4">
           {filteredExams.map((exam) => (
             <div
               key={exam._id}
-              className="bg-white rounded-2xl p-4 sm:p-5 transition-all hover:shadow-md border border-[#E7E9F0] hover:border-[#E31E2B]/40 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 group"
+              className="bg-white rounded-2xl p-3.5 sm:p-5 transition-all hover:shadow-md border border-[#E7E9F0] hover:border-[#E31E2B]/40 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 group min-w-0"
             >
               {/* Left Column: Exam Image + Calendar Badge + Exam Info */}
               <Link
                 href={`/exams/${exam.slug}`}
-                className="flex items-start sm:items-center gap-3.5 sm:gap-4 flex-1 min-w-0"
+                className="flex items-start sm:items-center gap-3 sm:gap-4 flex-1 min-w-0"
               >
                 {/* Dedicated Exam Thumbnail */}
-                <div className="relative w-16 h-16 sm:w-24 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-[#E7E9F0] bg-[#15182D]">
+                <div className="relative w-14 h-14 sm:w-24 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-[#E7E9F0] bg-[#15182D]">
                   <Image
                     src={exam.heroImage}
                     alt={exam.shortName}
@@ -140,8 +140,8 @@ export function UpcomingExams({
               </Link>
 
               {/* Right Column: Schedule Stats + Direct Exam Guide Link */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-gray-100">
-                <div className="bg-[#FAFBFD] px-4 py-2.5 rounded-xl border border-[#E7E9F0] grid grid-cols-2 gap-4 text-xs min-w-[230px]">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-gray-100">
+                <div className="bg-[#FAFBFD] px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-[#E7E9F0] grid grid-cols-2 gap-3 sm:gap-4 text-xs w-full sm:w-auto sm:min-w-[220px]">
                   <div>
                     <div className="text-[10px] uppercase font-bold text-[#687086]">
                       Form Deadline

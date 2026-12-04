@@ -41,9 +41,9 @@ export function WhyAspirantVision() {
   ];
 
   return (
-    <section id="why" className="py-8 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="why" className="py-6 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* 32px Rounded Tactile Canvas with Clearly Visible Campus Background Image */}
-      <div className="relative rounded-2xl sm:rounded-[32px] overflow-hidden border border-[#E7E9F0] shadow-2xl bg-white p-5 sm:p-10 lg:p-16">
+      <div className="relative rounded-2xl sm:rounded-[32px] overflow-hidden border border-[#E7E9F0] shadow-2xl bg-white p-3.5 sm:p-10 lg:p-16">
         {/* Authentic Academic Campus Photography (Why Aspirant Vision Custom Visual) */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -58,15 +58,15 @@ export function WhyAspirantVision() {
         </div>
 
         {/* Foreground Content */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
           {/* Left Column (5 cols) wrapped in high-contrast tactile card */}
-          <div className="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-white/90 shadow-xl space-y-5">
+          <div className="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-white/90 shadow-xl space-y-3.5 sm:space-y-5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Why Aspirant Vision</span>
             </div>
 
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#15182D] leading-[1.2] tracking-tight">
+            <h2 className="font-display text-xl sm:text-3xl lg:text-[34px] font-extrabold text-[#15182D] leading-[1.2] tracking-tight">
               More Than a Platform — <br />
               Your <span className="text-[#E31E2B]">Admission Partner</span>
             </h2>
@@ -113,22 +113,22 @@ export function WhyAspirantVision() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-2 gap-2.5 sm:gap-5">
               {benefits.map((b, idx) => {
                 const Icon = b.icon;
                 return (
                   <div
                     key={idx}
                     onClick={() => openModal(`Why Aspirant Vision: ${b.title}`)}
-                    className="tactile-card bg-white/85 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/90 shadow-md transition-colors duration-200 cursor-pointer group"
+                    className="tactile-card bg-white/90 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-6 border border-white/90 shadow-md transition-colors duration-200 cursor-pointer group min-w-0"
                   >
-                    <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#E31E2B] flex items-center justify-center shrink-0 border border-red-100 group-hover:bg-[#E31E2B] group-hover:text-white transition-colors mb-3.5 shadow-xs">
-                      <Icon className="w-6 h-6 stroke-[2.2]" />
+                    <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-red-50 text-[#E31E2B] flex items-center justify-center shrink-0 border border-red-100 group-hover:bg-[#E31E2B] group-hover:text-white transition-colors mb-2.5 sm:mb-3.5 shadow-xs">
+                      <Icon className="w-4 h-4 sm:w-6 sm:h-6 stroke-[2.2]" />
                     </div>
-                    <h3 className="font-display font-extrabold text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug mb-1.5">
+                    <h3 className="font-display font-extrabold text-xs sm:text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug mb-1">
                       {b.title}
                     </h3>
-                    <p className="text-xs text-[#687086] leading-relaxed font-normal">
+                    <p className="text-[11px] sm:text-xs text-[#687086] leading-relaxed font-normal">
                       {b.description}
                     </p>
                   </div>

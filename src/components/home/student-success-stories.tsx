@@ -79,9 +79,9 @@ export function StudentSuccessStories() {
   );
 
   return (
-    <section id="testimonials" className="py-8 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="testimonials" className="py-6 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* Editorial Section Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-12 gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-12 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider mb-2">
             <Sparkles className="w-3.5 h-3.5" />
@@ -135,19 +135,19 @@ export function StudentSuccessStories() {
       </div>
 
       {/* 3 Rich High-Impact Testimonial Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-8 sm:mb-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 mb-5 sm:mb-12">
         {filteredStories.map((story) => (
           <div
             key={story.id}
             onClick={() => openModal(`Success Story: ${story.name}`)}
-            className="tactile-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-[#E7E9F0] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between group bg-white"
+            className="tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-[#E7E9F0] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between group bg-white min-w-0"
           >
             <div>
               {/* Top Header: Student Avatar & Verified Badge */}
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <div className="flex items-center gap-3.5">
-                  {/* High-Resolution Crisp Student Portrait (400x400 source) */}
-                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-[#E7E9F0] shadow-sm shrink-0 bg-gray-100">
+              <div className="flex items-center justify-between gap-2 sm:gap-3 mb-3 sm:mb-4">
+                <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                  {/* High-Resolution Crisp Student Portrait */}
+                  <div className="relative w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-[#E7E9F0] shadow-sm shrink-0 bg-gray-100">
                     <Image
                       src={story.image}
                       alt={story.name}
@@ -175,25 +175,25 @@ export function StudentSuccessStories() {
               </div>
 
               {/* Badges Row: Exam Rank & Placement CTC */}
-              <div className="space-y-1.5 mb-4">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-50 text-[#E31E2B] text-[11px] font-black tracking-wide border border-red-100">
-                  <Award className="w-3.5 h-3.5" />
+              <div className="space-y-1.5 mb-3 sm:mb-4">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-md bg-red-50 text-[#E31E2B] text-[10.5px] sm:text-[11px] font-black tracking-wide border border-red-100">
+                  <Award className="w-3.5 h-3.5 shrink-0" />
                   <span>{story.rankBadge}</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">
-                  <Briefcase className="w-3 h-3 text-emerald-600" />
-                  <span>{story.companyBadge}</span>
+                <div className="flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 sm:py-1 rounded-md border border-emerald-100">
+                  <Briefcase className="w-3 h-3 text-emerald-600 shrink-0" />
+                  <span className="truncate">{story.companyBadge}</span>
                 </div>
               </div>
 
               {/* Quotation with Red Left Border */}
-              <p className="text-xs sm:text-[13px] text-[#15182D] font-normal leading-relaxed italic border-l-2 border-[#E31E2B] pl-3 py-0.5">
+              <p className="text-xs sm:text-[13px] text-[#15182D] font-normal leading-relaxed italic border-l-2 border-[#E31E2B] pl-3 py-0.5 line-clamp-4 sm:line-clamp-none">
                 &ldquo;{story.quote}&rdquo;
               </p>
             </div>
 
             {/* Bottom Card Footer */}
-            <div className="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
+            <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
               <div className="flex items-center gap-1 text-[11px] text-[#687086] font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Verified Admission</span>
@@ -208,7 +208,7 @@ export function StudentSuccessStories() {
       </div>
 
       {/* Trust & Outcome Verification Strip */}
-      <div className="tactile-card rounded-2xl p-5 bg-[#F7F8FC] border border-[#E7E9F0] grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div className="tactile-card rounded-2xl p-3.5 sm:p-5 bg-[#F7F8FC] border border-[#E7E9F0] grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
         <div>
           <div className="font-display font-black text-xl sm:text-2xl text-[#15182D]">50,000+</div>
           <div className="text-xs text-[#687086] font-medium mt-0.5">Students Guided</div>

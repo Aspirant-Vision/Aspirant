@@ -20,12 +20,12 @@ import {
 
 export function Footer() {
   return (
-    <footer className="bg-[#0C102C] text-gray-300 w-full pt-10 sm:pt-16 pb-8 border-t border-white/10">
+    <footer className="bg-[#0C102C] text-gray-300 w-full pt-8 sm:pt-16 pb-6 sm:pb-8 border-t border-white/10 overflow-x-clip">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top 5-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-white/10">
-          {/* Col 1: Brand & Credentials (4 cols) */}
-          <div className="lg:col-span-4 space-y-4">
+        {/* Top 5-Column Grid (2 cols cleanly on mobile!) */}
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 pb-8 sm:pb-12 border-b border-white/10">
+          {/* Col 1: Brand & Credentials */}
+          <div className="col-span-2 lg:col-span-4 space-y-3 sm:space-y-4">
             <Logo inverted={true} />
             <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-sm font-normal">
               A trusted college admissions counselling platform helping students discover the right colleges, get expert guidance and achieve their career goals.
@@ -87,7 +87,7 @@ export function Footer() {
           </div>
 
           {/* Col 2: Top Institutions (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="col-span-1 lg:col-span-2 space-y-2.5 sm:space-y-3">
             <h4 className="font-bold text-white text-xs uppercase tracking-wider">
               Top Colleges
             </h4>
@@ -114,7 +114,7 @@ export function Footer() {
           </div>
 
           {/* Col 3: Programs & Streams (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="col-span-1 lg:col-span-2 space-y-2.5 sm:space-y-3">
             <h4 className="font-bold text-white text-xs uppercase tracking-wider">
               Popular Courses
             </h4>
@@ -141,7 +141,7 @@ export function Footer() {
           </div>
 
           {/* Col 4: Quick Links & Resources (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="col-span-1 lg:col-span-2 space-y-2.5 sm:space-y-3">
             <h4 className="font-bold text-white text-xs uppercase tracking-wider">
               Student Resources
             </h4>
@@ -168,7 +168,7 @@ export function Footer() {
           </div>
 
           {/* Col 5: Head Office & Direct Contact (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="col-span-1 lg:col-span-2 space-y-2.5 sm:space-y-3">
             <h4 className="font-bold text-white text-xs uppercase tracking-wider">
               Get in Touch
             </h4>

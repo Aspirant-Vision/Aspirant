@@ -192,17 +192,17 @@ export function FindIdealCollege() {
   return (
     <section
       id="finder"
-      className="py-8 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
+      className="py-6 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6"
     >
       {/* Filter Card */}
-      <div className="bg-gradient-to-br from-[#171B52] via-[#10143E] to-[#171B52] rounded-2xl sm:rounded-[32px] p-5 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden">
+      <div className="bg-gradient-to-br from-[#171B52] via-[#10143E] to-[#171B52] rounded-2xl sm:rounded-[32px] p-4 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#E31E2B]/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-3xl mb-6 sm:mb-8 space-y-2">
-          <span className="bg-white/10 text-[#FF8585] px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider inline-block border border-white/10">
+        <div className="relative z-10 max-w-3xl mb-4 sm:mb-8 space-y-1.5 sm:space-y-2">
+          <span className="bg-white/10 text-[#FF8585] px-3 py-1 rounded-full text-[10.5px] sm:text-xs font-extrabold uppercase tracking-wider inline-block border border-white/10">
             Personalized Discovery
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow-sm">
+          <h2 className="font-display text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow-sm">
             Your Dream College Is Closer Than You Think
           </h2>
           <p className="text-xs sm:text-sm text-gray-200 leading-relaxed max-w-2xl font-normal">
@@ -211,10 +211,10 @@ export function FindIdealCollege() {
         </div>
 
         {/* Multi-parameter Filter Form (Opens real filtered colleges instead of popup modal) */}
-        <form onSubmit={handleSubmit} className="relative z-10 space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <form onSubmit={handleSubmit} className="relative z-10 space-y-3.5 sm:space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
             {/* Field 1: Preferred Course */}
-            <div className="space-y-1.5 bg-white/5 p-3.5 rounded-2xl border border-white/10">
+            <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
               <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Preferred Course / Stream
               </label>
@@ -232,7 +232,7 @@ export function FindIdealCollege() {
             </div>
 
             {/* Field 2: Preferred Location */}
-            <div className="space-y-1.5 bg-white/5 p-3.5 rounded-2xl border border-white/10">
+            <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
               <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Preferred Location
               </label>
@@ -250,7 +250,7 @@ export function FindIdealCollege() {
             </div>
 
             {/* Field 3: Budget Range */}
-            <div className="space-y-1.5 bg-white/5 p-3.5 rounded-2xl border border-white/10">
+            <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
               <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Tuition Budget Range
               </label>
@@ -268,7 +268,7 @@ export function FindIdealCollege() {
             </div>
 
             {/* Field 4: Institution Ownership */}
-            <div className="space-y-1.5 bg-white/5 p-3.5 rounded-2xl border border-white/10">
+            <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
               <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Institution Type
               </label>
@@ -286,7 +286,7 @@ export function FindIdealCollege() {
             </div>
 
             {/* Field 5: Entrance Exam */}
-            <div className="space-y-1.5 bg-white/5 p-3.5 rounded-2xl border border-white/10">
+            <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
               <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Entrance Exam Taken / Planning
               </label>

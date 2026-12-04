@@ -90,10 +90,10 @@ export function AdmissionJourneyTimeline() {
   }, [isPaused]);
 
   return (
-    <section id="journey" className="py-8 sm:py-14 lg:py-20 bg-white border-y border-[#E7E9F0]">
+    <section id="journey" className="py-6 sm:py-14 lg:py-20 bg-white border-y border-[#E7E9F0] overflow-x-clip">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with Live Progression Controls */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-10 gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-10 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-6">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider">
@@ -158,8 +158,8 @@ export function AdmissionJourneyTimeline() {
         </div>
 
         {/* Top Admission Showcase Panorama Banner */}
-        <div className="mb-8 sm:mb-10 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-md bg-slate-900">
-          <div className="relative h-36 sm:h-44 md:h-52 w-full">
+        <div className="mb-5 sm:mb-10 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-md bg-slate-900">
+          <div className="relative min-h-[168px] sm:h-44 md:h-52 w-full flex items-center">
             <Image
               src="/images/top_admission.webp"
               alt="Top University Admissions Process - Aspirant Vision"
@@ -168,10 +168,10 @@ export function AdmissionJourneyTimeline() {
               sizes="100vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-transparent flex items-center p-6 sm:p-10">
-              <div className="max-w-xl space-y-2">
+            <div className="relative z-10 w-full h-full bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/40 sm:via-slate-950/60 sm:to-transparent flex items-center p-4 sm:p-10">
+              <div className="max-w-xl space-y-1.5 sm:space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#E31E2B] text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-xs">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#E31E2B] text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-xs">
                     <ShieldCheck className="w-3 h-3" />
                     <span>Direct Merit Admissions</span>
                   </span>
@@ -181,15 +181,15 @@ export function AdmissionJourneyTimeline() {
                   </span>
                 </div>
 
-                <h3 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-white leading-tight tracking-tight">
+                <h3 className="text-base sm:text-2xl md:text-3xl font-extrabold text-white leading-tight tracking-tight">
                   Guaranteed Seat Allotment Support
                 </h3>
 
-                <p className="text-xs sm:text-sm text-slate-200 line-clamp-2 max-w-lg">
+                <p className="text-[11px] sm:text-sm text-slate-200 line-clamp-2 max-w-lg">
                   Official counselling partnerships with 2,500+ premier institutions across India with verified cutoffs, direct institutional seats, and 100% transparent fee structures.
                 </p>
 
-                <div className="pt-1 flex items-center gap-3">
+                <div className="pt-1 flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => openModal("Panorama Banner Guaranteed Seat Support")}
@@ -211,7 +211,7 @@ export function AdmissionJourneyTimeline() {
         {/* INTERACTIVE CURVED ROAD & AUTO-MOVING STEP CARDS */}
         {/* ======================================================== */}
         <div
-          className="relative mb-6 sm:mb-12"
+          className="relative mb-4 sm:mb-12 overflow-x-clip px-1 sm:px-0"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -319,7 +319,7 @@ export function AdmissionJourneyTimeline() {
           </div>
 
           {/* 4 Connected Step Cards with Countdown Progress Bar & Visual Alignment */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 pt-2">
             {JOURNEY_STEPS.map((s, idx) => {
               const isActive = activeStep === idx;
               return (
@@ -327,7 +327,7 @@ export function AdmissionJourneyTimeline() {
                   key={s.num}
                   onClick={() => setActiveStep(idx)}
                   className={cn(
-                    "relative overflow-hidden p-4 sm:p-5 rounded-2xl transition-all duration-300 cursor-pointer flex flex-col justify-between border",
+                    "relative overflow-hidden p-3.5 sm:p-5 rounded-2xl transition-all duration-300 cursor-pointer flex flex-col justify-between border",
                     isActive
                       ? "bg-gradient-to-b from-red-50/40 via-white to-white border-[#E31E2B] shadow-md ring-2 ring-[#E31E2B]/15"
                       : "bg-[#F7F8FC] border-[#E7E9F0] hover:bg-white hover:border-gray-300 hover:shadow-xs"

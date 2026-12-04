@@ -38,7 +38,7 @@ export default async function HomePage() {
     : { colleges: [], courses: [], collegeCourses: [] };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F7F8FC] overflow-x-hidden w-full">
+    <div className="flex flex-col min-h-screen bg-[#F7F8FC] overflow-x-clip w-full max-w-full">
       {/* SECTION 01: Sticky Navigation Bar rendered in RootLayout */}
 
       {/* SECTION 02: Full-Background Hero with herobg.png & Tactile Search Engine */}

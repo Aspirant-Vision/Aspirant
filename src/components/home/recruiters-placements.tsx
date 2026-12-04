@@ -40,9 +40,9 @@ export function RecruitersPlacements() {
   const { openModal } = useCounselingModal();
 
   return (
-    <section id="placements" className="py-8 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="placements" className="py-6 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* 1. EDITORIAL HEADER */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-10 gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-10 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider mb-2">
             <Briefcase className="w-3.5 h-3.5" />
@@ -66,59 +66,59 @@ export function RecruitersPlacements() {
       </div>
 
       {/* 2. PLACEMENT HIGHLIGHT METRICS (4 Tactile Tiles) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-10">
-        <div className="tactile-card rounded-xl sm:rounded-2xl p-3.5 sm:p-5 border border-[#E7E9F0] text-center">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-5 sm:mb-10">
+        <div className="tactile-card rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-[#E7E9F0] text-center min-w-0">
           <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-red-50 text-[#E31E2B] flex items-center justify-center mx-auto mb-1.5 sm:mb-2">
             <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
           </div>
-          <div className="font-display font-black text-xl sm:text-3xl text-[#15182D]">
+          <div className="font-display font-black text-lg sm:text-3xl text-[#15182D]">
             ₹52.0 LPA
           </div>
-          <div className="text-xs font-semibold text-[#687086] mt-0.5">
+          <div className="text-[11px] sm:text-xs font-semibold text-[#687086] mt-0.5">
             Highest Package Offered
           </div>
         </div>
 
-        <div className="tactile-card rounded-2xl p-5 border border-[#E7E9F0] text-center">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-2">
-            <Award className="w-5 h-5 stroke-[2.2]" />
+        <div className="tactile-card rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-[#E7E9F0] text-center min-w-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-1.5 sm:mb-2">
+            <Award className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
           </div>
-          <div className="font-display font-black text-2xl sm:text-3xl text-[#15182D]">
+          <div className="font-display font-black text-lg sm:text-3xl text-[#15182D]">
             ₹14.8 LPA
           </div>
-          <div className="text-xs font-semibold text-[#687086] mt-0.5">
-            Average CTC (Top 50 Colleges)
+          <div className="text-[11px] sm:text-xs font-semibold text-[#687086] mt-0.5">
+            Average CTC (Top 50)
           </div>
         </div>
 
-        <div className="tactile-card rounded-2xl p-5 border border-[#E7E9F0] text-center">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2">
-            <Building2 className="w-5 h-5 stroke-[2.2]" />
+        <div className="tactile-card rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-[#E7E9F0] text-center min-w-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-1.5 sm:mb-2">
+            <Building2 className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
           </div>
-          <div className="font-display font-black text-2xl sm:text-3xl text-[#15182D]">
+          <div className="font-display font-black text-lg sm:text-3xl text-[#15182D]">
             850+
           </div>
-          <div className="text-xs font-semibold text-[#687086] mt-0.5">
-            Corporate Hiring Partners
+          <div className="text-[11px] sm:text-xs font-semibold text-[#687086] mt-0.5">
+            Hiring Partners
           </div>
         </div>
 
-        <div className="tactile-card rounded-2xl p-5 border border-[#E7E9F0] text-center">
-          <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-2">
-            <Users className="w-5 h-5 stroke-[2.2]" />
+        <div className="tactile-card rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-[#E7E9F0] text-center min-w-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-1.5 sm:mb-2">
+            <Users className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
           </div>
-          <div className="font-display font-black text-2xl sm:text-3xl text-[#15182D]">
+          <div className="font-display font-black text-lg sm:text-3xl text-[#15182D]">
             98.4%
           </div>
-          <div className="text-xs font-semibold text-[#687086] mt-0.5">
-            Placement Assistance Ratio
+          <div className="text-[11px] sm:text-xs font-semibold text-[#687086] mt-0.5">
+            Placement Assistance
           </div>
         </div>
       </div>
 
       {/* 3. CORPORATE HIRING PARTNERS GRID */}
-      <div className="tactile-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#E7E9F0] mb-6 sm:mb-10 bg-white">
-        <div className="flex items-center justify-between mb-4 sm:mb-6">
+      <div className="tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-[#E7E9F0] mb-4 sm:mb-10 bg-white">
+        <div className="flex items-center justify-between mb-3 sm:mb-6">
           <div>
             <h3 className="font-display font-bold text-base sm:text-lg text-[#15182D]">
               Prominent Campus Recruiters

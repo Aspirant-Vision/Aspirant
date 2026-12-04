@@ -141,9 +141,9 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
   };
 
   return (
-    <section id="colleges" className="py-8 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="colleges" className="py-6 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* Editorial Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-8 gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-5">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-8 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-5">
         <div>
           <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
             — Top Institutions
@@ -157,7 +157,7 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
         </div>
 
         {/* Action Button & Carousel Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between w-full md:w-auto gap-3">
           <Link
             href="/colleges"
             className="tactile-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#E31E2B] text-xs font-bold transition-all"
@@ -165,17 +165,17 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
             <span>Explore All Colleges</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
-          <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-[#E7E9F0]">
+          <div className="flex items-center gap-1.5 sm:gap-2 pl-2 border-l border-[#E7E9F0]">
             <button
               onClick={handlePrev}
-              className="tactile-pill w-8 h-8 rounded-full flex items-center justify-center text-[#15182D]"
+              className="tactile-pill w-8 h-8 rounded-full flex items-center justify-center text-[#15182D] cursor-pointer"
               aria-label="Previous"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={handleNext}
-              className="tactile-pill w-8 h-8 rounded-full flex items-center justify-center text-[#15182D]"
+              className="tactile-pill w-8 h-8 rounded-full flex items-center justify-center text-[#15182D] cursor-pointer"
               aria-label="Next"
             >
               <ChevronRight className="w-4 h-4" />
@@ -184,17 +184,17 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
         </div>
       </div>
 
-      {/* 3 Rich Institutional Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      {/* 3 Rich Institutional Cards (Compact & crisp on mobile) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
         {allColleges.slice(currentIndex, currentIndex + 3).map((college) => (
           <div
             key={college.id}
             onClick={() => openModal(college.name)}
-            className="tactile-card rounded-2xl sm:rounded-3xl overflow-hidden group cursor-pointer flex flex-col justify-between"
+            className="tactile-card rounded-2xl sm:rounded-3xl overflow-hidden group cursor-pointer flex flex-col justify-between min-w-0"
           >
             <div>
-              {/* Campus Photography (Dominant & Crisp) */}
-              <div className="relative h-40 sm:h-48 w-full bg-gray-100 overflow-hidden">
+              {/* Campus Photography */}
+              <div className="relative h-36 sm:h-48 w-full bg-gray-100 overflow-hidden">
                 <Image
                   src={college.image}
                   alt={college.name}
@@ -224,30 +224,30 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
               </div>
 
               {/* Card Meta Content */}
-              <div className="p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
+              <div className="p-3 sm:p-5 space-y-2 sm:space-y-3">
                 <div>
-                  <span className="text-[11px] font-bold text-[#E31E2B] uppercase tracking-wider block">
+                  <span className="text-[10.5px] sm:text-[11px] font-bold text-[#E31E2B] uppercase tracking-wider block truncate">
                     {college.type}
                   </span>
-                  <h3 className="font-display font-bold text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug mt-0.5 line-clamp-1">
+                  <h3 className="font-display font-bold text-sm sm:text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug mt-0.5 line-clamp-1">
                     {college.name}
                   </h3>
-                  <div className="flex items-center gap-1.5 text-xs text-[#687086] mt-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#E31E2B]" />
-                    <span>{college.location}</span>
+                  <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#687086] mt-0.5 sm:mt-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
+                    <span className="truncate">{college.location}</span>
                   </div>
                 </div>
 
                 {/* Fees and Placement Metrics Grid */}
                 <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E7E9F0] text-xs">
                   <div>
-                    <div className="text-[11px] text-[#687086]">Starting Fees</div>
+                    <div className="text-[10.5px] sm:text-[11px] text-[#687086]">Starting Fees</div>
                     <div className="font-bold text-[#15182D] mt-0.5">{college.fees}</div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-[#687086]">Average CTC</div>
+                    <div className="text-[10.5px] sm:text-[11px] text-[#687086]">Average CTC</div>
                     <div className="font-bold text-[#16A34A] flex items-center gap-1 mt-0.5">
-                      <TrendingUp className="w-3.5 h-3.5" />
+                      <TrendingUp className="w-3.5 h-3.5 shrink-0" />
                       <span>{college.avgCtc}</span>
                     </div>
                   </div>
@@ -256,12 +256,12 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
             </div>
 
             {/* Bottom Actions */}
-            <div className="px-5 pb-5 pt-1 grid grid-cols-2 gap-2 border-t border-gray-100">
+            <div className="px-3 pb-3 pt-2 sm:px-5 sm:pb-5 sm:pt-1 grid grid-cols-2 gap-2 border-t border-gray-100">
               {college.slug ? (
                 <Link
                   href={`/colleges/${college.slug}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="py-2.5 px-3 rounded-xl bg-[#171B52] hover:bg-[#0E1238] text-white text-xs font-bold transition-all text-center shadow-xs block"
+                  className="py-2 sm:py-2.5 px-3 rounded-xl bg-[#171B52] hover:bg-[#0E1238] text-white text-xs font-bold transition-all text-center shadow-xs block"
                 >
                   View College
                 </Link>
@@ -271,7 +271,7 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
                     e.stopPropagation();
                     openModal(`View College: ${college.name}`);
                   }}
-                  className="py-2.5 px-3 rounded-xl bg-[#171B52] hover:bg-[#0E1238] text-white text-xs font-bold transition-all text-center shadow-xs"
+                  className="py-2 sm:py-2.5 px-3 rounded-xl bg-[#171B52] hover:bg-[#0E1238] text-white text-xs font-bold transition-all text-center shadow-xs"
                 >
                   View College
                 </button>
@@ -281,7 +281,7 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
                   e.stopPropagation();
                   openModal(`Compare: ${college.name}`);
                 }}
-                className="tactile-btn-white py-2.5 px-3 rounded-xl text-[#15182D] text-xs font-bold transition-all text-center"
+                className="tactile-btn-white py-2 sm:py-2.5 px-3 rounded-xl text-[#15182D] text-xs font-bold transition-all text-center"
               >
                 Compare
               </button>
