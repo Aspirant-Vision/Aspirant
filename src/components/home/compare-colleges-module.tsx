@@ -297,24 +297,24 @@ export function CompareCollegesModule({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-              {dbCourses.length > 0 && (
-                <div className="flex items-center gap-2 bg-[#FAFBFD] border border-[#CBD5E1] rounded-xl px-3 py-1.5 w-full sm:w-auto sm:min-w-[240px] min-w-0">
-                  <GraduationCap className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                  <select
-                    value={selectedProgramId}
-                    onChange={(e) => handleProgramChange(e.target.value)}
-                    aria-label="Choose program"
-                    className="w-full bg-transparent text-xs font-bold text-[#15182D] outline-none cursor-pointer"
-                  >
-                    <optgroup label="By Discipline">
-                      {programOptions
-                        .filter((p) => !p.courseId)
-                        .map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.label}
-                          </option>
-                        ))}
-                    </optgroup>
+              <div className="flex items-center gap-2 bg-[#FAFBFD] border border-[#CBD5E1] rounded-xl px-3 py-2 w-full sm:w-auto sm:min-w-[260px] min-w-0">
+                <GraduationCap className="w-4 h-4 text-[#E31E2B] shrink-0" />
+                <select
+                  value={selectedProgramId}
+                  onChange={(e) => handleProgramChange(e.target.value)}
+                  aria-label="Choose program"
+                  className="w-full bg-transparent text-xs font-bold text-[#15182D] outline-none cursor-pointer"
+                >
+                  <optgroup label="By Discipline">
+                    {programOptions
+                      .filter((p) => !p.courseId)
+                      .map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.label}
+                        </option>
+                      ))}
+                  </optgroup>
+                  {programOptions.some((p) => Boolean(p.courseId)) && (
                     <optgroup label="Specific Degree Programs">
                       {programOptions
                         .filter((p) => Boolean(p.courseId))
@@ -324,9 +324,9 @@ export function CompareCollegesModule({
                           </option>
                         ))}
                     </optgroup>
-                  </select>
-                </div>
-              )}
+                  )}
+                </select>
+              </div>
 
               {selectedColleges.length > 1 && (
                 <button
@@ -349,33 +349,6 @@ export function CompareCollegesModule({
                 </button>
               )}
             </div>
-          </div>
-
-          {/* Step 1 Program Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 scrollbar-none">
-            <span className="text-[11px] font-extrabold text-[#15182D] uppercase tracking-wider shrink-0 mr-1">
-              1. Program:
-            </span>
-            {programOptions
-              .filter((p) => !p.courseId)
-              .map((prog) => {
-                const active = selectedProgramId === prog.id;
-                return (
-                  <button
-                    key={prog.id}
-                    type="button"
-                    onClick={() => handleProgramChange(prog.id)}
-                    className={cn(
-                      "px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-all cursor-pointer",
-                      active
-                        ? "tactile-btn-red text-white"
-                        : "bg-[#FAFBFD] text-[#475569] border border-[#E7E9F0] hover:text-[#15182D] hover:bg-gray-100"
-                    )}
-                  >
-                    {prog.shortLabel}
-                  </button>
-                );
-              })}
           </div>
         </div>
 
