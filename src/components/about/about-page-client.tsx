@@ -701,19 +701,22 @@ export function AboutPageClient() {
           </div>
 
           {/* Alternating Left <-> Right Vertical Timeline with Live Scroll Progress Beam */}
-          <div ref={timelineTrackRef} className="relative space-y-7 sm:space-y-12">
-            {/* Static Background Spine */}
-            <div className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-[3px] rounded-full bg-[#E2E6F0] pointer-events-none" />
+          <div
+            ref={timelineTrackRef}
+            className="relative space-y-8 sm:space-y-12 pl-4 sm:pl-6 lg:pl-0 border-l-2 border-[#E2E6F0] lg:border-l-0"
+          >
+            {/* Static Background Spine (Desktop Center) */}
+            <div className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-8 bottom-8 w-[3px] rounded-full bg-[#E2E6F0] pointer-events-none" />
 
-            {/* Live Scroll-Driven Crimson Progress Beam + Glowing Head */}
+            {/* Live Scroll-Driven Crimson Progress Beam + Glowing Head (Desktop Center) */}
             <div
-              className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-6 w-[3px] rounded-full bg-gradient-to-b from-[#E31E2B] via-[#FF4D58] to-[#171B52] pointer-events-none transition-[height] duration-150 ease-out"
+              className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-8 w-[3px] rounded-full bg-gradient-to-b from-[#E31E2B] via-[#FF4D58] to-[#171B52] pointer-events-none transition-[height] duration-150 ease-out"
               style={{
-                height: `calc(${timelineProgress}% - 24px)`,
-                maxHeight: "calc(100% - 48px)",
+                height: `calc(${timelineProgress}% - 32px)`,
+                maxHeight: "calc(100% - 64px)",
               }}
             >
-              <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#E31E2B] shadow-[0_0_12px_rgba(227,30,43,0.75)] ring-4 ring-red-200/70" />
+              <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#E31E2B] shadow-[0_0_14px_rgba(227,30,43,0.85)] ring-4 ring-red-200/80" />
             </div>
 
             {STORY_CHAPTERS.map((ch, idx) => {
@@ -724,10 +727,10 @@ export function AboutPageClient() {
               const contentCard = (
                 <div
                   className={cn(
-                    "tactile-card rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-white border transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-3 will-change-transform",
+                    "relative overflow-hidden tactile-card rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-white border transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-3 will-change-transform",
                     isActive
-                      ? "border-[#E31E2B]/65 shadow-xl ring-1 ring-[#E31E2B]/15"
-                      : "border-[#E7E9F0] hover:border-[#E31E2B]/35",
+                      ? "border-[#E31E2B]/65 shadow-xl ring-2 ring-[#E31E2B]/10"
+                      : "border-[#E7E9F0] hover:border-[#E31E2B]/40 hover:shadow-lg",
                     isRevealed
                       ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0"
                       : isReversed
@@ -735,17 +738,32 @@ export function AboutPageClient() {
                       : "opacity-0 lg:-translate-x-12 translate-y-6 lg:translate-y-0 scale-[0.97] blur-[1px]"
                   )}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-[#E31E2B] border border-red-200 text-xs font-extrabold">
+                  {/* Subtle Architectural Year Watermark */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute -top-2 right-4 font-display font-black text-6xl sm:text-7xl tracking-tighter text-[#15182D]/[0.04]"
+                  >
+                    {ch.year}
+                  </span>
+
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border transition-colors",
+                        isActive
+                          ? "bg-[#E31E2B] text-white border-[#E31E2B] shadow-2xs"
+                          : "bg-red-50 text-[#E31E2B] border-red-200"
+                      )}
+                    >
                       <Clock className="w-3 h-3" />
                       {ch.year} • {ch.chapter}
                     </span>
-                    <span className="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 rounded-full">
                       {ch.impactMetric} {ch.impactLabel}
                     </span>
                   </div>
 
-                  <div>
+                  <div className="relative z-10 pt-0.5">
                     <h3 className="font-display text-lg sm:text-2xl font-extrabold text-[#15182D] leading-snug">
                       {ch.title}
                     </h3>
@@ -754,13 +772,17 @@ export function AboutPageClient() {
                     </p>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  <p className="relative z-10 text-xs sm:text-sm text-[#475569] leading-relaxed">
                     {ch.story}
                   </p>
 
-                  <div className="pt-2.5 border-t border-gray-100 flex items-center gap-2 text-xs font-semibold text-[#15182D]">
-                    <Sparkles className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                    <span>{ch.breakthrough}</span>
+                  <div className="relative z-10 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#15182D]">
+                      <span className="w-6 h-6 rounded-lg bg-red-50 text-[#E31E2B] flex items-center justify-center shrink-0">
+                        <Sparkles className="w-3.5 h-3.5" />
+                      </span>
+                      <span>{ch.breakthrough}</span>
+                    </div>
                   </div>
                 </div>
               );
@@ -769,35 +791,46 @@ export function AboutPageClient() {
                 <div
                   style={{ transitionDelay: isRevealed ? "120ms" : "0ms" }}
                   className={cn(
-                    "relative h-52 sm:h-68 rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-lg bg-[#15182D] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group will-change-transform",
+                    "rounded-2xl sm:rounded-3xl bg-white p-2 sm:p-2.5 border transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-lg group will-change-transform",
+                    isActive
+                      ? "border-[#E31E2B]/45 shadow-xl"
+                      : "border-[#E7E9F0]",
                     isRevealed
                       ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0"
                       : isReversed
-                      ? "opacity-0 lg:-translate-x-12 translate-y-6 lg:translate-y-0 scale-[0.95] blur-[1px]"
-                      : "opacity-0 lg:translate-x-12 translate-y-6 lg:translate-y-0 scale-[0.95] blur-[1px]"
+                      ? "opacity-0 lg:-translate-x-12 translate-y-6 lg:translate-y-0 scale-[0.96] blur-[1px]"
+                      : "opacity-0 lg:translate-x-12 translate-y-6 lg:translate-y-0 scale-[0.96] blur-[1px]"
                   )}
                 >
-                  <Image
-                    src={ch.image}
-                    alt={ch.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 560px"
-                    className={cn(
-                      "object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105",
-                      isRevealed ? "scale-100" : "scale-110"
-                    )}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B102B]/85 via-[#0B102B]/20 to-transparent" />
-                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
-                    <span className="text-xs font-extrabold text-white bg-[#E31E2B] px-3 py-1 rounded-full shadow-sm">
-                      Milestone {ch.year}
-                    </span>
-                    <div className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl text-right shadow-md">
-                      <div className="font-display font-black text-base text-[#E31E2B] leading-none">
-                        {ch.impactMetric}
-                      </div>
-                      <div className="text-[10px] font-bold text-[#15182D] mt-0.5">
-                        {ch.impactLabel}
+                  <div className="relative h-52 sm:h-64 lg:h-72 rounded-xl sm:rounded-2xl overflow-hidden bg-[#15182D]">
+                    <Image
+                      src={ch.image}
+                      alt={ch.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 560px"
+                      className={cn(
+                        "object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105",
+                        isRevealed ? "scale-100" : "scale-110"
+                      )}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B102B]/90 via-[#0B102B]/20 to-transparent" />
+
+                    <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-[10.5px] font-extrabold text-[#15182D] shadow-xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E31E2B]" />
+                      <span>{ch.chapter}</span>
+                    </div>
+
+                    <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-3">
+                      <span className="text-xs font-extrabold text-white bg-[#E31E2B] px-3 py-1 rounded-full shadow-sm">
+                        Milestone {ch.year}
+                      </span>
+                      <div className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl text-right shadow-md">
+                        <div className="font-display font-black text-base text-[#E31E2B] leading-none">
+                          {ch.impactMetric}
+                        </div>
+                        <div className="text-[10px] font-bold text-[#15182D] mt-0.5">
+                          {ch.impactLabel}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -812,23 +845,40 @@ export function AboutPageClient() {
                   }}
                   data-step-index={idx}
                   onMouseEnter={() => setActiveIndex(idx)}
-                  className="relative grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-14 items-center"
+                  className="relative grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-16 items-center"
                 >
-                  {/* Center Node Dot on Desktop Rail */}
+                  {/* Mobile Left Timeline Dot */}
+                  <span
+                    className={cn(
+                      "lg:hidden absolute -left-[23px] sm:-left-[31px] top-6 w-3.5 h-3.5 rounded-full border-2 border-white shadow-xs transition-colors",
+                      isActive ? "bg-[#E31E2B]" : "bg-slate-300"
+                    )}
+                  />
+
+                  {/* Desktop Horizontal Connector Arms Joining Opposing Cards */}
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      "hidden lg:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-16 h-[2px] z-10 transition-colors duration-500 pointer-events-none",
+                      isActive ? "bg-[#E31E2B]/65" : "bg-[#DCE1EC]"
+                    )}
+                  />
+
+                  {/* Desktop Center Year Pill Node */}
                   <button
                     type="button"
                     onClick={() => scrollToStep(idx)}
                     aria-label={`Focus ${ch.year}`}
                     className={cn(
-                      "hidden lg:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center font-display text-[11px] font-black border-2 transition-all duration-500 ease-out cursor-pointer shadow-md",
+                      "hidden lg:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 px-3 py-1.5 rounded-full items-center justify-center font-display text-xs font-black border-2 transition-all duration-500 ease-out cursor-pointer shadow-md",
                       isActive
-                        ? "bg-[#E31E2B] text-white border-white scale-115 ring-4 ring-red-100"
+                        ? "bg-[#E31E2B] text-white border-white scale-110 ring-4 ring-red-100"
                         : isRevealed
-                        ? "bg-[#15182D] text-white border-white"
+                        ? "bg-[#15182D] text-white border-white hover:bg-[#E31E2B]"
                         : "bg-white text-[#15182D] border-[#E7E9F0] hover:border-[#E31E2B]"
                     )}
                   >
-                    {ch.year.slice(2)}
+                    {ch.year}
                   </button>
 
                   {/* Left Column (Col 1-6) */}
