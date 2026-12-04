@@ -22,14 +22,18 @@ import {
   Cpu,
   PenTool,
   Lock,
-  Quote,
   Clock,
   HeartHandshake,
   TrendingUp,
   Star,
   AlertTriangle,
+  User,
+  GraduationCap,
+  Loader2,
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
+import { submitPublicEnquiryAction } from "@/lib/crm/actions";
+import { SubmissionSuccessView } from "@/components/ui/submission-success-view";
 import { cn } from "@/lib/utils";
 
 interface TimelineChapter {
@@ -47,50 +51,50 @@ interface TimelineChapter {
 const STORY_CHAPTERS: TimelineChapter[] = [
   {
     year: "2006",
-    chapter: "01 • The Spark",
-    title: "One Desk in Bhubaneswar, Built Around Honest Advice",
-    subtitle: "Where families walked in anxious and walked out with a clear plan.",
+    chapter: "The Spark",
+    title: "One Honest Desk in Bhubaneswar",
+    subtitle: "Clarity without commission pressure.",
     story:
-      "In 2006, engineering and management admissions were full of rumour mills, misleading brochures, and confusing state counselling rounds. Aspirant Vision opened its first advisory desk in Odisha with one rule: sit down with every student and their parents, match real ranks against real college data, and never charge a rupee for guidance.",
-    breakthrough: "Zero-fee merit counselling & parent transparency workshops",
-    impactMetric: "First 1,200+",
-    impactLabel: "Families Guided Without Any Fee",
+      "Started with one goal: match real student ranks with real college outcomes and guide parents transparently—at ₹0 fee.",
+    breakthrough: "Zero-fee merit counselling workshops",
+    impactMetric: "1,200+",
+    impactLabel: "Early Families Guided",
     image: "/images/auth/campus_library.jpg",
   },
   {
     year: "2013",
-    chapter: "02 • Data Over Brochures",
-    title: "Auditing Cutoffs, Real Placements & Hidden Hostel Costs",
-    subtitle: "Replacing flashy advertising claims with verified campus audits.",
+    chapter: "Data Audit",
+    title: "Verified Cutoffs & True Placements",
+    subtitle: "Facts over brochure promises.",
     story:
-      "Too many students discovered after paying semester fees that 'average packages' were inflated or accreditation was outdated. Our academic research desk began auditing official NIRF filings, NAAC grades, campus hostels, and recruiter records across India—turning messy PDFs into honest comparisons.",
-    breakthrough: "Verified multi-college cutoff & ROI verification framework",
+      "Audited statutory NIRF filings, NAAC grades, and real recruiter CTCs across India so families compare facts, not ads.",
+    breakthrough: "Verified ROI & fee comparison framework",
     impactMetric: "850+",
-    impactLabel: "Corporate Recruiters Tracked",
+    impactLabel: "Recruiters Tracked",
     image: "/images/explore-by-goal-v2.webp",
   },
   {
     year: "2019",
-    chapter: "03 • Nationwide Network",
-    title: "Direct University Partnerships & Zero-Donation Seats",
-    subtitle: "Unlocking institutional merit scholarships up to 100% tuition waiver.",
+    chapter: "National Reach",
+    title: "2,500+ Partner Campuses & Aid",
+    subtitle: "Ethical seats & merit waivers nationwide.",
     story:
-      "Students from smaller towns needed direct access to premier campuses in Bengaluru, Delhi NCR, Pune, Mumbai, Hyderabad, and Eastern India without middlemen. We established direct, ethical university desk partnerships across Engineering, MBA/PGDM, Medical, Law, and Design.",
-    breakthrough: "Direct institutional quota & scholarship screening desks",
+      "Opened direct merit & scholarship desks spanning Delhi NCR, Bengaluru, Pune, Mumbai, Hyderabad, and Odisha.",
+    breakthrough: "Up to 100% merit tuition waivers",
     impactMetric: "2,500+",
-    impactLabel: "Verified NAAC & NIRF Partner Campuses",
+    impactLabel: "Verified Campuses",
     image: "/images/top_admission.webp",
   },
   {
     year: "2026",
-    chapter: "04 • Today & Next",
-    title: "50,000+ Guided Journeys & Real-Time Student Portal",
-    subtitle: "Data-driven shortlisting paired with live mentor accountability.",
+    chapter: "Today & Next",
+    title: "50,000+ Journeys & Live Portal",
+    subtitle: "Human mentors backed by real-time tracking.",
     story:
-      "Today, Aspirant Vision blends human empathy with instant digital tools—interactive program-by-program college comparisons, verified exam calendars, and a real-time Student Dashboard where every shortlisted campus and counsellor update lives transparently in one place.",
-    breakthrough: "Real-time Student Portal + 1-on-1 domain mentors nationwide",
+      "Interactive program comparisons, verified exam calendars, and live counsellor updates inside every student's dashboard.",
+    breakthrough: "Real-time Student Dashboard & CRM sync",
     impactMetric: "50,000+",
-    impactLabel: "Students Successfully Placed & Admitted",
+    impactLabel: "Students Guided",
     image: "/images/auth/campus_modern.jpg",
   },
 ];
@@ -112,37 +116,34 @@ const TURNING_POINTS: TurningPointStory[] = [
     name: "Priya Sharma",
     outcome: "IIT Delhi • B.Tech CSE",
     examBadge: "JEE Advanced AIR 412",
-    ctcBadge: "Placed @ Microsoft (₹44 LPA)",
+    ctcBadge: "Microsoft • ₹44 LPA",
     image: "/images/ss_crops/student_1_highres.jpg",
-    before: "Stuck choosing between top campuses vs right CSE specializations across JoSAA mock rounds.",
-    turningPoint: "Senior mentor mapped 5-year branch placement trends & built a risk-free choice-filling order.",
-    after: "Locked IIT Delhi CSE cleanly in counselling and graduated into Microsoft.",
-    quote:
-      "My parents had 14 spreadsheets and zero clarity. One 20-minute session with Aspirant Vision changed everything.",
+    before: "Stuck choosing branches across multiple JoSAA rounds.",
+    turningPoint: "Mentor mapped 5-year branch CTC & placement trends.",
+    after: "Locked IIT Delhi CSE cleanly with zero guesswork.",
+    quote: "One 20-minute session turned 14 spreadsheets into clarity.",
   },
   {
     name: "Rahul Mehta",
     outcome: "IIM Ahmedabad • MBA",
     examBadge: "CAT 99.4 Percentile",
-    ctcBadge: "Placed @ McKinsey & Co (₹34 LPA)",
+    ctcBadge: "McKinsey • ₹34 LPA",
     image: "/images/ss_crops/student_2_highres.jpg",
-    before: "Scored 99.4%ile in CAT but felt overwhelmed by IIM interview panels and true tuition-to-CTC ROI.",
-    turningPoint: "Completed 1-on-1 mentor mock PIs & audited real finance vs consulting placement tracks.",
-    after: "Converted flagship IIM Ahmedabad admit and secured a top consulting offer.",
-    quote:
-      "Generic forums give noise. My Aspirant Vision mentor gave me calm structure right before my IIM PI round.",
+    before: "Scored 99.4%ile in CAT but stressed over PI & ROI.",
+    turningPoint: "Completed 1-on-1 mock PIs & audited finance tracks.",
+    after: "Converted IIM Ahmedabad & top consulting placement.",
+    quote: "My mentor gave me calm structure right before the PI round.",
   },
   {
     name: "Ankita Patra",
-    outcome: "KIIT University • AI & Data Science",
+    outcome: "KIIT University • AI & DS",
     examBadge: "50% Merit Fee Waiver",
-    ctcBadge: "Placed @ Deloitte (₹12 LPA)",
+    ctcBadge: "Deloitte • ₹12 LPA",
     image: "/images/ss_crops/student_3_highres.jpg",
-    before: "Family worried about inflated hostel quotes and hidden agency commissions from local brokers.",
-    turningPoint: "Received a transparent campus fee sheet plus early merit scholarship screening in Odisha.",
-    after: "Joined with a 50% merit tuition waiver, ₹0 advisory fee, and confirmed campus placement.",
-    quote:
-      "Having our counsellor walk my parents through every hostel detail and scholarship rule gave us complete peace of mind.",
+    before: "Parents feared hidden hostel & agency fee markups.",
+    turningPoint: "Got verified fee sheet & early merit scholarship match.",
+    after: "Secured 50% tuition waiver & ₹0 advisory cost.",
+    quote: "Walking my parents through every fee rule gave us full trust.",
   },
 ];
 
@@ -226,8 +227,62 @@ const HUB_CITIES = [
 export function AboutPageClient() {
   const { openModal } = useCounselingModal();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [timelineProgress, setTimelineProgress] = useState(12);
   const [revealedCards, setRevealedCards] = useState<Record<number, boolean>>({ 0: true });
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const timelineTrackRef = useRef<HTMLDivElement | null>(null);
+
+  // Hero Simple Form State
+  const [heroName, setHeroName] = useState("");
+  const [heroPhone, setHeroPhone] = useState("");
+  const [heroEmail, setHeroEmail] = useState("");
+  const [heroProgram, setHeroProgram] = useState("Engineering (B.Tech / B.E.)");
+  const [heroSubmitting, setHeroSubmitting] = useState(false);
+  const [heroSuccess, setHeroSuccess] = useState(false);
+  const [heroError, setHeroError] = useState<string | null>(null);
+
+  const handleHeroSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setHeroError(null);
+
+    const cleanPhone = heroPhone.replace(/[^\d+]/g, "").trim();
+    if (cleanPhone.length < 10) {
+      setHeroError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    if (!heroName.trim()) {
+      setHeroError("Please enter your full name.");
+      return;
+    }
+
+    setHeroSubmitting(true);
+    try {
+      const email =
+        heroEmail.trim() ||
+        `about_${cleanPhone.replace(/[^0-9]/g, "")}@aspirantvision.lead`;
+      const res = await submitPublicEnquiryAction({
+        fullName: heroName.trim(),
+        phone: cleanPhone,
+        email,
+        preferredLocation: "About Us Hero",
+        currentQualification: heroProgram,
+        enquiryMessage: `About Page Advisory Request | Program: ${heroProgram}`,
+        source: "about_hero_callback",
+        landingPage: "/about",
+        consentStatus: true,
+      });
+
+      if (res.success) {
+        setHeroSuccess(true);
+      } else {
+        setHeroError(res.error?.message || "Unable to submit right now.");
+      }
+    } catch (err: unknown) {
+      setHeroError((err as Error)?.message || "An unexpected error occurred.");
+    } finally {
+      setHeroSubmitting(false);
+    }
+  };
 
   // Vertical scroll-sync observer for Chapter 02 side-by-side scrollytelling
   useEffect(() => {
@@ -277,149 +332,303 @@ export function AboutPageClient() {
     };
   }, []);
 
+  // Continuous smooth vertical scroll-driven progress beam along the center timeline
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let rafId = 0;
+
+    const updateProgress = () => {
+      const container = timelineTrackRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      // Map scroll traversal from top entering 72% viewport down to bottom passing 45% viewport
+      const startOffset = vh * 0.72;
+      const totalTravel = rect.height + vh * 0.15;
+      const raw = ((startOffset - rect.top) / totalTravel) * 100;
+      const clamped = Math.max(6, Math.min(100, raw));
+      setTimelineProgress(clamped);
+    };
+
+    const handleScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateProgress);
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
+
   const scrollToStep = (idx: number) => {
     setActiveIndex(idx);
+    setRevealedCards((prev) => ({ ...prev, [idx]: true }));
     const el = cardRefs.current[idx];
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   };
 
-  const currentChapter = STORY_CHAPTERS[activeIndex] || STORY_CHAPTERS[0];
-
   return (
     <div className="min-h-screen bg-[#F7F8FC] text-[#15182D] overflow-x-clip w-full max-w-full">
       {/* ================================================================ */}
-      {/* PROLOGUE: CRISP WHITE EDITORIAL HERO                             */}
+      {/* PROLOGUE: WHITE HERO WITH COMPANY DETAILS + CLEAN CALLBACK FORM  */}
       {/* ================================================================ */}
-      <section className="relative bg-white text-[#15182D] overflow-x-clip pt-8 sm:pt-14 pb-10 sm:pb-16 border-b border-[#E7E9F0]">
-        {/* Architectural subtle grid + warm corner wash on white */}
+      <section className="relative bg-white text-[#15182D] overflow-x-clip pt-8 sm:pt-12 pb-10 sm:pb-14 border-b border-[#E7E9F0]">
+        {/* Subtle Architectural Grid & Soft Accent Wash */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 8% 12%, rgba(227,30,43,0.06) 0%, transparent 42%), radial-gradient(circle at 92% 80%, rgba(23,27,82,0.05) 0%, transparent 45%), linear-gradient(to right, rgba(21,24,45,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(21,24,45,0.025) 1px, transparent 1px)",
+              "radial-gradient(circle at 8% 15%, rgba(227,30,43,0.05) 0%, transparent 40%), radial-gradient(circle at 92% 85%, rgba(23,27,82,0.05) 0%, transparent 45%), linear-gradient(to right, rgba(21,24,45,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(21,24,45,0.025) 1px, transparent 1px)",
             backgroundSize: "100% 100%, 100% 100%, 48px 48px, 48px 48px",
           }}
         />
 
         <div className="relative max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Editorial Narrative */}
-            <div className="lg:col-span-6 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* LEFT (7 cols): Company Identity, Credentials & Contact Details */}
+            <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-[#E31E2B]">
                 <HeartHandshake className="w-3.5 h-3.5 text-[#E31E2B]" />
-                <span>Our Story • Since 2006 in Bhubaneswar</span>
+                <span>Aspirant Vision Educational Network • Est. 2006</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-[#15182D] leading-[1.1] tracking-tight">
-                Every rank card holds a dream.{" "}
-                <span className="text-[#E31E2B]">
-                  No student should walk in blind.
-                </span>
+              <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[#15182D] leading-[1.12] tracking-tight">
+                India&apos;s Student-First{" "}
+                <span className="text-[#E31E2B]">College Admissions</span> Advisory.
               </h1>
 
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl font-medium">
-                We started Aspirant Vision with one stubborn belief: Indian students and parents deserve audited placement truths, clear cutoff logic, and real human mentors—never cold-call spam or paid college hype.
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl font-medium">
+                Headquartered in <strong>Bhubaneswar, Odisha</strong>, Aspirant Vision is an ISO 9001:2015 aligned educational consultancy connecting students across India with 2,500+ AICTE, UGC &amp; NAAC accredited universities—with audited placement data and zero advisory fees.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => openModal("About Story Hero: Talk to a Mentor")}
-                  className="tactile-btn-red text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <span>Meet Your Admission Mentor</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <a
-                  href="#our-journey"
-                  className="tactile-btn-white px-5 py-3 rounded-full text-[#15182D] text-xs sm:text-sm font-bold inline-flex items-center gap-2"
-                >
-                  <Compass className="w-4 h-4 text-[#E31E2B]" />
-                  <span>Explore Our 20-Year Story</span>
-                </a>
+              {/* 4 Company Proof Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+                {[
+                  { val: "50,000+", label: "Students Guided", tone: "text-[#15182D]" },
+                  { val: "2,500+", label: "Partner Colleges", tone: "text-[#E31E2B]" },
+                  { val: "20+ Yrs", label: "Advisory Legacy", tone: "text-[#171B52]" },
+                  { val: "₹0 Fee", label: "Student Cost", tone: "text-emerald-600" },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="p-3 sm:p-3.5 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]"
+                  >
+                    <div className={cn("font-display font-black text-lg sm:text-2xl leading-none", item.tone)}>
+                      {item.val}
+                    </div>
+                    <div className="text-[11px] text-[#687086] font-semibold mt-1">
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              {/* Clean Metric Proof Pills on White */}
-              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#E7E9F0] max-w-lg">
-                <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]">
-                  <div className="font-display font-black text-lg sm:text-2xl text-[#15182D]">
-                    50,000+
-                  </div>
-                  <div className="text-[10.5px] sm:text-[11px] text-[#687086] font-semibold">
-                    Students Guided
-                  </div>
+              {/* Direct Company Details & Actions */}
+              <div className="rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#15182D]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
+                    <span>Bhubaneswar, Odisha</span>
+                  </span>
+                  <a
+                    href="tel:+919876543210"
+                    className="inline-flex items-center gap-1.5 hover:text-[#E31E2B] transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
+                    <span>+91 98765 43210</span>
+                  </a>
+                  <a
+                    href="mailto:hello@aspirantvision.com"
+                    className="inline-flex items-center gap-1.5 hover:text-[#E31E2B] transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
+                    <span>hello@aspirantvision.com</span>
+                  </a>
                 </div>
-                <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]">
-                  <div className="font-display font-black text-lg sm:text-2xl text-[#E31E2B]">
-                    2,500+
-                  </div>
-                  <div className="text-[10.5px] sm:text-[11px] text-[#687086] font-semibold">
-                    Audited Campuses
-                  </div>
-                </div>
-                <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]">
-                  <div className="font-display font-black text-lg sm:text-2xl text-emerald-600">
-                    ₹0 Fee
-                  </div>
-                  <div className="text-[10.5px] sm:text-[11px] text-[#687086] font-semibold">
-                    Always Free Advice
-                  </div>
-                </div>
+
+                <Link
+                  href="/colleges"
+                  className="text-xs font-extrabold text-[#E31E2B] hover:underline inline-flex items-center gap-1 shrink-0"
+                >
+                  <span>Browse Colleges</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
 
-            {/* Right Clean Framed Photo Showcase on White */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-3xl bg-[#F7F8FC] p-2.5 sm:p-3.5 border border-[#E7E9F0] shadow-xl">
-                <div className="relative h-64 sm:h-[380px] rounded-2xl overflow-hidden bg-[#15182D]">
-                  <Image
-                    src="/images/hero/students-hero.png"
-                    alt="Aspirant Vision Students Celebrating Admission"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 620px"
-                    className="object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B102B]/90 via-[#0B102B]/20 to-transparent" />
-
-                  {/* Top-Right Trust Tag */}
-                  <div className="absolute top-3.5 right-3.5 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md border border-white flex items-center gap-1.5 text-[11px] font-extrabold text-[#15182D]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>ISO 9001:2015 Verified</span>
+            {/* RIGHT (5 cols): Sleek Simple Consultation Card Form */}
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl bg-white border border-[#DCE1EC] shadow-2xl overflow-hidden">
+                {/* Navy Top Bar */}
+                <div className="bg-[#15182D] px-5 py-4 text-white">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">
+                      Free 1-on-1 Advisory
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      2026–27 Open
+                    </span>
                   </div>
+                  <h2 className="font-display font-extrabold text-lg sm:text-xl text-white">
+                    Talk to a Senior Counsellor
+                  </h2>
+                  <p className="text-[11px] text-slate-300 mt-0.5">
+                    Get verified cutoffs, fee details &amp; a personalized shortlist in 15 mins.
+                  </p>
+                </div>
 
-                  {/* Floating Human Moment Card */}
-                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 bg-white/95 backdrop-blur-md border border-white rounded-2xl p-3.5 sm:p-4 text-[#15182D] shadow-lg">
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-[#E31E2B] text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <Quote className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs sm:text-sm font-semibold text-[#15182D] leading-snug italic">
-                          &ldquo;After exam results, we were drowning in 14 counselling portals. One 20-minute session turned panic into a confirmed seat.&rdquo;
-                        </p>
-                        <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] font-extrabold">
-                          <span className="text-[#E31E2B]">Priya Sharma</span>
-                          <span className="text-slate-300">•</span>
-                          <span className="text-emerald-700">IIT Delhi (CSE)</span>
+                {/* Clean Form Body */}
+                <div className="p-5 sm:p-6">
+                  {heroSuccess ? (
+                    <SubmissionSuccessView
+                      compact={true}
+                      title="Request Received!"
+                      quote="A senior Aspirant Vision advisor will call you shortly with verified campus options."
+                      onReset={() => {
+                        setHeroSuccess(false);
+                        setHeroName("");
+                        setHeroPhone("");
+                        setHeroEmail("");
+                      }}
+                      whatsappMessage={`Hello Aspirant Vision, I submitted an enquiry for ${heroProgram}.`}
+                    />
+                  ) : (
+                    <form onSubmit={handleHeroSubmit} className="space-y-3">
+                      {heroError && (
+                        <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-[#E31E2B]">
+                          {heroError}
+                        </div>
+                      )}
+
+                      <div>
+                        <label className="text-[10.5px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                          Student Full Name *
+                        </label>
+                        <div className="relative">
+                          <User className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <input
+                            type="text"
+                            required
+                            value={heroName}
+                            onChange={(e) => setHeroName(e.target.value)}
+                            placeholder="Enter your name"
+                            className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white focus:border-[#E31E2B] text-xs sm:text-sm font-medium outline-none transition-colors"
+                          />
                         </div>
                       </div>
-                    </div>
-                  </div>
+
+                      <div>
+                        <label className="text-[10.5px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                          WhatsApp / Mobile Number *
+                        </label>
+                        <div className="flex items-stretch rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus-within:bg-white focus-within:border-[#E31E2B] overflow-hidden transition-colors">
+                          <span className="inline-flex items-center px-3 bg-[#F1F5F9] border-r border-[#E2E8F0] text-xs font-extrabold text-[#15182D] select-none">
+                            +91
+                          </span>
+                          <input
+                            type="tel"
+                            required
+                            value={heroPhone}
+                            onChange={(e) => setHeroPhone(e.target.value)}
+                            placeholder="10-digit mobile number"
+                            className="w-full h-10 px-3 bg-transparent text-xs sm:text-sm font-medium outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="text-[10.5px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                            Target Program *
+                          </label>
+                          <div className="relative">
+                            <GraduationCap className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <select
+                              value={heroProgram}
+                              onChange={(e) => setHeroProgram(e.target.value)}
+                              className="w-full h-10 pl-9 pr-2 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white focus:border-[#E31E2B] text-xs font-semibold text-[#15182D] outline-none cursor-pointer"
+                            >
+                              <option value="Engineering (B.Tech / B.E.)">B.Tech / Engg</option>
+                              <option value="Management (MBA / PGDM)">MBA / PGDM</option>
+                              <option value="Medical (MBBS / BDS)">MBBS / Medical</option>
+                              <option value="Law (BA LL.B / CLAT)">Law / CLAT</option>
+                              <option value="Design / BBA / BCA">BBA / BCA / Design</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="text-[10.5px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                            Email (Optional)
+                          </label>
+                          <div className="relative">
+                            <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <input
+                              type="email"
+                              value={heroEmail}
+                              onChange={(e) => setHeroEmail(e.target.value)}
+                              placeholder="you@email.com"
+                              className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white focus:border-[#E31E2B] text-xs font-medium outline-none transition-colors"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={heroSubmitting}
+                        className="tactile-btn-red w-full h-11 rounded-xl text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-1"
+                      >
+                        {heroSubmitting ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>Submitting...</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>Request Free Callback</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </>
+                        )}
+                      </button>
+
+                      <div className="flex items-center justify-between gap-2 pt-1 text-[10.5px] text-[#687086] font-semibold">
+                        <span className="inline-flex items-center gap-1">
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                          100% Free • Zero Spam
+                        </span>
+                        <a
+                          href="https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20free%20admission%20guidance."
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-emerald-700 hover:underline inline-flex items-center gap-1 font-bold"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          WhatsApp
+                        </a>
+                      </div>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Story Chapter Quick Jump Pills */}
-          <div className="mt-8 sm:mt-10 pt-5 border-t border-[#E7E9F0] flex flex-wrap items-center gap-2 text-xs">
+          <div className="mt-8 pt-5 border-t border-[#E7E9F0] flex flex-wrap items-center gap-2 text-xs">
             <span className="text-[#687086] font-bold mr-1">Read by Chapter:</span>
             {[
-              { label: "01. Why We Started", href: "#the-problem" },
-              { label: "02. 2006–2026 Timeline", href: "#our-journey" },
+              { label: "01. 2006–2026 Timeline", href: "#our-journey" },
+              { label: "02. Why We Exist", href: "#the-problem" },
               { label: "03. Real Turning Points", href: "#turning-points" },
               { label: "04. Zero-Fee Charter", href: "#our-charter" },
               { label: "05. Our Presence", href: "#footprint" },
@@ -437,29 +646,211 @@ export function AboutPageClient() {
       </section>
 
       {/* ================================================================ */}
-      {/* CHAPTER 1: THE BREAKING POINT (EMPATHY & HUMAN REALITY)          */}
+      {/* CHAPTER 1 (BELOW HERO): ALTERNATING SIDE-BY-SIDE SCROLL TIMELINE */}
+      {/* ================================================================ */}
+      <section
+        id="our-journey"
+        className="scroll-mt-24 py-10 sm:py-16 bg-[#F7F8FC] border-b border-[#E7E9F0]"
+      >
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
+          {/* Header + Quick Year Jump Pills */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-6">
+            <div>
+              <span className="text-[#E31E2B] font-extrabold text-xs uppercase tracking-widest block mb-1">
+                Two Decades of Evolution
+              </span>
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
+                How One Desk Grew Into a National Movement
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#E7E9F0] shadow-2xs self-start md:self-auto">
+              {STORY_CHAPTERS.map((ch, idx) => (
+                <button
+                  key={ch.year}
+                  type="button"
+                  onClick={() => scrollToStep(idx)}
+                  className={cn(
+                    "px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all duration-300 cursor-pointer",
+                    activeIndex === idx
+                      ? "bg-[#E31E2B] text-white shadow-xs scale-[1.03]"
+                      : "text-[#687086] hover:text-[#15182D]"
+                  )}
+                >
+                  {ch.year}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Alternating Left <-> Right Vertical Timeline with Live Scroll Progress Beam */}
+          <div ref={timelineTrackRef} className="relative space-y-7 sm:space-y-12">
+            {/* Static Background Spine */}
+            <div className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-[3px] rounded-full bg-[#E2E6F0] pointer-events-none" />
+
+            {/* Live Scroll-Driven Crimson Progress Beam + Glowing Head */}
+            <div
+              className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-6 w-[3px] rounded-full bg-gradient-to-b from-[#E31E2B] via-[#FF4D58] to-[#171B52] pointer-events-none transition-[height] duration-150 ease-out"
+              style={{
+                height: `calc(${timelineProgress}% - 24px)`,
+                maxHeight: "calc(100% - 48px)",
+              }}
+            >
+              <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#E31E2B] shadow-[0_0_12px_rgba(227,30,43,0.75)] ring-4 ring-red-200/70" />
+            </div>
+
+            {STORY_CHAPTERS.map((ch, idx) => {
+              const isReversed = idx % 2 === 1;
+              const isActive = activeIndex === idx;
+              const isRevealed = Boolean(revealedCards[idx]);
+
+              const contentCard = (
+                <div
+                  className={cn(
+                    "tactile-card rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-white border transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-3 will-change-transform",
+                    isActive
+                      ? "border-[#E31E2B]/65 shadow-xl ring-1 ring-[#E31E2B]/15"
+                      : "border-[#E7E9F0] hover:border-[#E31E2B]/35",
+                    isRevealed
+                      ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0"
+                      : isReversed
+                      ? "opacity-0 lg:translate-x-12 translate-y-6 lg:translate-y-0 scale-[0.97] blur-[1px]"
+                      : "opacity-0 lg:-translate-x-12 translate-y-6 lg:translate-y-0 scale-[0.97] blur-[1px]"
+                  )}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-[#E31E2B] border border-red-200 text-xs font-extrabold">
+                      <Clock className="w-3 h-3" />
+                      {ch.year} • {ch.chapter}
+                    </span>
+                    <span className="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 rounded-full">
+                      {ch.impactMetric} {ch.impactLabel}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="font-display text-lg sm:text-2xl font-extrabold text-[#15182D] leading-snug">
+                      {ch.title}
+                    </h3>
+                    <p className="text-xs font-bold text-[#171B52] mt-1">
+                      {ch.subtitle}
+                    </p>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    {ch.story}
+                  </p>
+
+                  <div className="pt-2.5 border-t border-gray-100 flex items-center gap-2 text-xs font-semibold text-[#15182D]">
+                    <Sparkles className="w-4 h-4 text-[#E31E2B] shrink-0" />
+                    <span>{ch.breakthrough}</span>
+                  </div>
+                </div>
+              );
+
+              const mediaCard = (
+                <div
+                  style={{ transitionDelay: isRevealed ? "120ms" : "0ms" }}
+                  className={cn(
+                    "relative h-52 sm:h-68 rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-lg bg-[#15182D] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group will-change-transform",
+                    isRevealed
+                      ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0"
+                      : isReversed
+                      ? "opacity-0 lg:-translate-x-12 translate-y-6 lg:translate-y-0 scale-[0.95] blur-[1px]"
+                      : "opacity-0 lg:translate-x-12 translate-y-6 lg:translate-y-0 scale-[0.95] blur-[1px]"
+                  )}
+                >
+                  <Image
+                    src={ch.image}
+                    alt={ch.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    className={cn(
+                      "object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105",
+                      isRevealed ? "scale-100" : "scale-110"
+                    )}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B102B]/85 via-[#0B102B]/20 to-transparent" />
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
+                    <span className="text-xs font-extrabold text-white bg-[#E31E2B] px-3 py-1 rounded-full shadow-sm">
+                      Milestone {ch.year}
+                    </span>
+                    <div className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl text-right shadow-md">
+                      <div className="font-display font-black text-base text-[#E31E2B] leading-none">
+                        {ch.impactMetric}
+                      </div>
+                      <div className="text-[10px] font-bold text-[#15182D] mt-0.5">
+                        {ch.impactLabel}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+
+              return (
+                <div
+                  key={ch.year}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  data-step-index={idx}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  className="relative grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-14 items-center"
+                >
+                  {/* Center Node Dot on Desktop Rail */}
+                  <button
+                    type="button"
+                    onClick={() => scrollToStep(idx)}
+                    aria-label={`Focus ${ch.year}`}
+                    className={cn(
+                      "hidden lg:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center font-display text-[11px] font-black border-2 transition-all duration-500 ease-out cursor-pointer shadow-md",
+                      isActive
+                        ? "bg-[#E31E2B] text-white border-white scale-115 ring-4 ring-red-100"
+                        : isRevealed
+                        ? "bg-[#15182D] text-white border-white"
+                        : "bg-white text-[#15182D] border-[#E7E9F0] hover:border-[#E31E2B]"
+                    )}
+                  >
+                    {ch.year.slice(2)}
+                  </button>
+
+                  {/* Left Column (Col 1-6) */}
+                  <div className={cn("lg:col-span-6", isReversed ? "lg:order-2" : "lg:order-1")}>
+                    {contentCard}
+                  </div>
+
+                  {/* Right Column (Col 7-12 — Always Opposite!) */}
+                  <div className={cn("lg:col-span-6", isReversed ? "lg:order-1" : "lg:order-2")}>
+                    {mediaCard}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* CHAPTER 2: THE BREAKING POINT (CONCISE & PUNCHY)                 */}
       {/* ================================================================ */}
       <section
         id="the-problem"
-        className="scroll-mt-24 py-10 sm:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
+        className="scroll-mt-24 py-9 sm:py-14 bg-white border-b border-[#E7E9F0]"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-4">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-3.5">
             <span className="text-[#E31E2B] font-extrabold text-xs uppercase tracking-widest block">
-              Chapter 01 • The Breaking Point
+              Chapter 02 • Why We Exist
             </span>
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] leading-tight tracking-tight">
               Why 7 out of 10 families still feel lost after results come out.
             </h2>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-              Every May and June across India, lakhs of hardworking students finish JEE, NEET, CAT, CLAT, or board exams—only to enter an even harder maze: conflicting cutoff lists, sponsored university ads disguised as rankings, and phone numbers leaked to dozens of commission agents.
-            </p>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed font-medium">
-              We didn&apos;t build Aspirant Vision to be another lead form. We built it so a family in Cuttack, Patna, Jaipur, or Bengaluru gets the exact same honest institutional truth as an admissions insider.
+            <p className="text-sm text-[#475569] leading-relaxed max-w-xl">
+              After JEE, NEET, CAT, or boards, students face sponsored rankings, confusing cutoffs, and relentless cold calls. We replace that noise with audited college truths and one calm senior advisor.
             </p>
 
             {/* 3 Pain-to-Clarity Shifts */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
               {[
                 {
                   icon: AlertTriangle,
@@ -484,7 +875,7 @@ export function AboutPageClient() {
                 return (
                   <div
                     key={card.title}
-                    className="tactile-card rounded-2xl border border-[#E7E9F0] p-3.5 space-y-1.5 bg-white"
+                    className="tactile-card rounded-2xl border border-[#E7E9F0] p-3.5 space-y-1.5 bg-[#F7F8FC]"
                   >
                     <div
                       className={cn(
@@ -508,7 +899,7 @@ export function AboutPageClient() {
 
           {/* Editorial Framed Counseling Photo */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-xl bg-white p-2.5 sm:p-3.5">
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-xl bg-[#F7F8FC] p-2.5 sm:p-3.5">
               <div className="relative h-60 sm:h-80 rounded-xl sm:rounded-2xl overflow-hidden bg-slate-900">
                 <Image
                   src="/images/blogs/guide-counselling.jpg"
@@ -529,231 +920,6 @@ export function AboutPageClient() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* CHAPTER 2: SIDE-BY-SIDE VERTICAL SCROLLYTELLING TIMELINE         */}
-      {/* (Never use overflow-hidden on wrappers around lg:sticky!)        */}
-      {/* ================================================================ */}
-      <section
-        id="our-journey"
-        className="scroll-mt-24 py-10 sm:py-16 bg-white border-y border-[#E7E9F0]"
-      >
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-          {/* Header + Quick Step Pills */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-6">
-            <div>
-              <span className="text-[#E31E2B] font-extrabold text-xs uppercase tracking-widest block mb-1">
-                Chapter 02 • Two Decades of Evolution
-              </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
-                How One Advisory Desk Grew Into a National Movement
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-1.5 bg-[#F7F8FC] p-1 rounded-xl border border-[#E7E9F0] self-start md:self-auto">
-              {STORY_CHAPTERS.map((ch, idx) => (
-                <button
-                  key={ch.year}
-                  type="button"
-                  onClick={() => scrollToStep(idx)}
-                  className={cn(
-                    "px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer",
-                    activeIndex === idx
-                      ? "bg-[#E31E2B] text-white shadow-xs"
-                      : "text-[#687086] hover:text-[#15182D]"
-                  )}
-                >
-                  {ch.year}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Side-by-Side Vertical Scrollytelling Container */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* LEFT COLUMN: Sticky Visual Stage synced to vertical scroll (Desktop) */}
-            <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-24">
-              <div className="rounded-3xl bg-[#F7F8FC] border border-[#E7E9F0] p-4 shadow-xl space-y-4">
-                <div className="relative h-[420px] rounded-2xl overflow-hidden bg-[#15182D]">
-                  {STORY_CHAPTERS.map((ch, idx) => (
-                    <div
-                      key={ch.year}
-                      className={cn(
-                        "absolute inset-0 transition-all duration-700 ease-out",
-                        activeIndex === idx
-                          ? "opacity-100 scale-100 z-10"
-                          : "opacity-0 scale-105 z-0 pointer-events-none"
-                      )}
-                    >
-                      <Image
-                        src={ch.image}
-                        alt={ch.title}
-                        fill
-                        sizes="600px"
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B102B]/90 via-[#0B102B]/25 to-transparent" />
-                    </div>
-                  ))}
-
-                  {/* Live Chapter Badge Overlay */}
-                  <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-xs font-extrabold text-[#15182D] shadow-md">
-                    <span className="w-2 h-2 rounded-full bg-[#E31E2B] animate-pulse" />
-                    <span>
-                      {currentChapter.year} • {currentChapter.chapter}
-                    </span>
-                  </div>
-
-                  {/* Synchronized Caption Overlay */}
-                  <div className="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-4">
-                    <div className="space-y-1 text-white max-w-sm">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                        Key Breakthrough
-                      </p>
-                      <p className="font-display font-bold text-lg text-white leading-snug">
-                        {currentChapter.breakthrough}
-                      </p>
-                    </div>
-
-                    <div className="bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg text-right shrink-0">
-                      <div className="font-display font-black text-2xl text-[#E31E2B] leading-none">
-                        {currentChapter.impactMetric}
-                      </div>
-                      <div className="text-[11px] font-bold text-[#15182D] mt-1 max-w-[140px]">
-                        {currentChapter.impactLabel}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Progress Indicator Strip */}
-                <div className="grid grid-cols-4 gap-2 px-1">
-                  {STORY_CHAPTERS.map((ch, idx) => (
-                    <button
-                      key={ch.year}
-                      type="button"
-                      onClick={() => scrollToStep(idx)}
-                      className="text-left group cursor-pointer space-y-1.5"
-                    >
-                      <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
-                        <div
-                          className={cn(
-                            "h-full rounded-full transition-all duration-500",
-                            idx <= activeIndex ? "bg-[#E31E2B] w-full" : "w-0"
-                          )}
-                        />
-                      </div>
-                      <div
-                        className={cn(
-                          "text-[11px] font-extrabold transition-colors",
-                          activeIndex === idx ? "text-[#E31E2B]" : "text-[#687086]"
-                        )}
-                      >
-                        {ch.year}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN: Vertical Scrolling Milestone Cards with Timeline Rail */}
-            <div className="lg:col-span-6 relative space-y-6 sm:space-y-10 pl-5 sm:pl-8 border-l-2 border-[#E7E9F0]">
-              {STORY_CHAPTERS.map((ch, idx) => {
-                const isActive = activeIndex === idx;
-                const isRevealed = Boolean(revealedCards[idx]);
-
-                return (
-                  <div
-                    key={ch.year}
-                    ref={(el) => {
-                      cardRefs.current[idx] = el;
-                    }}
-                    data-step-index={idx}
-                    onClick={() => setActiveIndex(idx)}
-                    className={cn(
-                      "relative rounded-2xl sm:rounded-3xl p-4 sm:p-7 border transition-all duration-700 ease-out cursor-pointer",
-                      isRevealed
-                        ? "opacity-100 translate-y-0"
-                        : "opacity-40 translate-y-6",
-                      isActive
-                        ? "bg-white border-[#E31E2B] shadow-xl ring-2 ring-[#E31E2B]/15"
-                        : "bg-[#F7F8FC] border-[#E7E9F0] hover:bg-white hover:shadow-md"
-                    )}
-                  >
-                    {/* Timeline Node Dot on Left Rail */}
-                    <span
-                      className={cn(
-                        "absolute -left-[29px] sm:-left-[41px] top-7 w-4 h-4 rounded-full border-4 border-white shadow-sm transition-all duration-500",
-                        isActive ? "bg-[#E31E2B] scale-125" : "bg-slate-300"
-                      )}
-                    />
-
-                    {/* Mobile Image Header (visible below lg) */}
-                    <div className="lg:hidden relative h-44 rounded-xl overflow-hidden mb-4 bg-slate-900">
-                      <Image
-                        src={ch.image}
-                        alt={ch.title}
-                        fill
-                        sizes="100vw"
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                      <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
-                        <span className="text-xs font-extrabold bg-[#E31E2B] px-2.5 py-0.5 rounded-full">
-                          {ch.year}
-                        </span>
-                        <span className="text-xs font-bold text-amber-300">
-                          {ch.impactMetric}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          className={cn(
-                            "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border",
-                            isActive
-                              ? "bg-red-50 text-[#E31E2B] border-red-200"
-                              : "bg-white text-[#687086] border-[#E7E9F0]"
-                          )}
-                        >
-                          <Clock className="w-3 h-3" />
-                          <span>
-                            {ch.year} • {ch.chapter}
-                          </span>
-                        </span>
-
-                        <span className="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 rounded-full">
-                          {ch.impactMetric}
-                        </span>
-                      </div>
-
-                      <h3 className="font-display text-lg sm:text-2xl font-extrabold text-[#15182D] leading-snug">
-                        {ch.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm font-bold text-[#171B52]">
-                        {ch.subtitle}
-                      </p>
-
-                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                        {ch.story}
-                      </p>
-
-                      <div className="pt-2 border-t border-gray-200/70 flex items-center gap-2 text-xs font-semibold text-[#15182D]">
-                        <Sparkles className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                        <span>{ch.breakthrough}</span>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
             </div>
           </div>
         </div>
