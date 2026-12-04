@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -47,11 +47,11 @@ interface TimelineChapter {
 const STORY_CHAPTERS: TimelineChapter[] = [
   {
     year: "2006",
-    chapter: "Chapter 01 • The Spark",
+    chapter: "01 • The Spark",
     title: "One Desk in Bhubaneswar, Built Around Honest Advice",
     subtitle: "Where families walked in anxious and walked out with a clear plan.",
     story:
-      "In 2006, engineering and management admissions were full of rumour mills, misleading brochures, and confusing state counselling rounds. Aspirant Vision opened its first advisory desk in Odisha with a simple rule: sit down with every student and their parents, check the real rank against real college data, and never charge a rupee for guidance.",
+      "In 2006, engineering and management admissions were full of rumour mills, misleading brochures, and confusing state counselling rounds. Aspirant Vision opened its first advisory desk in Odisha with one rule: sit down with every student and their parents, match real ranks against real college data, and never charge a rupee for guidance.",
     breakthrough: "Zero-fee merit counselling & parent transparency workshops",
     impactMetric: "First 1,200+",
     impactLabel: "Families Guided Without Any Fee",
@@ -59,11 +59,11 @@ const STORY_CHAPTERS: TimelineChapter[] = [
   },
   {
     year: "2013",
-    chapter: "Chapter 02 • Data Over Brochures",
+    chapter: "02 • Data Over Brochures",
     title: "Auditing Cutoffs, Real Placements & Hidden Hostel Costs",
     subtitle: "Replacing flashy advertising claims with verified campus audits.",
     story:
-      "Too many students discovered after paying semester fees that 'average packages' were inflated or accreditation was outdated. Our academic research desk began auditing official NIRF filings, NAAC grades, campus infrastructure, and recruiter records across India—turning messy PDFs into clear comparisons.",
+      "Too many students discovered after paying semester fees that 'average packages' were inflated or accreditation was outdated. Our academic research desk began auditing official NIRF filings, NAAC grades, campus hostels, and recruiter records across India—turning messy PDFs into honest comparisons.",
     breakthrough: "Verified multi-college cutoff & ROI verification framework",
     impactMetric: "850+",
     impactLabel: "Corporate Recruiters Tracked",
@@ -71,11 +71,11 @@ const STORY_CHAPTERS: TimelineChapter[] = [
   },
   {
     year: "2019",
-    chapter: "Chapter 03 • Nationwide Network",
+    chapter: "03 • Nationwide Network",
     title: "Direct University Partnerships & Zero-Donation Seats",
     subtitle: "Unlocking institutional merit scholarships up to 100% tuition waiver.",
     story:
-      "Students from smaller towns needed direct access to premier campuses in Bengaluru, Delhi NCR, Pune, Mumbai, Hyderabad, and Eastern India without middlemen. We built direct, ethical university desk partnerships covering Engineering, MBA/PGDM, Medical, Law, and Design.",
+      "Students from smaller towns needed direct access to premier campuses in Bengaluru, Delhi NCR, Pune, Mumbai, Hyderabad, and Eastern India without middlemen. We established direct, ethical university desk partnerships across Engineering, MBA/PGDM, Medical, Law, and Design.",
     breakthrough: "Direct institutional quota & scholarship screening desks",
     impactMetric: "2,500+",
     impactLabel: "Verified NAAC & NIRF Partner Campuses",
@@ -83,7 +83,7 @@ const STORY_CHAPTERS: TimelineChapter[] = [
   },
   {
     year: "2026",
-    chapter: "Chapter 04 • Today & Next",
+    chapter: "04 • Today & Next",
     title: "50,000+ Guided Journeys & Real-Time Student Portal",
     subtitle: "Data-driven shortlisting paired with live mentor accountability.",
     story:
@@ -114,7 +114,7 @@ const TURNING_POINTS: TurningPointStory[] = [
     examBadge: "JEE Advanced AIR 412",
     ctcBadge: "Placed @ Microsoft (₹44 LPA)",
     image: "/images/ss_crops/student_1_highres.jpg",
-    before: "Stuck choosing between top campuses vs right CSE specializations across multiple JoSAA mock rounds.",
+    before: "Stuck choosing between top campuses vs right CSE specializations across JoSAA mock rounds.",
     turningPoint: "Senior mentor mapped 5-year branch placement trends & built a risk-free choice-filling order.",
     after: "Locked IIT Delhi CSE cleanly in counselling and graduated into Microsoft.",
     quote:
@@ -225,23 +225,81 @@ const HUB_CITIES = [
 
 export function AboutPageClient() {
   const { openModal } = useCounselingModal();
-  const [activeYear, setActiveYear] = useState<string>(STORY_CHAPTERS[0].year);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [revealedCards, setRevealedCards] = useState<Record<number, boolean>>({ 0: true });
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const currentChapter =
-    STORY_CHAPTERS.find((c) => c.year === activeYear) || STORY_CHAPTERS[0];
+  // Vertical scroll-sync observer for Chapter 02 side-by-side scrollytelling
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const idx = Number((entry.target as HTMLElement).dataset.stepIndex);
+          if (!Number.isNaN(idx) && entry.isIntersecting) {
+            setActiveIndex(idx);
+            setRevealedCards((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: "-30% 0px -40% 0px",
+        threshold: 0.15,
+      }
+    );
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const idx = Number((entry.target as HTMLElement).dataset.stepIndex);
+          if (!Number.isNaN(idx) && entry.isIntersecting) {
+            setRevealedCards((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    cardRefs.current.forEach((el) => {
+      if (el) {
+        activeObserver.observe(el);
+        revealObserver.observe(el);
+      }
+    });
+
+    return () => {
+      activeObserver.disconnect();
+      revealObserver.disconnect();
+    };
+  }, []);
+
+  const scrollToStep = (idx: number) => {
+    setActiveIndex(idx);
+    const el = cardRefs.current[idx];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
+  const currentChapter = STORY_CHAPTERS[activeIndex] || STORY_CHAPTERS[0];
 
   return (
     <div className="min-h-screen bg-[#F7F8FC] text-[#15182D] overflow-x-clip w-full max-w-full">
       {/* ================================================================ */}
-      {/* PROLOGUE: CINEMATIC DARK EDITORIAL OPENING                       */}
+      {/* PROLOGUE: CRISP WHITE EDITORIAL HERO                             */}
       {/* ================================================================ */}
-      <section className="relative bg-[#0B102B] text-white overflow-x-clip pt-8 sm:pt-14 pb-12 sm:pb-20 border-b border-white/10">
-        {/* Atmospheric backdrop glow */}
+      <section className="relative bg-white text-[#15182D] overflow-x-clip pt-8 sm:pt-14 pb-10 sm:pb-16 border-b border-[#E7E9F0]">
+        {/* Architectural subtle grid + warm corner wash on white */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 18% 22%, rgba(227,30,43,0.22) 0%, transparent 48%), radial-gradient(circle at 86% 78%, rgba(56,189,248,0.12) 0%, transparent 45%)",
+              "radial-gradient(circle at 8% 12%, rgba(227,30,43,0.06) 0%, transparent 42%), radial-gradient(circle at 92% 80%, rgba(23,27,82,0.05) 0%, transparent 45%), linear-gradient(to right, rgba(21,24,45,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(21,24,45,0.025) 1px, transparent 1px)",
+            backgroundSize: "100% 100%, 100% 100%, 48px 48px, 48px 48px",
           }}
         />
 
@@ -249,19 +307,19 @@ export function AboutPageClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Editorial Narrative */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-amber-300">
-                <HeartHandshake className="w-3.5 h-3.5 text-[#FF6B6B]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-[#E31E2B]">
+                <HeartHandshake className="w-3.5 h-3.5 text-[#E31E2B]" />
                 <span>Our Story • Since 2006 in Bhubaneswar</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.1] tracking-tight">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-[#15182D] leading-[1.1] tracking-tight">
                 Every rank card holds a dream.{" "}
-                <span className="text-[#FF5A65]">
+                <span className="text-[#E31E2B]">
                   No student should walk in blind.
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl font-normal">
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl font-medium">
                 We started Aspirant Vision with one stubborn belief: Indian students and parents deserve audited placement truths, clear cutoff logic, and real human mentors—never cold-call spam or paid college hype.
               </p>
 
@@ -277,68 +335,77 @@ export function AboutPageClient() {
 
                 <a
                   href="#our-journey"
-                  className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                  className="tactile-btn-white px-5 py-3 rounded-full text-[#15182D] text-xs sm:text-sm font-bold inline-flex items-center gap-2"
                 >
-                  <span>Read Our 20-Year Story</span>
+                  <Compass className="w-4 h-4 text-[#E31E2B]" />
+                  <span>Explore Our 20-Year Story</span>
                 </a>
               </div>
 
-              {/* Quick Proof Strip */}
-              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 max-w-lg">
-                <div>
-                  <div className="font-display font-black text-xl sm:text-2xl text-white">
+              {/* Clean Metric Proof Pills on White */}
+              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#E7E9F0] max-w-lg">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]">
+                  <div className="font-display font-black text-lg sm:text-2xl text-[#15182D]">
                     50,000+
                   </div>
-                  <div className="text-[11px] text-slate-400 font-medium">
+                  <div className="text-[10.5px] sm:text-[11px] text-[#687086] font-semibold">
                     Students Guided
                   </div>
                 </div>
-                <div>
-                  <div className="font-display font-black text-xl sm:text-2xl text-amber-300">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]">
+                  <div className="font-display font-black text-lg sm:text-2xl text-[#E31E2B]">
                     2,500+
                   </div>
-                  <div className="text-[11px] text-slate-400 font-medium">
+                  <div className="text-[10.5px] sm:text-[11px] text-[#687086] font-semibold">
                     Audited Campuses
                   </div>
                 </div>
-                <div>
-                  <div className="font-display font-black text-xl sm:text-2xl text-emerald-400">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]">
+                  <div className="font-display font-black text-lg sm:text-2xl text-emerald-600">
                     ₹0 Fee
                   </div>
-                  <div className="text-[11px] text-slate-400 font-medium">
+                  <div className="text-[10.5px] sm:text-[11px] text-[#687086] font-semibold">
                     Always Free Advice
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Cinema Frame + Floating Real Quote Vignette */}
+            {/* Right Clean Framed Photo Showcase on White */}
             <div className="lg:col-span-6 relative">
-              <div className="relative h-64 sm:h-[380px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#15182D]">
-                <Image
-                  src="/images/hero/students-hero.png"
-                  alt="Aspirant Vision Students Celebrating Admission"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 620px"
-                  className="object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B102B] via-[#0B102B]/25 to-transparent" />
+              <div className="relative rounded-3xl bg-[#F7F8FC] p-2.5 sm:p-3.5 border border-[#E7E9F0] shadow-xl">
+                <div className="relative h-64 sm:h-[380px] rounded-2xl overflow-hidden bg-[#15182D]">
+                  <Image
+                    src="/images/hero/students-hero.png"
+                    alt="Aspirant Vision Students Celebrating Admission"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 620px"
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B102B]/90 via-[#0B102B]/20 to-transparent" />
 
-                {/* Floating Human Moment Card */}
-                <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 bg-[#0F1538]/90 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-white">
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-[#E31E2B] text-white flex items-center justify-center shrink-0 mt-0.5">
-                      <Quote className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-medium text-slate-100 leading-snug italic">
-                        &ldquo;After exam results, we were drowning in 14 counselling portals. One 20-minute session turned panic into a confirmed seat.&rdquo;
-                      </p>
-                      <div className="flex flex-wrap items-center gap-2 mt-2 text-[11px] text-amber-300 font-bold">
-                        <span>Priya Sharma</span>
-                        <span className="text-white/40">•</span>
-                        <span className="text-emerald-300">IIT Delhi (CSE)</span>
+                  {/* Top-Right Trust Tag */}
+                  <div className="absolute top-3.5 right-3.5 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md border border-white flex items-center gap-1.5 text-[11px] font-extrabold text-[#15182D]">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>ISO 9001:2015 Verified</span>
+                  </div>
+
+                  {/* Floating Human Moment Card */}
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 bg-white/95 backdrop-blur-md border border-white rounded-2xl p-3.5 sm:p-4 text-[#15182D] shadow-lg">
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-xl bg-[#E31E2B] text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <Quote className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-semibold text-[#15182D] leading-snug italic">
+                          &ldquo;After exam results, we were drowning in 14 counselling portals. One 20-minute session turned panic into a confirmed seat.&rdquo;
+                        </p>
+                        <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] font-extrabold">
+                          <span className="text-[#E31E2B]">Priya Sharma</span>
+                          <span className="text-slate-300">•</span>
+                          <span className="text-emerald-700">IIT Delhi (CSE)</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -348,8 +415,8 @@ export function AboutPageClient() {
           </div>
 
           {/* Story Chapter Quick Jump Pills */}
-          <div className="mt-8 sm:mt-10 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-slate-400 font-semibold mr-1">Chapters:</span>
+          <div className="mt-8 sm:mt-10 pt-5 border-t border-[#E7E9F0] flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-[#687086] font-bold mr-1">Read by Chapter:</span>
             {[
               { label: "01. Why We Started", href: "#the-problem" },
               { label: "02. 2006–2026 Timeline", href: "#our-journey" },
@@ -360,7 +427,7 @@ export function AboutPageClient() {
               <a
                 key={ch.href}
                 href={ch.href}
-                className="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 font-semibold transition-colors"
+                className="px-3.5 py-1.5 rounded-full bg-[#F7F8FC] hover:bg-red-50 hover:text-[#E31E2B] border border-[#E7E9F0] hover:border-red-200 text-[#15182D] font-bold transition-colors"
               >
                 {ch.label}
               </a>
@@ -417,7 +484,7 @@ export function AboutPageClient() {
                 return (
                   <div
                     key={card.title}
-                    className="bg-white rounded-2xl border border-[#E7E9F0] p-3.5 shadow-2xs space-y-1.5"
+                    className="tactile-card rounded-2xl border border-[#E7E9F0] p-3.5 space-y-1.5 bg-white"
                   >
                     <div
                       className={cn(
@@ -450,7 +517,7 @@ export function AboutPageClient() {
                   sizes="(max-width: 1024px) 100vw, 580px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#15182D]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#15182D]/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-3">
                   <div>
                     <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E31E2B] text-white">
@@ -468,121 +535,225 @@ export function AboutPageClient() {
       </section>
 
       {/* ================================================================ */}
-      {/* CHAPTER 2: 2006 -> 2026 INTERACTIVE CHRONOLOGICAL STORYLINE       */}
+      {/* CHAPTER 2: SIDE-BY-SIDE VERTICAL SCROLLYTELLING TIMELINE         */}
+      {/* (Never use overflow-hidden on wrappers around lg:sticky!)        */}
       {/* ================================================================ */}
       <section
         id="our-journey"
         className="scroll-mt-24 py-10 sm:py-16 bg-white border-y border-[#E7E9F0]"
       >
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-5">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
+          {/* Header + Quick Step Pills */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-6">
             <div>
               <span className="text-[#E31E2B] font-extrabold text-xs uppercase tracking-widest block mb-1">
                 Chapter 02 • Two Decades of Evolution
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
                 How One Advisory Desk Grew Into a National Movement
               </h2>
             </div>
-            <p className="text-xs text-[#687086] font-medium">
-              Tap each milestone year to follow our journey from 2006 to 2026
-            </p>
-          </div>
 
-          {/* Year Stepper Selector */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
-            {STORY_CHAPTERS.map((ch) => {
-              const active = ch.year === currentChapter.year;
-              return (
+            <div className="flex items-center gap-1.5 bg-[#F7F8FC] p-1 rounded-xl border border-[#E7E9F0] self-start md:self-auto">
+              {STORY_CHAPTERS.map((ch, idx) => (
                 <button
                   key={ch.year}
                   type="button"
-                  onClick={() => setActiveYear(ch.year)}
+                  onClick={() => scrollToStep(idx)}
                   className={cn(
-                    "text-left p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer relative overflow-hidden",
-                    active
-                      ? "bg-[#15182D] text-white border-[#15182D] shadow-lg"
-                      : "bg-[#F7F8FC] text-[#15182D] border-[#E7E9F0] hover:border-[#E31E2B]/50"
+                    "px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer",
+                    activeIndex === idx
+                      ? "bg-[#E31E2B] text-white shadow-xs"
+                      : "text-[#687086] hover:text-[#15182D]"
                   )}
                 >
-                  {active && (
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-[#E31E2B]" />
-                  )}
-                  <div
-                    className={cn(
-                      "font-display font-black text-xl sm:text-2xl",
-                      active ? "text-[#FF6B6B]" : "text-[#E31E2B]"
-                    )}
-                  >
-                    {ch.year}
-                  </div>
-                  <div
-                    className={cn(
-                      "text-[11px] font-bold mt-0.5 truncate",
-                      active ? "text-slate-200" : "text-[#15182D]"
-                    )}
-                  >
-                    {ch.chapter.replace(/^Chapter \d+ • /, "")}
-                  </div>
+                  {ch.year}
                 </button>
-              );
-            })}
+              ))}
+            </div>
           </div>
 
-          {/* Active Milestone Story Stage */}
-          <div className="rounded-2xl sm:rounded-3xl bg-[#F7F8FC] border border-[#E7E9F0] p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-            <div className="lg:col-span-6 relative h-56 sm:h-80 rounded-2xl overflow-hidden border border-[#E7E9F0] shadow-md bg-slate-900">
-              <Image
-                src={currentChapter.image}
-                alt={currentChapter.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 580px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C102C]/85 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-lg">
-                <div className="font-display font-black text-xl text-[#E31E2B] leading-none">
-                  {currentChapter.impactMetric}
+          {/* Side-by-Side Vertical Scrollytelling Container */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* LEFT COLUMN: Sticky Visual Stage synced to vertical scroll (Desktop) */}
+            <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-24">
+              <div className="rounded-3xl bg-[#F7F8FC] border border-[#E7E9F0] p-4 shadow-xl space-y-4">
+                <div className="relative h-[420px] rounded-2xl overflow-hidden bg-[#15182D]">
+                  {STORY_CHAPTERS.map((ch, idx) => (
+                    <div
+                      key={ch.year}
+                      className={cn(
+                        "absolute inset-0 transition-all duration-700 ease-out",
+                        activeIndex === idx
+                          ? "opacity-100 scale-100 z-10"
+                          : "opacity-0 scale-105 z-0 pointer-events-none"
+                      )}
+                    >
+                      <Image
+                        src={ch.image}
+                        alt={ch.title}
+                        fill
+                        sizes="600px"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B102B]/90 via-[#0B102B]/25 to-transparent" />
+                    </div>
+                  ))}
+
+                  {/* Live Chapter Badge Overlay */}
+                  <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-xs font-extrabold text-[#15182D] shadow-md">
+                    <span className="w-2 h-2 rounded-full bg-[#E31E2B] animate-pulse" />
+                    <span>
+                      {currentChapter.year} • {currentChapter.chapter}
+                    </span>
+                  </div>
+
+                  {/* Synchronized Caption Overlay */}
+                  <div className="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-4">
+                    <div className="space-y-1 text-white max-w-sm">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                        Key Breakthrough
+                      </p>
+                      <p className="font-display font-bold text-lg text-white leading-snug">
+                        {currentChapter.breakthrough}
+                      </p>
+                    </div>
+
+                    <div className="bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg text-right shrink-0">
+                      <div className="font-display font-black text-2xl text-[#E31E2B] leading-none">
+                        {currentChapter.impactMetric}
+                      </div>
+                      <div className="text-[11px] font-bold text-[#15182D] mt-1 max-w-[140px]">
+                        {currentChapter.impactLabel}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div className="text-[11px] font-bold text-[#15182D] mt-1">
-                  {currentChapter.impactLabel}
+
+                {/* Progress Indicator Strip */}
+                <div className="grid grid-cols-4 gap-2 px-1">
+                  {STORY_CHAPTERS.map((ch, idx) => (
+                    <button
+                      key={ch.year}
+                      type="button"
+                      onClick={() => scrollToStep(idx)}
+                      className="text-left group cursor-pointer space-y-1.5"
+                    >
+                      <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
+                        <div
+                          className={cn(
+                            "h-full rounded-full transition-all duration-500",
+                            idx <= activeIndex ? "bg-[#E31E2B] w-full" : "w-0"
+                          )}
+                        />
+                      </div>
+                      <div
+                        className={cn(
+                          "text-[11px] font-extrabold transition-colors",
+                          activeIndex === idx ? "text-[#E31E2B]" : "text-[#687086]"
+                        )}
+                      >
+                        {ch.year}
+                      </div>
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-[11px] font-extrabold uppercase tracking-wider">
-                <Clock className="w-3.5 h-3.5" />
-                <span>
-                  {currentChapter.year} • {currentChapter.chapter}
-                </span>
-              </span>
+            {/* RIGHT COLUMN: Vertical Scrolling Milestone Cards with Timeline Rail */}
+            <div className="lg:col-span-6 relative space-y-6 sm:space-y-10 pl-5 sm:pl-8 border-l-2 border-[#E7E9F0]">
+              {STORY_CHAPTERS.map((ch, idx) => {
+                const isActive = activeIndex === idx;
+                const isRevealed = Boolean(revealedCards[idx]);
 
-              <h3 className="font-display text-xl sm:text-3xl font-extrabold text-[#15182D] leading-snug">
-                {currentChapter.title}
-              </h3>
+                return (
+                  <div
+                    key={ch.year}
+                    ref={(el) => {
+                      cardRefs.current[idx] = el;
+                    }}
+                    data-step-index={idx}
+                    onClick={() => setActiveIndex(idx)}
+                    className={cn(
+                      "relative rounded-2xl sm:rounded-3xl p-4 sm:p-7 border transition-all duration-700 ease-out cursor-pointer",
+                      isRevealed
+                        ? "opacity-100 translate-y-0"
+                        : "opacity-40 translate-y-6",
+                      isActive
+                        ? "bg-white border-[#E31E2B] shadow-xl ring-2 ring-[#E31E2B]/15"
+                        : "bg-[#F7F8FC] border-[#E7E9F0] hover:bg-white hover:shadow-md"
+                    )}
+                  >
+                    {/* Timeline Node Dot on Left Rail */}
+                    <span
+                      className={cn(
+                        "absolute -left-[29px] sm:-left-[41px] top-7 w-4 h-4 rounded-full border-4 border-white shadow-sm transition-all duration-500",
+                        isActive ? "bg-[#E31E2B] scale-125" : "bg-slate-300"
+                      )}
+                    />
 
-              <p className="text-xs sm:text-sm font-bold text-[#171B52]">
-                {currentChapter.subtitle}
-              </p>
+                    {/* Mobile Image Header (visible below lg) */}
+                    <div className="lg:hidden relative h-44 rounded-xl overflow-hidden mb-4 bg-slate-900">
+                      <Image
+                        src={ch.image}
+                        alt={ch.title}
+                        fill
+                        sizes="100vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                      <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
+                        <span className="text-xs font-extrabold bg-[#E31E2B] px-2.5 py-0.5 rounded-full">
+                          {ch.year}
+                        </span>
+                        <span className="text-xs font-bold text-amber-300">
+                          {ch.impactMetric}
+                        </span>
+                      </div>
+                    </div>
 
-              <p className="text-sm text-[#475569] leading-relaxed">
-                {currentChapter.story}
-              </p>
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={cn(
+                            "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border",
+                            isActive
+                              ? "bg-red-50 text-[#E31E2B] border-red-200"
+                              : "bg-white text-[#687086] border-[#E7E9F0]"
+                          )}
+                        >
+                          <Clock className="w-3 h-3" />
+                          <span>
+                            {ch.year} • {ch.chapter}
+                          </span>
+                        </span>
 
-              <div className="p-3.5 rounded-2xl bg-white border border-[#E7E9F0] flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#687086]">
-                    Key Milestone
+                        <span className="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 rounded-full">
+                          {ch.impactMetric}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display text-lg sm:text-2xl font-extrabold text-[#15182D] leading-snug">
+                        {ch.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm font-bold text-[#171B52]">
+                        {ch.subtitle}
+                      </p>
+
+                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        {ch.story}
+                      </p>
+
+                      <div className="pt-2 border-t border-gray-200/70 flex items-center gap-2 text-xs font-semibold text-[#15182D]">
+                        <Sparkles className="w-4 h-4 text-[#E31E2B] shrink-0" />
+                        <span>{ch.breakthrough}</span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#15182D]">
-                    {currentChapter.breakthrough}
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -613,10 +784,9 @@ export function AboutPageClient() {
           {TURNING_POINTS.map((story) => (
             <article
               key={story.name}
-              className="tactile-card rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-6 flex flex-col justify-between gap-4"
+              className="tactile-card rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-6 flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform duration-300"
             >
               <div className="space-y-4">
-                {/* Student Identity Header */}
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border-2 border-[#E7E9F0] shrink-0">
@@ -647,7 +817,6 @@ export function AboutPageClient() {
                   </div>
                 </div>
 
-                {/* Achievement Chips */}
                 <div className="flex flex-wrap gap-1.5">
                   <span className="px-2.5 py-0.5 rounded-md bg-red-50 text-[#E31E2B] border border-red-100 text-[10.5px] font-bold">
                     {story.examBadge}
@@ -658,7 +827,6 @@ export function AboutPageClient() {
                   </span>
                 </div>
 
-                {/* Before -> Turning Point -> Outcome Story Arc */}
                 <div className="space-y-2.5 bg-[#F7F8FC] rounded-2xl p-3.5 border border-[#E7E9F0] text-xs">
                   <div>
                     <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">
@@ -770,7 +938,6 @@ export function AboutPageClient() {
         id="footprint"
         className="scroll-mt-24 py-10 sm:py-14 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8"
       >
-        {/* Stream Coverage */}
         <div className="space-y-5">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 border-b border-[#E7E9F0] pb-4">
             <div>
@@ -818,7 +985,6 @@ export function AboutPageClient() {
           </div>
         </div>
 
-        {/* Regional Footprint + Office Connect */}
         <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] shadow-sm p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block">
