@@ -194,12 +194,12 @@ function TopNavBarContent() {
         <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#E31E2B] animate-pulse z-50" />
       )}
 
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Logo className="shrink-0" />
 
         {/* Center Navigation */}
-        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6">
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-5 min-w-0">
           {navItems.map((item) => (
             <div key={item.name} className="relative group py-1 shrink-0">
               <Link
@@ -207,7 +207,7 @@ function TopNavBarContent() {
                 prefetch={true}
                 onClick={() => handleLinkClick(item.href)}
                 className={cn(
-                  "inline-flex items-center gap-1 text-[13px] xl:text-[13.5px] font-semibold tracking-tight transition-colors py-1 relative whitespace-nowrap",
+                  "inline-flex items-center gap-1 text-[12.5px] xl:text-[13.5px] font-semibold tracking-tight transition-colors py-1 relative whitespace-nowrap shrink-0",
                   item.active
                     ? "text-[#E31E2B] font-bold"
                     : "text-[#15182D] group-hover:text-[#E31E2B] hover:text-[#E31E2B]"
