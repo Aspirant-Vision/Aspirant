@@ -741,7 +741,7 @@ export function MentorDeskClient() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
             <select
               value={activeStreamTab}
-              onChange={(e) => setActiveStreamTab(e.target.value as StreamId)}
+              onChange={(e) => setActiveStreamTab(e.target.value as (typeof STREAM_TABS)[number]["id"])}
               aria-label="Filter by stream"
               className="w-full sm:w-52 px-3 py-2.5 text-xs sm:text-sm font-bold rounded-xl border border-[#E7E9F0] bg-white text-[#15182D] outline-none focus:border-[#E31E2B] cursor-pointer"
             >
