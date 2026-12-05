@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   Briefcase,
   TrendingUp,
@@ -8,32 +9,46 @@ import {
   Users,
   Award,
   ArrowRight,
-  ShieldCheck,
-  Sparkles,
-  PhoneCall,
-  CheckCircle2,
+  GraduationCap,
+  Percent,
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 
-interface RecruiterBrand {
-  name: string;
+interface RecruiterCategory {
   category: string;
-  highestCtc: string;
+  companies: string[];
 }
 
-const RECRUITERS: RecruiterBrand[] = [
-  { name: "Microsoft", category: "Technology & Cloud", highestCtc: "₹52 LPA" },
-  { name: "Google", category: "Software & AI", highestCtc: "₹48 LPA" },
-  { name: "Amazon", category: "E-Commerce & AWS", highestCtc: "₹45 LPA" },
-  { name: "Deloitte", category: "Management Consulting", highestCtc: "₹24 LPA" },
-  { name: "Tata Motors", category: "Automotive & Core Engineering", highestCtc: "₹18 LPA" },
-  { name: "Goldman Sachs", category: "Investment Banking", highestCtc: "₹38 LPA" },
-  { name: "Infosys", category: "Digital Services & IT", highestCtc: "₹16 LPA" },
-  { name: "Larsen & Toubro", category: "Heavy Engineering & Infra", highestCtc: "₹20 LPA" },
-  { name: "ICICI Bank", category: "Banking & Financial Services", highestCtc: "₹19 LPA" },
-  { name: "PwC", category: "Risk Consulting & Audit", highestCtc: "₹22 LPA" },
-  { name: "Cognizant", category: "Global Technology Services", highestCtc: "₹15 LPA" },
-  { name: "Reliance Jio", category: "Telecom & Cloud Platforms", highestCtc: "₹21 LPA" },
+const RECRUITER_CATEGORIES: RecruiterCategory[] = [
+  {
+    category: "Technology and Software",
+    companies: ["Microsoft", "Google", "Infosys", "TCS", "Cognizant"],
+  },
+  {
+    category: "Consulting and Professional Services",
+    companies: ["Deloitte", "PwC", "EY", "KPMG", "Accenture"],
+  },
+  {
+    category: "Banking and Finance",
+    companies: ["Goldman Sachs", "ICICI Bank", "HDFC Bank", "JP Morgan"],
+  },
+  {
+    category: "Manufacturing and Engineering",
+    companies: ["Tata Motors", "Larsen & Toubro", "Bosch", "Mahindra"],
+  },
+  {
+    category: "E-commerce and Telecommunications",
+    companies: ["Amazon", "Flipkart", "Reliance Jio", "Airtel"],
+  },
+];
+
+const PLACEMENT_METRICS = [
+  { icon: TrendingUp, label: "Highest package reported", color: "bg-red-50 text-[#E31E2B]" },
+  { icon: Award, label: "Average and median package", color: "bg-emerald-50 text-emerald-600" },
+  { icon: Users, label: "Number of students placed", color: "bg-blue-50 text-blue-600" },
+  { icon: Percent, label: "Placement percentage", color: "bg-amber-50 text-amber-600" },
+  { icon: Building2, label: "Recruiting organisations", color: "bg-purple-50 text-purple-600" },
+  { icon: GraduationCap, label: "Internship opportunities", color: "bg-teal-50 text-teal-600" },
 ];
 
 export function RecruitersPlacements() {
@@ -49,106 +64,86 @@ export function RecruitersPlacements() {
             <span>Placement &amp; Career Acceleration</span>
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
-            Top University Recruiters &amp; Career Ecosystem
+            Explore University Placement Records and Career Opportunities
           </h2>
           <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl leading-relaxed">
-            Choose institutions with proven placement track records, premier corporate hiring networks, and high return on investment (ROI).
+            Looking at where graduates end up can give you a sense of the job chances tied to each college and course. You can weigh schools against each other by checking their placement reports, the companies that hire there and how each course&apos;s graduates fare in the job market.
           </p>
         </div>
 
-        <button
-          onClick={() => openModal("Placement & Recruiters Report")}
-          className="tactile-pill inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold text-[#E31E2B] transition-all"
+        <Link
+          href="/colleges"
+          className="tactile-pill inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold text-[#E31E2B] transition-all shrink-0"
         >
-          <span>Download Placement Report</span>
+          <span>Explore College Placement Details</span>
           <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        </Link>
       </div>
 
-      {/* 2. PLACEMENT HIGHLIGHT METRICS (4 Tactile Tiles) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-5 sm:mb-10">
-        <div className="tactile-card rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-[#E7E9F0] text-center min-w-0">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-red-50 text-[#E31E2B] flex items-center justify-center mx-auto mb-1.5 sm:mb-2">
-            <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
-          </div>
-          <div className="font-display font-black text-lg sm:text-3xl text-[#15182D]">
-            ₹52.0 LPA
-          </div>
-          <div className="text-[11px] sm:text-xs font-semibold text-[#687086] mt-0.5">
-            Highest Package Offered
-          </div>
+      {/* 2. KEY PLACEMENT METRICS (6 Metrics) */}
+      <div className="mb-5 sm:mb-8">
+        <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#687086] mb-2.5">
+          Key Placement Metrics Tracked on Aspirant Vision
         </div>
-
-        <div className="tactile-card rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-[#E7E9F0] text-center min-w-0">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-1.5 sm:mb-2">
-            <Award className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
-          </div>
-          <div className="font-display font-black text-lg sm:text-3xl text-[#15182D]">
-            ₹14.8 LPA
-          </div>
-          <div className="text-[11px] sm:text-xs font-semibold text-[#687086] mt-0.5">
-            Average CTC (Top 50)
-          </div>
-        </div>
-
-        <div className="tactile-card rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-[#E7E9F0] text-center min-w-0">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-1.5 sm:mb-2">
-            <Building2 className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
-          </div>
-          <div className="font-display font-black text-lg sm:text-3xl text-[#15182D]">
-            850+
-          </div>
-          <div className="text-[11px] sm:text-xs font-semibold text-[#687086] mt-0.5">
-            Hiring Partners
-          </div>
-        </div>
-
-        <div className="tactile-card rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-[#E7E9F0] text-center min-w-0">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-1.5 sm:mb-2">
-            <Users className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
-          </div>
-          <div className="font-display font-black text-lg sm:text-3xl text-[#15182D]">
-            98.4%
-          </div>
-          <div className="text-[11px] sm:text-xs font-semibold text-[#687086] mt-0.5">
-            Placement Assistance
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
+          {PLACEMENT_METRICS.map((metric) => {
+            const Icon = metric.icon;
+            return (
+              <div
+                key={metric.label}
+                className="tactile-card rounded-xl sm:rounded-2xl p-3.5 sm:p-4 border border-[#E7E9F0] text-center min-w-0 flex flex-col items-center justify-center"
+              >
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2 ${metric.color}`}>
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
+                </div>
+                <div className="font-display font-bold text-xs sm:text-sm text-[#15182D] leading-snug">
+                  {metric.label}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* 3. CORPORATE HIRING PARTNERS GRID */}
-      <div className="tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-[#E7E9F0] mb-4 sm:mb-10 bg-white">
-        <div className="flex items-center justify-between mb-3 sm:mb-6">
+      {/* 3. PROMINENT CAMPUS RECRUITERS BY INDUSTRY CATEGORY */}
+      <div className="tactile-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#E7E9F0] bg-white">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-6">
           <div>
             <h3 className="font-display font-bold text-base sm:text-lg text-[#15182D]">
               Prominent Campus Recruiters
             </h3>
             <p className="text-xs text-[#687086] mt-0.5">
-              Companies actively hiring from our partner universities and institutes.
+              Explore companies that recruit from the institutions listed on Aspirant Vision.
             </p>
           </div>
-          <span className="hidden sm:inline-block text-xs font-bold text-[#E31E2B] bg-red-50 px-3 py-1 rounded-full">
-            Verified CTC Records
-          </span>
+          <button
+            type="button"
+            onClick={() => openModal("Explore College Placement Details")}
+            className="text-xs font-bold text-[#E31E2B] hover:text-[#c91622] inline-flex items-center gap-1 cursor-pointer self-start sm:self-auto"
+          >
+            <span>Request College Placement Reports</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
-          {RECRUITERS.map((rec) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+          {RECRUITER_CATEGORIES.map((group) => (
             <div
-              key={rec.name}
-              onClick={() => openModal(`Recruiter Details: ${rec.name}`)}
-              className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0] hover:border-[#E31E2B] hover:shadow-sm transition-all cursor-pointer group"
+              key={group.category}
+              className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0] space-y-2.5"
             >
-              <div className="flex items-center justify-between mb-1">
-                <span className="font-display font-black text-sm text-[#15182D] group-hover:text-[#E31E2B] transition-colors">
-                  {rec.name}
-                </span>
-                <span className="text-[11px] font-extrabold text-[#E31E2B] bg-white px-2 py-0.5 rounded-md border border-gray-100">
-                  {rec.highestCtc}
-                </span>
-              </div>
-              <div className="text-[11px] text-[#687086] font-medium truncate">
-                {rec.category}
+              <h4 className="font-display font-bold text-xs sm:text-sm text-[#15182D] leading-snug">
+                {group.category}
+              </h4>
+              <div className="flex flex-wrap gap-1.5">
+                {group.companies.map((comp) => (
+                  <span
+                    key={comp}
+                    className="text-[11px] font-semibold text-[#15182D] bg-white px-2.5 py-1 rounded-md border border-[#E7E9F0]"
+                  >
+                    {comp}
+                  </span>
+                ))}
               </div>
             </div>
           ))}

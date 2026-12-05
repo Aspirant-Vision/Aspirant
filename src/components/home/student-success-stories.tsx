@@ -35,24 +35,24 @@ const SUCCESS_STORIES: StudentStory[] = [
     stream: "engineering",
     course: "B.Tech Computer Science",
     college: "IIT Delhi",
-    rankBadge: "JEE Advanced AIR 412",
-    companyBadge: "Placed @ Microsoft (₹44 LPA)",
+    rankBadge: "JEE Advanced Qualifier",
+    companyBadge: "Choice-Filling & Branch Counselling",
     image: "/images/ss_crops/student_1_highres.jpg",
     quote:
-      "Aspirant Vision's cutoff predictor was 100% accurate. My mentor mapped out branch options I hadn't even considered. From choice filling to campus verification, the entire process was seamless.",
+      "My mentor helped us compare branch options and understand previous year cutoffs clearly. From choice filling to campus documentation, the entire process felt organised and calm.",
     rating: 5,
   },
   {
     id: "rahul-mehta",
     name: "Rahul Mehta",
     stream: "management",
-    course: "MBA in Strategy & Finance",
+    course: "MBA / PGDM Strategy & Finance",
     college: "IIM Ahmedabad",
-    rankBadge: "CAT 99.4 Percentile",
-    companyBadge: "Placed @ McKinsey & Co (₹34 LPA)",
+    rankBadge: "CAT Percentile Shortlist",
+    companyBadge: "Profile Review & Interview Preparation",
     image: "/images/ss_crops/student_2_highres.jpg",
     quote:
-      "The mentor guidance for my WAT & Personal Interview rounds made all the difference. Aspirant Vision gave me authentic clarity on faculty and curriculum that generic forums simply lacked.",
+      "Structured mentoring for my WAT and Personal Interview rounds gave me clarity on curriculum fit and selection expectations that generic online forums simply lacked.",
     rating: 5,
   },
   {
@@ -61,11 +61,11 @@ const SUCCESS_STORIES: StudentStory[] = [
     stream: "engineering",
     course: "B.Tech AI & Data Science",
     college: "KIIT University",
-    rankBadge: "Merit Fee Concession Awardee",
-    companyBadge: "Placed @ Deloitte (₹12 LPA)",
+    rankBadge: "Merit Fee Concession Shortlist",
+    companyBadge: "Fee Structure & Hostel Transparency",
     image: "/images/ss_crops/student_3_highres.jpg",
     quote:
-      "Coming from Odisha, having Aspirant Vision's counsellors walk my parents through the fee breakdown, hostel safety, and 50% merit fee concession cutoffs gave our whole family immense confidence.",
+      "Coming from Odisha, having Aspirant Vision's counsellors walk my parents through the official fee breakdown, campus facilities, and merit concession criteria gave our whole family confidence.",
     rating: 5,
   },
 ];
@@ -88,11 +88,11 @@ export function StudentSuccessStories() {
             <span>Verified Student Outcomes</span>
           </div>
           <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
-            Real Students. Real Journeys.{" "}
-            <span className="text-[#E31E2B]">Real Success.</span>
+            Real Student Experiences.{" "}
+            <span className="text-[#E31E2B]">Real Academic Journeys.</span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#687086] mt-1.5 max-w-xl leading-relaxed">
-            Discover how candidates turned ambitious career goals into confirmed admissions at India&apos;s leading universities.
+          <p className="text-xs sm:text-sm text-[#687086] mt-1.5 max-w-2xl leading-relaxed">
+            Every student&apos;s college journey is different. Take a look at real student experiences to see how admission guidance helped bring clarity, structure, and confidence when comparing options.
           </p>
         </div>
 
@@ -164,6 +164,9 @@ export function StudentSuccessStories() {
                       <Building className="w-3 h-3 text-[#E31E2B]" />
                       <span>{story.college}</span>
                     </div>
+                    <div className="text-[10.5px] font-semibold text-[#15182D] mt-0.5">
+                      {story.course}
+                    </div>
                   </div>
                 </div>
 
@@ -196,10 +199,10 @@ export function StudentSuccessStories() {
             <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
               <div className="flex items-center gap-1 text-[11px] text-[#687086] font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Verified Admission</span>
+                <span>With Student Permission</span>
               </div>
               <span className="font-bold text-[#E31E2B] flex items-center gap-0.5">
-                <span>Read Story</span>
+                <span>Read Student Stories</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </span>
             </div>
@@ -207,24 +210,18 @@ export function StudentSuccessStories() {
         ))}
       </div>
 
-      {/* Trust & Outcome Verification Strip */}
-      <div className="tactile-card rounded-2xl p-3.5 sm:p-5 bg-[#F7F8FC] border border-[#E7E9F0] grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
-        <div>
-          <div className="font-display font-black text-xl sm:text-2xl text-[#15182D]">50,000+</div>
-          <div className="text-xs text-[#687086] font-medium mt-0.5">Students Guided</div>
-        </div>
-        <div>
-          <div className="font-display font-black text-xl sm:text-2xl text-[#16A34A]">4.9 / 5</div>
-          <div className="text-xs text-[#687086] font-medium mt-0.5">Verified Student Rating</div>
-        </div>
-        <div>
-          <div className="font-display font-black text-xl sm:text-2xl text-[#15182D]">95%</div>
-          <div className="text-xs text-[#687086] font-medium mt-0.5">Top Choice Allotments</div>
-        </div>
-        <div>
-          <div className="font-display font-black text-xl sm:text-2xl text-[#E31E2B]">₹0</div>
-          <div className="text-xs text-[#687086] font-medium mt-0.5">Admission Fee Charged</div>
-        </div>
+      {/* Transparency & CTA Footer */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-2xl p-4 bg-[#F7F8FC] border border-[#E7E9F0]">
+        <p className="text-[11px] sm:text-xs text-[#687086] font-medium">
+          Note: We publish genuine student testimonials and independently verified admission or placement details only with explicit student permission.
+        </p>
+        <button
+          type="button"
+          onClick={() => openModal("Read Student Stories")}
+          className="tactile-pill px-4 py-2 rounded-full text-xs font-bold text-[#E31E2B] shrink-0 cursor-pointer"
+        >
+          Read Student Stories →
+        </button>
       </div>
     </section>
   );

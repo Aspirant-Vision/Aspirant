@@ -21,52 +21,52 @@ export function FinalCounsellingCta() {
   const guaranteeCards = [
     {
       icon: ShieldCheck,
-      badge: "Zero Admission Fee Guarantee",
+      badge: "Policy Clarity",
       badgeColor: "bg-red-50 text-[#E31E2B] border-red-100",
-      title: "Zero Advisory Fees — Ever",
-      desc: "We never charge students for college discovery, choice filling or counselling. Transparent, ethical guidance funded directly through authorized university admissions.",
-      highlight: "100% Free Guidance",
+      title: "Zero Advisory Fees – If Applicable",
+      desc: "Understand the counselling fee policy and any extra charges clearly before proceeding with your application.",
+      highlight: "Clear Fee Terms Upfront",
       actionText: "Book Free Counselling",
-      actionQuery: "Zero Advisory Fee Guarantee",
+      actionQuery: "Zero Advisory Fees Policy",
+    },
+    {
+      icon: FileCheck2,
+      badge: "Step-by-Step Clarity",
+      badgeColor: "bg-blue-50 text-[#171B52] border-blue-200",
+      title: "Transparent Admission Guidance",
+      desc: "Get clear information about who can apply, how to apply, what documents are needed and what the official fees are.",
+      highlight: "Complete Eligibility Clarity",
+      actionText: "Get Guidance",
+      actionQuery: "Transparent Admission Guidance",
     },
     {
       icon: Award,
-      badge: "Direct Quota & Merit Desk",
-      badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
-      title: "Institutional Merit & Quota Seats",
-      desc: "Fast-track confirmed admissions under institutional merit, state quota, and NRI seats with statutory cutoff compliance and zero middleman commissions.",
-      highlight: "Verified Institutional Allotments",
-      actionText: "Check Quota Eligibility",
-      actionQuery: "Institutional Merit & Quota Seats",
-    },
-    {
-      icon: Banknote,
-      badge: "Financial Aid & Fee Concession Desk",
+      badge: "Official Pathways",
       badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
-      title: "Tuition Waivers & 0% Advance Loans",
-      desc: "Pre-approved education loans up to ₹20 Lakhs with nationalized banks (SBI, HDFC Credila) alongside direct 25% to 100% institutional merit fee concessions.",
-      highlight: "Up to 100% Tuition Waiver",
-      actionText: "Apply for Fee Concession",
-      actionQuery: "Fee Concession & Student Loan Guidance",
+      title: "Merit-Based Admission Support",
+      desc: "Understand what institutions look for in a qualified applicant and follow the official steps to complete your application.",
+      highlight: "Merit-Aligned Shortlisting",
+      actionText: "Book Free Counselling",
+      actionQuery: "Merit-Based Admission Support",
     },
   ];
 
   return (
     <section id="counselling" className="py-6 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-      {/* 1. 3 TACTILE GUARANTEE & ASSURANCE CTA CARDS */}
+      {/* 1. 3 STUDENT PROTECTION & TRANSPARENCY CARDS */}
       <div className="mb-6 sm:mb-10">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-6 gap-2 border-b border-[#E7E9F0] pb-3 sm:pb-4">
           <div>
             <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
-              — Guaranteed Student Protection
+              — Student Protection and Admission Guidance
             </span>
             <h2 className="font-display text-xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
-              Our Admission Guarantees to Every Aspirant
+              Our Commitment to Transparent College Admission Guidance
             </h2>
+            <p className="text-xs sm:text-sm text-[#687086] mt-1">
+              We think students should have accurate information and honest guidance when choosing their colleges.
+            </p>
           </div>
-          <span className="text-xs text-[#687086] font-semibold">
-            Institutional Standards • 100% Authentic Allotments
-          </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6">
@@ -143,7 +143,7 @@ export function FinalCounsellingCta() {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider border border-white/20">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>Zero Admission Fee Guarantee</span>
+                <span>Transparent Admission Advisory</span>
               </div>
 
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight drop-shadow-sm">

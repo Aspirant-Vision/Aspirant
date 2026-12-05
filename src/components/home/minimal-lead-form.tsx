@@ -11,8 +11,9 @@ import {
   User,
   GraduationCap,
   MessageCircle,
-  Clock,
-  Lock,
+  BookOpen,
+  Award,
+  Building2,
 } from "lucide-react";
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
 import { SubmissionSuccessView } from "@/components/ui/submission-success-view";
@@ -23,18 +24,22 @@ interface MinimalLeadFormProps {
   title: string;
   subtitle: string;
   buttonLabel?: string;
+  supportingText?: string;
+  trustPoints?: string[];
+  extraFields?: "exam_score" | "preferred_college";
   source: string;
   defaultCourse?: string;
   className?: string;
 }
 
 const STREAM_OPTIONS = [
-  "Engineering (B.Tech / B.E.)",
-  "Management (MBA / PGDM)",
-  "Medical & Dental (MBBS / BDS)",
-  "Law (Integrated B.A. LL.B)",
-  "Undergraduate (BBA / BCA / B.Sc)",
-  "Other Degree / Direct Merit",
+  "Engineering (B.Tech / M.Tech)",
+  "Management (BBA / MBA / PGDM)",
+  "Healthcare (MBBS / BDS / Pharmacy)",
+  "Law (Integrated BA LL.B / LL.B)",
+  "Design & Architecture (B.Des / B.Arch)",
+  "Commerce & Finance (B.Com / M.Com)",
+  "Science & Humanities (B.Sc / M.Sc)",
 ];
 
 export function MinimalLeadForm({
@@ -42,13 +47,23 @@ export function MinimalLeadForm({
   title,
   subtitle,
   buttonLabel = "Get Free Guidance",
+  supportingText,
+  trustPoints = [
+    "No obligation to apply",
+    "Personalised college guidance",
+    "Response from the counselling team",
+  ],
+  extraFields,
   source,
-  defaultCourse = "Engineering (B.Tech / B.E.)",
+  defaultCourse = "Engineering (B.Tech / M.Tech)",
   className,
 }: MinimalLeadFormProps) {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [course, setCourse] = useState(defaultCourse);
+  const [entranceExam, setEntranceExam] = useState("");
+  const [examScore, setExamScore] = useState("");
+  const [preferredCollege, setPreferredCollege] = useState("");
   const [honeypot, setHoneypot] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -74,13 +89,29 @@ export function MinimalLeadForm({
     try {
       const email = `applicant_${cleanPhone.replace(/[^0-9]/g, "")}@aspirantvision.lead`;
 
+      const extraDetails = [
+        extraFields === "exam_score" && entranceExam.trim()
+          ? `Exam: ${entranceExam.trim()}`
+          : "",
+        extraFields === "exam_score" && examScore.trim()
+          ? `Score / Percentile: ${examScore.trim()}`
+          : "",
+        extraFields === "preferred_college" && preferredCollege.trim()
+          ? `Preferred College: ${preferredCollege.trim()}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
       const res = await submitPublicEnquiryAction({
         fullName: fullName.trim(),
         phone: cleanPhone,
         email,
-        preferredLocation: "Website Fast Form",
+        preferredLocation: preferredCollege.trim() || "Website Fast Form",
         currentQualification: course,
-        enquiryMessage: `[${title}] Target Course: ${course} | Source: ${source}`,
+        enquiryMessage: `[${title}] Preferred Course: ${course}${
+          extraDetails ? ` | ${extraDetails}` : ""
+        } | Source: ${source}`,
         source,
         landingPage: typeof window !== "undefined" ? window.location.pathname : "/",
         consentStatus: true,
@@ -103,9 +134,9 @@ export function MinimalLeadForm({
     <section className={cn("py-3 sm:py-6 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 w-full", className)}>
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-3.5 sm:p-6 lg:p-7 shadow-md">
         {/* Minimal Impressive Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 sm:gap-3 mb-3 sm:mb-4 pb-2.5 sm:pb-3.5 border-b border-gray-100">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 text-[#E31E2B] text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-wider border border-red-100 mb-1">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 sm:gap-4 mb-3.5 sm:mb-5 pb-3 sm:pb-4 border-b border-gray-100">
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 text-[#E31E2B] text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-wider border border-red-100 mb-1.5">
               <Sparkles className="w-3 h-3 text-[#E31E2B]" />
               <span>{badge}</span>
             </div>
@@ -113,7 +144,7 @@ export function MinimalLeadForm({
               {title}
             </h3>
           </div>
-          <p className="text-[11.5px] sm:text-sm text-[#687086] max-w-md font-medium leading-relaxed md:text-right">
+          <p className="text-[11.5px] sm:text-sm text-[#687086] max-w-xl font-medium leading-relaxed">
             {subtitle}
           </p>
         </div>
@@ -150,7 +181,16 @@ export function MinimalLeadForm({
               autoComplete="off"
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+            <div
+              className={cn(
+                "grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3",
+                extraFields === "exam_score"
+                  ? "lg:grid-cols-6"
+                  : extraFields === "preferred_college"
+                  ? "lg:grid-cols-5"
+                  : "lg:grid-cols-4"
+              )}
+            >
               {/* Field 1: Full Name */}
               <div className="relative">
                 <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -174,17 +214,18 @@ export function MinimalLeadForm({
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Mobile / WhatsApp *"
+                  placeholder="Mobile / WhatsApp Number *"
                   className="w-full pl-11 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
                 />
               </div>
 
-              {/* Field 3: Target Course */}
+              {/* Field 3: Preferred Course */}
               <div className="relative">
                 <GraduationCap className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <select
                   value={course}
                   onChange={(e) => setCourse(e.target.value)}
+                  aria-label="Preferred Course"
                   className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white text-gray-800 outline-none cursor-pointer shadow-inner"
                 >
                   {STREAM_OPTIONS.map((opt) => (
@@ -195,12 +236,52 @@ export function MinimalLeadForm({
                 </select>
               </div>
 
-              {/* Field 4: Skeuomorphic Tactile Submit Button */}
+              {/* Optional Fields for Entrance Examination & Score / Percentile */}
+              {extraFields === "exam_score" && (
+                <>
+                  <div className="relative">
+                    <BookOpen className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={entranceExam}
+                      onChange={(e) => setEntranceExam(e.target.value)}
+                      placeholder="Entrance Exam (e.g. JEE, CAT)"
+                      className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
+                    />
+                  </div>
+                  <div className="relative">
+                    <Award className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={examScore}
+                      onChange={(e) => setExamScore(e.target.value)}
+                      placeholder="Score / Percentile (optional)"
+                      className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
+                    />
+                  </div>
+                </>
+              )}
+
+              {/* Optional Field for Preferred College */}
+              {extraFields === "preferred_college" && (
+                <div className="relative">
+                  <Building2 className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={preferredCollege}
+                    onChange={(e) => setPreferredCollege(e.target.value)}
+                    placeholder="Preferred College (optional)"
+                    className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
+                  />
+                </div>
+              )}
+
+              {/* Submit Button */}
               <div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="tactile-btn-red text-white w-full py-2.5 sm:py-3 px-5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 shadow-md"
+                  className="tactile-btn-red text-white w-full py-2.5 sm:py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 shadow-md whitespace-nowrap"
                 >
                   {isSubmitting ? (
                     <>
@@ -210,28 +291,31 @@ export function MinimalLeadForm({
                   ) : (
                     <>
                       <span>{buttonLabel}</span>
-                      <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                      <ArrowRight className="w-4 h-4 stroke-[2.5] shrink-0" />
                     </>
                   )}
                 </button>
               </div>
             </div>
 
-            {/* Clean, Impressive Trust Bar (Less Text, High Value) */}
+            {supportingText && (
+              <p className="text-[11px] sm:text-xs text-[#687086] font-medium">
+                {supportingText}
+              </p>
+            )}
+
+            {/* Transparent Trust Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#687086] font-medium">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Zero Donation Guarantee</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-100">
-                  <Clock className="w-3.5 h-3.5 text-blue-600" />
-                  <span>15-Minute Response</span>
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-gray-500 font-semibold">
-                  <Lock className="w-3 h-3 text-gray-400" />
-                  <span>Encrypted Student Data</span>
-                </span>
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                {trustPoints.map((pt, i) => (
+                  <span
+                    key={i}
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#15182D] bg-[#F7F8FC] px-2.5 py-1 rounded-md border border-[#E7E9F0]"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>{pt}</span>
+                  </span>
+                ))}
               </div>
 
               <a

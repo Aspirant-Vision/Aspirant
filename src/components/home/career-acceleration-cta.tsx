@@ -19,39 +19,39 @@ export function CareerAccelerationCta() {
               <span>Career Acceleration Desk</span>
             </div>
             <h3 className="font-display font-black text-xl sm:text-3xl text-white tracking-tight">
-              Unsure About Your Career Direction or Salary Potential?
+              Unsure About Your Career Direction or Future Opportunities?
             </h3>
             <p className="text-xs sm:text-sm text-gray-200 leading-relaxed font-normal">
-              Book a 1-on-1 strategy call with our Senior Placement Analysts. We evaluate your academic profile, match you with highest-placing institutions, and provide authentic branch-wise recruitment packages.
+              Picking a college is one step in your career path. Knowing what jobs your chosen course can lead to helps you make a school choice. You can get advice on course specialisations, what the industry needs, hiring trends and career paths that match your interests.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-4 pt-1 text-[11px] sm:text-xs text-gray-300 font-medium">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#22C55E]" />
-                <span>Branch-Wise Package Analysis</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#22C55E]" />
-                <span>Verified NIRF Placement Audits</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#22C55E]" />
-                <span>100% Free Strategy Session</span>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px] sm:text-xs text-gray-200 font-medium text-left">
+              {[
+                "Course-wise career guidance",
+                "Branch-wise placement information",
+                "College placement report analysis",
+                "Industry and recruiter insights",
+                "Career pathway recommendations",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#22C55E] shrink-0" />
+                  <span>{item}</span>
+                </div>
+              ))}
             </div>
           </div>
 
           <div className="shrink-0 w-full sm:w-auto text-center">
             <button
               type="button"
-              onClick={() => openModal("Career & Placement Strategy Call")}
+              onClick={() => openModal("Career Guidance Session")}
               className="tactile-btn-red w-full sm:w-auto text-white px-6 py-3 sm:px-8 sm:py-4 rounded-xl sm:rounded-2xl font-display font-extrabold text-xs sm:text-base flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer"
             >
-              <PhoneCall className="w-4 h-4" />
-              <span>Book Placement Consultation</span>
+              <PhoneCall className="w-4 h-4 shrink-0" />
+              <span>Book a Career Guidance Session</span>
             </button>
-            <span className="text-[11px] text-gray-400 block mt-2 font-medium">
-              ⚡ Connect within 15 minutes during working hours
+            <span className="text-[11px] text-gray-300 block mt-2 font-medium max-w-xs mx-auto">
+              Connect with our team to discuss your academic and career goals.
             </span>
           </div>
         </div>

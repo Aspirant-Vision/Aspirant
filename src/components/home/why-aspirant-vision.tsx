@@ -21,22 +21,32 @@ export function WhyAspirantVision() {
     {
       icon: Headphones,
       title: "Expert Counsellors",
-      description: "Personalized 1-on-1 strategy sessions with senior admission mentors.",
+      description:
+        "Get personalised guidance to understand college options, admission requirements and academic pathways.",
     },
     {
       icon: Layers,
-      title: "Verified Colleges",
-      description: "Only UGC, AICTE & NAAC accredited institutions with verified cutoffs.",
+      title: "College Information",
+      description:
+        "Explore information about courses, fee structures, rankings, facilities and placement records.",
     },
     {
       icon: Zap,
-      title: "End-to-End Support",
-      description: "From form filling and documentation to final seat allotment on campus.",
+      title: "End-to-End Guidance",
+      description:
+        "Receive assistance with college shortlisting, application procedures, documentation and admission formalities.",
     },
     {
       icon: ShieldCheck,
       title: "Transparent Process",
-      description: "100% ethical admission guidance with zero hidden charges or commissions.",
+      description:
+        "Understand admission requirements, fees and available options before making your decision.",
+    },
+    {
+      icon: Sparkles,
+      title: "Personalised Support",
+      description:
+        "Get guidance based on your academic profile, course preferences, budget and career interests.",
     },
   ];
 
@@ -63,16 +73,16 @@ export function WhyAspirantVision() {
           <div className="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-white/90 shadow-xl space-y-3.5 sm:space-y-5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Why Aspirant Vision</span>
+              <span>Why Aspirant Vision?</span>
             </div>
 
-            <h2 className="font-display text-xl sm:text-3xl lg:text-[34px] font-extrabold text-[#15182D] leading-[1.2] tracking-tight">
-              More Than a Platform — <br />
-              Your <span className="text-[#E31E2B]">Admission Partner</span>
+            <h2 className="font-display text-xl sm:text-3xl lg:text-[32px] font-extrabold text-[#15182D] leading-[1.2] tracking-tight">
+              More Than a Platform –{" "}
+              <span className="text-[#E31E2B]">Your College Admission Guidance Partner</span>
             </h2>
 
             <p className="font-body text-xs sm:text-sm text-[#4B5563] leading-relaxed font-normal">
-              Navigating university admissions can be stressful. We provide authenticated college data, cutoff predictability, and personal mentorship so students make informed choices with complete clarity.
+              Choosing a college means looking at factors, checking if you qualify and arranging your money. Aspirant Vision lets you find colleges, compare colleges and get help with college admission, all in one spot.
             </p>
 
             {/* Quick Trust Checklist */}
@@ -113,24 +123,31 @@ export function WhyAspirantVision() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-2 gap-2.5 sm:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
               {benefits.map((b, idx) => {
                 const Icon = b.icon;
+                const isLastOdd = idx === benefits.length - 1;
                 return (
                   <div
                     key={idx}
                     onClick={() => openModal(`Why Aspirant Vision: ${b.title}`)}
-                    className="tactile-card bg-white/90 backdrop-blur-md rounded-xl sm:rounded-2xl p-3 sm:p-6 border border-white/90 shadow-md transition-colors duration-200 cursor-pointer group min-w-0"
+                    className={`tactile-card bg-white/95 backdrop-blur-md rounded-xl sm:rounded-2xl p-3.5 sm:p-5 border border-white/90 shadow-md transition-colors duration-200 cursor-pointer group min-w-0 ${
+                      isLastOdd ? "sm:col-span-2" : ""
+                    }`}
                   >
-                    <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-red-50 text-[#E31E2B] flex items-center justify-center shrink-0 border border-red-100 group-hover:bg-[#E31E2B] group-hover:text-white transition-colors mb-2.5 sm:mb-3.5 shadow-xs">
-                      <Icon className="w-4 h-4 sm:w-6 sm:h-6 stroke-[2.2]" />
+                    <div className="flex items-start gap-3">
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-red-50 text-[#E31E2B] flex items-center justify-center shrink-0 border border-red-100 group-hover:bg-[#E31E2B] group-hover:text-white transition-colors shadow-xs">
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-display font-extrabold text-xs sm:text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug mb-1">
+                          {b.title}
+                        </h3>
+                        <p className="text-[11px] sm:text-xs text-[#687086] leading-relaxed font-normal">
+                          {b.description}
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="font-display font-extrabold text-xs sm:text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug mb-1">
-                      {b.title}
-                    </h3>
-                    <p className="text-[11px] sm:text-xs text-[#687086] leading-relaxed font-normal">
-                      {b.description}
-                    </p>
                   </div>
                 );
               })}

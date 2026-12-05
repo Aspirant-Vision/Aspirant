@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 import { CollegeRow } from "@/lib/college/actions";
+import { extractCollegeExtras } from "@/lib/college/extras";
 import Link from "next/link";
 
 export interface CollegeShowcase {
@@ -25,7 +26,9 @@ export interface CollegeShowcase {
   rating: string;
   reviewCount: string;
   fees: string;
+  admissionInfo: string;
   avgCtc: string;
+  placementYear: string;
   nirfRank: string;
 }
 
@@ -34,62 +37,72 @@ export const FEATURED_COLLEGES: CollegeShowcase[] = [
     id: "iit-delhi",
     name: "IIT Delhi - Indian Institute of Technology",
     location: "New Delhi, Delhi",
-    type: "Public / Autonomous Institute",
+    type: "Engineering • Public / Autonomous Institute",
     image: "/images/feature_college_iit delhi.webp",
     rating: "4.8",
     reviewCount: "12.6K",
     fees: "₹2.2L /yr",
+    admissionInfo: "JEE Advanced Counselling",
     avgCtc: "₹21.5 LPA",
-    nirfRank: "#2 Engineering",
+    placementYear: "2025 Report",
+    nirfRank: "#2 NIRF Engineering",
   },
   {
     id: "iim-ahmedabad",
     name: "IIM Ahmedabad - Indian Institute of Management",
     location: "Ahmedabad, Gujarat",
-    type: "Premier Management Institute",
+    type: "Management • Premier Public Institute",
     image: "/images/featured_college.webp",
     rating: "4.9",
     reviewCount: "9.8K",
     fees: "₹12.5L /yr",
+    admissionInfo: "CAT + WAT / PI",
     avgCtc: "₹34.4 LPA",
-    nirfRank: "#1 Management",
+    placementYear: "2025 Report",
+    nirfRank: "#1 NIRF Management",
   },
   {
     id: "bits-pilani",
     name: "BITS Pilani - Birla Institute of Tech & Science",
     location: "Pilani, Rajasthan",
-    type: "Deemed to be University",
+    type: "Engineering • Deemed to be University",
     image: "/images/feature_college.webp",
     rating: "4.7",
     reviewCount: "7.1K",
     fees: "₹4.8L /yr",
+    admissionInfo: "BITSAT Merit",
     avgCtc: "₹19.2 LPA",
-    nirfRank: "#20 Engineering",
+    placementYear: "2025 Report",
+    nirfRank: "#20 NIRF Engineering",
   },
   {
     id: "kiit-university",
     slug: "kiit-university-bhubaneswar",
     name: "KIIT University - Kalinga Institute of Industrial Tech",
     location: "Bhubaneswar, Odisha",
-    type: "Institute of Eminence / NAAC A++",
+    type: "Engineering & Multi-Stream • Deemed University",
     image: "/images/campuses/kiit.png",
     rating: "4.6",
     reviewCount: "8.4K",
     fees: "₹3.5L /yr",
+    admissionInfo: "KIITEE / JEE Main",
     avgCtc: "₹8.5 LPA",
-    nirfRank: "#16 University",
+    placementYear: "2025 Report",
+    nirfRank: "#16 NIRF University",
   },
   {
     id: "soa-university",
     name: "SOA University - Siksha 'O' Anusandhan",
     location: "Bhubaneswar, Odisha",
-    type: "Deemed University / NAAC A++",
+    type: "Engineering & Healthcare • Deemed University",
     image: "/images/campuses/soa.png",
     rating: "4.5",
     reviewCount: "6.2K",
     fees: "₹2.8L /yr",
+    admissionInfo: "SAAT / JEE Main",
     avgCtc: "₹7.2 LPA",
-    nirfRank: "#15 University",
+    placementYear: "2025 Report",
+    nirfRank: "#15 NIRF University",
   },
 ];
 
@@ -103,19 +116,32 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // Map dynamic DB colleges into showcase cards
-  const dynamicCards: CollegeShowcase[] = dbColleges.map((c) => ({
-    id: c.id,
-    slug: c.slug,
-    name: c.name,
-    location: c.city && c.state ? `${c.city}, ${c.state}` : c.state || c.country || "India",
-    type: `${c.college_type}${c.ownership_type ? ` • ${c.ownership_type}` : ""}`,
-    image: c.cover_image_url || "/images/campuses/kiit.png",
-    rating: "4.8",
-    reviewCount: "Verified",
-    fees: c.admission_status === "open" ? "Admission Open" : "Direct Advisory",
-    avgCtc: c.average_placement ? `₹${c.average_placement} LPA` : "₹6.5 - 12 LPA",
-    nirfRank: c.nirf_rank ? `#${c.nirf_rank} NIRF` : (c.naac_grade ? `NAAC ${c.naac_grade}` : "AICTE Approved"),
-  }));
+  const dynamicCards: CollegeShowcase[] = dbColleges.map((c) => {
+    const extras = extractCollegeExtras(c);
+    const firstProgramFee = extras.programs[0]?.fee;
+    return {
+      id: c.id,
+      slug: c.slug,
+      name: c.name,
+      location: c.city && c.state ? `${c.city}, ${c.state}` : c.state || c.country || "India",
+      type: `${c.college_type}${c.ownership_type ? ` • ${c.ownership_type}` : ""}`,
+      image: c.cover_image_url || "/images/campuses/kiit.png",
+      rating: "4.8",
+      reviewCount: "Verified",
+      fees: firstProgramFee || "Check Fee Schedule",
+      admissionInfo:
+        c.admission_status === "open"
+          ? "Admissions Open"
+          : c.entrance_exams || "Merit & Entrance Based",
+      avgCtc: c.average_placement ? `₹${c.average_placement} LPA` : "View Placement Data",
+      placementYear: c.average_placement ? "Latest Report" : "Placement Details",
+      nirfRank: c.nirf_rank
+        ? `#${c.nirf_rank} NIRF`
+        : c.naac_grade
+        ? `NAAC ${c.naac_grade}`
+        : "Recognised Institution",
+    };
+  });
 
   // Merge dynamic colleges first, followed by static showcases (avoiding duplicate names)
   const allColleges: CollegeShowcase[] = [
@@ -146,13 +172,13 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-8 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-5">
         <div>
           <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
-            — Top Institutions
+            — Explore India&apos;s Top Institutions
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
-            Explore India&apos;s Top Institutions
+            Find Colleges That Match Your Academic Goals
           </h2>
-          <p className="text-xs sm:text-sm text-[#687086] mt-1">
-            Discover leading colleges known for academic excellence, placements and student development.
+          <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl">
+            Find colleges and universities in India. Look into their courses, admission rules, fee details, rankings and placement records to help you choose the college.
           </p>
         </div>
 
@@ -238,18 +264,26 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
                   </div>
                 </div>
 
-                {/* Fees and Placement Metrics Grid */}
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E7E9F0] text-xs">
-                  <div>
-                    <div className="text-[10.5px] sm:text-[11px] text-[#687086]">Starting Fees</div>
-                    <div className="font-bold text-[#15182D] mt-0.5">{college.fees}</div>
-                  </div>
-                  <div>
-                    <div className="text-[10.5px] sm:text-[11px] text-[#687086]">Average CTC</div>
-                    <div className="font-bold text-[#16A34A] flex items-center gap-1 mt-0.5">
-                      <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-                      <span>{college.avgCtc}</span>
+                {/* Fees, Admission & Placement Metrics Grid */}
+                <div className="space-y-2 pt-2 border-t border-[#E7E9F0] text-xs">
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <div className="text-[10.5px] sm:text-[11px] text-[#687086]">Starting Fees</div>
+                      <div className="font-bold text-[#15182D] mt-0.5 truncate">{college.fees}</div>
                     </div>
+                    <div>
+                      <div className="text-[10.5px] sm:text-[11px] text-[#687086]">
+                        Placement ({college.placementYear})
+                      </div>
+                      <div className="font-bold text-[#16A34A] flex items-center gap-1 mt-0.5 truncate">
+                        <TrendingUp className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">{college.avgCtc}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] bg-[#F7F8FC] rounded-lg px-2.5 py-1.5 border border-[#E7E9F0]">
+                    <span className="text-[#687086] font-medium">Admission Info:</span>
+                    <span className="font-bold text-[#15182D] truncate ml-2">{college.admissionInfo}</span>
                   </div>
                 </div>
               </div>
@@ -276,15 +310,13 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
                   View College
                 </button>
               )}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openModal(`Compare: ${college.name}`);
-                }}
-                className="tactile-btn-white py-2 sm:py-2.5 px-3 rounded-xl text-[#15182D] text-xs font-bold transition-all text-center"
+              <Link
+                href="#compare"
+                onClick={(e) => e.stopPropagation()}
+                className="tactile-btn-white py-2 sm:py-2.5 px-3 rounded-xl text-[#15182D] text-xs font-bold transition-all text-center block"
               >
-                Compare
-              </button>
+                Compare College
+              </Link>
             </div>
           </div>
         ))}

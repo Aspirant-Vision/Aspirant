@@ -200,13 +200,13 @@ export function FindIdealCollege() {
 
         <div className="relative z-10 max-w-3xl mb-4 sm:mb-8 space-y-1.5 sm:space-y-2">
           <span className="bg-white/10 text-[#FF8585] px-3 py-1 rounded-full text-[10.5px] sm:text-xs font-extrabold uppercase tracking-wider inline-block border border-white/10">
-            Personalized Discovery
+            Personalised College Discovery
           </span>
           <h2 className="font-display text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow-sm">
             Your Dream College Is Closer Than You Think
           </h2>
           <p className="text-xs sm:text-sm text-gray-200 leading-relaxed max-w-2xl font-normal">
-            Select your stream, city/state, and institution preference below to immediately view all verified matching colleges.
+            Tell us about your academic interests, preferred location and budget. Explore college options that match your requirements.
           </p>
         </div>
 
@@ -319,7 +319,7 @@ export function FindIdealCollege() {
                   <>
                     <Search className="w-4 h-4" />
                     <span>
-                      Show Matching Colleges
+                      Find Matching Colleges
                       {totalCount !== null ? ` (${totalCount})` : ""}
                     </span>
                   </>
@@ -327,6 +327,9 @@ export function FindIdealCollege() {
               </button>
             </div>
           </div>
+          <p className="text-[11px] sm:text-xs text-gray-300 font-medium">
+            Discover suitable institutions based on your academic profile and preferences.
+          </p>
         </form>
       </div>
 

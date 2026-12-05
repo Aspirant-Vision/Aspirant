@@ -207,7 +207,7 @@ export function HeroSection() {
           <div className="relative z-10 flex flex-wrap items-center gap-2">
             <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#E7E9F0] text-[11px] sm:text-xs font-bold text-[#E31E2B] shadow-2xs">
               <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E31E2B]" />
-              <span>India&apos;s Trusted Admission Partner</span>
+              <span>India&apos;s Trusted College Admission Partner</span>
             </div>
 
             {/* Mobile-only compact Students Guided chip */}
@@ -230,7 +230,7 @@ export function HeroSection() {
 
           {/* Supporting Copy - bold, crisp, completely readable without any enclosing card */}
           <p className="relative z-10 font-body text-xs sm:text-lg text-[#15182D] font-semibold sm:font-bold leading-relaxed max-w-xl">
-            Find the right college, explore top courses, and get expert counselling to complete your admission journey — all in one place.
+            Find the college for you. Look through courses. Compare admission chances all over India. Get one-on-one college counselling and expert advice so you can make choices about your studies.
           </p>
 
           {/* Search Engine Module - Solid, static, with live database autocomplete */}
@@ -320,10 +320,10 @@ export function HeroSection() {
                   onKeyDown={handleKeyDown}
                   placeholder={
                     activeTab === "courses"
-                      ? "Search B.Tech, MBA, MBBS, MCA, BBA..."
+                      ? "Search courses or entrance exams (e.g. B.Tech, MBA, MBBS, JEE Main)"
                       : activeTab === "exams"
-                      ? "Search KIITEE, JEE, CAT, NEET, OJEE..."
-                      : "Search colleges (e.g. KIIT, IIM, RVCE, Centurion)..."
+                      ? "Search entrance exams (e.g. JEE Main, CAT, NEET, CLAT, OJEE)"
+                      : "Search colleges, courses or entrance exams (e.g. KIIT, IIM, RVCE, JEE Main)"
                   }
                   className="w-full pl-8 sm:pl-10 pr-8 py-2 sm:py-2.5 text-xs sm:text-sm bg-transparent outline-none text-[#15182D] placeholder:text-[#687086] font-medium"
                 />
@@ -379,10 +379,10 @@ export function HeroSection() {
               {/* Red Tactile Search Button */}
               <button
                 type="submit"
-                className="tactile-btn-red text-white py-2.5 px-4 sm:p-3 rounded-lg sm:rounded-xl flex items-center justify-center gap-2 shrink-0 font-bold text-xs sm:text-sm"
-                aria-label="Search"
+                className="tactile-btn-red text-white py-2.5 px-4 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl flex items-center justify-center gap-2 shrink-0 font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer"
+                aria-label="Search Colleges"
               >
-                <span className="sm:hidden">
+                <span>
                   {activeTab === "courses" ? "Search Courses" : activeTab === "exams" ? "Search Exams" : "Search Colleges"}
                 </span>
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
@@ -631,7 +631,7 @@ export function HeroSection() {
                 className="tactile-pill px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-lg text-[#E31E2B] bg-red-50 font-bold text-[10px] sm:text-[11px] transition-colors flex items-center gap-1 hover:bg-red-100 border border-red-200/60"
               >
                 <Sparkles className="w-3 h-3" />
-                <span>MBA | PGDM Special</span>
+                <span>MBA &amp; PGDM</span>
               </Link>
               {popularSearches.map((item) => (
                 <button

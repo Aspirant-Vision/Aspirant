@@ -286,14 +286,17 @@ export function CompareCollegesModule({
         {/* Compact Header + Program Selector Toolbar */}
         <div className="bg-white rounded-2xl border border-[#E7E9F0] p-3.5 sm:p-5 shadow-2xs space-y-3">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
-            <div className="space-y-0.5 min-w-0">
+            <div className="space-y-1 min-w-0 max-w-2xl">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E31E2B]">
                 <ArrowLeftRight className="w-3.5 h-3.5" />
                 <span>Side-by-Side Comparison</span>
               </div>
               <h2 className="font-display text-lg sm:text-2xl font-extrabold text-[#15182D] tracking-tight">
-                Compare Colleges by <span className="text-[#E31E2B]">Program</span>
+                Compare Colleges Before Making Your <span className="text-[#E31E2B]">Decision</span>
               </h2>
+              <p className="text-xs sm:text-sm text-[#687086] leading-relaxed">
+                Choosing between colleges becomes easier when you can compare their features at the same time. Look at institutions side by side based on course fees, rankings, placement records, accreditation, infrastructure and the entrance exams they accept.
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
@@ -348,12 +351,53 @@ export function CompareCollegesModule({
                   <span>Highlight Best: {highlightBest ? "ON" : "OFF"}</span>
                 </button>
               )}
+              <a
+                href="#compare-matrix"
+                className="tactile-btn-red text-white px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+              >
+                <span>Compare Colleges Now</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Comparison Steps & Factors Strip */}
+          <div className="pt-3 border-t border-gray-100 grid grid-cols-1 lg:grid-cols-12 gap-3 text-[11px]">
+            <div className="lg:col-span-6 space-y-1">
+              <span className="font-bold uppercase tracking-wider text-[#15182D] block">
+                How to Compare:
+              </span>
+              <p className="text-[#687086] font-medium leading-relaxed">
+                1. Select the course or programme you&apos;re interested in. 2. Choose the colleges you want to compare. 3. Check their admission details carefully. 4. Shortlist the colleges that fit your needs and preferences.
+              </p>
+            </div>
+            <div className="lg:col-span-6 space-y-1.5">
+              <span className="font-bold uppercase tracking-wider text-[#15182D] block">
+                Comparison Factors:
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  "NIRF ranking",
+                  "Course fees",
+                  "Average & highest placement packages",
+                  "NAAC grade, where applicable",
+                  "Accepted entrance examinations",
+                  "Course duration & eligibility",
+                ].map((factor) => (
+                  <span
+                    key={factor}
+                    className="px-2 py-0.5 rounded-md bg-[#F7F8FC] border border-[#E7E9F0] text-[#15182D] font-semibold"
+                  >
+                    {factor}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
         {/* STEP 2 STAGE: Empty Picker Slots OR Compact Comparison Matrix */}
-        <div className="bg-white rounded-2xl overflow-hidden shadow-md border border-[#DCE1EC]">
+        <div id="compare-matrix" className="bg-white rounded-2xl overflow-hidden shadow-md border border-[#DCE1EC]">
           {/* Compact Navy Bar */}
           <div className="px-4 sm:px-5 py-2.5 bg-[#15182D] text-white flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2">

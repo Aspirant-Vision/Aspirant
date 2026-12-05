@@ -34,7 +34,7 @@ export function BlogsMagazine({
       className="py-6 sm:py-12 lg:py-14 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-8 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-5">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-6 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-5">
         <div>
           <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
             — Latest Insights
@@ -42,18 +42,38 @@ export function BlogsMagazine({
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
             Blogs &amp; Admission Guides
           </h2>
-          <p className="text-xs sm:text-sm text-[#687086] mt-1">
-            Get expert articles, admission updates, college reviews and career guidance.
+          <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl">
+            Stay informed with articles, college admission guides, entrance exam updates and career-related insights. Explore expert guidance to understand admission procedures, compare colleges, and make informed academic decisions.
           </p>
         </div>
 
         <Link
           href="/blogs"
-          className="tactile-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#E31E2B] text-xs font-bold transition-all"
+          className="tactile-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#E31E2B] text-xs font-bold transition-all shrink-0"
         >
-          <span>View All Blogs</span>
+          <span>Explore All Blogs</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
+      </div>
+
+      {/* Blog Categories Strip */}
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-5">
+        {[
+          "College Admission Guides",
+          "Entrance Exam Updates",
+          "Course and Career Guides",
+          "College Reviews",
+          "Scholarships and Financial Aid",
+          "Placement and Career Insights",
+        ].map((cat) => (
+          <Link
+            key={cat}
+            href="/blogs"
+            className="px-3 py-1.5 rounded-xl bg-white border border-[#E7E9F0] hover:border-[#E31E2B] text-[11px] font-semibold text-[#15182D] hover:text-[#E31E2B] transition-colors"
+          >
+            {cat}
+          </Link>
+        ))}
       </div>
 
       {/* 3-Card Editorial Magazine Layout (Sanity-backed) */}
