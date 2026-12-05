@@ -17,24 +17,26 @@ import {
   CheckCircle2,
   Star,
   Clock,
+  Calendar,
   Users,
   ShieldCheck,
   Phone,
   Sparkles,
   Search,
-  Calendar,
-  Video,
   ChevronDown,
   ChevronUp,
   X,
-  Check,
   Compass,
   SlidersHorizontal,
   UserCheck,
   Layers,
   BadgeCheck,
   Landmark,
+  User,
+  MapPin,
+  Loader2,
 } from "lucide-react";
+import { submitPublicEnquiryAction } from "@/lib/crm/actions";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
@@ -427,7 +429,7 @@ export function MentorDeskClient() {
   // FAQ Accordion
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
-  // Interactive Frontend-Only Booking Modal
+  // Interactive Stream / Program Guidance Modal
   const [bookingModal, setBookingModal] = useState<BookingModalState>({
     isOpen: false,
     programTitle: "",
@@ -437,9 +439,8 @@ export function MentorDeskClient() {
   const [modalStudentName, setModalStudentName] = useState("");
   const [modalStudentPhone, setModalStudentPhone] = useState("");
   const [modalCity, setModalCity] = useState("");
-  const [modalSlot, setModalSlot] = useState("Today • 5:00 PM");
-  const [modalMode, setModalMode] = useState<"Video Call" | "Phone Call" | "WhatsApp">("Video Call");
-  const [modalNotes, setModalNotes] = useState("");
+  const [modalSubmitting, setModalSubmitting] = useState(false);
+  const [modalError, setModalError] = useState<string | null>(null);
   const [modalBooked, setModalBooked] = useState(false);
 
   const heroProgramsForStream = useMemo(
@@ -486,6 +487,7 @@ export function MentorDeskClient() {
       streamLabel: opts.streamLabel || "All Streams",
       mentorName: opts.mentorName || matchedHeroMentor.name,
     });
+    setModalError(null);
     setModalBooked(false);
   };
 
@@ -495,10 +497,45 @@ export function MentorDeskClient() {
     setHeroSubmitted(true);
   };
 
-  const handleModalBookSubmit = (e: React.FormEvent) => {
+  const handleModalBookSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!modalStudentName.trim() || !modalStudentPhone.trim()) return;
-    setModalBooked(true);
+    setModalError(null);
+
+    const cleanPhone = modalStudentPhone.replace(/[^\d+]/g, "").trim();
+    if (!modalStudentName.trim()) {
+      setModalError("Please enter your full name.");
+      return;
+    }
+    if (cleanPhone.length < 10) {
+      setModalError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    setModalSubmitting(true);
+    try {
+      const email = `applicant_${cleanPhone.replace(/[^0-9]/g, "")}@aspirantvision.lead`;
+      const res = await submitPublicEnquiryAction({
+        fullName: modalStudentName.trim(),
+        phone: cleanPhone,
+        email,
+        preferredLocation: modalCity.trim() || "Mentor Desk",
+        currentQualification: bookingModal.programTitle,
+        enquiryMessage: `[Mentor Desk] Stream: ${bookingModal.streamLabel} | Program: ${bookingModal.programTitle} | Mentor: ${bookingModal.mentorName}${modalCity.trim() ? ` | Info: ${modalCity.trim()}` : ""}`,
+        source: "mentor_desk_program_modal",
+        landingPage: "/mentor-desk",
+        consentStatus: true,
+      });
+
+      if (res.success) {
+        setModalBooked(true);
+      } else {
+        setModalError(res.error?.message || "Could not submit your request. Please try again.");
+      }
+    } catch {
+      setModalError("Something went wrong. Please try again.");
+    } finally {
+      setModalSubmitting(false);
+    }
   };
 
   return (
@@ -1175,7 +1212,7 @@ export function MentorDeskClient() {
       </section>
 
       {/* ================================================================= */}
-      {/* 8. FRONTEND-ONLY MENTOR BOOKING MODAL                             */}
+      {/* 8. SIMPLE DEDICATED STREAM / PROGRAM GUIDANCE MODAL               */}
       {/* ================================================================= */}
       {bookingModal.isOpen && (
         <div
@@ -1183,206 +1220,176 @@ export function MentorDeskClient() {
           onClick={() => setBookingModal((prev) => ({ ...prev, isOpen: false }))}
         >
           <div
-            className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-[#E7E9F0] relative max-h-[92vh] overflow-y-auto"
+            className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-[#E7E9F0] relative overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={() => setBookingModal((prev) => ({ ...prev, isOpen: false }))}
-              className="absolute top-4 right-4 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 cursor-pointer"
-              aria-label="Close modal"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            {/* Dedicated Program / Stream Header */}
+            <div className="relative bg-gradient-to-br from-[#15182D] via-[#1C2140] to-[#3B0F1A] px-6 py-5 text-white">
+              <button
+                type="button"
+                onClick={() => setBookingModal((prev) => ({ ...prev, isOpen: false }))}
+                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
 
-            {!modalBooked ? (
-              <form onSubmit={handleModalBookSubmit} className="space-y-4">
-                <div className="pr-8">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
-                    Free 1-on-1 Mentorship Booking
-                  </span>
-                  <h3 className="font-display text-xl font-extrabold text-[#15182D] mt-1">
-                    {bookingModal.programTitle}
-                  </h3>
-                  <p className="text-xs text-[#687086] mt-1">
-                    Counselor:{" "}
-                    <strong className="text-[#15182D]">{bookingModal.mentorName}</strong>
-                  </p>
-                </div>
+              <div className="pr-8 space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E31E2B] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                  <GraduationCap className="w-3 h-3" />
+                  <span>{bookingModal.streamLabel}</span>
+                </span>
+                <h3 className="font-display text-lg sm:text-xl font-extrabold text-white leading-snug">
+                  {bookingModal.programTitle}
+                </h3>
+                <p className="text-xs text-slate-300">
+                  Dedicated guidance with{" "}
+                  <strong className="text-white">{bookingModal.mentorName}</strong>
+                </p>
+              </div>
+            </div>
 
-                <div>
-                  <label className="block text-[11px] font-bold text-[#687086] uppercase tracking-wider mb-1.5">
-                    Consultation Mode
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {(["Video Call", "Phone Call", "WhatsApp"] as const).map((mode) => (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => setModalMode(mode)}
-                        className={cn(
-                          "py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer transition-all",
-                          modalMode === mode
-                            ? "bg-red-50 border-[#E31E2B] text-[#E31E2B]"
-                            : "bg-[#F7F8FC] border-[#E7E9F0] text-[#687086] hover:text-[#15182D]"
-                        )}
-                      >
-                        {mode === "Video Call" ? (
-                          <Video className="w-3.5 h-3.5" />
-                        ) : mode === "Phone Call" ? (
-                          <Phone className="w-3.5 h-3.5" />
-                        ) : (
-                          <MessageCircle className="w-3.5 h-3.5" />
-                        )}
-                        <span>{mode}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+            <div className="p-6">
+              {!modalBooked ? (
+                <form onSubmit={handleModalBookSubmit} className="space-y-4">
+                  {modalError && (
+                    <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-[#E31E2B] text-xs font-semibold">
+                      {modalError}
+                    </div>
+                  )}
 
-                <div>
-                  <label className="block text-[11px] font-bold text-[#687086] uppercase tracking-wider mb-1.5">
-                    Preferred Slot
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    {[
-                      "Today • 5:00 PM",
-                      "Today • 7:00 PM",
-                      "Tomorrow • 11:30 AM",
-                      "Tomorrow • 4:00 PM",
-                    ].map((slot) => (
-                      <button
-                        key={slot}
-                        type="button"
-                        onClick={() => setModalSlot(slot)}
-                        className={cn(
-                          "py-2 px-3 rounded-xl text-xs font-bold border text-left flex items-center justify-between cursor-pointer transition-all",
-                          modalSlot === slot
-                            ? "bg-[#15182D] text-white border-[#15182D]"
-                            : "bg-[#F7F8FC] border-[#E7E9F0] text-[#15182D] hover:border-gray-300"
-                        )}
-                      >
-                        <span>{slot}</span>
-                        {modalSlot === slot && <Check className="w-3.5 h-3.5" />}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#687086] mb-1">
-                      Full Name <span className="text-[#E31E2B]">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={modalStudentName}
-                      onChange={(e) => setModalStudentName(e.target.value)}
-                      placeholder="e.g. Aarav Sharma"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#687086] mb-1">
-                      Phone / WhatsApp <span className="text-[#E31E2B]">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={modalStudentPhone}
-                      onChange={(e) => setModalStudentPhone(e.target.value)}
-                      placeholder="+91 98765 43210"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold text-[#687086] mb-1">
-                    City &amp; Entrance Status (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={modalCity}
-                    onChange={(e) => setModalCity(e.target.value)}
-                    placeholder="e.g. Bhubaneswar • Appearing in JEE / CAT 2026"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold text-[#687086] mb-1">
-                    Questions for Counselor (Optional)
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={modalNotes}
-                    onChange={(e) => setModalNotes(e.target.value)}
-                    placeholder="e.g. Comparing fees and scholarship eligibility..."
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="tactile-btn-red w-full py-3 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4" />
-                  <span>Confirm Free Slot</span>
-                </button>
-              </form>
-            ) : (
-              <div className="py-4 text-center space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-7 h-7" />
-                </div>
-                <div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">
-                    Frontend Preview Confirmed
-                  </span>
-                  <h3 className="font-display text-xl font-extrabold text-[#15182D] mt-2">
-                    Your Mentor Slot Is Reserved!
-                  </h3>
-                  <p className="text-xs text-[#687086] mt-1">
-                    Thank you, <strong>{modalStudentName}</strong>. Here is your summary:
-                  </p>
-                </div>
-
-                <div className="text-left bg-[#F7F8FC] rounded-2xl border border-[#E7E9F0] p-4 space-y-2 text-xs">
-                  <div className="flex justify-between gap-2">
-                    <span className="text-[#687086]">Program:</span>
-                    <span className="font-bold text-[#15182D] text-right">
+                  {/* Selected Stream / Program Confirmation Chip */}
+                  <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] text-xs">
+                    <span className="text-[#687086] font-semibold shrink-0">Selected Track:</span>
+                    <span className="font-bold text-[#15182D] truncate">
                       {bookingModal.programTitle}
                     </span>
                   </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-[#687086]">Counselor:</span>
-                    <span className="font-bold text-[#E31E2B]">{bookingModal.mentorName}</span>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-[#687086]">Mode &amp; Slot:</span>
-                    <span className="font-bold text-[#15182D]">
-                      {modalMode} • {modalSlot}
-                    </span>
-                  </div>
-                  {modalCity && (
-                    <div className="flex justify-between gap-2">
-                      <span className="text-[#687086]">Location / Status:</span>
-                      <span className="font-bold text-[#15182D]">{modalCity}</span>
-                    </div>
-                  )}
-                </div>
 
-                <button
-                  type="button"
-                  onClick={() => setBookingModal((prev) => ({ ...prev, isOpen: false }))}
-                  className="tactile-btn-red w-full py-3 rounded-xl text-white text-sm font-bold cursor-pointer"
-                >
-                  Done
-                </button>
-              </div>
-            )}
+                  {/* Full Name */}
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#15182D] uppercase tracking-wider mb-1.5">
+                      Full Name <span className="text-[#E31E2B]">*</span>
+                    </label>
+                    <div className="relative">
+                      <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        required
+                        value={modalStudentName}
+                        onChange={(e) => setModalStudentName(e.target.value)}
+                        placeholder="Enter your full name"
+                        className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] focus:ring-2 focus:ring-[#E31E2B]/15 outline-none transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Mobile / WhatsApp Number */}
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#15182D] uppercase tracking-wider mb-1.5">
+                      Mobile / WhatsApp Number <span className="text-[#E31E2B]">*</span>
+                    </label>
+                    <div className="relative">
+                      <span className="text-xs font-bold text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 select-none">
+                        +91
+                      </span>
+                      <input
+                        type="tel"
+                        required
+                        value={modalStudentPhone}
+                        onChange={(e) => setModalStudentPhone(e.target.value)}
+                        placeholder="98765 43210"
+                        className="w-full pl-11 pr-3.5 py-2.5 text-sm font-medium rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] focus:ring-2 focus:ring-[#E31E2B]/15 outline-none transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  {/* City & Exam / Qualification (Optional) */}
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#15182D] uppercase tracking-wider mb-1.5">
+                      City &amp; Entrance Exam / Score (Optional)
+                    </label>
+                    <div className="relative">
+                      <MapPin className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        value={modalCity}
+                        onChange={(e) => setModalCity(e.target.value)}
+                        placeholder="e.g. Bhubaneswar • JEE / CAT / 12th Marks"
+                        className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] focus:ring-2 focus:ring-[#E31E2B]/15 outline-none transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={modalSubmitting}
+                    className="tactile-btn-red w-full py-3 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 shadow-md"
+                  >
+                    {modalSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Submitting...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Get Free Guidance</span>
+                        <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                      </>
+                    )}
+                  </button>
+
+                  <p className="text-[11px] text-[#687086] text-center font-medium">
+                    No obligation to apply • Personalised college guidance
+                  </p>
+                </form>
+              ) : (
+                <div className="py-3 text-center space-y-4">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg font-extrabold text-[#15182D]">
+                      Request Received!
+                    </h3>
+                    <p className="text-xs text-[#687086] mt-1">
+                      Thank you, <strong>{modalStudentName}</strong>. Our advisor will reach out regarding:
+                    </p>
+                  </div>
+
+                  <div className="text-left bg-[#F7F8FC] rounded-2xl border border-[#E7E9F0] p-4 space-y-2 text-xs">
+                    <div className="flex justify-between gap-2">
+                      <span className="text-[#687086]">Program:</span>
+                      <span className="font-bold text-[#15182D] text-right">
+                        {bookingModal.programTitle}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-[#687086]">Stream:</span>
+                      <span className="font-bold text-[#E31E2B]">{bookingModal.streamLabel}</span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-[#687086]">Advisor:</span>
+                      <span className="font-bold text-[#15182D]">{bookingModal.mentorName}</span>
+                    </div>
+                    {modalCity && (
+                      <div className="flex justify-between gap-2">
+                        <span className="text-[#687086]">Location / Exam:</span>
+                        <span className="font-bold text-[#15182D]">{modalCity}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setBookingModal((prev) => ({ ...prev, isOpen: false }))}
+                    className="tactile-btn-red w-full py-3 rounded-xl text-white text-sm font-bold cursor-pointer"
+                  >
+                    Done
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
