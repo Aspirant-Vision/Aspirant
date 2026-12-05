@@ -1032,8 +1032,8 @@ export default function ProfilePage() {
           </button>
         </div>
 
-        {/* 3. Navigation Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        {/* 3. Navigation Tabs (2x2 clean grid on mobile, zero horizontal scroll) */}
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pb-1">
           {(
             [
               { id: "overview", label: "Dashboard Overview" },

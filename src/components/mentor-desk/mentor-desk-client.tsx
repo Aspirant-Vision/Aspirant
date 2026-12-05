@@ -738,49 +738,41 @@ export function MentorDeskClient() {
             </p>
           </div>
 
-          <div className="relative w-full lg:w-72">
-            <Search className="w-4 h-4 text-[#687086] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={programQuery}
-              onChange={(e) => setProgramQuery(e.target.value)}
-              placeholder="Filter course or exam..."
-              className="w-full pl-10 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E7E9F0] bg-white text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B]"
-            />
-            {programQuery && (
-              <button
-                type="button"
-                onClick={() => setProgramQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-700"
-                aria-label="Clear filter"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+            <select
+              value={activeStreamTab}
+              onChange={(e) => setActiveStreamTab(e.target.value as StreamId)}
+              aria-label="Filter by stream"
+              className="w-full sm:w-52 px-3 py-2.5 text-xs sm:text-sm font-bold rounded-xl border border-[#E7E9F0] bg-white text-[#15182D] outline-none focus:border-[#E31E2B] cursor-pointer"
+            >
+              {STREAM_TABS.map((tab) => (
+                <option key={tab.id} value={tab.id}>
+                  {tab.label}
+                </option>
+              ))}
+            </select>
 
-        {/* Stream Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 scrollbar-none">
-          {STREAM_TABS.map((tab) => {
-            const active = activeStreamTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveStreamTab(tab.id)}
-                className={cn(
-                  "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer",
-                  active
-                    ? "tactile-btn-red text-white"
-                    : "tactile-pill text-[#687086] hover:text-[#15182D]"
-                )}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
+            <div className="relative w-full sm:w-64 lg:w-72">
+              <Search className="w-4 h-4 text-[#687086] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={programQuery}
+                onChange={(e) => setProgramQuery(e.target.value)}
+                placeholder="Filter course or exam..."
+                className="w-full pl-10 pr-8 py-2.5 text-xs sm:text-sm rounded-xl border border-[#E7E9F0] bg-white text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B]"
+              />
+              {programQuery && (
+                <button
+                  type="button"
+                  onClick={() => setProgramQuery("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-700"
+                  aria-label="Clear filter"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Minimalist Program Grid */}

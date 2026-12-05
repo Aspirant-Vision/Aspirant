@@ -90,8 +90,25 @@ export function PublicScholarshipCatalog({
           </Button>
         </form>
 
-        {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 scrollbar-none">
+        {/* Mobile Dropdown Filter */}
+        <div className="sm:hidden">
+          <select
+            value={selectedCategory}
+            onChange={(e) => handleCategorySelect(e.target.value)}
+            aria-label="Filter scholarships by aid type"
+            className="w-full px-3 py-2.5 text-xs font-bold rounded-xl border border-gray-200 bg-gray-50 text-[#15182D] outline-none focus:border-[#E31E2B]"
+          >
+            <option value="all">All Aid Types</option>
+            {SCHOLARSHIP_CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat.replace("_", " ").toUpperCase()}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Desktop Category Pills (Wrapped, zero horizontal scroll) */}
+        <div className="hidden sm:flex flex-wrap items-center gap-2 pb-1 pt-1">
           <button
             type="button"
             onClick={() => handleCategorySelect("all")}

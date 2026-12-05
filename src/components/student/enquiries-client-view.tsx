@@ -77,8 +77,8 @@ export function EnquiriesClientView({
         </Button>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      {/* Filter Tabs (clean wrap, zero horizontal scroll) */}
+      <div className="flex flex-wrap items-center gap-2 pb-1">
         {["all", "new", "in_progress", "contacted", "qualified", "converted"].map((st) => (
           <button
             key={st}

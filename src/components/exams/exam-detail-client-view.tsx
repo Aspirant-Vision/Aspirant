@@ -312,13 +312,29 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
       </section>
 
       {/* ================================================================= */}
-      {/* 2. STICKY IN-PAGE SCROLL-SPY NAVIGATION BAR                       */}
+      {/* 2. STICKY IN-PAGE NAVIGATION (Dropdown on mobile, tabs on desktop)*/}
       {/* ================================================================= */}
       <div className="sticky top-[60px] sm:top-[68px] z-30 bg-white/95 backdrop-blur-md border-b border-[#E7E9F0] shadow-xs">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 py-2 sm:py-0">
+          {/* Mobile Section Dropdown */}
+          <div className="sm:hidden flex-1 min-w-0">
+            <select
+              value={activeTab}
+              onChange={(e) => scrollToSection(e.target.value)}
+              aria-label="Jump to exam section"
+              className="w-full px-3 py-2 rounded-xl border border-[#E7E9F0] bg-[#FAFBFD] text-xs font-bold text-[#15182D] outline-none focus:border-[#E31E2B]"
+            >
+              {navTabs.map((tab) => (
+                <option key={tab.id} value={tab.id}>
+                  {tab.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <nav
             ref={navRef}
-            className="flex items-center gap-1.5 overflow-x-auto py-2.5 scrollbar-none whitespace-nowrap text-xs font-bold"
+            className="hidden sm:flex flex-wrap items-center gap-1.5 py-2.5 text-xs font-bold"
           >
             {navTabs.map((tab) => {
               const active = activeTab === tab.id;

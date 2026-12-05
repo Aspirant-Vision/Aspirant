@@ -869,12 +869,29 @@ export function CollegeDetailClientView({
         </div>
       </div>
 
-      {/* 4. STICKY IN-PAGE NAVIGATION BAR WITH AUTO SCROLL-SPY */}
+      {/* 4. STICKY IN-PAGE NAVIGATION BAR (Mobile dropdown + desktop tabs — zero horizontal scroll) */}
       <div className="sticky top-[60px] sm:top-[68px] z-30 bg-white/95 backdrop-blur-md border-y border-[#E7E9F0] shadow-xs mt-6">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 py-2 sm:py-0">
+          {/* Mobile Section Switcher Dropdown */}
+          <div className="sm:hidden flex-1 min-w-0">
+            <select
+              value={activeTab}
+              onChange={(e) => scrollToSection(e.target.value)}
+              aria-label="Jump to college section"
+              className="w-full px-3 py-2 rounded-xl border border-[#E7E9F0] bg-[#FAFBFD] text-xs font-bold text-[#15182D] outline-none focus:border-[#E31E2B]"
+            >
+              {navTabs.map((tab) => (
+                <option key={tab.id} value={tab.id}>
+                  {tab.label}
+                  {tab.badge !== undefined ? ` (${tab.badge})` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <nav
             ref={navBarRef}
-            className="flex items-center gap-1.5 overflow-x-auto py-2.5 scrollbar-none whitespace-nowrap text-xs font-bold"
+            className="hidden sm:flex flex-wrap items-center gap-1.5 py-2.5 text-xs font-bold"
           >
             {navTabs.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -1140,7 +1157,7 @@ export function CollegeDetailClientView({
 
               {/* Filter Tabs & Search Bar */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#FAFBFD] p-2.5 rounded-2xl border border-[#E7E9F0]">
-                <div className="flex items-center gap-1 overflow-x-auto scrollbar-none text-xs font-bold">
+                <div className="flex flex-wrap items-center gap-1 text-xs font-bold">
                   {[
                     { id: "all", label: "All Degrees" },
                     { id: "ug", label: "Undergraduate (UG)" },

@@ -126,10 +126,27 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
         </div>
       </section>
 
-      {/* Sticky Editorial Underline Navigation & Search */}
+      {/* Sticky Editorial Filter Bar (Dropdown on mobile, clean wrap on desktop — zero horizontal scroll) */}
       <div className="sticky top-[64px] sm:top-[72px] z-30 bg-white/95 backdrop-blur-md border-b border-[#E7E9F0]">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-3 py-2.5">
-          <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-2.5 py-2.5">
+          {/* Mobile Category Dropdown */}
+          <div className="md:hidden">
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value as (typeof CATEGORIES)[number])}
+              aria-label="Filter articles by category"
+              className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#E7E9F0] bg-[#FAFBFD] text-[#15182D] outline-none focus:border-[#E31E2B] cursor-pointer"
+            >
+              {CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Desktop Wrapped Tabs */}
+          <div className="hidden md:flex flex-wrap items-center gap-1">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
