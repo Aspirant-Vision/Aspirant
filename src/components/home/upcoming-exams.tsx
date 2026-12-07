@@ -145,16 +145,6 @@ export function UpcomingExams({
                   <h3 className="font-display font-bold text-base sm:text-lg text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug">
                     {exam.title}
                   </h3>
-
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#687086]">
-                    <span>
-                      Mode: <strong className="text-[#15182D]">{exam.examMode}</strong>
-                    </span>
-                    <span className="text-gray-300">•</span>
-                    <span className="truncate">
-                      Eligibility: <strong className="text-[#15182D]">{exam.eligibilityShort}</strong>
-                    </span>
-                  </div>
                 </div>
               </Link>
 
