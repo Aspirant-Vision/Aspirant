@@ -116,7 +116,7 @@ export function BlogDetailClientView({
   return (
     <article className="bg-[#FAFBFD] min-h-screen text-[#15182D] pb-20">
       {/* Live Reading Progress Bar */}
-      <div className="fixed top-[64px] sm:top-[72px] left-0 right-0 h-[3px] bg-transparent z-40 pointer-events-none">
+      <div className="fixed top-[56px] sm:top-[64px] left-0 right-0 h-[3px] bg-transparent z-40 pointer-events-none">
         <div
           className="h-full bg-[#E31E2B] transition-[width] duration-150"
           style={{ width: `${readProgress}%` }}
