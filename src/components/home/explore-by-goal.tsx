@@ -22,17 +22,17 @@ export function ExploreByGoal() {
 
   const streams = [
     {
-      name: "Engineering & Technology",
+      name: "Engineering & Tech",
       icon: Cog,
       color: "text-[#E31E2B]",
-      description: "Explore B.Tech, M.Tech and other engineering programmes at known technical institutions.",
+      description: "B.Tech • M.Tech",
       href: "/colleges?type=Engineering",
     },
     {
       name: "Management",
       icon: TrendingUp,
       color: "text-[#E31E2B]",
-      description: "Discover BBA, MBA and PGDM programmes to build your future in business and management.",
+      description: "BBA • MBA • PGDM",
       href: "/mba",
       badge: "MBA | PGDM",
     },
@@ -40,42 +40,42 @@ export function ExploreByGoal() {
       name: "Healthcare",
       icon: PlusSquare,
       color: "text-[#E31E2B]",
-      description: "Explore MBBS, BDS, Nursing, Pharmacy and other healthcare courses.",
+      description: "MBBS • BDS • Pharmacy",
       href: "/colleges?type=Medical",
     },
     {
       name: "Law",
       icon: Scale,
       color: "text-[#E31E2B]",
-      description: "Find undergraduate and postgraduate law programmes at recognised institutions.",
+      description: "BA LL.B • LL.M",
       href: "/colleges?type=Law",
     },
     {
       name: "Design",
       icon: PenTool,
       color: "text-[#E31E2B]",
-      description: "Explore courses in fashion, graphic design, architecture, animation and creative studies.",
+      description: "B.Des • B.Arch",
       href: "/colleges?type=Design+%26+Media",
     },
     {
       name: "Commerce",
       icon: Layers,
       color: "text-amber-600",
-      description: "Discover B.Com, M.Com, finance, accounting and business-related programmes.",
+      description: "B.Com • M.Com • Finance",
       href: "/colleges?type=Arts+%26+Science",
     },
     {
       name: "Science",
       icon: Palette,
       color: "text-[#E31E2B]",
-      description: "Explore undergraduate and postgraduate courses in humanities, science and social sciences.",
+      description: "B.Sc • M.Sc • Humanities",
       href: "/colleges?type=Arts+%26+Science",
     },
     {
-      name: "All Courses & Streams",
+      name: "All Courses",
       icon: LayoutGrid,
       color: "text-[#171B52]",
-      description: "Browse recognised degree programmes, entrance rules and college options across India.",
+      description: "All Streams & Degrees",
       href: "/courses",
     },
   ];
@@ -93,7 +93,7 @@ export function ExploreByGoal() {
             <span className="text-[#E31E2B]">Career Goals</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl">
-            Choose your stream and discover colleges, academic programmes and admission opportunities that match your interests and goals.
+            Choose your stream to discover matching colleges and programmes.
           </p>
         </div>
         <Link
