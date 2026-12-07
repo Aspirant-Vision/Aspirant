@@ -197,27 +197,16 @@ export function StudentSuccessStories() {
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 <span>With Student Permission</span>
               </div>
-              <span className="font-bold text-[#E31E2B] flex items-center gap-0.5">
-                <span>Read Student Stories</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </span>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Transparency & CTA Footer */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-2xl p-4 bg-[#F7F8FC] border border-[#E7E9F0]">
+      {/* Transparency Note */}
+      <div className="rounded-2xl p-4 bg-[#F7F8FC] border border-[#E7E9F0]">
         <p className="text-[11px] sm:text-xs text-[#687086] font-medium">
           Note: We publish genuine student testimonials and independently verified admission or placement details only with explicit student permission.
         </p>
-        <button
-          type="button"
-          onClick={() => openModal("Read Student Stories")}
-          className="tactile-pill px-4 py-2 rounded-full text-xs font-bold text-[#E31E2B] shrink-0 cursor-pointer"
-        >
-          Read Student Stories →
-        </button>
       </div>
     </section>
   );
