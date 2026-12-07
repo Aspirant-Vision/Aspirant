@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin, ArrowRight, Compass } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
@@ -10,6 +11,7 @@ interface EducationHub {
   city: string;
   stateParam: string;
   collegesCount: string;
+  image: string;
   topInstitutes: string[];
   highlight: string;
   ctaLabel: string;
@@ -21,6 +23,7 @@ const HUBS: EducationHub[] = [
     city: "Delhi NCR",
     stateParam: "Delhi",
     collegesCount: "North India",
+    image: "/images/featured_college.webp",
     topInstitutes: ["DTU", "FMS Delhi", "NSUT", "IP University"],
     highlight: "Engineering, business & law hub",
     ctaLabel: "Explore Colleges in Delhi NCR",
@@ -30,6 +33,7 @@ const HUBS: EducationHub[] = [
     city: "Bhubaneswar & Odisha",
     stateParam: "Odisha",
     collegesCount: "East India",
+    image: "/images/campuses/kiit.png",
     topInstitutes: ["KIIT University", "SOA University", "XIM University", "Centurion University"],
     highlight: "Fast-growing university cluster",
     ctaLabel: "Explore Colleges in Odisha",
@@ -39,6 +43,7 @@ const HUBS: EducationHub[] = [
     city: "Bangalore & Karnataka",
     stateParam: "Karnataka",
     collegesCount: "South India",
+    image: "/images/feature_college.webp",
     topInstitutes: ["RVCE", "PES University", "BMSCE", "Christ University"],
     highlight: "Tech, engineering & research hub",
     ctaLabel: "Explore Colleges in Karnataka",
@@ -48,6 +53,7 @@ const HUBS: EducationHub[] = [
     city: "Mumbai & Pune",
     stateParam: "Maharashtra",
     collegesCount: "West India",
+    image: "/images/campuses/soa.png",
     topInstitutes: ["SPJIMR", "COEP Tech", "VJTI Mumbai", "NMIMS Mumbai"],
     highlight: "Finance, tech & management hub",
     ctaLabel: "Explore Colleges in Maharashtra",
@@ -89,33 +95,41 @@ export function EducationHubs() {
             <div
               key={hub.id}
               onMouseEnter={() => setActiveHub(hub.id)}
-              className={`tactile-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between group min-w-0 ${
+              className={`tactile-card rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group min-w-0 bg-white ${
                 isSelected ? "border-[#E31E2B]/50 ring-1 ring-[#E31E2B]/30" : ""
               }`}
             >
-              <div className="space-y-3 sm:space-y-4">
-                {/* Header Tag & Icon */}
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-gray-100 text-[#15182D]">
-                    {hub.collegesCount}
-                  </span>
-                  <div className="tactile-icon-box w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center text-[#E31E2B]">
-                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
+              <div>
+                {/* Campus Visual Header */}
+                <div className="relative h-28 sm:h-32 w-full bg-gray-100 overflow-hidden">
+                  <Image
+                    src={hub.image}
+                    alt={hub.city}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute top-3 left-3">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-[#15182D] shadow-xs">
+                      {hub.collegesCount}
+                    </span>
+                  </div>
+                  <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-[#E31E2B] flex items-center justify-center shadow-xs">
+                    <MapPin className="w-3.5 h-3.5 stroke-[2.2]" />
+                  </div>
+                  <div className="absolute bottom-2.5 left-3 right-3">
+                    <h3 className="font-display font-extrabold text-base sm:text-lg text-white leading-tight drop-shadow-xs">
+                      {hub.city}
+                    </h3>
+                    <p className="text-[11px] text-white/90 font-medium">
+                      {hub.highlight}
+                    </p>
                   </div>
                 </div>
 
-                {/* Hub City & Description */}
-                <div>
-                  <h3 className="font-display font-bold text-base sm:text-xl text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-tight">
-                    {hub.city}
-                  </h3>
-                  <p className="text-[11.5px] sm:text-xs text-[#687086] mt-2 leading-relaxed">
-                    {hub.highlight}
-                  </p>
-                </div>
-
                 {/* Key Institutions List */}
-                <div className="p-3 rounded-xl sm:rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]/80 space-y-1.5">
+                <div className="p-3.5 sm:p-4 space-y-2">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-[#687086]">
                     Top Institutions
                   </div>
@@ -123,7 +137,7 @@ export function EducationHubs() {
                     {hub.topInstitutes.map((inst) => (
                       <span
                         key={inst}
-                        className="text-[11px] font-semibold bg-white px-2 py-0.5 rounded-md border border-[#E7E9F0] text-[#15182D]"
+                        className="text-[11px] font-semibold bg-[#F7F8FC] px-2 py-0.5 rounded-md border border-[#E7E9F0] text-[#15182D]"
                       >
                         {inst}
                       </span>
@@ -133,7 +147,7 @@ export function EducationHubs() {
               </div>
 
               {/* Regional CTA */}
-              <div className="pt-3.5 mt-3.5 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between gap-2">
+              <div className="px-3.5 pb-3.5 pt-2.5 sm:px-4 sm:pb-4 border-t border-gray-100 flex items-center justify-between gap-2">
                 <Link
                   href={`/colleges?state=${encodeURIComponent(hub.stateParam)}`}
                   className="text-xs font-bold text-[#E31E2B] hover:text-[#c91622] inline-flex items-center gap-1.5 transition-colors"
