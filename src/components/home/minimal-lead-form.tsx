@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Sparkles,
@@ -27,6 +28,7 @@ interface MinimalLeadFormProps {
   supportingText?: string;
   trustPoints?: string[];
   extraFields?: "exam_score" | "preferred_college";
+  backgroundImage?: string;
   source: string;
   defaultCourse?: string;
   className?: string;
@@ -54,6 +56,7 @@ export function MinimalLeadForm({
     "Response from the counselling team",
   ],
   extraFields,
+  backgroundImage,
   source,
   defaultCourse = "Engineering (B.Tech / M.Tech)",
   className,
@@ -132,7 +135,20 @@ export function MinimalLeadForm({
 
   return (
     <section className={cn("py-3 sm:py-6 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 w-full", className)}>
-      <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-3.5 sm:p-6 lg:p-7 shadow-md">
+      <div className="relative overflow-hidden bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-3.5 sm:p-6 lg:p-7 shadow-md">
+        {backgroundImage && (
+          <div className="absolute inset-0 z-0 pointer-events-none">
+            <Image
+              src={backgroundImage}
+              alt={title}
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-white/90 backdrop-blur-[2px]" />
+          </div>
+        )}
+        <div className="relative z-10">
         {/* Minimal Impressive Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 sm:gap-4 mb-3.5 sm:mb-5 pb-3 sm:pb-4 border-b border-gray-100">
           <div className="max-w-xl">
@@ -332,6 +348,7 @@ export function MinimalLeadForm({
             </div>
           </form>
         )}
+        </div>
       </div>
     </section>
   );

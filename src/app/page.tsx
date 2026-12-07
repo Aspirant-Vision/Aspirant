@@ -130,6 +130,7 @@ export default async function HomePage() {
         subtitle=""
         buttonLabel="Get Admission Guidance"
         supportingText="Speak with our counselling team to understand your available options."
+        backgroundImage="/images/auth/campus_modern.jpg"
         source="home_campus_admission_desk"
         defaultCourse="Engineering (B.Tech / M.Tech)"
       />
