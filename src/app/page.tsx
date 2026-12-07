@@ -58,7 +58,7 @@ export default async function HomePage() {
       <MinimalLeadForm
         badge="Cutoff & Eligibility Predictor"
         title="Find Colleges Based on Your Entrance Exam Score"
-        subtitle="Not sure which colleges you can apply to? Share your details and entrance examination score to find out what colleges might be a good fit for you. We help you explore college options based on your score, the course you want to study, where you'd like to study and the admission rules."
+        subtitle="Share your score and course preference to explore eligible colleges."
         buttonLabel="Check My Eligibility"
         supportingText="Get personalised guidance to understand your college options and admission possibilities."
         trustPoints={[
