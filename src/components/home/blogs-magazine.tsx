@@ -42,9 +42,6 @@ export function BlogsMagazine({
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
             Blogs &amp; Admission Guides
           </h2>
-          <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl">
-            Stay informed with articles, college admission guides, entrance exam updates and career-related insights. Explore expert guidance to understand admission procedures, compare colleges, and make informed academic decisions.
-          </p>
         </div>
 
         <Link
