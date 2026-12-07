@@ -92,11 +92,26 @@ export function Footer() {
               </span>
               <div className="flex items-center gap-2">
                 {[
-                  { href: "https://linkedin.com", icon: Linkedin, label: "LinkedIn" },
-                  { href: "https://instagram.com", icon: Instagram, label: "Instagram" },
-                  { href: "https://youtube.com", icon: Youtube, label: "YouTube" },
-                  { href: "https://facebook.com", icon: Facebook, label: "Facebook" },
-                  { href: "https://twitter.com", icon: Twitter, label: "Twitter / X" },
+                  {
+                    href: "https://www.linkedin.com/company/aspirant-vision-info-system/",
+                    icon: Linkedin,
+                    label: "LinkedIn",
+                  },
+                  {
+                    href: "https://www.instagram.com/aspirantvisionindia?dmpr=MWtnZ2t2Z3J6MXgzYg==",
+                    icon: Instagram,
+                    label: "Instagram",
+                  },
+                  {
+                    href: "https://youtube.com/@aspirant_vision_india?si=YY_er9yEnBhMECEQ",
+                    icon: Youtube,
+                    label: "YouTube",
+                  },
+                  {
+                    href: "https://www.facebook.com/share/1AA4KDqJ97/",
+                    icon: Facebook,
+                    label: "Facebook",
+                  },
                 ].map((social) => {
                   const Icon = social.icon;
                   return (
