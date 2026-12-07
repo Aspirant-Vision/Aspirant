@@ -20,40 +20,36 @@ const HUBS: EducationHub[] = [
     id: "delhi-ncr",
     city: "Delhi NCR",
     stateParam: "Delhi",
-    collegesCount: "North India Hub",
+    collegesCount: "North India",
     topInstitutes: ["DTU", "FMS Delhi", "NSUT", "IP University"],
-    highlight:
-      "Find engineering, business, law and job-focused courses in Delhi, Noida, Gurugram and nearby areas.",
+    highlight: "Engineering, business & law hub",
     ctaLabel: "Explore Colleges in Delhi NCR",
   },
   {
     id: "bhubaneswar",
     city: "Bhubaneswar & Odisha",
     stateParam: "Odisha",
-    collegesCount: "Eastern Education Hub",
+    collegesCount: "East India",
     topInstitutes: ["KIIT University", "SOA University", "XIM University", "Centurion University"],
-    highlight:
-      "Look into universities and training schools that teach engineering, business, medicine and other subjects across Odisha.",
+    highlight: "Fast-growing university cluster",
     ctaLabel: "Explore Colleges in Odisha",
   },
   {
     id: "bangalore",
     city: "Bangalore & Karnataka",
     stateParam: "Karnataka",
-    collegesCount: "Southern Tech Hub",
+    collegesCount: "South India",
     topInstitutes: ["RVCE", "PES University", "BMSCE", "Christ University"],
-    highlight:
-      "Check out tech, engineering, business and research schools in one of India's spots for learning and technology.",
+    highlight: "Tech, engineering & research hub",
     ctaLabel: "Explore Colleges in Karnataka",
   },
   {
     id: "mumbai-pune",
     city: "Mumbai & Pune",
     stateParam: "Maharashtra",
-    collegesCount: "Western Commercial Hub",
+    collegesCount: "West India",
     topInstitutes: ["SPJIMR", "COEP Tech", "VJTI Mumbai", "NMIMS Mumbai"],
-    highlight:
-      "Find colleges that offer programs in engineering, business, money matters, trade and job skills.",
+    highlight: "Finance, tech & management hub",
     ctaLabel: "Explore Colleges in Maharashtra",
   },
 ];
@@ -74,9 +70,6 @@ export function EducationHubs() {
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
             Discover Colleges in India&apos;s Popular Education Destinations
           </h2>
-          <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl leading-relaxed">
-            Check out schools in education spots and see what they offer. You can look at classes, campus buildings, programs and job chances.
-          </p>
         </div>
 
         <Link
