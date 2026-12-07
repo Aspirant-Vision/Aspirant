@@ -127,7 +127,7 @@ export default async function HomePage() {
       <MinimalLeadForm
         badge="Direct Admission Advisory Desk"
         title="Need Guidance for the 2026–28 Admission Session?"
-        subtitle="Explore the college admission options that match your profile, the course you want and your eligibility. Our team can help you understand admission procedures, merit requirements, required documents and deadlines."
+        subtitle=""
         buttonLabel="Get Admission Guidance"
         supportingText="Speak with our counselling team to understand your available options."
         source="home_campus_admission_desk"

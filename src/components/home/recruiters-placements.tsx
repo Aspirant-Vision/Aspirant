@@ -99,7 +99,7 @@ export function RecruitersPlacements() {
             Explore University Placement Records and Career Opportunities
           </h2>
           <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl leading-relaxed">
-            Looking at where graduates end up can give you a sense of the job chances tied to each college and course. You can weigh schools against each other by checking their placement reports, the companies that hire there and how each course&apos;s graduates fare in the job market.
+            Compare colleges by placement reports, hiring companies, and graduate outcomes.
           </p>
         </div>
 
