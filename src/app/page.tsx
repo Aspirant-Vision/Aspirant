@@ -113,7 +113,7 @@ export default async function HomePage() {
       <MinimalLeadForm
         badge="One-on-One Academic Mentorship"
         title="Need Help Understanding College Cutoffs and Admission Options?"
-        subtitle="Entrance exam scores and admission cutoffs can play a role in deciding which college you choose. Our counsellors look at your profile and help you create a realistic list of colleges that match your scores and goals."
+        subtitle=""
         buttonLabel="Schedule a Free Counselling Call"
         supportingText="Get personalised guidance for your college admission planning."
         source="home_exam_strategy"
