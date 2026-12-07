@@ -84,63 +84,68 @@ export function HomeFaqSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-start">
-          {HOME_FAQS.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={item.question}
-                className={cn(
-                  "rounded-2xl border transition-all duration-200 bg-white",
-                  isOpen
-                    ? "border-[#E31E2B]/50 shadow-md ring-1 ring-[#E31E2B]/10"
-                    : "border-[#E7E9F0] hover:border-gray-300 hover:shadow-xs"
-                )}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span
-                      className={cn(
-                        "w-7 h-7 rounded-lg text-[11px] font-extrabold flex items-center justify-center shrink-0 transition-colors",
-                        isOpen
-                          ? "bg-[#E31E2B] text-white"
-                          : "bg-[#F7F8FC] text-[#E31E2B] border border-[#E7E9F0]"
-                      )}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-display font-bold text-xs sm:text-sm text-[#15182D] leading-snug">
-                      {item.question}
-                    </span>
-                  </div>
-                  <span
+          {[HOME_FAQS.slice(0, 5), HOME_FAQS.slice(5, 10)].map((col, colIdx) => (
+            <div key={colIdx} className="space-y-3 sm:space-y-4">
+              {col.map((item, localIdx) => {
+                const idx = colIdx * 5 + localIdx;
+                const isOpen = openIndex === idx;
+                return (
+                  <div
+                    key={item.question}
                     className={cn(
-                      "w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors",
+                      "rounded-2xl border transition-all duration-200 bg-white",
                       isOpen
-                        ? "bg-red-50 text-[#E31E2B]"
-                        : "bg-[#F7F8FC] text-[#687086]"
+                        ? "border-[#E31E2B]/50 shadow-md ring-1 ring-[#E31E2B]/10"
+                        : "border-[#E7E9F0] hover:border-gray-300 hover:shadow-xs"
                     )}
                   >
-                    <ChevronDown
-                      className={cn(
-                        "w-4 h-4 transition-transform duration-200",
-                        isOpen && "rotate-180"
-                      )}
-                    />
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-gray-100 text-xs sm:text-[13px] text-[#4B5563] leading-relaxed pl-14">
-                    {item.answer}
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span
+                          className={cn(
+                            "w-7 h-7 rounded-lg text-[11px] font-extrabold flex items-center justify-center shrink-0 transition-colors",
+                            isOpen
+                              ? "bg-[#E31E2B] text-white"
+                              : "bg-[#F7F8FC] text-[#E31E2B] border border-[#E7E9F0]"
+                          )}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="font-display font-bold text-xs sm:text-sm text-[#15182D] leading-snug">
+                          {item.question}
+                        </span>
+                      </div>
+                      <span
+                        className={cn(
+                          "w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors",
+                          isOpen
+                            ? "bg-red-50 text-[#E31E2B]"
+                            : "bg-[#F7F8FC] text-[#687086]"
+                        )}
+                      >
+                        <ChevronDown
+                          className={cn(
+                            "w-4 h-4 transition-transform duration-200",
+                            isOpen && "rotate-180"
+                          )}
+                        />
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-gray-100 text-xs sm:text-[13px] text-[#4B5563] leading-relaxed pl-14">
+                        {item.answer}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </section>
