@@ -114,13 +114,13 @@ interface TurningPointStory {
 const TURNING_POINTS: TurningPointStory[] = [
   {
     name: "Priya Sharma",
-    outcome: "IIT Delhi • B.Tech CSE",
+    outcome: "BITS Pilani • B.Tech CSE",
     examBadge: "JEE Advanced AIR 412",
     ctcBadge: "Microsoft • ₹44 LPA",
     image: "/images/ss_crops/student_1_highres.jpg",
     before: "Stuck choosing branches across multiple JoSAA rounds.",
     turningPoint: "Mentor mapped 5-year branch CTC & placement trends.",
-    after: "Locked IIT Delhi CSE cleanly with zero guesswork.",
+    after: "Locked BITS Pilani CSE cleanly with zero guesswork.",
     quote: "One 20-minute session turned 14 spreadsheets into clarity.",
   },
   {
@@ -1102,7 +1102,7 @@ export function AboutPageClient() {
                 Four promises we never compromise on.
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Whether your family chooses an IIT, IIM, NIT, KIIT, or regional college, our standards stay identical—grounded in ISO 9001:2015 aligned counselling governance.
+                Whether your family chooses an IIM, BITS, KIIT, or regional college, our standards stay identical—grounded in ISO 9001:2015 aligned counselling governance.
               </p>
               <div className="pt-2">
                 <button

@@ -34,18 +34,18 @@ export interface CollegeShowcase {
 
 export const FEATURED_COLLEGES: CollegeShowcase[] = [
   {
-    id: "iit-delhi",
-    name: "IIT Delhi - Indian Institute of Technology",
-    location: "New Delhi, Delhi",
-    type: "Engineering • Public / Autonomous Institute",
-    image: "/images/feature_college_iit delhi.webp",
+    id: "rvce-bengaluru",
+    name: "RVCE Bengaluru - R.V. College of Engineering",
+    location: "Bengaluru, Karnataka",
+    type: "Engineering • Autonomous Institute",
+    image: "/images/feature_college.webp",
     rating: "4.8",
-    reviewCount: "12.6K",
-    fees: "₹2.2L /yr",
-    admissionInfo: "JEE Advanced Counselling",
-    avgCtc: "₹21.5 LPA",
+    reviewCount: "10.4K",
+    fees: "₹3.2L /yr",
+    admissionInfo: "KCET / COMEDK Counselling",
+    avgCtc: "₹11.8 LPA",
     placementYear: "2025 Report",
-    nirfRank: "#2 NIRF Engineering",
+    nirfRank: "#99 NIRF Engineering",
   },
   {
     id: "iim-ahmedabad",

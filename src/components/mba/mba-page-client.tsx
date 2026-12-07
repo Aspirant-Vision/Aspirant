@@ -360,7 +360,7 @@ const EXAMS_DATA = [
     exam: "CAT 2025 / 2026",
     conductor: "IIMs (Rotational)",
     period: "Last Sunday of Nov",
-    colleges: "All 21 IIMs, FMS, SPJIMR, MDI, IIT DoMS (150+ Top Schools)",
+    colleges: "All 21 IIMs, FMS, SPJIMR, MDI, XLRI (150+ Top Schools)",
     difficulty: "High (Quantitative, VARC, DILR)",
     targetCutoff: "95 – 99.8%ile (Tier 1) | 80 – 90%ile (Tier 2)",
   },

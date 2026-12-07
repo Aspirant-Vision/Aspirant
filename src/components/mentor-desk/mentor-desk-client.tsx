@@ -118,7 +118,7 @@ const PROGRAM_CATALOG: ProgramMentorship[] = [
     exams: ["JEE Main", "KIITEE", "BITSAT"],
     specializations: ["AI & ML", "Data Science", "Cloud & DevOps"],
     mentorshipFocus:
-      "Rank-to-branch mapping, JoSAA/state counselling strategy & ROI comparison across NITs and top private universities.",
+      "Rank-to-branch mapping, state counselling strategy & ROI comparison across top public and private universities.",
     leadMentor: "Dr. Anirban Roy",
     popular: true,
   },
@@ -251,7 +251,7 @@ const COUNSELORS: CounselorProfile[] = [
     rating: "4.9",
     languages: ["English", "Hindi", "Bengali"],
     expertise: ["JEE & JoSAA Counselling", "B.Tech CSE ROI"],
-    bio: "Specializes in rank-to-branch optimization across IITs, NITs, IIITs, and top private technical universities.",
+    bio: "Specializes in rank-to-branch optimization across premier public and private technical universities.",
     availability: "Available Today",
     accentClass: "from-blue-600 to-indigo-700",
   },

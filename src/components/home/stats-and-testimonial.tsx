@@ -11,7 +11,7 @@ export function StatsAndTestimonial() {
   const testimonials = [
     {
       name: "Priya Sharma",
-      course: "B.Tech, IIT Delhi",
+      course: "B.Tech, BITS Pilani",
       image: "/images/ss_crops/priya_sharma.png",
       quote:
         "Aspirant Vision helped me choose the right college and guided me throughout the admission process. The counselling was truly personalized and effective.",

@@ -30,7 +30,7 @@ const COURSES: CourseItem[] = [
     duration: "4 Years",
     eligibility: "12th PCM (>60%) + JEE Main / State CET",
     careerOutcomes: "Software Engineer, Data Scientist, Systems Architect (₹8L - ₹45L)",
-    topColleges: ["IIT Delhi", "BITS Pilani", "KIIT University", "NIT Trichy"],
+    topColleges: ["BITS Pilani", "KIIT University", "RVCE Bengaluru", "DTU Delhi"],
   },
   {
     id: "mba",
@@ -75,7 +75,7 @@ const COURSES: CourseItem[] = [
     duration: "4 Years",
     eligibility: "12th Any Stream + NID / UCEED",
     careerOutcomes: "Product Designer, Creative Director, UX Lead (₹6L - ₹22L)",
-    topColleges: ["NID Ahmedabad", "IIT Bombay IDC", "NIFT Delhi"],
+    topColleges: ["NID Ahmedabad", "NIFT Delhi", "MIT Institute of Design"],
   },
 ];
 

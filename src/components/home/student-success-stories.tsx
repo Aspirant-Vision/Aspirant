@@ -34,8 +34,8 @@ const SUCCESS_STORIES: StudentStory[] = [
     name: "Priya Sharma",
     stream: "engineering",
     course: "B.Tech Computer Science",
-    college: "IIT Delhi",
-    rankBadge: "JEE Advanced Qualifier",
+    college: "RVCE Bengaluru",
+    rankBadge: "COMEDK / JEE Main Qualifier",
     companyBadge: "Choice-Filling & Branch Counselling",
     image: "/images/ss_crops/student_1_highres.jpg",
     quote:

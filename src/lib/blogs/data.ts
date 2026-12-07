@@ -260,7 +260,7 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     formattedDate: "Nov 08, 2026",
     readTime: "6 min read",
     authorName: "Vikramaditya Sen",
-    authorRole: "IIT Kanpur Alumnus & Exam Coach",
+    authorRole: "Senior Engineering Mentor & Exam Coach",
     featured: false,
     tags: ["JEE Main 2026", "BITSAT", "Mock Tests", "Engineering Entrance"],
     keyTakeaways: [

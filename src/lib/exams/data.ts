@@ -119,7 +119,7 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
     examDate: "Jan 22 – 31, 2026",
     heroImage: "/images/disciplines/engineering.jpg",
     summary:
-      "India's premier national engineering entrance test conducted by NTA for B.Tech, B.E., and B.Arch admissions across NITs, IIITs, CFTIs, and qualifying eligibility for JEE Advanced (IITs).",
+      "India's premier national engineering entrance test conducted by NTA for B.Tech, B.E., and B.Arch admissions across central and state technical universities.",
     overviewDetails:
       "JEE Main is held twice annually (January and April sessions), allowing aspirants to improve their percentile with the best NTA score considered for final All-India Rank (AIR) preparation. Qualified candidates participate in JoSAA, CSAB, and state engineering counselling rounds.",
     examMode: "Computer Based Test (CBT)",
@@ -131,7 +131,7 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
     eligibilityShort: "12th Science (PCM) with 75% aggregate (65% SC/ST) or Top 20 percentile",
     eligibility: {
       qualification: "Passed or appearing in Class 12 / equivalent with Physics & Mathematics mandatory",
-      minMarks: "75% aggregate (65% for SC/ST) for NIT/IIIT/IIT seat allotment via JoSAA",
+      minMarks: "75% aggregate (65% for SC/ST) for central counselling seat allotment",
       ageLimit: "No upper age limit for appearing in JEE Main",
       attempts: "Three consecutive years from the year of passing Class 12 (up to 6 sessions)",
       notes: "For B.Arch / B.Planning, Mathematics + Aptitude + Drawing/Planning sections apply.",
@@ -179,7 +179,7 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
       counselingPortal: "https://josaa.nic.in/",
     },
     acceptingColleges: [
-      { name: "NIT Trichy & Top NITs", location: "Pan India", highlight: "NIRF Top 20 • JoSAA", collegeHref: "/colleges?type=Engineering", image: "/images/auth/campus_modern.jpg" },
+      { name: "DTU Delhi & Top Technical Universities", location: "Pan India", highlight: "NIRF Top 25 • Central & State", collegeHref: "/colleges?type=Engineering", image: "/images/auth/campus_modern.jpg" },
       { name: "RV College of Engineering (RVCE)", location: "Bengaluru, Karnataka", highlight: "High ROI • CSE Top Pick", collegeHref: "/colleges?search=RV", image: "/images/campuses/rvce.png" },
       { name: "KIIT Deemed University", location: "Bhubaneswar, Odisha", highlight: "JEE + KIITEE Accepted", collegeHref: "/colleges?search=KIIT", image: "/images/campuses/kiit.png" },
       { name: "SOA University (ITER)", location: "Bhubaneswar, Odisha", highlight: "NIRF Ranked • Direct Counselling", collegeHref: "/colleges?search=SOA", image: "/images/campuses/soa.png" },
@@ -187,7 +187,7 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
     preparationHighlights: [
       "Prioritize NCERT line-by-line mastery for Inorganic and Organic Chemistry.",
       "Take full 3-hour CBT mock tests simulating morning/afternoon slots.",
-      "Target 180+ raw score to unlock top-5 NIT Computer Science or ECE branches.",
+      "Target 180+ raw score to unlock top-tier Computer Science or ECE branches.",
     ],
     faqs: [
       {

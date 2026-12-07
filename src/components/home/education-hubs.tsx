@@ -21,7 +21,7 @@ const HUBS: EducationHub[] = [
     city: "Delhi NCR",
     stateParam: "Delhi",
     collegesCount: "North India Hub",
-    topInstitutes: ["IIT Delhi", "DTU", "FMS Delhi", "NSUT"],
+    topInstitutes: ["DTU", "FMS Delhi", "NSUT", "IP University"],
     highlight:
       "Find engineering, business, law and job-focused courses in Delhi, Noida, Gurugram and nearby areas.",
     ctaLabel: "Explore Colleges in Delhi NCR",
@@ -31,7 +31,7 @@ const HUBS: EducationHub[] = [
     city: "Bhubaneswar & Odisha",
     stateParam: "Odisha",
     collegesCount: "Eastern Education Hub",
-    topInstitutes: ["KIIT University", "SOA University", "NIT Rourkela", "AIIMS Bhubaneswar"],
+    topInstitutes: ["KIIT University", "SOA University", "VSSUT Burla", "AIIMS Bhubaneswar"],
     highlight:
       "Look into universities and training schools that teach engineering, business, medicine and other subjects across Odisha.",
     ctaLabel: "Explore Colleges in Odisha",
@@ -51,7 +51,7 @@ const HUBS: EducationHub[] = [
     city: "Mumbai & Pune",
     stateParam: "Maharashtra",
     collegesCount: "Western Commercial Hub",
-    topInstitutes: ["IIT Bombay", "SPJIMR", "COEP Tech", "VJTI Mumbai"],
+    topInstitutes: ["SPJIMR", "COEP Tech", "VJTI Mumbai", "NMIMS Mumbai"],
     highlight:
       "Find colleges that offer programs in engineering, business, money matters, trade and job skills.",
     ctaLabel: "Explore Colleges in Maharashtra",

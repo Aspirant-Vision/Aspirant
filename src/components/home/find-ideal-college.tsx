@@ -50,7 +50,7 @@ const OWNERSHIP_OPTIONS = [
   { label: "Private Universities", value: "private" },
   { label: "Autonomous Institutes", value: "autonomous" },
   { label: "Deemed Universities", value: "deemed" },
-  { label: "Government (IIT / IIM / NIT)", value: "government" },
+  { label: "Government & Public Universities", value: "government" },
 ];
 
 const EXAM_OPTIONS = [
