@@ -141,55 +141,54 @@ export function StudentSuccessStories() {
           >
             <div>
               {/* Top Header: Student Avatar & Verified Badge */}
-              <div className="flex items-center justify-between gap-2 sm:gap-3 mb-3 sm:mb-4">
-                <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-                  {/* High-Resolution Crisp Student Portrait */}
-                  <div className="relative w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-[#E7E9F0] shadow-sm shrink-0 bg-gray-100">
+              <div className="flex items-start justify-between gap-3 mb-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  {/* High-Resolution Crisp Student Portrait with object-top */}
+                  <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-[#E7E9F0] shadow-xs shrink-0 bg-gray-100">
                     <Image
                       src={story.image}
                       alt={story.name}
                       fill
-                      sizes="56px"
-                      className="object-cover"
+                      sizes="64px"
+                      className="object-cover object-top"
                     />
                   </div>
-                  <div>
-                    <h3 className="font-display font-black text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-tight">
+                  <div className="min-w-0">
+                    <h3 className="font-display font-bold text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-tight">
                       {story.name}
                     </h3>
-                    <div className="flex items-center gap-1 text-[11px] font-semibold text-[#687086] mt-0.5">
-                      <Building className="w-3 h-3 text-[#E31E2B]" />
-                      <span>{story.college}</span>
+                    <div className="flex items-center gap-1 text-xs font-semibold text-[#E31E2B] mt-0.5 truncate">
+                      <Building className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{story.college}</span>
                     </div>
-                    <div className="text-[10.5px] font-semibold text-[#15182D] mt-0.5">
+                    <div className="text-[11px] font-medium text-[#687086] mt-0.5 truncate">
                       {story.course}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-0.5">
+                <div className="flex items-center gap-0.5 shrink-0 pt-1">
                   {[...Array(story.rating)].map((_, i) => (
                     <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
               </div>
 
-              {/* Badges Row: Exam Rank & Placement CTC */}
-              <div className="space-y-1.5 mb-3 sm:mb-4">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-md bg-red-50 text-[#E31E2B] text-[10.5px] sm:text-[11px] font-black tracking-wide border border-red-100">
-                  <Award className="w-3.5 h-3.5 shrink-0" />
+              {/* Subtle Admission Tag */}
+              <div className="mb-3">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7F8FC] text-[#15182D] text-[11px] font-semibold border border-[#E7E9F0]">
+                  <Award className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
                   <span>{story.rankBadge}</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 sm:py-1 rounded-md border border-emerald-100">
-                  <Briefcase className="w-3 h-3 text-emerald-600 shrink-0" />
-                  <span className="truncate">{story.companyBadge}</span>
-                </div>
+                </span>
               </div>
 
-              {/* Quotation with Red Left Border */}
-              <p className="text-xs sm:text-[13px] text-[#15182D] font-normal leading-relaxed italic border-l-2 border-[#E31E2B] pl-3 py-0.5 line-clamp-4 sm:line-clamp-none">
-                &ldquo;{story.quote}&rdquo;
-              </p>
+              {/* Clean Editorial Quotation */}
+              <div className="relative bg-[#F7F8FC] rounded-2xl p-4 border border-[#E7E9F0]/70">
+                <Quote className="w-4 h-4 text-[#E31E2B]/30 mb-1.5" />
+                <p className="text-xs sm:text-[13px] text-[#15182D] font-normal leading-relaxed">
+                  &ldquo;{story.quote}&rdquo;
+                </p>
+              </div>
             </div>
 
             {/* Bottom Card Footer */}
