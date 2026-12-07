@@ -85,7 +85,7 @@ export default async function HomePage() {
       <MinimalLeadForm
         badge="Tuition Aid & Fee Concession Desk"
         title="Explore Scholarships and College Fee Assistance"
-        subtitle="Planning your education budget is a step when choosing the right college. Explore the merit-based scholarships, fee concessions offered by institutions and funding options that you may qualify for. Our counsellors can explain the application steps."
+        subtitle=""
         buttonLabel="Explore Fee Assistance"
         trustPoints={[
           "Guidance on when you qualify for scholarships",
