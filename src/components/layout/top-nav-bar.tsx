@@ -36,6 +36,8 @@ function TopNavBarContent() {
     setIsNavigating(false);
   }, [pathname, searchParams]);
 
+  const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -375,68 +377,117 @@ function TopNavBarContent() {
             </p>
           </Link>
 
-          <nav className="flex flex-col gap-2">
-            {navItems.map((item) => (
-              <div key={item.name} className="border-b border-gray-50 pb-1.5">
-                <Link
-                  href={item.href}
-                  prefetch={true}
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    handleLinkClick(item.href);
-                  }}
-                  className={cn(
-                    "block py-1.5 text-sm font-semibold transition-colors",
-                    item.active ? "text-[#E31E2B] font-bold" : "text-[#15182D] hover:text-[#E31E2B]"
-                  )}
-                >
-                  {item.special ? (
-                    <span className="flex items-center">
-                      <span>MBA</span>
-                      <span className="text-gray-300 font-light mx-1">|</span>
-                      <span className="font-extrabold text-[#E31E2B]">PGDM</span>
-                      <span className="ml-2 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-[#E31E2B] text-white uppercase tracking-wider">
-                        2027
-                      </span>
-                    </span>
-                  ) : (
-                    item.name
-                  )}
-                </Link>
-                {item.hasDropdown && (
-                  <div className="pl-3 py-1 space-y-1">
-                    {item.subItems?.map((sub) => {
-                      const active = isSubItemActive(sub.href);
-                      return (
+          <nav className="flex flex-col divide-y divide-gray-100">
+            {navItems.map((item) => {
+              const isSectionOpen = openMobileSection === item.name;
+              return (
+                <div key={item.name} className="py-1">
+                  {item.hasDropdown ? (
+                    <>
+                      <div className="flex items-center justify-between gap-2">
                         <Link
-                          key={sub.label}
-                          href={sub.href}
+                          href={item.href}
                           prefetch={true}
                           onClick={() => {
                             setIsMobileMenuOpen(false);
-                            handleLinkClick(sub.href);
+                            handleLinkClick(item.href);
                           }}
                           className={cn(
-                            "flex items-center justify-between py-1.5 px-2 rounded-lg text-xs transition-colors",
-                            active
-                              ? "text-[#E31E2B] font-bold bg-red-50"
-                              : "text-[#687086] hover:text-[#E31E2B] hover:bg-gray-50"
+                            "flex-1 py-2 text-sm font-semibold transition-colors",
+                            item.active
+                              ? "text-[#E31E2B] font-bold"
+                              : "text-[#15182D] hover:text-[#E31E2B]"
                           )}
                         >
-                          <span>{sub.label}</span>
-                          {active && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#E31E2B]" />
-                          )}
+                          {item.name}
                         </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            ))}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenMobileSection(isSectionOpen ? null : item.name)
+                          }
+                          aria-expanded={isSectionOpen}
+                          aria-label={`Toggle ${item.name} menu`}
+                          className={cn(
+                            "w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer",
+                            isSectionOpen
+                              ? "bg-red-50 text-[#E31E2B]"
+                              : "bg-[#F7F8FC] text-[#687086]"
+                          )}
+                        >
+                          <ChevronDown
+                            className={cn(
+                              "w-4 h-4 transition-transform duration-200",
+                              isSectionOpen && "rotate-180"
+                            )}
+                          />
+                        </button>
+                      </div>
+                      {isSectionOpen && (
+                        <div className="pl-3 pb-2 pt-1 space-y-1 bg-[#F7F8FC] rounded-xl px-2 mb-1">
+                          {item.subItems?.map((sub) => {
+                            const active = isSubItemActive(sub.href);
+                            return (
+                              <Link
+                                key={sub.label}
+                                href={sub.href}
+                                prefetch={true}
+                                onClick={() => {
+                                  setIsMobileMenuOpen(false);
+                                  handleLinkClick(sub.href);
+                                }}
+                                className={cn(
+                                  "flex items-center justify-between py-2 px-2.5 rounded-lg text-xs transition-colors",
+                                  active
+                                    ? "text-[#E31E2B] font-bold bg-white shadow-2xs"
+                                    : "text-[#475569] hover:text-[#E31E2B] hover:bg-white"
+                                )}
+                              >
+                                <span>{sub.label}</span>
+                                {active && (
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#E31E2B]" />
+                                )}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      prefetch={true}
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        handleLinkClick(item.href);
+                      }}
+                      className={cn(
+                        "block py-2 text-sm font-semibold transition-colors",
+                        item.active
+                          ? "text-[#E31E2B] font-bold"
+                          : "text-[#15182D] hover:text-[#E31E2B]"
+                      )}
+                    >
+                      {item.special ? (
+                        <span className="flex items-center">
+                          <span>MBA</span>
+                          <span className="text-gray-300 font-light mx-1">|</span>
+                          <span className="font-extrabold text-[#E31E2B]">PGDM</span>
+                          <span className="ml-2 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-[#E31E2B] text-white uppercase tracking-wider">
+                            2027
+                          </span>
+                        </span>
+                      ) : (
+                        item.name
+                      )}
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
           </nav>
 
-          <div className="pt-2 flex flex-col gap-2.5">
+          <div className="pt-2 grid grid-cols-2 gap-2.5">
             <Link
               href="/login"
               prefetch={true}
@@ -444,7 +495,7 @@ function TopNavBarContent() {
                 setIsMobileMenuOpen(false);
                 handleLinkClick("/login");
               }}
-              className="tactile-btn-white w-full py-2.5 rounded-xl text-xs font-bold text-[#15182D] flex items-center justify-center gap-2"
+              className="tactile-btn-white w-full py-2.5 rounded-xl text-xs font-bold text-[#15182D] flex items-center justify-center gap-1.5"
             >
               <User className="w-4 h-4 text-[#E31E2B]" />
               <span>Login</span>
@@ -456,7 +507,7 @@ function TopNavBarContent() {
               }}
               className="tactile-btn-red w-full py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5"
             >
-              <span>Get Free Guidance</span>
+              <span>Get Guidance</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
