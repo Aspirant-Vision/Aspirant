@@ -73,11 +73,6 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
                 {requestedType !== "all" ? `${meta.typeKey} Colleges` : "Colleges & Universities"}
               </span>
             </nav>
-
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-[#E31E2B] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#E31E2B] animate-pulse" />
-              <span>Session 2027–27 Verified Admissions Open</span>
-            </div>
           </div>
 
           {/* Hero Grid: Narrative (Left) + Crisp Architectural Campus Visual (Right) */}
