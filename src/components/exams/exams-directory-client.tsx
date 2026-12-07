@@ -115,14 +115,14 @@ export function ExamsDirectoryClient({ exams }: ExamsDirectoryClientProps) {
         </div>
 
         {/* Cards Grid (Dedicated Exam Images + Details, Zero Notification Buttons) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {filtered.map((exam) => (
             <div
               key={exam.slug}
               className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#E31E2B]/40 hover:shadow-lg transition-all flex flex-col justify-between group"
             >
               <div>
-                <Link href={`/exams/${exam.slug}`} className="block relative aspect-[16/9] bg-[#15182D] overflow-hidden">
+                <Link href={`/exams/${exam.slug}`} className="block relative h-28 sm:h-32 bg-[#15182D] overflow-hidden">
                   <Image
                     src={exam.heroImage}
                     alt={exam.shortName}
