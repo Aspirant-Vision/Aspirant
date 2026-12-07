@@ -937,116 +937,111 @@ export function MentorDeskClient() {
       </section>
 
       {/* ================================================================= */}
-      {/* 4. SENIOR COUNSELORS GRID                                         */}
+      {/* 4. DUAL-PANEL ADVISORY SHOWCASE (IMAGE + CONTENT)                 */}
       {/* ================================================================= */}
       <section
         id="counselors"
-        className="scroll-mt-24 py-14 sm:py-20 bg-white border-y border-[#E7E9F0]"
+        className="scroll-mt-24 py-12 sm:py-16 lg:py-20 bg-white border-y border-[#E7E9F0]"
       >
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="space-y-1.5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
-                Verified Advisory Panel
-              </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
-                Meet Our <span className="text-[#E31E2B]">Senior Counselors</span>
-              </h2>
-              <p className="text-sm text-[#687086] max-w-xl">
-                Speak 1-on-1 with specialists who track cutoffs, placements, and fee structures year-round.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5">
-              {STREAM_TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setCounselorFilter(tab.id)}
-                  className={cn(
-                    "px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer",
-                    counselorFilter === tab.id
-                      ? "bg-[#15182D] text-white border-[#15182D]"
-                      : "bg-[#F7F8FC] text-[#687086] border-[#E7E9F0] hover:text-[#15182D]"
-                  )}
-                >
-                  {tab.shortLabel}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCounselors.map((mentor) => (
-              <div
-                key={mentor.id}
-                className="bg-[#FAFBFD] hover:bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#E31E2B]/35 p-6 transition-all hover:shadow-md flex flex-col justify-between space-y-5"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3.5">
-                    <div
-                      className={cn(
-                        "w-12 h-12 rounded-2xl bg-gradient-to-br text-white font-display font-extrabold text-base flex items-center justify-center shrink-0 shadow-xs",
-                        mentor.accentClass
-                      )}
-                    >
-                      {mentor.initials}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Panel: Visual Image */}
+            <div className="lg:col-span-6">
+              <div className="relative h-64 sm:h-80 lg:h-[400px] rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-lg bg-slate-900">
+                <Image
+                  src="/images/explore-by-goal-v2.webp"
+                  alt="Senior Academic Advisory Panel"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 bg-white/95 backdrop-blur-md rounded-2xl px-4 py-3 border border-white shadow-md">
+                  <div>
+                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
+                      Verified Advisory Panel
                     </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="font-display text-base font-extrabold text-[#15182D] truncate">
-                          {mentor.name}
-                        </h3>
-                        <BadgeCheck className="w-4 h-4 text-blue-600 shrink-0" />
-                      </div>
-                      <p className="text-xs font-semibold text-[#E31E2B] truncate">{mentor.title}</p>
+                    <div className="text-xs sm:text-sm font-bold text-[#15182D]">
+                      1-on-1 Guidance Across All Major Streams
                     </div>
                   </div>
-
-                  <p className="text-xs text-[#687086] leading-relaxed">{mentor.bio}</p>
-
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                    <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E7E9F0] text-[#15182D]">
-                      {mentor.experience}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E7E9F0] text-[#15182D]">
-                      {mentor.sessionsCount}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 inline-flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
-                      {mentor.rating}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-gray-200/70 space-y-3">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-emerald-700 font-bold flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                      {mentor.availability}
-                    </span>
-                    <span className="text-[#687086] font-medium">
-                      {mentor.languages.join(", ")}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openBookingModal({
-                        programTitle: `${mentor.domainLabel} Advisory`,
-                        streamLabel: mentor.domainLabel,
-                        mentorName: mentor.name,
-                      })
-                    }
-                    className="tactile-btn-white hover:border-[#E31E2B] hover:text-[#E31E2B] w-full py-2.5 rounded-xl text-xs font-bold text-[#15182D] flex items-center justify-center gap-2 cursor-pointer transition-colors"
-                  >
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>Book Session with {mentor.name.split(" ")[0]}</span>
-                  </button>
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold shrink-0">
+                    100% Free
+                  </span>
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* Right Panel: Clean Content */}
+            <div className="lg:col-span-6 space-y-5">
+              <div className="space-y-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider">
+                  <BadgeCheck className="w-3.5 h-3.5" />
+                  <span>Verified Advisory Panel</span>
+                </span>
+                <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight leading-tight">
+                  Honest Guidance From{" "}
+                  <span className="text-[#E31E2B]">Senior Academic Advisors</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-[#687086] leading-relaxed max-w-xl">
+                  Speak directly with experienced domain advisors who help you compare cutoffs, verify real fee structures, and shortlist colleges that fit your goals.
+                </p>
+              </div>
+
+              <div className="space-y-3 pt-1">
+                {[
+                  {
+                    title: "Stream-Matched Specialists",
+                    desc: "Dedicated advisors for Engineering, Management, Healthcare, Law, and Design.",
+                  },
+                  {
+                    title: "Real Fee & Cutoff Clarity",
+                    desc: "Transparent breakdown of tuition, hostel costs, and merit eligibility.",
+                  },
+                  {
+                    title: "Zero Pressure, Zero Spam",
+                    desc: "Unbiased shortlisting tailored to your marks, budget, and career plans.",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.title}
+                    className="flex items-start gap-3 p-3 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="text-xs sm:text-sm font-bold text-[#15182D]">
+                        {item.title}
+                      </div>
+                      <div className="text-[11px] sm:text-xs text-[#687086] mt-0.5">
+                        {item.desc}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openBookingModal({
+                      programTitle: "1-on-1 Academic Advisory",
+                      streamLabel: "Verified Advisory Panel",
+                    })
+                  }
+                  className="tactile-btn-red px-6 py-3 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Connect With an Advisor</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <Link
+                  href="/colleges"
+                  className="tactile-btn-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-[#15182D] inline-flex items-center gap-2"
+                >
+                  <span>Explore Colleges</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
