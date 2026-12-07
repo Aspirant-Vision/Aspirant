@@ -135,7 +135,7 @@ export function MinimalLeadForm({
 
   return (
     <section className={cn("py-3 sm:py-6 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 w-full", className)}>
-      <div className="relative overflow-hidden bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-3.5 sm:p-6 lg:p-7 shadow-md">
+      <div className="relative overflow-hidden bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-3.5 sm:p-6 lg:p-7 shadow-xs">
         {backgroundImage && (
           <div className="absolute inset-0 z-0 pointer-events-none">
             <Image
@@ -145,7 +145,7 @@ export function MinimalLeadForm({
               sizes="100vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-white/90 backdrop-blur-[2px]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/70 to-white/55" />
           </div>
         )}
         <div className="relative z-10">
