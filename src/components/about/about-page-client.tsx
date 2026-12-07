@@ -125,13 +125,13 @@ const TURNING_POINTS: TurningPointStory[] = [
   },
   {
     name: "Rahul Mehta",
-    outcome: "IIM Ahmedabad • MBA",
+    outcome: "XLRI Jamshedpur • MBA",
     examBadge: "CAT 99.4 Percentile",
     ctcBadge: "McKinsey • ₹34 LPA",
     image: "/images/ss_crops/student_2_highres.jpg",
     before: "Scored 99.4%ile in CAT but stressed over PI & ROI.",
     turningPoint: "Completed 1-on-1 mock PIs & audited finance tracks.",
-    after: "Converted IIM Ahmedabad & top consulting placement.",
+    after: "Converted XLRI Jamshedpur & top consulting placement.",
     quote: "My mentor gave me calm structure right before the PI round.",
   },
   {
@@ -1102,7 +1102,7 @@ export function AboutPageClient() {
                 Four promises we never compromise on.
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Whether your family chooses an IIM, BITS, KIIT, or regional college, our standards stay identical—grounded in ISO 9001:2015 aligned counselling governance.
+                Whether your family chooses an autonomous B-School, BITS, KIIT, or regional college, our standards stay identical—grounded in ISO 9001:2015 aligned counselling governance.
               </p>
               <div className="pt-2">
                 <button

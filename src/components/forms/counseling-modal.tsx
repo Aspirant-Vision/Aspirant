@@ -710,7 +710,7 @@ export function CounselingModal({
                     <Building2 className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
-                      placeholder="e.g. KIIT, IIM, RVCE or Open"
+                      placeholder="e.g. KIIT, RVCE, XLRI or Open"
                       value={formData.interestedCollege}
                       onChange={(e) =>
                         setFormData({ ...formData, interestedCollege: e.target.value })

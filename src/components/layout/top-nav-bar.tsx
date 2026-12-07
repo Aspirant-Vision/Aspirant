@@ -371,7 +371,7 @@ function TopNavBarContent() {
               </span>
             </div>
             <p className="text-[11px] text-[#475569] font-medium leading-tight">
-              Direct merit counselling, IIM &amp; premier B-School cutoffs &amp; seat allocation.
+              Direct merit counselling, premier B-School cutoffs &amp; seat allocation.
             </p>
           </Link>
 

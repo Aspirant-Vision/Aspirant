@@ -297,7 +297,7 @@ export const BLOGS_MOCK_CATALOG: BlogArticleDocument[] = [
     formattedDate: "Nov 04, 2026",
     readTime: "6 min read",
     authorName: "Ananya Chatterjee",
-    authorRole: "IIM Alumna & MBA/PGDM Mentor",
+    authorRole: "Senior MBA/PGDM Mentor",
     featured: false,
     tags: ["MBA vs PGDM", "CAT 2026", "B-School ROI", "GD-PI Prep"],
     keyTakeaways: [

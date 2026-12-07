@@ -39,7 +39,7 @@ const COURSES: CourseItem[] = [
     duration: "2 Years",
     eligibility: "Graduation (50%) + CAT / XAT / CMAT",
     careerOutcomes: "Investment Banker, Product Manager, Consultant (₹12L - ₹38L)",
-    topColleges: ["IIM Ahmedabad", "ISB Hyderabad", "Birla Global", "SIBM Pune"],
+    topColleges: ["XLRI Jamshedpur", "ISB Hyderabad", "Birla Global", "SIBM Pune"],
   },
   {
     id: "mbbs",
@@ -48,7 +48,7 @@ const COURSES: CourseItem[] = [
     duration: "5.5 Years",
     eligibility: "12th PCB (>50%) + NEET UG",
     careerOutcomes: "Medical Officer, Clinical Specialist, Surgeon (₹9L - ₹30L)",
-    topColleges: ["AIIMS New Delhi", "CMC Vellore", "KIMS Bhubaneswar"],
+    topColleges: ["CMC Vellore", "KIMS Bhubaneswar", "Manipal (KMC)", "IMS & SUM Hospital"],
   },
   {
     id: "bca",

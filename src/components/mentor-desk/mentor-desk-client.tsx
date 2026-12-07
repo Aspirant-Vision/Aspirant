@@ -147,7 +147,7 @@ const PROGRAM_CATALOG: ProgramMentorship[] = [
     exams: ["CAT", "XAT", "SNAP"],
     specializations: ["Finance", "Product Mgmt", "Business Analytics"],
     mentorshipFocus:
-      "Percentile shortlisting, GD-PI & WAT prep, and transparent ROI audits across IIMs & AICTE PGDM schools.",
+      "Percentile shortlisting, GD-PI & WAT prep, and transparent ROI audits across leading AICTE PGDM & MBA schools.",
     leadMentor: "Meenakshi Iyer",
     popular: true,
   },
@@ -162,7 +162,7 @@ const PROGRAM_CATALOG: ProgramMentorship[] = [
     exams: ["IPMAT", "CUET", "SET"],
     specializations: ["FinTech", "Digital Business", "Entrepreneurship"],
     mentorshipFocus:
-      "Direct-after-12th management tracks, IIM IPM interview mentoring & top metro BBA admissions.",
+      "Direct-after-12th management tracks, IPM interview mentoring & top metro BBA admissions.",
     leadMentor: "Meenakshi Iyer",
   },
   {
@@ -174,7 +174,7 @@ const PROGRAM_CATALOG: ProgramMentorship[] = [
     feeRange: "₹1L – ₹95L",
     avgOutcome: "Clinical Track",
     exams: ["NEET UG", "MCC AIQ", "State DME"],
-    specializations: ["Govt Medical", "Deemed Universities", "NEET Choice Filling"],
+    specializations: ["Deemed Universities", "Private Medical", "NEET Choice Filling"],
     mentorshipFocus:
       "Round-by-round MCC AIQ, deemed university budget planning & state quota choice locking.",
     leadMentor: "Dr. Nandini Kulkarni",
@@ -267,7 +267,7 @@ const COUNSELORS: CounselorProfile[] = [
     rating: "4.9",
     languages: ["English", "Hindi", "Tamil"],
     expertise: ["CAT / XAT Shortlisting", "GD-PI Coaching"],
-    bio: "Guided 1,800+ admits into IIMs, XLRI, SIBM, XIMB, and high-placement corporate PGDM programs.",
+    bio: "Guided 1,800+ admits into XLRI, SIBM, XIMB, and high-placement corporate PGDM programs.",
     availability: "Available Today",
     accentClass: "from-[#E31E2B] to-[#9E111B]",
   },

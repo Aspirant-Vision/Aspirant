@@ -47,8 +47,8 @@ const SUCCESS_STORIES: StudentStory[] = [
     name: "Rahul Mehta",
     stream: "management",
     course: "MBA / PGDM Strategy & Finance",
-    college: "IIM Ahmedabad",
-    rankBadge: "CAT Percentile Shortlist",
+    college: "XLRI Jamshedpur",
+    rankBadge: "XAT Percentile Shortlist",
     companyBadge: "Profile Review & Interview Preparation",
     image: "/images/ss_crops/student_2_highres.jpg",
     quote:

@@ -323,7 +323,7 @@ export function HeroSection() {
                       ? "Search courses or entrance exams (e.g. B.Tech, MBA, MBBS, JEE Main)"
                       : activeTab === "exams"
                       ? "Search entrance exams (e.g. JEE Main, CAT, NEET, CLAT, OJEE)"
-                      : "Search colleges, courses or entrance exams (e.g. KIIT, IIM, RVCE, JEE Main)"
+                      : "Search colleges, courses or entrance exams (e.g. KIIT, RVCE, XLRI, JEE Main)"
                   }
                   className="w-full pl-8 sm:pl-10 pr-8 py-2 sm:py-2.5 text-xs sm:text-sm bg-transparent outline-none text-[#15182D] placeholder:text-[#687086] font-medium"
                 />

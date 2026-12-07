@@ -19,7 +19,7 @@ export function StatsAndTestimonial() {
     },
     {
       name: "Ankit Verma",
-      course: "MBA, IIM Ahmedabad",
+      course: "MBA, XLRI Jamshedpur",
       image: "/images/ss_crops/priya_sharma.png",
       quote:
         "The comparison insights and percentile cutoff guidance gave me absolute clarity during seat allotment. Highly recommended to every serious aspirant!",

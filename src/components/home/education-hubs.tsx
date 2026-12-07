@@ -31,7 +31,7 @@ const HUBS: EducationHub[] = [
     city: "Bhubaneswar & Odisha",
     stateParam: "Odisha",
     collegesCount: "Eastern Education Hub",
-    topInstitutes: ["KIIT University", "SOA University", "VSSUT Burla", "AIIMS Bhubaneswar"],
+    topInstitutes: ["KIIT University", "SOA University", "XIM University", "Centurion University"],
     highlight:
       "Look into universities and training schools that teach engineering, business, medicine and other subjects across Odisha.",
     ctaLabel: "Explore Colleges in Odisha",
@@ -41,7 +41,7 @@ const HUBS: EducationHub[] = [
     city: "Bangalore & Karnataka",
     stateParam: "Karnataka",
     collegesCount: "Southern Tech Hub",
-    topInstitutes: ["IISc Bangalore", "IIM Bangalore", "RVCE", "PES University"],
+    topInstitutes: ["RVCE", "PES University", "BMSCE", "Christ University"],
     highlight:
       "Check out tech, engineering, business and research schools in one of India's spots for learning and technology.",
     ctaLabel: "Explore Colleges in Karnataka",
