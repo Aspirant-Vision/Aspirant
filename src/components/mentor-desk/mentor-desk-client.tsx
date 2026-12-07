@@ -848,91 +848,116 @@ export function MentorDeskClient() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {filteredPrograms.map((prog) => (
-              <div
-                key={prog.id}
-                className="bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#E31E2B]/40 p-6 transition-all hover:shadow-lg flex flex-col justify-between space-y-5"
-              >
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                    <span className="text-[#E31E2B] uppercase tracking-wider">
-                      {prog.streamLabel}
-                    </span>
-                    <span className="text-[#687086] bg-[#F7F8FC] px-2.5 py-0.5 rounded-md border border-[#E7E9F0]">
-                      {prog.duration}
-                    </span>
-                  </div>
+            {filteredPrograms.map((prog) => {
+              const StreamIcon =
+                prog.stream === "engineering"
+                  ? Code2
+                  : prog.stream === "management"
+                  ? Briefcase
+                  : prog.stream === "medical"
+                  ? Stethoscope
+                  : prog.stream === "law"
+                  ? Scale
+                  : prog.stream === "design"
+                  ? Palette
+                  : BookOpen;
 
-                  <div>
-                    <h3 className="font-display text-lg font-extrabold text-[#15182D] leading-snug">
-                      {prog.title}
-                    </h3>
-                    <p className="text-xs text-[#687086] leading-relaxed mt-1.5">
-                      {prog.mentorshipFocus}
-                    </p>
-                  </div>
-
-                  {/* Clean Hairline Metrics */}
-                  <div className="grid grid-cols-2 gap-4 py-3 border-y border-gray-100">
-                    <div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#687086]">
-                        Fee Bracket
+              return (
+                <div
+                  key={prog.id}
+                  className="bg-white rounded-3xl border border-[#E7E9F0] hover:border-[#E31E2B]/40 overflow-hidden transition-all hover:shadow-xl flex flex-col justify-between group"
+                >
+                  {/* Top Visual Header */}
+                  <div className="bg-gradient-to-br from-[#F7F8FC] via-white to-red-50/40 px-6 pt-5 pb-4 border-b border-[#E7E9F0]/80 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-11 h-11 rounded-2xl bg-[#15182D] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#E31E2B] transition-colors">
+                        <StreamIcon className="w-5 h-5" />
                       </div>
-                      <div className="text-sm font-extrabold text-[#15182D] mt-0.5">
-                        {prog.feeRange}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#687086]">
-                        Avg Outcome
-                      </div>
-                      <div className="text-sm font-extrabold text-emerald-700 mt-0.5">
-                        {prog.avgOutcome}
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E31E2B] block truncate">
+                          {prog.streamLabel}
+                        </span>
+                        <span className="text-[11px] font-semibold text-[#687086]">
+                          {prog.duration}
+                        </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Specializations + Exams */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {prog.specializations.map((spec) => (
-                      <span
-                        key={spec}
-                        className="px-2.5 py-1 rounded-lg bg-[#F7F8FC] border border-[#E7E9F0] text-[11px] font-semibold text-[#15182D]"
+                  <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                    <div className="space-y-3.5">
+                      <div>
+                        <h3 className="font-display text-lg font-extrabold text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug">
+                          {prog.title}
+                        </h3>
+                        <p className="text-xs text-[#687086] leading-relaxed mt-1.5">
+                          {prog.mentorshipFocus}
+                        </p>
+                      </div>
+
+                      {/* Clean Hairline Metrics */}
+                      <div className="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]/80">
+                        <div>
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-[#687086]">
+                            Fee Bracket
+                          </div>
+                          <div className="text-sm font-extrabold text-[#15182D] mt-0.5">
+                            {prog.feeRange}
+                          </div>
+                        </div>
+                        <div>
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-[#687086]">
+                            Avg Outcome
+                          </div>
+                          <div className="text-sm font-extrabold text-emerald-700 mt-0.5">
+                            {prog.avgOutcome}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Specializations + Exams */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {prog.specializations.map((spec) => (
+                          <span
+                            key={spec}
+                            className="px-2.5 py-1 rounded-lg bg-[#F7F8FC] border border-[#E7E9F0] text-[11px] font-semibold text-[#15182D]"
+                          >
+                            {spec}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="text-[11px] text-[#687086]">
+                        <span className="font-semibold text-[#15182D]">Exams:</span>{" "}
+                        {prog.exams.join(" • ")}
+                      </div>
+                    </div>
+
+                    {/* Clean Footer */}
+                    <div className="pt-3.5 border-t border-gray-100 flex items-center justify-between gap-3">
+                      <div className="text-xs">
+                        <span className="text-[#687086] block text-[10px]">Mentor</span>
+                        <span className="font-bold text-[#15182D]">{prog.leadMentor}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openBookingModal({
+                            programTitle: prog.title,
+                            streamLabel: prog.streamLabel,
+                            mentorName: prog.leadMentor,
+                          })
+                        }
+                        className="tactile-btn-red px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                       >
-                        {spec}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="text-[11px] text-[#687086]">
-                    <span className="font-semibold text-[#15182D]">Exams:</span>{" "}
-                    {prog.exams.join(" • ")}
+                        <span>Get Guidance</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
-
-                {/* Clean Footer */}
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
-                  <div className="text-xs">
-                    <span className="text-[#687086] block text-[10px]">Mentor</span>
-                    <span className="font-bold text-[#15182D]">{prog.leadMentor}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openBookingModal({
-                        programTitle: prog.title,
-                        streamLabel: prog.streamLabel,
-                        mentorName: prog.leadMentor,
-                      })
-                    }
-                    className="tactile-btn-red px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
-                  >
-                    <span>Get Guidance</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>
