@@ -37,7 +37,7 @@ export function UpcomingExams({
               Explore Popular Entrance Exams and Admission Updates
             </h2>
             <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl">
-              Keep up with the entrance tests. Know who can apply, when forms are due, the test schedule, and how counselling works. Explore entrance exams across different academic streams.
+              Track eligibility, form deadlines, exam dates, and counselling schedules.
             </p>
           </div>
 
