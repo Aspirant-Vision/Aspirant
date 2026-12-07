@@ -63,12 +63,12 @@ const HOME_FAQS: FaqItem[] = [
 ];
 
 export function HomeFaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section
       id="faq"
-      className="py-8 sm:py-14 lg:py-16 bg-white border-t border-[#E7E9F0]"
+      className="py-10 sm:py-16 lg:py-20 bg-[#F7F8FC] border-t border-[#E7E9F0]"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 sm:mb-10 gap-3 border-b border-[#E7E9F0] pb-4 sm:pb-5">
@@ -86,42 +86,58 @@ export function HomeFaqSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-start">
           {HOME_FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={item.question}
                 className={cn(
-                  "rounded-2xl border transition-all bg-[#F7F8FC]",
+                  "rounded-2xl border transition-all duration-200 bg-white",
                   isOpen
-                    ? "border-[#E31E2B]/40 bg-white shadow-sm"
-                    : "border-[#E7E9F0] hover:border-gray-300"
+                    ? "border-[#E31E2B]/50 shadow-md ring-1 ring-[#E31E2B]/10"
+                    : "border-[#E7E9F0] hover:border-gray-300 hover:shadow-xs"
                 )}
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full px-4 sm:px-5 py-3.5 sm:py-4 text-left flex items-start justify-between gap-3 cursor-pointer"
+                  className="w-full px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer"
                 >
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    <span className="text-xs font-extrabold text-[#E31E2B] mt-0.5 shrink-0">
-                      {String(idx + 1).padStart(2, "0")}.
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={cn(
+                        "w-7 h-7 rounded-lg text-[11px] font-extrabold flex items-center justify-center shrink-0 transition-colors",
+                        isOpen
+                          ? "bg-[#E31E2B] text-white"
+                          : "bg-[#F7F8FC] text-[#E31E2B] border border-[#E7E9F0]"
+                      )}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="font-display font-bold text-xs sm:text-sm text-[#15182D] leading-snug">
                       {item.question}
                     </span>
                   </div>
-                  <ChevronDown
+                  <span
                     className={cn(
-                      "w-4 h-4 text-[#687086] shrink-0 mt-0.5 transition-transform duration-200",
-                      isOpen && "rotate-180 text-[#E31E2B]"
+                      "w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors",
+                      isOpen
+                        ? "bg-red-50 text-[#E31E2B]"
+                        : "bg-[#F7F8FC] text-[#687086]"
                     )}
-                  />
+                  >
+                    <ChevronDown
+                      className={cn(
+                        "w-4 h-4 transition-transform duration-200",
+                        isOpen && "rotate-180"
+                      )}
+                    />
+                  </span>
                 </button>
                 {isOpen && (
-                  <div className="px-4 sm:px-5 pb-4 pl-10 sm:pl-11 text-xs sm:text-[13px] text-[#4B5563] leading-relaxed">
+                  <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-gray-100 text-xs sm:text-[13px] text-[#4B5563] leading-relaxed pl-14">
                     {item.answer}
                   </div>
                 )}
