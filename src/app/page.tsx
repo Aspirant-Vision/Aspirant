@@ -116,7 +116,6 @@ export default async function HomePage() {
         subtitle=""
         buttonLabel="Schedule a Free Counselling Call"
         supportingText="Get personalised guidance for your college admission planning."
-        backgroundImage="/images/top_admission.webp"
         source="home_exam_strategy"
         defaultCourse="Engineering (B.Tech / M.Tech)"
       />
@@ -131,7 +130,6 @@ export default async function HomePage() {
         subtitle=""
         buttonLabel="Get Admission Guidance"
         supportingText="Speak with our counselling team to understand your available options."
-        backgroundImage="/images/auth/campus_modern.jpg"
         source="home_campus_admission_desk"
         defaultCourse="Engineering (B.Tech / M.Tech)"
       />
