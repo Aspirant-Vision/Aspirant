@@ -121,7 +121,7 @@ export default async function StudentApplicationDetailPage({
               {app.application_status.replace(/_/g, " ")}
             </span>
             <span className="text-[11px] text-gray-400">
-              Academic Session: {app.academic_year || "2026-27"}
+              Academic Session: {app.academic_year || "2027-28"}
             </span>
           </div>
         </div>
