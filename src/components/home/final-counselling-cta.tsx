@@ -58,13 +58,13 @@ export function FinalCounsellingCta() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-6 gap-2 border-b border-[#E7E9F0] pb-3 sm:pb-4">
           <div>
             <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
-              — Student Protection and Admission Guidance
+              — Admission Guidance
             </span>
             <h2 className="font-display text-xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
               Our Commitment to Transparent College Admission Guidance
             </h2>
             <p className="text-xs sm:text-sm text-[#687086] mt-1">
-              We think students should have accurate information and honest guidance when choosing their colleges.
+              Honest information and clear guidance for every student.
             </p>
           </div>
         </div>
