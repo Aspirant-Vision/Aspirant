@@ -57,7 +57,7 @@ export function PreferencesForm({ initialData }: PreferencesFormProps) {
       preferredCity: initialData?.preferredCity || "",
       budgetMin: initialData?.budgetMin || undefined,
       budgetMax: initialData?.budgetMax || undefined,
-      preferredAdmissionYear: initialData?.preferredAdmissionYear || 2026,
+      preferredAdmissionYear: initialData?.preferredAdmissionYear || 2027,
       entranceExamPreference: initialData?.entranceExamPreference || "",
     },
   });
@@ -158,7 +158,7 @@ export function PreferencesForm({ initialData }: PreferencesFormProps) {
               className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-red-500 focus:outline-none bg-white"
             >
               <option value={2025}>2025</option>
-              <option value={2026}>2026</option>
+              <option value={2027}>2027</option>
               <option value={2027}>2027</option>
               <option value={2028}>2028</option>
             </select>

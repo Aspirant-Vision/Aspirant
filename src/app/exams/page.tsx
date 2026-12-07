@@ -4,7 +4,7 @@ import { getAllExams } from "@/lib/exams/data";
 import { ExamsDirectoryClient } from "@/components/exams/exams-directory-client";
 
 export const metadata: Metadata = {
-  title: "Entrance Exams 2026 — Dates, Syllabus, Cutoffs & Official Links | Aspirant Vision",
+  title: "Entrance Exams 2027 — Dates, Syllabus, Cutoffs & Official Links | Aspirant Vision",
   description:
     "Explore JEE Main, CAT, NEET UG, BITSAT, OJEE, and CLAT dates, eligibility criteria, exam patterns, cutoff trends, and official registration portals.",
 };

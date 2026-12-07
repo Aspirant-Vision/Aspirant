@@ -357,7 +357,7 @@ const SPECIALIZATIONS = [
 // --- DATA: ENTRANCE EXAMS ---
 const EXAMS_DATA = [
   {
-    exam: "CAT 2025 / 2026",
+    exam: "CAT 2025 / 2027",
     conductor: "IIMs (Rotational)",
     period: "Last Sunday of Nov",
     colleges: "All 21 IIMs, FMS, SPJIMR, MDI, XLRI (150+ Top Schools)",
@@ -365,7 +365,7 @@ const EXAMS_DATA = [
     targetCutoff: "95 – 99.8%ile (Tier 1) | 80 – 90%ile (Tier 2)",
   },
   {
-    exam: "XAT 2026",
+    exam: "XAT 2027",
     conductor: "XLRI Jamshedpur",
     period: "First Sunday of Jan",
     colleges: "XLRI, IMT Ghaziabad, XIMB, TAPMI, GIM (160+ Schools)",
@@ -381,7 +381,7 @@ const EXAMS_DATA = [
     targetCutoff: "235+ Score (NMIMS Mumbai) | 200–220+ (Others)",
   },
   {
-    exam: "SNAP 2025 / 2026",
+    exam: "SNAP 2025 / 2027",
     conductor: "Symbiosis University",
     period: "Dec (3 Sessions)",
     colleges: "SIBM Pune, SCMHRD, SIIB, SIBM Bengaluru (16 SIU Schools)",
@@ -399,7 +399,7 @@ const EXAMS_DATA = [
   {
     exam: "Direct Merit / Profile-Based",
     conductor: "Institutional Partner Admission",
-    period: "Rolling Admissions (Session 2026–28)",
+    period: "Rolling Admissions (Session 2027–28)",
     colleges: "350+ Partner AICTE & UGC Recognized B-Schools",
     difficulty: "Personal Interview & Profile Audit",
     targetCutoff: "50%+ in Graduation + Consistent 10th/12th Academics",
@@ -429,8 +429,8 @@ const FAQS = [
     a: "We have dedicated tie-ups with leading banking partners including SBI, HDFC Credila, Axis Bank, and Bank of Baroda. Through our partner network, students can secure up to 100% collateral-free education loans covering tuition, hostel, and laptop expenses with preferential interest rates and fast-track 48-hour approvals.",
   },
   {
-    q: "What is the minimum eligibility for MBA / PGDM 2026–2028 admissions?",
-    a: "A candidate must hold a recognized Bachelor's degree (any discipline such as B.Tech, BBA, B.Com, B.Sc, BA) with a minimum of 50% aggregate marks (45% for reserved categories). Final year graduation students whose results will be announced by August/September 2026 are also fully eligible to apply.",
+    q: "What is the minimum eligibility for MBA / PGDM 2027–2028 admissions?",
+    a: "A candidate must hold a recognized Bachelor's degree (any discipline such as B.Tech, BBA, B.Com, B.Sc, BA) with a minimum of 50% aggregate marks (45% for reserved categories). Final year graduation students whose results will be announced by August/September 2027 are also fully eligible to apply.",
   },
 ];
 
@@ -591,7 +591,7 @@ export function MbaPageClient({
     city: "",
     targetExam: "CAT / XAT / CMAT",
     preferredSpecialization: "Finance & Fintech",
-    targetYear: "2026–2028",
+    targetYear: "2027–2028",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -672,7 +672,7 @@ export function MbaPageClient({
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-white text-xs font-extrabold uppercase tracking-wider">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D58] animate-pulse" />
-                <span>MBA | PGDM Admissions 2026–28</span>
+                <span>MBA | PGDM Admissions 2027–28</span>
               </div>
 
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-white leading-[1.1] tracking-tight">
@@ -723,7 +723,7 @@ export function MbaPageClient({
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      2026–28 Open
+                      2027–28 Open
                     </span>
                   </div>
                   <h2 className="font-display text-lg font-extrabold text-white">
@@ -946,7 +946,7 @@ export function MbaPageClient({
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4 border-b border-[#E7E9F0] pb-5">
           <div>
             <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
-              — Verified B-School Catalog 2026–2028
+              — Verified B-School Catalog 2027–2028
             </span>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#15182D] tracking-tight">
               Top MBA & PGDM Colleges in India
@@ -1168,7 +1168,7 @@ export function MbaPageClient({
       </section>
 
       {/* ======================================================== */}
-      {/* 4. IN-DEMAND MBA SPECIALIZATIONS IN 2026–2028 */}
+      {/* 4. IN-DEMAND MBA SPECIALIZATIONS IN 2027–2028 */}
       {/* ======================================================== */}
       <section className="py-10 sm:py-16 bg-white border-y border-[#E7E9F0]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -1422,7 +1422,7 @@ export function MbaPageClient({
                 Official Admission Desk
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D]">
-                Apply for MBA / PGDM Counselling 2026–28
+                Apply for MBA / PGDM Counselling 2027–28
               </h2>
               <p className="text-xs sm:text-sm text-[#687086] mt-1.5">
                 Submit your profile for instant seat allotment checks and verified cutoff guidance.
@@ -1634,11 +1634,11 @@ export function MbaPageClient({
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
             <button
-              onClick={() => openModal("MBA Fast-Track Application 2026")}
+              onClick={() => openModal("MBA Fast-Track Application 2027")}
               className="tactile-btn-red text-white px-8 py-3 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer shadow-md"
             >
               <GraduationCap className="w-4 h-4" />
-              <span>Apply for 2026–28 Batch Now</span>
+              <span>Apply for 2027–28 Batch Now</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 

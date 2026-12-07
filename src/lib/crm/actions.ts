@@ -295,7 +295,7 @@ export async function submitPublicEnquiryAction(
       if (studentProfile) {
         await createCrmNotification({
           recipientId: studentProfile.id,
-          title: "Admission Enquiry Received • Session 2026–27",
+          title: "Admission Enquiry Received • Session 2027–27",
           message: `Your admission enquiry for ${data.preferredLocation || "premier institutions"} has been registered. An official academic advisor will connect with you shortly.`,
           category: "student",
           notificationType: "student_enquiry_received",

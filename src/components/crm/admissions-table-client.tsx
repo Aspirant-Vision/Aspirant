@@ -94,7 +94,7 @@ export function AdmissionsTableClient({
           >
             <option value="all">All Sessions</option>
             <option value="2025-26">2025-26</option>
-            <option value="2026-27">2026-27</option>
+            <option value="2027-27">2027-27</option>
             <option value="2027-28">2027-28</option>
           </select>
 

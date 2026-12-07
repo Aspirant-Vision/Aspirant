@@ -1660,7 +1660,7 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
                       <input
                         type="text"
                         {...register(`notifications.${index}.dateLabel` as any)}
-                        placeholder="e.g. 15 Dec 2026"
+                        placeholder="e.g. 15 Dec 2027"
                         className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
                       />
                     </div>

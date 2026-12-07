@@ -180,7 +180,7 @@ export class AnalyticsExporter {
             a.college ? `${a.college.city || ""}, ${a.college.state || ""}`.trim().replace(/^,|,$/g, "") : "N/A",
             a.college_course?.course?.name || "N/A",
             (a.application_status || "draft").toUpperCase(),
-            a.academic_year || "2026-2027",
+            a.academic_year || "2027-2027",
             a.submitted_at ? new Date(a.submitted_at).toLocaleString("en-IN") : "Draft / Pending Submission",
             a.created_at ? new Date(a.created_at).toLocaleString("en-IN") : "N/A",
           ]);
@@ -238,7 +238,7 @@ export class AnalyticsExporter {
             adm.college ? `${adm.college.city || ""}, ${adm.college.state || ""}`.trim().replace(/^,|,$/g, "") : "N/A",
             adm.course?.name || "N/A",
             (adm.admission_status || "admitted").toUpperCase(),
-            adm.academic_year || "2026-2027",
+            adm.academic_year || "2027-2027",
             adm.admission_date ? new Date(adm.admission_date).toLocaleDateString("en-IN") : "N/A",
             adm.created_at ? new Date(adm.created_at).toLocaleString("en-IN") : "N/A",
           ]);

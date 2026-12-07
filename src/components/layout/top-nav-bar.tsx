@@ -145,7 +145,7 @@ function TopNavBarContent() {
       name: "MBA | PGDM",
       href: "/mba",
       active: isMbaActive,
-      badge: "2026",
+      badge: "2027",
       special: true,
     },
     {
@@ -155,12 +155,12 @@ function TopNavBarContent() {
       hasDropdown: true,
       subItems: [
         { label: "All Entrance Exams", href: "/exams" },
-        { label: "JEE Main 2026", href: "/exams/jee-main" },
-        { label: "CAT 2025 / 2026", href: "/exams/cat" },
-        { label: "NEET UG 2026", href: "/exams/neet-ug" },
-        { label: "BITSAT 2026", href: "/exams/bitsat" },
-        { label: "OJEE 2026", href: "/exams/ojee" },
-        { label: "CLAT 2026", href: "/exams/clat" },
+        { label: "JEE Main 2027", href: "/exams/jee-main" },
+        { label: "CAT 2025 / 2027", href: "/exams/cat" },
+        { label: "NEET UG 2027", href: "/exams/neet-ug" },
+        { label: "BITSAT 2027", href: "/exams/bitsat" },
+        { label: "OJEE 2027", href: "/exams/ojee" },
+        { label: "CLAT 2027", href: "/exams/clat" },
       ],
     },
     {
@@ -245,7 +245,7 @@ function TopNavBarContent() {
                         item.active ? "bg-white text-[#E31E2B]" : "bg-[#E31E2B] text-white"
                       )}
                     >
-                      {item.badge || "2026"}
+                      {item.badge || "2027"}
                     </span>
                   </span>
                 ) : (
@@ -367,7 +367,7 @@ function TopNavBarContent() {
                 Looking for MBA | <span className="text-[#E31E2B] font-extrabold">PGDM</span>?
               </span>
               <span className="px-2 py-0.5 rounded-full bg-[#E31E2B] text-white text-[9px] font-extrabold uppercase tracking-wider">
-                2026
+                2027
               </span>
             </div>
             <p className="text-[11px] text-[#475569] font-medium leading-tight">
@@ -396,7 +396,7 @@ function TopNavBarContent() {
                       <span className="text-gray-300 font-light mx-1">|</span>
                       <span className="font-extrabold text-[#E31E2B]">PGDM</span>
                       <span className="ml-2 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-[#E31E2B] text-white uppercase tracking-wider">
-                        2026
+                        2027
                       </span>
                     </span>
                   ) : (

@@ -119,7 +119,7 @@ export default async function AdmissionAnalyticsPage({ searchParams }: PageProps
                         </span>
                       </td>
                       <td className="py-2.5 text-gray-600">
-                        {adm.academic_year || "2026-2027"}
+                        {adm.academic_year || "2027-2027"}
                       </td>
                       <td className="py-2.5 text-right text-gray-400">
                         {new Date(adm.admission_date).toLocaleDateString("en-IN", { month: "short", day: "numeric" })}

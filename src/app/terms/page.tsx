@@ -30,7 +30,7 @@ export default function TermsOfServicePage() {
               Terms of Service
             </h1>
             <p className="text-xs text-[#687086]">
-              Effective Date: January 1, 2026 • Last Updated: December 2026 • Aspirant Vision
+              Effective Date: January 1, 2027 • Last Updated: December 2027 • Aspirant Vision
             </p>
           </div>
 

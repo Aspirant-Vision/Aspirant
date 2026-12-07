@@ -30,7 +30,7 @@ export default function RefundPolicyPage() {
               Refund &amp; Zero-Donation Policy
             </h1>
             <p className="text-xs text-[#687086]">
-              Last Updated: December 2026 • Aspirant Vision
+              Last Updated: December 2027 • Aspirant Vision
             </p>
           </div>
 

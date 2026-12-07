@@ -71,7 +71,7 @@ export const examType = defineType({
       title: "Academic Cycle",
       type: "string",
       group: "overview",
-      initialValue: "2026–27 Session",
+      initialValue: "2027–27 Session",
     }),
     defineField({
       name: "status",
@@ -140,7 +140,7 @@ export const examType = defineType({
       title: "Year",
       type: "string",
       group: "schedule",
-      initialValue: "2026",
+      initialValue: "2027",
     }),
     defineField({
       name: "appOpen",

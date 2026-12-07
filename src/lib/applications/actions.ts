@@ -155,7 +155,7 @@ export async function startApplicationDraftAction(
         personal_details: initialPersonalDetails,
         academic_details: initialAcademicDetails,
         additional_info: {},
-        academic_year: "2026-27",
+        academic_year: "2027-27",
       })
       .select("id")
       .single();

@@ -52,7 +52,7 @@ interface AreaProfile {
 const AREA_PROFILES: Record<AreaKey, AreaProfile> = {
   management: {
     key: "management",
-    badge: "Management • 2026–28",
+    badge: "Management • 2027–28",
     headerTitle: "MBA & PGDM Admissions Advisory",
     headerImage: "/images/disciplines/management.jpg",
     defaultCourse: "MBA / PGDM Specializations",
@@ -106,7 +106,7 @@ const AREA_PROFILES: Record<AreaKey, AreaProfile> = {
   },
   engineering: {
     key: "engineering",
-    badge: "Engineering • 2026–27",
+    badge: "Engineering • 2027–27",
     headerTitle: "B.Tech & Engineering Admissions",
     headerImage: "/images/disciplines/engineering.jpg",
     defaultCourse: "B.Tech Computer Science (CSE)",
@@ -133,7 +133,7 @@ const AREA_PROFILES: Record<AreaKey, AreaProfile> = {
   },
   general: {
     key: "general",
-    badge: "Session 2026–27",
+    badge: "Session 2027–27",
     headerTitle: "Direct Admission & Merit Guidance",
     headerImage: "/images/blogs/guide-counselling.jpg",
     defaultCourse: "",
@@ -322,7 +322,7 @@ function resolveModalContext(rawTrigger?: string, pathname = "/"): ResolvedModal
       "career & placement strategy call",
       "career stream mapping session",
       "1-on-1 mba direct admission call",
-      "mba fast-track application 2026",
+      "mba fast-track application 2027",
       "mba entrance exam guidance",
       "mba colleges shortlisting assistance",
       "mba / pgdm profile evaluation",

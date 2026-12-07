@@ -1209,7 +1209,7 @@ export function MentorDeskClient() {
         <div className="rounded-3xl bg-[#15182D] p-8 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF4D58]">
-              2026–27 Admissions Open
+              2027–27 Admissions Open
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
               Need Help Finalizing Your Course or College?

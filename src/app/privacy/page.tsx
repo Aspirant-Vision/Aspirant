@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="text-xs text-[#687086]">
-              Effective Date: January 1, 2026 • Last Updated: December 2026 • Domain: https://aspirantvision.com
+              Effective Date: January 1, 2027 • Last Updated: December 2027 • Domain: https://aspirantvision.com
             </p>
           </div>
 

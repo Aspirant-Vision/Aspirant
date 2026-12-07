@@ -86,7 +86,7 @@ const STORY_CHAPTERS: TimelineChapter[] = [
     image: "/images/top_admission.webp",
   },
   {
-    year: "2026",
+    year: "2027",
     chapter: "Today & Next",
     title: "50,000+ Journeys & Live Portal",
     subtitle: "Human mentors backed by real-time tracking.",
@@ -490,7 +490,7 @@ export function AboutPageClient() {
                       </span>
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/25 backdrop-blur-xs border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        2026–27 Open
+                        2027–27 Open
                       </span>
                     </div>
 

@@ -262,7 +262,7 @@ export default function ProfilePage() {
   const [prefState, setPrefState] = useState("");
   const [prefCity, setPrefCity] = useState("");
   const [budgetMax, setBudgetMax] = useState("");
-  const [prefAdmissionYear, setPrefAdmissionYear] = useState("2026");
+  const [prefAdmissionYear, setPrefAdmissionYear] = useState("2027");
   const [prefExam, setPrefExam] = useState("");
   const [isSavingPrefs, setIsSavingPrefs] = useState(false);
 
@@ -306,7 +306,7 @@ export default function ProfilePage() {
       setPrefCity(pr.preferred_city || "");
       setBudgetMax(pr.budget_max ? String(pr.budget_max) : "");
       setPrefAdmissionYear(
-        pr.preferred_admission_year ? String(pr.preferred_admission_year) : "2026"
+        pr.preferred_admission_year ? String(pr.preferred_admission_year) : "2027"
       );
       setPrefExam(pr.entrance_exam_preference || "");
     }
@@ -2061,7 +2061,7 @@ export default function ProfilePage() {
                     onChange={(e) => setPrefAdmissionYear(e.target.value)}
                     className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#E31E2B] text-xs font-medium outline-none"
                   >
-                    <option value="2026">2026–27 Session</option>
+                    <option value="2027">2027–27 Session</option>
                     <option value="2027">2027–28 Session</option>
                     <option value="2028">2028–29 Session</option>
                   </select>

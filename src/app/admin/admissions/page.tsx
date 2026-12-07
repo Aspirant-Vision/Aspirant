@@ -69,7 +69,7 @@ export default async function AdminAdmissionsPage({
         />
         <MetricCard
           title="Allotment Session"
-          value="Session 2026-27"
+          value="Session 2027-27"
           icon={FileText}
           colorVariant="blue"
           subtitle="Current active cycle"

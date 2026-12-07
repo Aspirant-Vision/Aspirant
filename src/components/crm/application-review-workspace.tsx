@@ -44,7 +44,7 @@ export function ApplicationReviewWorkspace({
   const [decisionReason, setDecisionReason] = useState(application.decision_reason || "");
   const [forwardedTo, setForwardedTo] = useState(application.forwarded_to || "University Central Admission Cell");
   const [selectedCounsellorId, setSelectedCounsellorId] = useState(application.assigned_counsellor_id || "");
-  const [academicYear, setAcademicYear] = useState(application.academic_year || "2026-27");
+  const [academicYear, setAcademicYear] = useState(application.academic_year || "2027-27");
 
   // Document verification modal / rejection state
   const [rejectingDocId, setRejectingDocId] = useState<string | null>(null);

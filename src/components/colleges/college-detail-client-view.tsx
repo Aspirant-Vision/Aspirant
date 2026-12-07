@@ -378,13 +378,13 @@ export function CollegeDetailClientView({
         badge: statusText,
         badgeTone: statusTone,
         dateLabel: updatedDate,
-        title: `${college.name} — 2026–27 Admission Counselling & Seat Allotment`,
+        title: `${college.name} — 2027–27 Admission Counselling & Seat Allotment`,
         summary:
           college.admission_start_date || college.admission_end_date
             ? `Admission window: ${college.admission_start_date || "Open Now"} to ${
                 college.admission_end_date || "Until Seats Fill"
               }. Direct merit screening and branch counseling active.`
-            : "Online application screening, document verification, and 1-on-1 merit seat counseling are currently active for 2026–27 intake.",
+            : "Online application screening, document verification, and 1-on-1 merit seat counseling are currently active for 2027–27 intake.",
         isUrgent: college.admission_status === "open" || college.admission_status === "closing_soon",
       },
       {
@@ -392,7 +392,7 @@ export function CollegeDetailClientView({
         category: "Exams & Cutoffs",
         badge: "Cutoff Alert",
         badgeTone: "amber",
-        dateLabel: "2026–27 Cycle",
+        dateLabel: "2027–27 Cycle",
         title:
           parsedExams.length > 0
             ? `Accepted Scorecards: ${parsedExams.join(", ")}`
@@ -520,7 +520,7 @@ export function CollegeDetailClientView({
         label: "Programs & Fees",
         badge: totalProgramsCount,
       },
-      { id: "admissions", label: "Admissions 2026" },
+      { id: "admissions", label: "Admissions 2027" },
       { id: "placements", label: "Placements & Recruiters" },
       { id: "facilities", label: "Campus Facilities" },
     ];
@@ -710,7 +710,7 @@ export function CollegeDetailClientView({
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-white/70 text-[#15182D] text-xs font-bold shadow-xs transition-colors cursor-pointer"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Session 2026–27 • {collegeNotifications.length} Updates</span>
+              <span>Session 2027–27 • {collegeNotifications.length} Updates</span>
             </button>
           </div>
         </div>
@@ -794,7 +794,7 @@ export function CollegeDetailClientView({
               </button>
 
               <a
-                href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202026%20admissions%20at%20${encodeURIComponent(
+                href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202027%20admissions%20at%20${encodeURIComponent(
                   college.name
                 )}.`}
                 target="_blank"
@@ -808,7 +808,7 @@ export function CollegeDetailClientView({
               <CounselingTriggerButton
                 collegeName={college.name}
                 size="lg"
-                label="Apply for 2026–27 Seat"
+                label="Apply for 2027–27 Seat"
                 className="tactile-btn-red flex-1 sm:flex-initial text-xs sm:text-sm font-bold px-6 py-3 text-white cursor-pointer"
               />
             </div>
@@ -1424,7 +1424,7 @@ export function CollegeDetailClientView({
               )}
             </section>
 
-            {/* SECTION 4: ADMISSION OVERVIEW & ELIGIBILITY 2026 */}
+            {/* SECTION 4: ADMISSION OVERVIEW & ELIGIBILITY 2027 */}
             <section
               id="admissions"
               className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
@@ -1432,7 +1432,7 @@ export function CollegeDetailClientView({
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
                   <FileCheck className="w-5 h-5 text-[#E31E2B]" />
-                  <span>Admissions 2026 &amp; Eligibility Roadmap</span>
+                  <span>Admissions 2027 &amp; Eligibility Roadmap</span>
                 </h2>
                 <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
                   {college.admission_status?.replace("_", " ") || "Admissions Open"}
@@ -1494,7 +1494,7 @@ export function CollegeDetailClientView({
                     Current Admission Window
                   </span>
                   <span className="font-bold text-[#15182D] text-sm block">
-                    {college.admission_start_date || "Session 2026–27 Open"} —{" "}
+                    {college.admission_start_date || "Session 2027–27 Open"} —{" "}
                     {college.admission_end_date || "Until Batches Fill"}
                   </span>
                   {(college.admission_contact || college.admission_email) && (
@@ -1909,7 +1909,7 @@ export function CollegeDetailClientView({
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
                     <Sparkles className="w-3 h-3" />
-                    Direct Merit Desk 2026
+                    Direct Merit Desk 2027
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -2191,7 +2191,7 @@ export function CollegeDetailClientView({
       {/* 7. FIXED MOBILE BOTTOM ACTION BAR */}
       <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E7E9F0] p-3 sm:hidden flex items-center gap-2 shadow-lg">
         <a
-          href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202026%20admissions%20at%20${encodeURIComponent(
+          href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202027%20admissions%20at%20${encodeURIComponent(
             college.name
           )}.`}
           target="_blank"

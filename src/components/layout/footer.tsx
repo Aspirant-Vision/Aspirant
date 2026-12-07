@@ -42,7 +42,7 @@ export function Footer() {
             </div>
             <div>
               <h3 className="font-display font-bold text-sm sm:text-base text-white leading-snug">
-                Need Personalized Guidance for 2026–27 Admissions?
+                Need Personalized Guidance for 2027–27 Admissions?
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
                 Get verified branch-wise cutoffs, fee waivers &amp; 1-on-1 senior mentor advice — 100% free.
@@ -172,31 +172,31 @@ export function Footer() {
                 href="/exams/jee-main"
                 className="text-slate-300 hover:text-white transition-colors"
               >
-                JEE Main 2026
+                JEE Main 2027
               </Link>
               <Link
                 href="/exams/cat"
                 className="text-slate-300 hover:text-white transition-colors"
               >
-                CAT 2025 / 2026
+                CAT 2025 / 2027
               </Link>
               <Link
                 href="/exams/neet-ug"
                 className="text-slate-300 hover:text-white transition-colors"
               >
-                NEET UG 2026
+                NEET UG 2027
               </Link>
               <Link
                 href="/exams/bitsat"
                 className="text-slate-300 hover:text-white transition-colors"
               >
-                BITSAT 2026
+                BITSAT 2027
               </Link>
               <Link
                 href="/exams/ojee"
                 className="text-slate-300 hover:text-white transition-colors"
               >
-                OJEE 2026
+                OJEE 2027
               </Link>
               <Link
                 href="/exams"
@@ -308,7 +308,7 @@ export function Footer() {
 
         {/* 4. BOTTOM LEGAL BAR */}
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3 text-center sm:text-left">
-          <p>© 2026 Aspirant Vision Educational Network. All rights reserved.</p>
+          <p>© 2027 Aspirant Vision Educational Network. All rights reserved.</p>
 
           <div className="flex items-center gap-3.5 text-xs">
             <Link href="/privacy" className="hover:text-white transition-colors">

@@ -72,7 +72,7 @@ export default async function PublicCoursesPage({ searchParams }: CoursesPagePro
 
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-[#E31E2B] text-xs font-bold">
               <span className="w-2 h-2 rounded-full bg-[#E31E2B] animate-pulse" />
-              <span>Session 2026–27 Syllabi &amp; Cutoffs Live</span>
+              <span>Session 2027–27 Syllabi &amp; Cutoffs Live</span>
             </div>
           </div>
 

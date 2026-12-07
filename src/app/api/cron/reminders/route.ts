@@ -23,7 +23,7 @@ async function handleReminderRequest(req: NextRequest) {
   try {
     const authHeader = req.headers.get("authorization");
     const secretHeader = req.headers.get("x-cron-secret");
-    const expectedSecret = process.env.CRON_SECRET || "aspirant_cron_secret_key_2026";
+    const expectedSecret = process.env.CRON_SECRET || "aspirant_cron_secret_key_2027";
 
     let isAuthorized = false;
 
