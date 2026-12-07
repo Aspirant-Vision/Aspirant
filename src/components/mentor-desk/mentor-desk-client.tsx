@@ -428,7 +428,7 @@ export function MentorDeskClient() {
   const [counselorFilter, setCounselorFilter] = useState<StreamId>("all");
 
   // FAQ Accordion
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
 
   // Interactive Stream / Program Guidance Modal
   const [bookingModal, setBookingModal] = useState<BookingModalState>({
@@ -1135,18 +1135,23 @@ export function MentorDeskClient() {
               {STUDENT_STORIES.map((story) => (
                 <div
                   key={story.name}
-                  className="bg-[#FAFBFD] rounded-2xl border border-[#E7E9F0] p-5 space-y-2.5"
+                  className="bg-[#FAFBFD] hover:bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#E31E2B]/30 p-5 space-y-3 transition-all hover:shadow-md"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <div className="font-bold text-sm text-[#15182D]">{story.name}</div>
-                      <div className="text-xs text-[#687086] font-medium">{story.program}</div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] flex items-center justify-center shrink-0">
+                        <User className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-sm text-[#15182D]">{story.name}</div>
+                        <div className="text-xs text-[#687086] font-medium">{story.program}</div>
+                      </div>
                     </div>
                     <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold">
                       {story.tag}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#15182D]/85 leading-relaxed italic">
+                  <p className="text-xs sm:text-sm text-[#15182D]/85 leading-relaxed italic bg-white rounded-xl p-3 border border-[#E7E9F0]/70">
                     &ldquo;{story.quote}&rdquo;
                   </p>
                 </div>
