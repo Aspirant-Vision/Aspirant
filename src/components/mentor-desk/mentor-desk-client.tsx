@@ -417,6 +417,7 @@ export function MentorDeskClient() {
   const [heroProgram, setHeroProgram] = useState("Computer Science, AI & Machine Learning");
   const [heroName, setHeroName] = useState("");
   const [heroPhone, setHeroPhone] = useState("");
+  const [heroEmail, setHeroEmail] = useState("");
   const [heroSubmitted, setHeroSubmitted] = useState(false);
 
   // Program Catalog Filters
@@ -604,9 +605,6 @@ export function MentorDeskClient() {
                         <h2 className="font-display text-lg font-extrabold text-[#15182D]">
                           Quick Counselor Match
                         </h2>
-                        <p className="text-xs text-[#687086]">
-                          Takes 20 seconds • Zero spam guarantee
-                        </p>
                       </div>
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold shrink-0">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -676,6 +674,15 @@ export function MentorDeskClient() {
                       />
                     </div>
 
+                    {/* Email */}
+                    <input
+                      type="email"
+                      value={heroEmail}
+                      onChange={(e) => setHeroEmail(e.target.value)}
+                      placeholder="Email Address (Optional)"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 bg-[#F8FAFC] text-[#15182D] placeholder:text-[#687086] outline-none focus:border-[#E31E2B] focus:bg-white font-medium"
+                    />
+
                     <button
                       type="submit"
                       className="tactile-btn-red w-full py-3 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
@@ -683,12 +690,6 @@ export function MentorDeskClient() {
                       <Phone className="w-4 h-4" />
                       <span>Book Free 1-on-1 Call</span>
                     </button>
-
-                    <p className="text-[11px] text-[#687086] text-center">
-                      Lead Specialist:{" "}
-                      <span className="font-bold text-[#15182D]">{matchedHeroMentor.name}</span>{" "}
-                      <span className="text-amber-600 font-bold">★ {matchedHeroMentor.rating}</span>
-                    </p>
                   </form>
                 ) : (
                   <div className="py-3 space-y-4 text-center">
