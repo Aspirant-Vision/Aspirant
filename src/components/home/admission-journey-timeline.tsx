@@ -108,45 +108,9 @@ export function AdmissionJourneyTimeline() {
               From College Search to Admission in{" "}
               <span className="text-[#E31E2B]">4 Simple Steps</span>
             </h2>
-            <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl leading-relaxed">
-              A clear admission plan can make the college selection journey easier. Understanding how confusing this process can be, Aspirant Vision helps you understand each stage, from discovering colleges to completing admission formalities.
-            </p>
           </div>
 
-          {/* Controls: Step Progress Dots & Pause/Play toggle */}
-          <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
-            <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200/80 rounded-xl p-1 shadow-2xs">
-              {JOURNEY_STEPS.map((s, idx) => (
-                <button
-                  key={s.num}
-                  type="button"
-                  onClick={() => setActiveStep(idx)}
-                  className={cn(
-                    "px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1",
-                    activeStep === idx
-                      ? "bg-[#E31E2B] text-white shadow-2xs"
-                      : "text-gray-600 hover:text-[#15182D] hover:bg-gray-100"
-                  )}
-                  aria-label={`Jump to ${s.stepNum}`}
-                >
-                  <span>{s.num}</span>
-                  {activeStep === idx && <span className="hidden sm:inline text-[10px]">• {s.title}</span>}
-                </button>
-              ))}
-
-              <div className="h-4 w-px bg-gray-200 mx-0.5" />
-
-              <button
-                type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
-                className="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors cursor-pointer"
-                title={isPaused ? "Resume auto-play" : "Pause auto-play"}
-                aria-label={isPaused ? "Play" : "Pause"}
-              >
-                {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-              </button>
-            </div>
-
+          <div className="flex items-center justify-end w-full md:w-auto">
             <button
               onClick={() => openModal(`Start Your Admission Journey: Step 0${activeStep + 1}`)}
               className="tactile-pill inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold text-[#E31E2B] transition-colors shrink-0 cursor-pointer"
