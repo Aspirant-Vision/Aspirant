@@ -146,37 +146,34 @@ export function ExamsDirectoryClient({ exams }: ExamsDirectoryClientProps) {
                   </div>
                 </Link>
 
-                <div className="p-5 space-y-3">
+                <div className="p-4 space-y-2.5">
                   <Link href={`/exams/${exam.slug}`}>
-                    <h2 className="font-display text-lg font-extrabold text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug">
+                    <h2 className="font-display text-base font-extrabold text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug">
                       {exam.shortName}
                     </h2>
                   </Link>
-                  <p className="text-xs text-[#687086] line-clamp-2 leading-relaxed">
-                    {exam.summary}
-                  </p>
 
-                  <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0] text-xs">
+                  <div className="grid grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0] text-xs">
                     <div>
                       <span className="text-[10px] font-bold uppercase text-[#687086] block">
                         Form Deadline
                       </span>
-                      <span className="font-extrabold text-[#E31E2B]">{exam.deadline}</span>
+                      <span className="font-extrabold text-[#E31E2B] text-[11px]">{exam.deadline}</span>
                     </div>
                     <div>
                       <span className="text-[10px] font-bold uppercase text-[#687086] block">
                         Exam Schedule
                       </span>
-                      <span className="font-bold text-[#15182D]">{exam.examDate}</span>
+                      <span className="font-bold text-[#15182D] text-[11px]">{exam.examDate}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="px-5 pb-5 pt-2 flex items-center gap-2.5 border-t border-gray-100">
+              <div className="px-4 pb-4 pt-2 flex items-center gap-2 border-t border-gray-100">
                 <Link
                   href={`/exams/${exam.slug}`}
-                  className="tactile-btn-red flex-1 py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                  className="tactile-btn-red flex-1 py-2 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>Full Exam Guide</span>
@@ -186,7 +183,7 @@ export function ExamsDirectoryClient({ exams }: ExamsDirectoryClientProps) {
                   href={exam.officialLinks.officialPortal}
                   target={exam.officialLinks.officialPortal.startsWith("http") ? "_blank" : undefined}
                   rel={exam.officialLinks.officialPortal.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="p-2.5 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-[#15182D] transition-colors"
+                  className="p-2 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-[#15182D] transition-colors"
                   title="Official Exam Portal"
                 >
                   <ExternalLink className="w-4 h-4" />
