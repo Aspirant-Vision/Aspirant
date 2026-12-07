@@ -12,21 +12,6 @@ export function FloatingWhatsApp() {
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-[100] flex items-center gap-3 pointer-events-auto">
-      {/* 3D Floating Speech Tooltip Chip */}
-      <div
-        className={`hidden sm:flex items-center gap-2 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-emerald-100 shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 ${
-          isHovered ? "opacity-100 translate-x-0" : "opacity-90 -translate-x-1"
-        }`}
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-        </span>
-        <span className="text-xs font-bold text-[#15182D] whitespace-nowrap">
-          Chat with Counsellor
-        </span>
-      </div>
-
       {/* 3D Tactile Skeuomorphic WhatsApp Sphere Button */}
       <Link
         href={whatsappUrl}
