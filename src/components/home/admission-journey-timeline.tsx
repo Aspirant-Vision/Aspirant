@@ -95,13 +95,9 @@ export function AdmissionJourneyTimeline() {
         {/* Section Header with Live Progression Controls */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-10 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-6">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
+            <div className="mb-1.5">
               <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider">
                 — Interactive Admission Roadmap
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Auto-Moving Roadmap</span>
               </span>
             </div>
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
