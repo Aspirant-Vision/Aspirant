@@ -83,7 +83,7 @@ export function HomeFaqSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-start lg:min-h-[440px]">
           {[HOME_FAQS.slice(0, 5), HOME_FAQS.slice(5, 10)].map((col, colIdx) => (
             <div key={colIdx} className="space-y-3 sm:space-y-4">
               {col.map((item, localIdx) => {
