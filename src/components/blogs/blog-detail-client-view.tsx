@@ -338,11 +338,7 @@ export function BlogDetailClientView({
             <div className="lg:sticky lg:top-24 z-20">
               <div className="bg-white rounded-2xl border border-[#DCE1EC] shadow-xl overflow-hidden">
                 <div className="bg-[#15182D] px-5 py-4 text-white">
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
-                      <Sparkles className="w-3 h-3" />
-                      Free Admission Desk 2026
-                    </span>
+                  <div className="flex items-center justify-end gap-2 mb-1.5">
                     <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       Live Now
