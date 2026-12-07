@@ -34,7 +34,6 @@ export function ExploreByGoal() {
       color: "text-[#E31E2B]",
       description: "BBA • MBA • PGDM",
       href: "/mba",
-      badge: "MBA | PGDM",
     },
     {
       name: "Healthcare",
@@ -115,11 +114,6 @@ export function ExploreByGoal() {
               href={stream.href}
               className="tactile-card relative rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2.5 group cursor-pointer border border-[#E7E9F0] bg-white hover:border-[#E31E2B]/50 transition-all"
             >
-              {stream.badge && (
-                <span className="absolute top-3.5 right-3.5 px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-[#E31E2B] text-white tracking-wider shadow-xs">
-                  {stream.badge}
-                </span>
-              )}
               <div className="flex items-start gap-3">
                 <div
                   className={`tactile-icon-box w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${stream.color}`}
