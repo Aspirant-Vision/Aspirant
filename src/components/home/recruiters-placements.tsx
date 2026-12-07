@@ -14,31 +14,63 @@ import {
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 
+interface RecruiterCompany {
+  name: string;
+  domain: string;
+}
+
 interface RecruiterCategory {
   category: string;
-  companies: string[];
+  companies: RecruiterCompany[];
 }
 
 const RECRUITER_CATEGORIES: RecruiterCategory[] = [
   {
     category: "Technology and Software",
-    companies: ["Microsoft", "Google", "Infosys", "TCS", "Cognizant"],
+    companies: [
+      { name: "Microsoft", domain: "microsoft.com" },
+      { name: "Google", domain: "google.com" },
+      { name: "Infosys", domain: "infosys.com" },
+      { name: "TCS", domain: "tcs.com" },
+      { name: "Cognizant", domain: "cognizant.com" },
+    ],
   },
   {
     category: "Consulting and Professional Services",
-    companies: ["Deloitte", "PwC", "EY", "KPMG", "Accenture"],
+    companies: [
+      { name: "Deloitte", domain: "deloitte.com" },
+      { name: "PwC", domain: "pwc.com" },
+      { name: "EY", domain: "ey.com" },
+      { name: "KPMG", domain: "kpmg.com" },
+      { name: "Accenture", domain: "accenture.com" },
+    ],
   },
   {
     category: "Banking and Finance",
-    companies: ["Goldman Sachs", "ICICI Bank", "HDFC Bank", "JP Morgan"],
+    companies: [
+      { name: "Goldman Sachs", domain: "goldmansachs.com" },
+      { name: "ICICI Bank", domain: "icicibank.com" },
+      { name: "HDFC Bank", domain: "hdfcbank.com" },
+      { name: "JP Morgan", domain: "jpmorgan.com" },
+    ],
   },
   {
     category: "Manufacturing and Engineering",
-    companies: ["Tata Motors", "Larsen & Toubro", "Bosch", "Mahindra"],
+    companies: [
+      { name: "Tata Motors", domain: "tatamotors.com" },
+      { name: "Larsen & Toubro", domain: "larsentoubro.com" },
+      { name: "Bosch", domain: "bosch.com" },
+      { name: "Mahindra", domain: "mahindra.com" },
+    ],
   },
   {
     category: "E-commerce and Telecommunications",
-    companies: ["Amazon", "Flipkart", "Reliance Jio", "Airtel"],
+    companies: [
+      { name: "Amazon", domain: "amazon.com" },
+      { name: "Flipkart", domain: "flipkart.com" },
+      { name: "Reliance Jio", domain: "jio.com" },
+      { name: "Airtel", domain: "airtel.in" },
+    ],
   },
 ];
 
@@ -138,10 +170,18 @@ export function RecruitersPlacements() {
               <div className="flex flex-wrap gap-1.5">
                 {group.companies.map((comp) => (
                   <span
-                    key={comp}
-                    className="text-[11px] font-semibold text-[#15182D] bg-white px-2.5 py-1 rounded-md border border-[#E7E9F0]"
+                    key={comp.name}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#15182D] bg-white px-2.5 py-1 rounded-md border border-[#E7E9F0] shadow-2xs"
                   >
-                    {comp}
+                    <img
+                      src={`https://www.google.com/s2/favicons?domain=${comp.domain}&sz=64`}
+                      alt={`${comp.name} logo`}
+                      width={14}
+                      height={14}
+                      loading="lazy"
+                      className="w-3.5 h-3.5 rounded-xs object-contain shrink-0"
+                    />
+                    <span>{comp.name}</span>
                   </span>
                 ))}
               </div>
