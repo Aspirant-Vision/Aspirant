@@ -1,16 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import {
   Star,
   Quote,
   Award,
-  CheckCircle2,
   Building,
-  Briefcase,
-  ChevronRight,
   Sparkles,
+  User,
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 import { cn } from "@/lib/utils";
@@ -142,15 +139,9 @@ export function StudentSuccessStories() {
               {/* Top Header: Student Avatar & Verified Badge */}
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  {/* High-Resolution Crisp Student Portrait with object-top */}
-                  <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-[#E7E9F0] shadow-xs shrink-0 bg-gray-100">
-                    <Image
-                      src={story.image}
-                      alt={story.name}
-                      fill
-                      sizes="64px"
-                      className="object-cover object-top"
-                    />
+                  {/* Clean Person Icon Avatar */}
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] flex items-center justify-center shrink-0">
+                    <User className="w-6 h-6 stroke-[2]" />
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-display font-bold text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-tight">
