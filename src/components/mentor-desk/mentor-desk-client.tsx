@@ -970,12 +970,12 @@ export function MentorDeskClient() {
         className="scroll-mt-24 py-12 sm:py-16 lg:py-20 bg-white border-y border-[#E7E9F0]"
       >
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Panel: Visual Image */}
-            <div className="lg:col-span-6">
-              <div className="relative h-64 sm:h-80 lg:h-[400px] rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-lg bg-slate-900">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            {/* Left Panel: Visual Image aligned to panel height */}
+            <div className="lg:col-span-6 flex">
+              <div className="relative w-full min-h-[280px] sm:min-h-[360px] lg:min-h-full rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-lg bg-slate-900">
                 <Image
-                  src="/images/explore-by-goal-v2.webp"
+                  src="/images/why_Aspirantvision.webp"
                   alt="Senior Academic Advisory Panel"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -998,75 +998,77 @@ export function MentorDeskClient() {
               </div>
             </div>
 
-            {/* Right Panel: Clean Content */}
-            <div className="lg:col-span-6 space-y-5">
+            {/* Right Panel: Clean Content + Inline Form */}
+            <div className="lg:col-span-6 flex flex-col justify-between bg-[#F7F8FC] rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5">
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider">
                   <BadgeCheck className="w-3.5 h-3.5" />
                   <span>Verified Advisory Panel</span>
                 </span>
-                <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight leading-tight">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight leading-tight">
                   Honest Guidance From{" "}
                   <span className="text-[#E31E2B]">Senior Academic Advisors</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#687086] leading-relaxed max-w-xl">
-                  Speak directly with experienced domain advisors who help you compare cutoffs, verify real fee structures, and shortlist colleges that fit your goals.
+                <p className="text-xs sm:text-sm text-[#687086] leading-relaxed">
+                  Speak directly with experienced domain advisors to compare cutoffs, verify fees, and shortlist colleges that fit your goals.
                 </p>
               </div>
 
-              <div className="space-y-3 pt-1">
-                {[
-                  {
-                    title: "Stream-Matched Specialists",
-                    desc: "Dedicated advisors for Engineering, Management, Healthcare, Law, and Design.",
-                  },
-                  {
-                    title: "Real Fee & Cutoff Clarity",
-                    desc: "Transparent breakdown of tuition, hostel costs, and merit eligibility.",
-                  },
-                  {
-                    title: "Zero Pressure, Zero Spam",
-                    desc: "Unbiased shortlisting tailored to your marks, budget, and career plans.",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="flex items-start gap-3 p-3 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0]"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
-                    <div>
-                      <div className="text-xs sm:text-sm font-bold text-[#15182D]">
-                        {item.title}
-                      </div>
-                      <div className="text-[11px] sm:text-xs text-[#687086] mt-0.5">
-                        {item.desc}
-                      </div>
-                    </div>
+              {!heroSubmitted ? (
+                <form onSubmit={handleHeroSubmit} className="bg-white rounded-2xl border border-[#E7E9F0] p-4 sm:p-5 space-y-3 shadow-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="text"
+                      required
+                      value={heroName}
+                      onChange={(e) => setHeroName(e.target.value)}
+                      placeholder="Full Name *"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      value={heroPhone}
+                      onChange={(e) => setHeroPhone(e.target.value)}
+                      placeholder="Mobile / WhatsApp *"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none"
+                    />
                   </div>
-                ))}
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() =>
-                    openBookingModal({
-                      programTitle: "1-on-1 Academic Advisory",
-                      streamLabel: "Verified Advisory Panel",
-                    })
-                  }
-                  className="tactile-btn-red px-6 py-3 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <span>Connect With an Advisor</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <Link
-                  href="/colleges"
-                  className="tactile-btn-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-[#15182D] inline-flex items-center gap-2"
-                >
-                  <span>Explore Colleges</span>
-                </Link>
-              </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <select
+                      value={heroStream}
+                      onChange={(e) =>
+                        handleHeroStreamChange(e.target.value as Exclude<StreamId, "all">)
+                      }
+                      aria-label="Select stream"
+                      className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none cursor-pointer"
+                    >
+                      {STREAM_TABS.filter((t) => t.id !== "all").map((tab) => (
+                        <option key={tab.id} value={tab.id}>
+                          {tab.label}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="submit"
+                      className="tactile-btn-red w-full py-2.5 px-4 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <span>Request Free Callback</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="bg-white rounded-2xl border border-emerald-200 p-5 text-center space-y-2">
+                  <CheckCircle2 className="w-7 h-7 text-emerald-600 mx-auto" />
+                  <div className="text-sm font-extrabold text-[#15182D]">
+                    Request Received, {heroName}!
+                  </div>
+                  <p className="text-xs text-[#687086]">
+                    Our advisor will connect with you shortly regarding {heroProgram}.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

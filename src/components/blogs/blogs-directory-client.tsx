@@ -63,9 +63,6 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
                 <span className="text-[#E31E2B]">Career Playbooks</span>
               </h1>
             </div>
-            <p className="text-sm text-[#475569] max-w-md leading-relaxed">
-              Independent college ROI comparisons, counselling check-lists, and entrance preparation guides curated by senior mentors.
-            </p>
           </div>
 
           {/* Lead Featured Story (Asymmetric 7/5 Editorial Spotlight) */}
