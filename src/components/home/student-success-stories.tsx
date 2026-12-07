@@ -183,13 +183,6 @@ export function StudentSuccessStories() {
           </div>
         ))}
       </div>
-
-      {/* Transparency Note */}
-      <div className="rounded-2xl p-4 bg-[#F7F8FC] border border-[#E7E9F0]">
-        <p className="text-[11px] sm:text-xs text-[#687086] font-medium">
-          Note: We publish genuine student testimonials and independently verified admission or placement details only with explicit student permission.
-        </p>
-      </div>
     </section>
   );
 }
