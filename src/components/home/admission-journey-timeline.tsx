@@ -381,15 +381,15 @@ export function AdmissionJourneyTimeline() {
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-white leading-tight tracking-tight">
+                  <h3 className="text-lg sm:text-2xl font-extrabold text-white leading-tight tracking-tight">
                     Get Guidance for Merit-Based and Institutional Admissions
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-                    Explore admission opportunities by focusing on merit-based selection and the specific admission processes that each institution offers. Our counsellors help students understand the eligibility requirements, the admission routes, the necessary documentation and the important deadlines.
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-xl">
+                    Clear guidance on merit cutoffs, documents, fees and admission deadlines.
                   </p>
 
-                  <div className="pt-1.5">
+                  <div className="pt-1.5 flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={() => openModal("Direct Merit Admissions - Eligibility Check")}
@@ -401,21 +401,19 @@ export function AdmissionJourneyTimeline() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
-                    How Our Counsellors Assist You
-                  </div>
+                <div className="lg:col-span-5 flex flex-wrap gap-2 lg:justify-end">
                   {[
-                    "College and course shortlisting",
-                    "Eligibility and cutoff guidance",
-                    "Application documentation support",
-                    "Fee structure information",
-                    "Admission process assistance",
+                    "Course Shortlisting",
+                    "Cutoff & Fee Clarity",
+                    "Document Support",
                   ].map((pt) => (
-                    <div key={pt} className="flex items-center gap-2 text-xs sm:text-[13px] text-white font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span
+                      key={pt}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-white font-semibold"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       <span>{pt}</span>
-                    </div>
+                    </span>
                   ))}
                 </div>
               </div>

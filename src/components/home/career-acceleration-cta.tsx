@@ -18,20 +18,18 @@ export function CareerAccelerationCta() {
               <Sparkles className="w-3.5 h-3.5" />
               <span>Career Acceleration Desk</span>
             </div>
-            <h3 className="font-display font-black text-xl sm:text-3xl text-white tracking-tight">
+            <h3 className="font-display font-black text-xl sm:text-2xl lg:text-3xl text-white tracking-tight">
               Unsure About Your Career Direction or Future Opportunities?
             </h3>
             <p className="text-xs sm:text-sm text-gray-200 leading-relaxed font-normal">
-              Picking a college is one step in your career path. Knowing what jobs your chosen course can lead to helps you make a school choice. You can get advice on course specialisations, what the industry needs, hiring trends and career paths that match your interests.
+              Get 1-on-1 guidance on course specialisations, placement trends and career paths.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px] sm:text-xs text-gray-200 font-medium text-left">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1 text-[11px] sm:text-xs text-gray-200 font-medium">
               {[
-                "Course-wise career guidance",
-                "Branch-wise placement information",
-                "College placement report analysis",
-                "Industry and recruiter insights",
-                "Career pathway recommendations",
+                "Course Guidance",
+                "Placement Insights",
+                "Career Pathways",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#22C55E] shrink-0" />
