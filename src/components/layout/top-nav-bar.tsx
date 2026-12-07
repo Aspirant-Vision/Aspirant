@@ -348,35 +348,7 @@ function TopNavBarContent() {
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E7E9F0] px-6 py-6 shadow-2xl space-y-4 animate-in fade-in duration-100 max-h-[85vh] overflow-y-auto">
-          {/* Featured Mobile MBA Shortcut - Clean, no wires, no sparks */}
-          <Link
-            href="/mba"
-            prefetch={true}
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              handleLinkClick("/mba");
-            }}
-            className={cn(
-              "block p-3.5 rounded-2xl border transition-all duration-200",
-              isMbaActive
-                ? "bg-red-50 border-[#E31E2B]"
-                : "bg-gray-50 border-gray-200 hover:border-[#E31E2B]"
-            )}
-          >
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-bold text-[#15182D]">
-                Looking for MBA | <span className="text-[#E31E2B] font-extrabold">PGDM</span>?
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-[#E31E2B] text-white text-[9px] font-extrabold uppercase tracking-wider">
-                2027
-              </span>
-            </div>
-            <p className="text-[11px] text-[#475569] font-medium leading-tight">
-              Direct merit counselling, premier B-School cutoffs &amp; seat allocation.
-            </p>
-          </Link>
-
+        <div className="lg:hidden bg-white border-b border-[#E7E9F0] px-6 py-4 shadow-2xl space-y-3 animate-in fade-in duration-100 max-h-[85vh] overflow-y-auto">
           <nav className="flex flex-col divide-y divide-gray-100">
             {navItems.map((item) => {
               const isSectionOpen = openMobileSection === item.name;
