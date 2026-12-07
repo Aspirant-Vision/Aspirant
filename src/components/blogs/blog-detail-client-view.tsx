@@ -172,9 +172,21 @@ export function BlogDetailClientView({
             {/* Clean Byline Row */}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#F1F3F7]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#15182D] text-white flex items-center justify-center font-extrabold text-xs tracking-wider">
-                  {getAuthorInitials(post.authorName)}
-                </div>
+                {post.authorImage ? (
+                  <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#E7E9F0] shrink-0">
+                    <Image
+                      src={post.authorImage}
+                      alt={post.authorName}
+                      fill
+                      sizes="40px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-[#15182D] text-white flex items-center justify-center font-extrabold text-xs tracking-wider">
+                    {getAuthorInitials(post.authorName)}
+                  </div>
+                )}
                 <div>
                   <div className="font-extrabold text-[#15182D] text-sm">
                     {post.authorName}

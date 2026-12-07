@@ -118,6 +118,13 @@ export const blogPostType = defineType({
       initialValue: "Senior Academic Advisory Team",
     }),
     defineField({
+      name: "authorImage",
+      title: "Author Image",
+      type: "image",
+      group: "meta",
+      options: { hotspot: true },
+    }),
+    defineField({
       name: "tags",
       title: "Topic Tags",
       type: "array",

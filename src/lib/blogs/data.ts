@@ -40,6 +40,7 @@ export interface BlogArticleDocument {
   readTime: string;
   authorName: string;
   authorRole: string;
+  authorImage?: string;
   featured: boolean;
   tags: string[];
   keyTakeaways?: string[];
@@ -369,6 +370,7 @@ export async function getAllBlogs(): Promise<BlogArticleDocument[]> {
       featured,
       "authorName": coalesce(authorName, "Aspirant Vision Editorial Desk"),
       "authorRole": coalesce(authorRole, "Senior Academic Advisory Team"),
+      "authorImage": authorImage.asset->url,
       "tags": coalesce(tags, []),
       body[] {
         ...,
