@@ -91,9 +91,6 @@ export function StudentSuccessStories() {
             Real Student Experiences.{" "}
             <span className="text-[#E31E2B]">Real Academic Journeys.</span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#687086] mt-1.5 max-w-2xl leading-relaxed">
-            Every student&apos;s college journey is different. Take a look at real student experiences to see how admission guidance helped bring clarity, structure, and confidence when comparing options.
-          </p>
         </div>
 
         {/* Filter Pills */}
