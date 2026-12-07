@@ -1090,26 +1090,31 @@ export function MentorDeskClient() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {SESSION_PILLARS.map((pillar) => (
-            <div
-              key={pillar.step}
-              className="bg-white rounded-2xl border border-[#E7E9F0] p-6 space-y-3 hover:shadow-md transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-red-50 text-[#E31E2B] border border-red-200 flex items-center justify-center">
-                  {pillar.icon}
+        <div className="relative">
+          {/* Subtle Desktop Connector Line */}
+          <div className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-[#E31E2B]/20 via-[#E31E2B]/50 to-[#E31E2B]/20 pointer-events-none" />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative z-10">
+            {SESSION_PILLARS.map((pillar) => (
+              <div
+                key={pillar.step}
+                className="group bg-white rounded-3xl border border-[#E7E9F0] p-6 space-y-3.5 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#E31E2B]/40 transition-all duration-300"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#E31E2B] border border-red-100 flex items-center justify-center group-hover:bg-[#E31E2B] group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-xs">
+                    {pillar.icon}
+                  </div>
+                  <span className="font-display text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F7F8FC] text-[#E31E2B] border border-[#E7E9F0] group-hover:bg-[#15182D] group-hover:text-white transition-colors duration-300">
+                    Step {pillar.step}
+                  </span>
                 </div>
-                <span className="font-display text-2xl font-extrabold text-gray-200">
-                  {pillar.step}
-                </span>
+                <h3 className="font-display text-base font-extrabold text-[#15182D] group-hover:text-[#E31E2B] transition-colors">
+                  {pillar.title}
+                </h3>
+                <p className="text-xs text-[#687086] leading-relaxed">{pillar.desc}</p>
               </div>
-              <h3 className="font-display text-base font-extrabold text-[#15182D]">
-                {pillar.title}
-              </h3>
-              <p className="text-xs text-[#687086] leading-relaxed">{pillar.desc}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
