@@ -158,8 +158,8 @@ export function ExploreByGoal() {
               <h3 className="text-lg sm:text-2xl font-extrabold text-white leading-snug">
                 Not Sure Which Course or College Is Right for You?
               </h3>
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                Choosing the academic path can be hard. Our admission counsellors assist you in reviewing your profile, entrance exam scores, interests and career goals so that you can find suitable colleges and courses. Get clarity on eligibility, college options, fee structures and admission requirements before you make your decision.
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-lg">
+                Talk 1-on-1 with a senior advisor to shortlist the right colleges, compare real fees, and plan your next step with confidence.
               </p>
               <div className="pt-1 flex flex-wrap items-center gap-2.5">
                 <button
