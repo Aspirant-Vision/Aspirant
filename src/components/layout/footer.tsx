@@ -26,7 +26,7 @@ export function Footer() {
   const { openModal } = useCounselingModal();
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#0C102C] to-[#070A1E] text-slate-300 w-full pt-8 sm:pt-12 pb-6 sm:pb-8 border-t border-white/10 overflow-x-clip">
+    <footer className="relative bg-gradient-to-b from-[#0C102C] to-[#070A1E] text-slate-300 w-full pt-6 sm:pt-8 pb-5 border-t border-white/10 overflow-x-clip">
       {/* Subtle Top Crimson Highlight Accent */}
       <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#E31E2B]/70 to-transparent pointer-events-none" />
 
@@ -35,7 +35,7 @@ export function Footer() {
 
       <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* 1. COMPACT EXECUTIVE ADVISORY TOP BAR */}
-        <div className="mb-8 sm:mb-10 p-4 sm:p-6 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="mb-5 sm:mb-6 p-3.5 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div className="flex items-start sm:items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-[#E31E2B]/20 border border-[#E31E2B]/40 text-[#FF6B6B] flex items-center justify-center shrink-0">
               <Headphones className="w-5 h-5" />
@@ -72,7 +72,7 @@ export function Footer() {
         </div>
 
         {/* 2. MAIN DIRECTORY GRID */}
-        <div className="grid grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-8 pb-8 sm:pb-10 border-b border-white/10">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 pb-5 sm:pb-6 border-b border-white/10">
           {/* Col 1: Brand & Credentials */}
           <div className="col-span-2 lg:col-span-4 space-y-4">
             <Logo inverted={true} />
