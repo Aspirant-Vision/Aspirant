@@ -136,8 +136,7 @@ export function StudentSuccessStories() {
         {filteredStories.map((story) => (
           <div
             key={story.id}
-            onClick={() => openModal(`Success Story: ${story.name}`)}
-            className="tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-[#E7E9F0] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between group bg-white min-w-0"
+            className="tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-[#E7E9F0] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group bg-white min-w-0"
           >
             <div>
               {/* Top Header: Student Avatar & Verified Badge */}
@@ -188,14 +187,6 @@ export function StudentSuccessStories() {
                 <p className="text-xs sm:text-[13px] text-[#15182D] font-normal leading-relaxed">
                   &ldquo;{story.quote}&rdquo;
                 </p>
-              </div>
-            </div>
-
-            {/* Bottom Card Footer */}
-            <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-1 text-[11px] text-[#687086] font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>With Student Permission</span>
               </div>
             </div>
           </div>
