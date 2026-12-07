@@ -35,7 +35,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     num: "1",
     stepNum: "STEP 01",
     title: "Discover",
-    desc: "Explore colleges, compare courses, check eligibility and shortlist institutions that fit your profile and preferences.",
+    desc: "Compare colleges, fees, and courses that fit your goals.",
     icon: Search,
     timeline: "Stage 01",
     keyFeature: "Compare Courses & Eligibility",
@@ -45,7 +45,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     num: "2",
     stepNum: "STEP 02",
     title: "Get Counselling",
-    desc: "Connect with an admission counsellor to discuss colleges, fee structures, entrance exam requirements and career goals.",
+    desc: "Talk 1-on-1 with an advisor to narrow down your best options.",
     icon: Headphones,
     timeline: "Stage 02",
     keyFeature: "One-on-One Advisory Call",
@@ -55,7 +55,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     num: "3",
     stepNum: "STEP 03",
     title: "Apply",
-    desc: "Understand application procedures, prepare the required documents, and complete the relevant college application process.",
+    desc: "Get help with forms, documents, and key deadlines.",
     icon: FileText,
     timeline: "Stage 03",
     keyFeature: "Documents & Deadline Support",
@@ -65,7 +65,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     num: "4",
     stepNum: "STEP 04",
     title: "Complete Admission",
-    desc: "Review your admission offer or official seat allotment, complete required formalities, and prepare for your academic journey.",
+    desc: "Review your offer, finish formalities, and get campus-ready.",
     icon: GraduationCap,
     timeline: "Stage 04",
     keyFeature: "Formalities & Seat Allotment Review",
@@ -97,7 +97,7 @@ export function AdmissionJourneyTimeline() {
           <div>
             <div className="mb-1.5">
               <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider">
-                — Interactive Admission Roadmap
+                — Admission Roadmap
               </span>
             </div>
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight">
