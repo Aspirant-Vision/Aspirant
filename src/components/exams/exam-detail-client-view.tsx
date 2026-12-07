@@ -188,12 +188,8 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                 {exam.title}
               </h1>
 
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-2xl">
-                {exam.summary}
-              </p>
-
               {/* Key Snapshot Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              <div className="grid grid-cols-2 gap-3 pt-1 max-w-md">
                 <div className="p-3 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0]">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
                     Form Deadline
@@ -208,22 +204,6 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                   </span>
                   <span className="text-xs sm:text-sm font-extrabold text-[#15182D] mt-0.5 block">
                     {exam.examDate}
-                  </span>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
-                    Mode
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold text-[#15182D] mt-0.5 block leading-snug">
-                    {exam.examMode}
-                  </span>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
-                    Total Marks
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold text-[#15182D] mt-0.5 block leading-snug">
-                    {exam.totalMarks}
                   </span>
                 </div>
               </div>
