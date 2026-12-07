@@ -81,9 +81,6 @@ export function HomeFaqSection() {
               Answers to Common Admission Questions
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#687086] max-w-md">
-            Everything you need to know about comparing institutions, checking eligibility and connecting with our advisory desk.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-start">
