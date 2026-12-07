@@ -22,31 +22,31 @@ export function WhyAspirantVision() {
       icon: Headphones,
       title: "Expert Counsellors",
       description:
-        "Get personalised guidance to understand college options, admission requirements and academic pathways.",
+        "Talk to real advisors who listen to your goals and guide you clearly.",
     },
     {
       icon: Layers,
       title: "College Information",
       description:
-        "Explore information about courses, fee structures, rankings, facilities and placement records.",
+        "Clear details on courses, fees, rankings, and campus placements.",
     },
     {
       icon: Zap,
       title: "End-to-End Guidance",
       description:
-        "Receive assistance with college shortlisting, application procedures, documentation and admission formalities.",
+        "Step-by-step help from shortlisting to admission paperwork.",
     },
     {
       icon: ShieldCheck,
       title: "Transparent Process",
       description:
-        "Understand admission requirements, fees and available options before making your decision.",
+        "Know the real fees, cutoffs, and rules before you decide.",
     },
     {
       icon: Sparkles,
       title: "Personalised Support",
       description:
-        "Get guidance based on your academic profile, course preferences, budget and career interests.",
+        "Advice tailored to your marks, budget, and career plans.",
     },
   ];
 
@@ -82,22 +82,22 @@ export function WhyAspirantVision() {
             </h2>
 
             <p className="font-body text-xs sm:text-sm text-[#4B5563] leading-relaxed font-normal">
-              Choosing a college means looking at factors, checking if you qualify and arranging your money. Aspirant Vision lets you find colleges, compare colleges and get help with college admission, all in one spot.
+              Picking a college shouldn&apos;t feel overwhelming. We help you compare options, check eligibility, and plan your next step with real people.
             </p>
 
             {/* Quick Trust Checklist */}
             <div className="space-y-2.5 pt-1 text-xs sm:text-sm font-semibold text-[#15182D]">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <span>20+ Years of Senior Academic Advisory</span>
+                <span>20+ Years of Real Counselling</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <span>Zero Hidden Fees or Advisory Markups</span>
+                <span>Honest Guidance, Zero Hidden Fees</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <span>2,500+ Verified NAAC &amp; NIRF Partner Campuses</span>
+                <span>2,500+ Verified Partner Campuses</span>
               </div>
             </div>
 
