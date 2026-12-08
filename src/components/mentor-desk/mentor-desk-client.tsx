@@ -127,7 +127,7 @@ export function MentorDeskClient() {
       <section className="relative overflow-hidden bg-neutral-900 text-white">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="/images/auth/campus_modern.jpg"
+            src="/images/vitaly-gariev-RqR2pnTpmHA-unsplash.jpg"
             alt="Mentor Desk"
             fill
             priority
