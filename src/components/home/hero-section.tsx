@@ -228,15 +228,15 @@ export function HeroSection() {
             </span>
           </h1>
 
-          {/* Supporting Copy - bold, crisp, completely readable without any enclosing card */}
-          <p className="relative z-10 font-body text-xs sm:text-lg text-[#15182D] font-semibold sm:font-bold leading-relaxed max-w-xl">
-            Find the college for you. Look through courses. Compare admission chances all over India. Get one-on-one college counselling and expert advice so you can make choices about your studies.
+          {/* Supporting Copy - crisp and concise */}
+          <p className="relative z-10 font-body text-xs sm:text-base text-[#15182D] font-semibold leading-relaxed max-w-lg">
+            Find top colleges, compare courses, and get 1-on-1 admission guidance across India.
           </p>
 
           {/* Search Engine Module - Solid, static, with live database autocomplete */}
           <div
             ref={containerRef}
-            className="relative bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 max-w-xl border border-[#E7E9F0] shadow-md z-30 min-w-0"
+            className="relative bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 max-w-2xl border border-[#E7E9F0] shadow-md z-30 min-w-0"
           >
             {/* Search Category Tabs with Skeuomorphic Pills */}
             <div className="flex items-center gap-1.5 sm:gap-2 mb-2 sm:mb-3 pb-2 border-b border-gray-100">
