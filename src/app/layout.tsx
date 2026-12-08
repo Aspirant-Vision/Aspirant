@@ -79,6 +79,69 @@ export default function RootLayout({
         </Script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.aspirantvision.com/#organization",
+                  name: "Aspirant Vision",
+                  url: "https://www.aspirantvision.com/",
+                  email: "info@aspirantvision.com",
+                  telephone: "+91 99383 62938",
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress:
+                      "HIG-86, Lumbini Vihar, Niladri Vihar, Chandrasekharpur",
+                    addressLocality: "Bhubaneswar",
+                    addressRegion: "Odisha",
+                    postalCode: "751021",
+                    addressCountry: "IN",
+                  },
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    telephone: "+91 99383 62938",
+                    email: "info@aspirantvision.com",
+                    contactType: "admissions enquiries",
+                    areaServed: "IN",
+                    availableLanguage: ["English", "Hindi"],
+                  },
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.aspirantvision.com/#website",
+                  url: "https://www.aspirantvision.com/",
+                  name: "Aspirant Vision",
+                  publisher: {
+                    "@id": "https://www.aspirantvision.com/#organization",
+                  },
+                  inLanguage: "en-IN",
+                },
+                {
+                  "@type": "WebPage",
+                  "@id": "https://www.aspirantvision.com/#webpage",
+                  url: "https://www.aspirantvision.com/",
+                  name: "Aspirant Vision | Find Your Dream College",
+                  description:
+                    "Discover colleges and courses, compare institutions and explore admission guidance with Aspirant Vision.",
+                  isPartOf: {
+                    "@id": "https://www.aspirantvision.com/#website",
+                  },
+                  about: {
+                    "@id": "https://www.aspirantvision.com/#organization",
+                  },
+                  publisher: {
+                    "@id": "https://www.aspirantvision.com/#organization",
+                  },
+                  inLanguage: "en-IN",
+                },
+              ],
+            }),
+          }}
+        />
         {/* Prevent hydration mismatches caused by Chrome autofill and password manager extensions injecting fdprocessedid */}
         <script
           dangerouslySetInnerHTML={{
