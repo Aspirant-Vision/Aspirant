@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { PublicShell } from "@/components/layout/public-shell";
 
@@ -10,6 +11,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aspirantvision.com"),
+  robots: {
+    index: false,
+    follow: false,
+  },
   title: {
     default: "Aspirant Vision | Your Gateway to Academic Excellence",
     template: "%s | Aspirant Vision",
@@ -60,6 +65,18 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PTFLZWG2"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Prevent hydration mismatches caused by Chrome autofill and password manager extensions injecting fdprocessedid */}
