@@ -246,7 +246,7 @@ export function MentorDeskClient() {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E31E2B] text-white text-[10px] font-extrabold uppercase tracking-wider">
                 1-on-1 Advisory
               </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-white">
                 Not Sure Which Exam or College Fits You?
               </h3>
               <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
