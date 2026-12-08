@@ -21,32 +21,27 @@ export function WhyAspirantVision() {
     {
       icon: Headphones,
       title: "Expert Counsellors",
-      description:
-        "Talk to real advisors who listen to your goals and guide you clearly.",
+      description: "Real advisors who listen and guide.",
     },
     {
       icon: Layers,
       title: "College Information",
-      description:
-        "Clear details on courses, fees, rankings, and campus placements.",
+      description: "Clear fees, rankings, and placements.",
     },
     {
       icon: Zap,
       title: "End-to-End Guidance",
-      description:
-        "Step-by-step help from shortlisting to admission paperwork.",
+      description: "Help from shortlisting to admission.",
     },
     {
       icon: ShieldCheck,
       title: "Transparent Process",
-      description:
-        "Know the real fees, cutoffs, and rules before you decide.",
+      description: "Real cutoffs and rules upfront.",
     },
     {
       icon: Sparkles,
       title: "Personalised Support",
-      description:
-        "Advice tailored to your marks, budget, and career plans.",
+      description: "Tailored to your marks and budget.",
     },
   ];
 
@@ -82,22 +77,22 @@ export function WhyAspirantVision() {
             </h2>
 
             <p className="font-body text-xs sm:text-sm text-[#4B5563] leading-relaxed font-normal">
-              Picking a college shouldn&apos;t feel overwhelming. We help you compare options, check eligibility, and plan your next step with real people.
+              We help you compare colleges and choose with confidence.
             </p>
 
             {/* Quick Trust Checklist */}
-            <div className="space-y-2.5 pt-1 text-xs sm:text-sm font-semibold text-[#15182D]">
+            <div className="space-y-2 pt-1 text-xs sm:text-sm font-semibold text-[#15182D]">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <span>20+ Years of Real Counselling</span>
+                <span>20+ Years of Counselling</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <span>Honest Guidance, Zero Hidden Fees</span>
+                <span>Zero Hidden Fees</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <span>2,500+ Verified Partner Campuses</span>
+                <span>2,500+ Partner Campuses</span>
               </div>
             </div>
 
