@@ -57,6 +57,7 @@ const SHOWCASE_IMAGES = [
 
 export function MentorDeskClient() {
   const [selectedExam, setSelectedExam] = useState<EntranceExamTile | null>(null);
+  const [preFooterExamId, setPreFooterExamId] = useState<string>(ENTRANCE_EXAMS[0].id);
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -71,11 +72,8 @@ export function MentorDeskClient() {
     setIsSuccess(false);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedExam) return;
+  const submitEnquiryForExam = async (exam: EntranceExamTile) => {
     setErrorMessage(null);
-
     const cleanPhone = phone.replace(/[^\d+]/g, "").trim();
     if (!fullName.trim()) {
       setErrorMessage("Please enter your full name.");
@@ -96,8 +94,8 @@ export function MentorDeskClient() {
         phone: cleanPhone,
         email: resolvedEmail,
         preferredLocation: "Mentor Desk",
-        currentQualification: `${selectedExam.name} (${selectedExam.stream})`,
-        enquiryMessage: `[Mentor Desk] Entrance Exam: ${selectedExam.name} | Stream: ${selectedExam.stream}${
+        currentQualification: `${exam.name} (${exam.stream})`,
+        enquiryMessage: `[Mentor Desk] Entrance Exam: ${exam.name} | Stream: ${exam.stream}${
           score.trim() ? ` | Score / Percentile: ${score.trim()}` : ""
         }`,
         source: "mentor_desk_exam_selector",
@@ -115,6 +113,12 @@ export function MentorDeskClient() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedExam) return;
+    await submitEnquiryForExam(selectedExam);
   };
 
   return (
@@ -225,7 +229,147 @@ export function MentorDeskClient() {
         </div>
       </section>
 
-      {/* 4. SIMPLE EXAM COUNSELLOR FORM MODAL */}
+      {/* 4. DUAL-PANEL PRE-FOOTER COUNSELLING CARD */}
+      <section className="pb-12 sm:pb-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-3xl border border-[#E7E9F0] shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          {/* Left Panel: Visual + Copy */}
+          <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[320px] bg-slate-900 flex items-end p-6 sm:p-8 text-white">
+            <Image
+              src="/images/why_Aspirantvision.webp"
+              alt="Counselling Advisory"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent" />
+            <div className="relative z-10 space-y-2.5 max-w-md">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E31E2B] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                1-on-1 Advisory
+              </span>
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
+                Not Sure Which Exam or College Fits You?
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Get free, unbiased guidance on cutoffs, fees, and college shortlisting.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Panel: Clean Inline Form */}
+          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-[#FAFBFD]">
+            {!isSuccess ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const exam =
+                    ENTRANCE_EXAMS.find((ex) => ex.id === preFooterExamId) || ENTRANCE_EXAMS[0];
+                  submitEnquiryForExam(exam);
+                }}
+                className="space-y-3.5"
+              >
+                <div>
+                  <h4 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D]">
+                    Request a Free Callback
+                  </h4>
+                  <p className="text-xs text-[#687086] mt-0.5">
+                    Share your details and our counsellor will reach out shortly.
+                  </p>
+                </div>
+
+                {errorMessage && (
+                  <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-[#E31E2B] text-xs font-semibold">
+                    {errorMessage}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="relative">
+                    <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Full Name *"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-white focus:border-[#E31E2B] outline-none"
+                    />
+                  </div>
+                  <div className="relative">
+                    <span className="text-xs font-bold text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 select-none">
+                      +91
+                    </span>
+                    <input
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="Mobile / WhatsApp *"
+                      className="w-full pl-11 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-white focus:border-[#E31E2B] outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Email Address (Optional)"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-white focus:border-[#E31E2B] outline-none"
+                    />
+                  </div>
+                  <select
+                    value={preFooterExamId}
+                    onChange={(e) => setPreFooterExamId(e.target.value)}
+                    aria-label="Select entrance exam"
+                    className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-[#E7E9F0] bg-white text-[#15182D] focus:border-[#E31E2B] outline-none cursor-pointer"
+                  >
+                    {ENTRANCE_EXAMS.map((ex) => (
+                      <option key={ex.id} value={ex.id}>
+                        {ex.name} — {ex.stream}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="tactile-btn-red w-full py-3 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Submitting...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Connect With Counsellor</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+            ) : (
+              <div className="py-6 text-center space-y-3">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <h4 className="font-display text-lg font-extrabold text-[#15182D]">
+                  Request Received!
+                </h4>
+                <p className="text-xs text-[#687086]">
+                  Thank you, <strong>{fullName}</strong>. Our counsellor will connect with you shortly.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. SIMPLE EXAM COUNSELLOR FORM MODAL */}
       {selectedExam && (
         <div
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
