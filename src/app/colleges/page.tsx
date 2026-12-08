@@ -77,36 +77,27 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
 
           {/* Hero Grid: Narrative (Left) + Crisp Architectural Campus Visual (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Column: Headlines, Trust Marks & Quick Metrics */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#15182D] text-white text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-red-400" />
-                <span>{meta.badge}</span>
+            {/* Left Column: Headlines, MBA Highlight & Quick Metrics */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#15182D] text-white text-xs font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5 text-red-400" />
+                  <span>{meta.badge}</span>
+                </div>
+                <Link
+                  href="/mba"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E31E2B] hover:bg-[#c91622] text-white text-xs font-extrabold tracking-wide shadow-xs transition-colors"
+                >
+                  <span>MBA | PGDM Hub</span>
+                  <span className="px-1.5 py-0.2 rounded-full bg-white text-[#E31E2B] text-[9px] font-black">
+                    2027
+                  </span>
+                </Link>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#15182D] tracking-tight leading-[1.14]">
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#15182D] tracking-tight leading-[1.14]">
                 {meta.titlePrefix} <span className="text-[#E31E2B]">{meta.highlightedText}</span> {meta.titleSuffix}
               </h1>
-
-              <p className="font-body text-sm sm:text-base text-gray-600 leading-relaxed max-w-2xl">
-                {meta.description}
-              </p>
-
-              {/* Trust Highlights Row */}
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 text-xs text-gray-700 font-semibold">
-                <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-full px-3 py-1">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>{meta.trustBadge1}</span>
-                </div>
-                <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-full px-3 py-1">
-                  <Award className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>{meta.trustBadge2}</span>
-                </div>
-                <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-full px-3 py-1">
-                  <ShieldCheck className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                  <span>{meta.trustBadge3}</span>
-                </div>
-              </div>
 
               {/* Quick Metrics Bar */}
               <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 max-w-xl">
