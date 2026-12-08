@@ -189,7 +189,7 @@ export function HeroSection() {
       {/* 1. CINEMATIC FULL-WIDTH BACKGROUND PHOTOGRAPHY (herobg.png) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <Image
-          src="/images/herobg.png"
+          src="/images/vitaly-gariev-RqR2pnTpmHA-unsplash.jpg"
           alt="Premier Academic Campus and Aspirant Vision Student"
           fill
           priority
