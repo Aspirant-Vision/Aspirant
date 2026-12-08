@@ -123,11 +123,11 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
         </div>
       </section>
 
-      {/* Sticky Editorial Filter Bar (Dropdown on mobile, clean wrap on desktop — zero horizontal scroll) */}
-      <div className="sticky top-[64px] sm:top-[72px] z-30 bg-white/95 backdrop-blur-md border-b border-[#E7E9F0]">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-2.5 py-2.5">
-          {/* Mobile Category Dropdown */}
-          <div className="md:hidden">
+      {/* Sticky Editorial Filter Bar */}
+      <div className="sticky top-[56px] sm:top-[64px] z-30 bg-white/95 backdrop-blur-md border-b border-[#E7E9F0]">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-2.5">
+          {/* Category Dropdown */}
+          <div className="w-full sm:w-56">
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value as (typeof CATEGORIES)[number])}
@@ -140,28 +140,6 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
                 </option>
               ))}
             </select>
-          </div>
-
-          {/* Desktop Wrapped Tabs */}
-          <div className="hidden md:flex flex-wrap items-center gap-1">
-            {CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={cn(
-                    "px-3.5 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-all cursor-pointer",
-                    active
-                      ? "bg-[#15182D] text-white"
-                      : "text-[#687086] hover:text-[#15182D] hover:bg-[#F1F3F7]"
-                  )}
-                >
-                  {cat}
-                </button>
-              );
-            })}
           </div>
 
           <div className="relative w-full md:w-72 shrink-0">
