@@ -178,7 +178,7 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
             Find Colleges That Match Your Academic Goals
           </h2>
           <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl">
-            Find colleges and universities in India. Look into their courses, admission rules, fee details, rankings and placement records to help you choose the college.
+            Compare courses, fees, rankings, and placement records across India.
           </p>
         </div>
 
