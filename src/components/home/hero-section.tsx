@@ -194,7 +194,7 @@ export function HeroSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[64%_top] sm:object-[82%_center]"
+          className="object-cover object-top"
         />
       </div>
 
