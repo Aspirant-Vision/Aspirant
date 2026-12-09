@@ -360,22 +360,6 @@ export function AdmissionJourneyTimeline() {
                     </button>
                   </div>
                 </div>
-
-                <div className="lg:col-span-5 flex flex-wrap gap-2 lg:justify-end">
-                  {[
-                    "Course Shortlisting",
-                    "Cutoff & Fee Clarity",
-                    "Document Support",
-                  ].map((pt) => (
-                    <span
-                      key={pt}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-white font-semibold"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>{pt}</span>
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
