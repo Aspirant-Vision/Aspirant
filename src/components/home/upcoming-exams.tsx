@@ -107,13 +107,13 @@ export function UpcomingExams({
                 className="flex items-start sm:items-center gap-3 sm:gap-4 flex-1 min-w-0"
               >
                 {/* Dedicated Exam Thumbnail */}
-                <div className="relative w-14 h-14 sm:w-24 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-[#E7E9F0] bg-[#15182D]">
+                <div className="relative w-20 h-14 sm:w-32 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-[#E7E9F0] bg-white">
                   <Image
                     src={exam.heroImage}
                     alt={exam.shortName}
                     fill
-                    sizes="96px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    sizes="128px"
+                    className="object-contain p-0.5 group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute bottom-1 left-1.5 right-1.5 text-white text-[10px] font-extrabold leading-tight flex items-center justify-between">
