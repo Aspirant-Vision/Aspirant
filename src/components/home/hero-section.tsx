@@ -382,23 +382,13 @@ export function HeroSection() {
 
             {/* LIVE AUTOCOMPLETE DROPDOWN POPOVER (only when user types) */}
             {isOpen && searchQuery.trim().length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-2.5 z-50 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden divide-y divide-gray-100 max-h-[380px] flex flex-col">
-                {/* Header status */}
-                <div className="px-4 py-2 bg-gray-50/80 flex items-center justify-between text-[11px] text-[#687086] font-medium border-b border-gray-100">
-                  <span>
-                    {isLoading ? (
-                      <span className="flex items-center gap-1.5 text-red-600 font-semibold">
-                        <Loader2 className="w-3 h-3 animate-spin" />
-                        Fetching live database results...
-                      </span>
-                    ) : searchQuery.trim() ? (
-                      `Matching suggestions for "${searchQuery}"`
-                    ) : (
-                      "Popular & Recommended Searches"
-                    )}
-                  </span>
-                  <span className="text-[10px] text-gray-400">Use ↑↓ keys to navigate</span>
-                </div>
+              <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-white rounded-2xl shadow-xl border border-[#E7E9F0] overflow-hidden max-h-[340px] flex flex-col">
+                {isLoading && (
+                  <div className="px-4 py-2 bg-[#FAFBFD] flex items-center gap-1.5 text-[11px] text-[#E31E2B] font-semibold border-b border-gray-100">
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                    <span>Searching...</span>
+                  </div>
+                )}
 
                 {/* Suggestions List Body */}
                 <div className="overflow-y-auto flex-1 p-2 space-y-3">
@@ -598,16 +588,13 @@ export function HeroSection() {
                 </div>
 
                 {/* Footer Action */}
-                <div className="p-2.5 bg-gray-50 flex items-center justify-between border-t border-gray-100">
-                  <span className="text-[11px] text-gray-500 font-medium">
-                    Press <kbd className="px-1.5 py-0.5 bg-white border border-gray-300 rounded text-[10px] font-mono text-gray-700 shadow-2xs">Enter ↵</kbd> to view full results
-                  </span>
+                <div className="px-3.5 py-2 bg-[#FAFBFD] flex items-center justify-end border-t border-gray-100">
                   <button
                     type="button"
                     onClick={(e) => handleSearch(e)}
-                    className="text-xs font-bold text-[#E31E2B] hover:text-red-700 flex items-center gap-1 transition-colors"
+                    className="text-xs font-bold text-[#E31E2B] hover:text-red-700 flex items-center gap-1 transition-colors cursor-pointer"
                   >
-                    <span>View all matching results</span>
+                    <span>View all results</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
