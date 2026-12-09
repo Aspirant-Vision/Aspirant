@@ -209,15 +209,6 @@ export function HeroSection() {
               <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E31E2B]" />
               <span>India&apos;s Trusted College Admission Partner</span>
             </div>
-
-            {/* Mobile-only compact Students Guided chip */}
-            <div
-              onClick={() => openModal("50,000+ Guided Students Showcase")}
-              className="inline-flex sm:hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#E7E9F0] text-[10px] font-bold text-[#15182D] shadow-2xs cursor-pointer"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>50,000+ Students Guided</span>
-            </div>
           </div>
 
           {/* Main Headline - crystal clear contrast over light campus background */}
@@ -646,34 +637,6 @@ export function HeroSection() {
                   {item.label}
                 </button>
               ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 3. FLOATING TACTILE BADGE: TOP RIGHT (50,000+ Students Guided) */}
-        <div className="hidden lg:block absolute top-10 right-16 z-20">
-          <div
-            onClick={() => openModal("50,000+ Guided Students Showcase")}
-            className="rounded-2xl px-5 py-3 flex items-center gap-3.5 shadow-md bg-white/95 backdrop-blur-md border border-[#E7E9F0] cursor-pointer"
-          >
-            <div className="flex -space-x-2 overflow-hidden">
-              <div className="inline-block h-8 w-8 rounded-full ring-2 ring-white overflow-hidden bg-gray-200 relative shadow-sm">
-                <Image src="/images/hero-single-student.webp" alt="Student" fill className="object-cover" />
-              </div>
-              <div className="inline-block h-8 w-8 rounded-full ring-2 ring-white overflow-hidden bg-amber-100 relative shadow-sm">
-                <Image src="/images/ss_crops/student_1_highres.jpg" alt="Student" fill className="object-cover object-top" />
-              </div>
-              <div className="inline-block h-8 w-8 rounded-full ring-2 ring-white overflow-hidden bg-rose-100 relative shadow-sm">
-                <Image src="/images/ss_crops/priya_sharma.png" alt="Student" fill className="object-cover" />
-              </div>
-            </div>
-            <div>
-              <div className="font-display font-extrabold text-sm text-[#15182D] leading-none">
-                50,000+
-              </div>
-              <div className="text-[11px] font-semibold text-[#687086] mt-0.5">
-                Students Guided
-              </div>
             </div>
           </div>
         </div>
