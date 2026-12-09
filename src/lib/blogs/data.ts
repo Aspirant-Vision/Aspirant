@@ -402,7 +402,7 @@ export async function getAllBlogs(): Promise<BlogArticleDocument[]> {
     }
   }
 
-  return BLOGS_MOCK_CATALOG;
+  return [];
 }
 
 export async function getBlogBySlug(slug: string): Promise<BlogArticleDocument | null> {

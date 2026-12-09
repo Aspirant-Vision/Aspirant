@@ -22,11 +22,14 @@ function getCategoryStyle(category: string): string {
 }
 
 export function BlogsMagazine({
-  blogs = BLOGS_MOCK_CATALOG,
+  blogs = [],
 }: {
   blogs?: BlogArticleDocument[];
 }) {
-  const articles = (blogs.length > 0 ? blogs : BLOGS_MOCK_CATALOG).slice(0, 3);
+  const articles = blogs.slice(0, 3);
+  if (articles.length === 0) {
+    return null;
+  }
 
   return (
     <section

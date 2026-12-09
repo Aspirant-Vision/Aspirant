@@ -143,13 +143,12 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
     };
   });
 
-  // Merge dynamic colleges first, followed by static showcases (avoiding duplicate names)
-  const allColleges: CollegeShowcase[] = [
-    ...dynamicCards,
-    ...FEATURED_COLLEGES.filter(
-      (fc) => !dynamicCards.some((dc) => dc.name.toLowerCase().includes(fc.name.toLowerCase().split(" ")[0]))
-    ),
-  ];
+  // Only render live database colleges (no dummy fallback)
+  const allColleges: CollegeShowcase[] = dynamicCards;
+
+  if (allColleges.length === 0) {
+    return null;
+  }
 
   const maxIndex = Math.max(0, allColleges.length - 3);
 
