@@ -76,7 +76,7 @@ export function StudentSuccessStories() {
   );
 
   return (
-    <section id="testimonials" className="py-6 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="testimonials" className="py-5 sm:py-8 lg:py-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* Editorial Section Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-12 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-6">
         <div>

@@ -191,7 +191,7 @@ export function FindIdealCollege() {
   return (
     <section
       id="finder"
-      className="py-6 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6"
+      className="py-5 sm:py-8 lg:py-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6"
     >
       {/* Filter Card */}
       <div className="bg-gradient-to-br from-[#171B52] via-[#10143E] to-[#171B52] rounded-2xl sm:rounded-[32px] p-4 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden">

@@ -68,7 +68,7 @@ export function HomeFaqSection() {
   return (
     <section
       id="faq"
-      className="py-10 sm:py-16 lg:py-20 bg-[#F7F8FC] border-t border-[#E7E9F0]"
+      className="py-5 sm:py-8 lg:py-10 bg-[#F7F8FC] border-t border-[#E7E9F0]"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 sm:mb-10 gap-3 border-b border-[#E7E9F0] pb-4 sm:pb-5">

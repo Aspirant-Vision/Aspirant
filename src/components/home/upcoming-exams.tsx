@@ -24,7 +24,7 @@ export function UpcomingExams({
   return (
     <section
       id="exams"
-      className="py-6 sm:py-14 lg:py-16 bg-[#171B52]/[0.02] border-y border-[#E7E9F0]"
+      className="py-5 sm:py-8 lg:py-10 bg-[#171B52]/[0.02] border-y border-[#E7E9F0]"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header */}

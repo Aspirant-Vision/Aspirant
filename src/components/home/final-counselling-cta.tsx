@@ -52,7 +52,7 @@ export function FinalCounsellingCta() {
   ];
 
   return (
-    <section id="counselling" className="py-6 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="counselling" className="py-5 sm:py-8 lg:py-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* 1. 3 STUDENT PROTECTION & TRANSPARENCY CARDS */}
       <div className="mb-6 sm:mb-10">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-6 gap-2 border-b border-[#E7E9F0] pb-3 sm:pb-4">

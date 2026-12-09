@@ -31,7 +31,7 @@ export function BlogsMagazine({
   return (
     <section
       id="blog"
-      className="py-6 sm:py-12 lg:py-14 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
+      className="py-5 sm:py-8 lg:py-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-6 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-5">

@@ -46,7 +46,7 @@ export function WhyAspirantVision() {
   ];
 
   return (
-    <section id="why" className="py-6 sm:py-14 lg:py-20 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="why" className="py-5 sm:py-8 lg:py-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* 32px Rounded Tactile Canvas with Clearly Visible Campus Background Image */}
       <div className="relative rounded-2xl sm:rounded-[32px] overflow-hidden border border-[#E7E9F0] shadow-2xl bg-white p-3.5 sm:p-10 lg:p-16">
         {/* Authentic Academic Campus Photography (Why Aspirant Vision Custom Visual) */}

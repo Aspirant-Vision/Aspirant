@@ -90,7 +90,7 @@ export function AdmissionJourneyTimeline() {
   }, [isPaused]);
 
   return (
-    <section id="journey" className="py-6 sm:py-14 lg:py-20 bg-white border-y border-[#E7E9F0] overflow-x-clip">
+    <section id="journey" className="py-5 sm:py-8 lg:py-10 bg-white border-y border-[#E7E9F0] overflow-x-clip">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with Live Progression Controls */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-10 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-6">
