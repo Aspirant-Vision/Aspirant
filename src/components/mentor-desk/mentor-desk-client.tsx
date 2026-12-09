@@ -23,13 +23,13 @@ interface EntranceExamTile {
 }
 
 const ENTRANCE_EXAMS: EntranceExamTile[] = [
-  { id: "cat", name: "CAT", stream: "Management (MBA / PGDM)", image: "/images/disciplines/management.jpg" },
-  { id: "xat", name: "XAT", stream: "Management (MBA / PGDM)", image: "/images/disciplines/management.jpg" },
-  { id: "ojee", name: "OJEE", stream: "Engineering & Management", image: "/images/disciplines/engineering.jpg" },
-  { id: "jee-main", name: "JEE Main", stream: "Engineering (B.Tech / B.E.)", image: "/images/disciplines/engineering.jpg" },
-  { id: "neet-ug", name: "NEET UG", stream: "Medical & Healthcare", image: "/images/disciplines/medical.jpg" },
+  { id: "cat", name: "CAT", stream: "Management (MBA / PGDM)", image: "/images/CAT.webp" },
+  { id: "xat", name: "XAT", stream: "Management (MBA / PGDM)", image: "/images/CAT.webp" },
+  { id: "ojee", name: "OJEE", stream: "Engineering & Management", image: "/images/ojee 2027.webp" },
+  { id: "jee-main", name: "JEE Main", stream: "Engineering (B.Tech / B.E.)", image: "/images/JEE main 2027.webp" },
+  { id: "neet-ug", name: "NEET UG", stream: "Medical & Healthcare", image: "/images/Neet ug 2027.webp" },
   { id: "clat", name: "CLAT", stream: "Law (BA LL.B / LL.M)", image: "/images/disciplines/law.jpg" },
-  { id: "bitsat", name: "BITSAT", stream: "Engineering (B.Tech)", image: "/images/disciplines/engineering.jpg" },
+  { id: "bitsat", name: "BITSAT", stream: "Engineering (B.Tech)", image: "/images/BItsat2027.webp" },
   { id: "cuet", name: "CUET", stream: "UG & PG Programs", image: "/images/disciplines/arts.jpg" },
   { id: "mat", name: "MAT", stream: "Management (MBA / PGDM)", image: "/images/disciplines/management.jpg" },
   { id: "snap", name: "SNAP", stream: "Management (MBA)", image: "/images/disciplines/management.jpg" },
@@ -39,17 +39,17 @@ const ENTRANCE_EXAMS: EntranceExamTile[] = [
 
 const SHOWCASE_IMAGES = [
   {
-    src: "/images/explore-by-goal-v2.webp",
+    src: "/images/1 on 1.webp",
     title: "1-on-1 Exam Counselling",
     caption: "Shortlist colleges matched to your score",
   },
   {
-    src: "/images/why_Aspirantvision.webp",
+    src: "/images/verified fee & cutoff.webp",
     title: "Verified Fee & Cutoff Clarity",
     caption: "Transparent guidance across campuses",
   },
   {
-    src: "/images/top_admission.webp",
+    src: "/images/end to end application.webp",
     title: "End-to-End Application Help",
     caption: "From form filling to admission formalities",
   },
@@ -127,7 +127,7 @@ export function MentorDeskClient() {
       <section className="relative overflow-hidden bg-neutral-900 text-white">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="/images/vitaly-gariev-RqR2pnTpmHA-unsplash.jpg"
+            src="/images/Mentor Desk Hero.webp"
             alt="Mentor Desk"
             fill
             priority
@@ -235,7 +235,7 @@ export function MentorDeskClient() {
           {/* Left Panel: Visual + Copy */}
           <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[320px] bg-slate-900 flex items-end p-6 sm:p-8 text-white">
             <Image
-              src="/images/why_Aspirantvision.webp"
+              src="/images/why aspirant vision (1).webp"
               alt="Counselling Advisory"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

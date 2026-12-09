@@ -138,7 +138,7 @@ export function ExploreByGoal() {
       <div className="mt-6 sm:mt-10 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-sm bg-slate-900 group">
         <div className="relative min-h-[220px] sm:min-h-[240px] w-full flex items-center">
           <Image
-            src="/images/explore-by-goal-v2.webp"
+            src="/images/academic advisory.webp"
             alt="Direct Academic Advisory - Aspirant Vision"
             fill
             sizes="100vw"

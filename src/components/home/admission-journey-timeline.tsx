@@ -321,7 +321,7 @@ export function AdmissionJourneyTimeline() {
         <div className="mt-6 sm:mt-10 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-md bg-slate-900">
           <div className="relative min-h-[220px] w-full flex items-center">
             <Image
-              src="/images/top_admission.webp"
+              src="/images/merit admission.webp"
               alt="Direct Merit Admissions - Aspirant Vision"
               fill
               sizes="100vw"

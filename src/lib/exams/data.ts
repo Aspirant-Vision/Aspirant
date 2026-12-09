@@ -117,7 +117,7 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
     appOpen: "Nov 01, 2025",
     deadline: "Dec 15, 2025",
     examDate: "Jan 22 – 31, 2027",
-    heroImage: "/images/disciplines/engineering.jpg",
+    heroImage: "/images/JEE main 2027.webp",
     summary:
       "India's premier national engineering entrance test conducted by NTA for B.Tech, B.E., and B.Arch admissions across central and state technical universities.",
     overviewDetails:
@@ -218,7 +218,7 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
     appOpen: "Aug 02, 2025",
     deadline: "Sep 20, 2025",
     examDate: "Nov 30, 2025",
-    heroImage: "/images/disciplines/management.jpg",
+    heroImage: "/images/CAT.webp",
     summary:
       "The flagship national management aptitude exam conducted by the IIMs for admission into 21 IIMs, FMS Delhi, MDI Gurgaon, SPJIMR, and 1,200+ premier MBA/PGDM institutes.",
     overviewDetails:
@@ -319,7 +319,7 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
     appOpen: "Feb 09, 2027",
     deadline: "Mar 16, 2027",
     examDate: "May 03, 2027",
-    heroImage: "/images/disciplines/medical.jpg",
+    heroImage: "/images/Neet ug 2027.webp",
     summary:
       "The sole national medical entrance examination for MBBS, BDS, BAMS, BHMS, BSMS, BUMS, and B.Sc Nursing admissions across AIIMS, JIPMER, Government Medical Colleges, and Deemed Universities.",
     overviewDetails:
@@ -415,7 +415,7 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
     appOpen: "Jan 15, 2027",
     deadline: "Apr 11, 2027",
     examDate: "May 19 – 24, 2027",
-    heroImage: "/images/auth/campus_modern.jpg",
+    heroImage: "/images/BItsat2027.webp",
     summary:
       "University-level online admission test conducted by BITS Pilani for Integrated First Degree B.E., B.Pharm, and M.Sc programs at Pilani, K.K. Birla Goa, and Hyderabad campuses.",
     overviewDetails:
@@ -510,7 +510,7 @@ export const EXAMS_MOCK_CATALOG: SanityExamDocument[] = [
     appOpen: "Jan 25, 2027",
     deadline: "Mar 22, 2027",
     examDate: "May 06 – 10, 2027",
-    heroImage: "/images/auth/campus_library.jpg",
+    heroImage: "/images/ojee 2027.webp",
     summary:
       "State-level entrance & centralized counselling portal for B.Tech (Lateral Entry & Special OJEE), MBA, MCA, B.Pharm, M.Pharm, and Integrated MBA admissions across Odisha's government and private universities.",
     overviewDetails:
