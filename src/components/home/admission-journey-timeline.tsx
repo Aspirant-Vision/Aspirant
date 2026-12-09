@@ -325,7 +325,7 @@ export function AdmissionJourneyTimeline() {
               alt="Direct Merit Admissions - Aspirant Vision"
               fill
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-top"
             />
             <div className="relative z-10 w-full h-full bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/55 flex items-center p-5 sm:p-8 lg:p-10">
               <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
