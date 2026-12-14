@@ -307,7 +307,7 @@ export function FindIdealCollege() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="tactile-btn-red w-full text-white py-3 px-6 rounded-2xl font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
+                className="bg-white hover:bg-slate-100 w-full text-[#0F2A44] py-3 px-6 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 shadow-md transition-colors"
               >
                 {isLoading ? (
                   <>
