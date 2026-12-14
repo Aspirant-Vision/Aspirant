@@ -598,7 +598,7 @@ export function MbaPageClient({
   const [formError, setFormError] = useState<string | null>(null);
 
   // FAQ open toggle
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Filtered colleges logic
   const filteredColleges = allColleges.filter((college) => {
@@ -688,8 +688,6 @@ export function MbaPageClient({
                 <span>350+ Partner B-Schools</span>
                 <span className="text-white/40">•</span>
                 <span className="text-emerald-300">₹34.8 LPA Top Placement</span>
-                <span className="text-white/40">•</span>
-                <span>Zero Donation Policy</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-5 pt-2">
@@ -835,104 +833,10 @@ export function MbaPageClient({
                           </>
                         )}
                       </button>
-
-                      <div className="flex items-center justify-center gap-1.5 text-[10px] font-semibold text-[#687086] pt-0.5">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>100% Free Consultation • Zero Spam</span>
-                      </div>
                     </form>
                   )}
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ======================================================== */}
-      {/* 2. MBA VS PGDM: CLARITY & DECISION MATRIX */}
-      {/* ======================================================== */}
-      <section className="py-10 sm:py-16 bg-white border-b border-[#E7E9F0]">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
-              — Critical Clarity for Aspirants
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#15182D] tracking-tight">
-              MBA vs PGDM: What is the Real Difference?
-            </h2>
-            <p className="text-xs sm:text-sm text-[#687086] mt-2">
-              Demystifying the degree vs diploma confusion so you can choose the optimal career accelerator.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            {/* MBA Card */}
-            <div className="tactile-card rounded-2xl p-5 sm:p-7 bg-[#F7F8FC] border border-[#E7E9F0]">
-              <div className="flex items-center justify-between mb-4">
-                <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
-                  University Degree
-                </span>
-                <span className="text-xs font-bold text-[#687086]">UGC Recognized</span>
-              </div>
-              <h3 className="font-display text-xl font-extrabold text-[#15182D] mb-2">
-                MBA (Master of Business Administration)
-              </h3>
-              <p className="text-xs sm:text-sm text-[#687086] leading-relaxed mb-4">
-                Conferred directly by recognized universities (e.g. FMS Delhi, NMIMS, KIIT, Symbiosis). Follows a formal university exam syllabus and structured credit semester framework.
-              </p>
-              <ul className="space-y-2.5 text-xs text-[#15182D] font-medium border-t border-gray-200/80 pt-4">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Accreditation:</strong> Conferred by UGC approved universities.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Curriculum:</strong> High theoretical depth with structured semester exams.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Academic Value:</strong> Direct eligibility for government posts and Ph.D abroad.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Fees Range:</strong> ₹2.5 Lakhs (FMS) to ₹26.8 Lakhs (SIBM Pune).</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* PGDM Card */}
-            <div className="tactile-card rounded-2xl p-5 sm:p-7 bg-red-50/30 border border-red-200">
-              <div className="flex items-center justify-between mb-4">
-                <span className="px-3 py-1 rounded-full bg-red-100 text-[#E31E2B] text-xs font-bold">
-                  Autonomous Industry Diploma
-                </span>
-                <span className="text-xs font-bold text-[#E31E2B]">AICTE + AIU Equivalence</span>
-              </div>
-              <h3 className="font-display text-xl font-extrabold text-[#15182D] mb-2">
-                PGDM (Post Graduate Diploma in Management)
-              </h3>
-              <p className="text-xs sm:text-sm text-[#687086] leading-relaxed mb-4">
-                Offered by autonomous premier institutes (e.g. XLRI, IIMs historically, SPJIMR, Great Lakes, BIMTECH). Dynamic curriculum updated annually by corporate board members.
-              </p>
-              <ul className="space-y-2.5 text-xs text-[#15182D] font-medium border-t border-red-200/60 pt-4">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
-                  <span><strong>Accreditation:</strong> Approved by AICTE, with AIU granting full MBA degree status.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
-                  <span><strong>Curriculum:</strong> Harvard business case studies, live simulations, industry immersion.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
-                  <span><strong>Corporate Standing:</strong> McKinsey, BCG, Amazon, and Unilever treat MBA & PGDM identically.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
-                  <span><strong>Placement Impact:</strong> Often commands equal or higher median compensation.</span>
-                </li>
-              </ul>
             </div>
           </div>
         </div>
@@ -1239,6 +1143,95 @@ export function MbaPageClient({
       </section>
 
       {/* ======================================================== */}
+      {/* 2. MBA VS PGDM: CLARITY & DECISION MATRIX */}
+      {/* ======================================================== */}
+      <section className="py-10 sm:py-16 bg-white border-b border-[#E7E9F0]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+            <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
+              — Critical Clarity for Aspirants
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#15182D] tracking-tight">
+              MBA vs PGDM: What is the Real Difference?
+            </h2>
+            <p className="text-xs sm:text-sm text-[#687086] mt-2">
+              Demystifying the degree vs diploma confusion so you can choose the optimal career accelerator.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            {/* MBA Card */}
+            <div className="tactile-card rounded-2xl p-5 sm:p-7 bg-[#F7F8FC] border border-[#E7E9F0]">
+              <div className="flex items-center justify-between mb-4">
+                <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
+                  University Degree
+                </span>
+                <span className="text-xs font-bold text-[#687086]">UGC Recognized</span>
+              </div>
+              <h3 className="font-display text-xl font-extrabold text-[#15182D] mb-2">
+                MBA (Master of Business Administration)
+              </h3>
+              <p className="text-xs sm:text-sm text-[#687086] leading-relaxed mb-4">
+                Conferred directly by recognized universities (e.g. FMS Delhi, NMIMS, KIIT, Symbiosis). Follows a formal university exam syllabus and structured credit semester framework.
+              </p>
+              <ul className="space-y-2.5 text-xs text-[#15182D] font-medium border-t border-gray-200/80 pt-4">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span><strong>Accreditation:</strong> Conferred by UGC approved universities.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span><strong>Curriculum:</strong> High theoretical depth with structured semester exams.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span><strong>Academic Value:</strong> Direct eligibility for government posts and Ph.D abroad.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span><strong>Fees Range:</strong> ₹2.5 Lakhs (FMS) to ₹26.8 Lakhs (SIBM Pune).</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* PGDM Card */}
+            <div className="tactile-card rounded-2xl p-5 sm:p-7 bg-red-50/30 border border-red-200">
+              <div className="flex items-center justify-between mb-4">
+                <span className="px-3 py-1 rounded-full bg-red-100 text-[#E31E2B] text-xs font-bold">
+                  Autonomous Industry Diploma
+                </span>
+                <span className="text-xs font-bold text-[#E31E2B]">AICTE + AIU Equivalence</span>
+              </div>
+              <h3 className="font-display text-xl font-extrabold text-[#15182D] mb-2">
+                PGDM (Post Graduate Diploma in Management)
+              </h3>
+              <p className="text-xs sm:text-sm text-[#687086] leading-relaxed mb-4">
+                Offered by autonomous premier institutes (e.g. XLRI, IIMs historically, SPJIMR, Great Lakes, BIMTECH). Dynamic curriculum updated annually by corporate board members.
+              </p>
+              <ul className="space-y-2.5 text-xs text-[#15182D] font-medium border-t border-red-200/60 pt-4">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
+                  <span><strong>Accreditation:</strong> Approved by AICTE, with AIU granting full MBA degree status.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
+                  <span><strong>Curriculum:</strong> Harvard business case studies, live simulations, industry immersion.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
+                  <span><strong>Corporate Standing:</strong> McKinsey, BCG, Amazon, and Unilever treat MBA & PGDM identically.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0 mt-0.5" />
+                  <span><strong>Placement Impact:</strong> Often commands equal or higher median compensation.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================== */}
       {/* 5. ENTRANCE EXAMS & CUTOFFS CALENDAR */}
       {/* ======================================================== */}
       <section className="py-10 sm:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -1312,102 +1305,6 @@ export function MbaPageClient({
               ))}
             </tbody>
           </table>
-        </div>
-      </section>
-
-      {/* ======================================================== */}
-      {/* 6. PROFILE-BASED & DIRECT MERIT BLUEPRINT */}
-      {/* ======================================================== */}
-      <section className="py-10 sm:py-16 bg-[#171B52] text-white">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <span className="inline-block px-3 py-1 rounded-full bg-red-600/30 text-red-300 text-xs font-bold uppercase tracking-wider">
-                Direct Merit & Profile Evaluation
-              </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-                Didn&apos;t Score 95+ in CAT? Don&apos;t Lose an Academic Year.
-              </h2>
-              <p className="text-xs sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                Premier private & state universities reserve 15% to 30% seats for academic diversity, exceptional non-engineers, work-experience professionals, and direct institutional merit.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                  <div className="font-extrabold text-sm text-red-400 mb-1">
-                    Profile-Based Shortlisting
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    Heavy weightage given to 10th, 12th, graduation consistency & corporate internships.
-                  </p>
-                </div>
-                <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                  <div className="font-extrabold text-sm text-red-400 mb-1">
-                    Free GD-PI Mentoring
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    Mock interviews and resume grooming conducted by senior IIM and XLRI alumni.
-                  </p>
-                </div>
-                <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                  <div className="font-extrabold text-sm text-red-400 mb-1">
-                    Scholarship Access
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    Direct qualification for institutional tuition fee waivers up to ₹5,00,000.
-                  </p>
-                </div>
-                <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                  <div className="font-extrabold text-sm text-red-400 mb-1">
-                    100% Zero-Donation Guarantee
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    Official sanctioned allotment with transparent fee receipts directly in college accounts.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Consultation Trigger on Navy Background */}
-            <div className="lg:col-span-5">
-              <div className="p-6 sm:p-8 rounded-3xl bg-white text-[#15182D] border border-gray-200 space-y-4">
-                <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E31E2B] block">
-                    Fast-Track Advisory
-                  </span>
-                  <h3 className="font-display text-xl font-black">
-                    Book 1-on-1 MBA Mentor Call
-                  </h3>
-                  <p className="text-xs text-[#687086] mt-0.5">
-                    Speak directly with our senior management admissions counselor today.
-                  </p>
-                </div>
-
-                <div className="space-y-2.5 text-xs">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Personalized college shortlist within your budget</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>GD-PI &amp; WAT prep tips for upcoming interview calls</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Instant loan pre-approval assistance</span>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => openModal("1-on-1 MBA Direct Admission Call")}
-                  className="tactile-btn-red text-white w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>Connect with MBA Counselor Now</span>
-                </button>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1618,24 +1515,21 @@ export function MbaPageClient({
       </section>
 
       {/* ======================================================== */}
-      {/* 9. BOTTOM CONVERSION FOOTER BANNER */}
+      {/* 9. BOTTOM CONVERSION FOOTER CARD */}
       {/* ======================================================== */}
-      <section className="bg-gradient-to-r from-[#171B52] to-[#0A0D2C] text-white py-12 sm:py-16">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <span className="px-3 py-1 rounded-full bg-red-600/30 text-red-300 text-xs font-bold uppercase tracking-wider">
-            2,500+ Students Successfully Placed
-          </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-black text-white max-w-2xl mx-auto leading-tight">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="rounded-3xl bg-gradient-to-br from-[#0F2A44] to-[#0A192F] text-white px-6 py-10 sm:px-12 sm:py-14 text-center space-y-4 shadow-xl border border-white/10">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white max-w-2xl mx-auto leading-tight">
             Take the First Confident Step Towards Your Dream B-School
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-            Book a complimentary session with certified senior academic counselors and get your tailored cutoff and fee structure report today.
+            Book a session with our senior academic counselors and get your tailored cutoff and fee report today.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
             <button
               onClick={() => openModal("MBA Fast-Track Application 2027")}
-              className="tactile-btn-red text-white px-8 py-3 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer shadow-md"
+              className="bg-white text-[#0F2A44] hover:bg-slate-100 px-7 py-3 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer shadow-md"
             >
               <GraduationCap className="w-4 h-4" />
               <span>Apply for 2027–28 Batch Now</span>
