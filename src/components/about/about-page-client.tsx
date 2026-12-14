@@ -1187,7 +1187,7 @@ export function AboutPageClient() {
               Regional Expertise Across Top Education Hubs
             </h2>
             <p className="text-xs sm:text-sm text-[#687086] leading-relaxed max-w-2xl">
-              From our head office in Bhubaneswar to India&apos;s premier university corridors, our team tracks real seat availability, hostel quality, and regional counselling schedules nationwide.
+              Based in Bhubaneswar, our team guides students across India&apos;s top university cities.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
