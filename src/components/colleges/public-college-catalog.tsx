@@ -97,6 +97,19 @@ export function PublicCollegeCatalog({
   const [page, setPage] = useState(1);
   const pageSize = 8;
 
+  const locationOptions = React.useMemo(() => {
+    const seen = new Set(POPULAR_STATES.map((s) => s.toLowerCase()));
+    const extra: string[] = [];
+    for (const c of [...initialColleges, ...colleges]) {
+      const st = c.state?.trim();
+      if (st && !seen.has(st.toLowerCase())) {
+        seen.add(st.toLowerCase());
+        extra.push(st);
+      }
+    }
+    return [...POPULAR_STATES, ...extra];
+  }, [initialColleges, colleges]);
+
   useEffect(() => {
     let active = true;
     getStudentShortlistedCollegeIdsAction().then((res) => {
@@ -315,7 +328,7 @@ export function PublicCollegeCatalog({
                 Location &amp; Hubs
               </label>
               <div className="space-y-1 max-h-48 overflow-y-auto pr-1 scrollbar-thin">
-                {POPULAR_STATES.map((st) => {
+                {locationOptions.map((st) => {
                   const val = st === "All India" ? "all" : st;
                   const isSelected = selectedState === val;
                   return (
