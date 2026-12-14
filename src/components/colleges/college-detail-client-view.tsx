@@ -1799,7 +1799,7 @@ export function CollegeDetailClientView({
           {/* Compact height (~500px) so lg:sticky stays pinned 100%   */}
           {/* smoothly from Overview to the bottom of the page.        */}
           {/* ======================================================== */}
-          <aside className="lg:col-span-12">
+          <aside className="lg:col-span-12 max-w-2xl mx-auto w-full">
             <div className="bg-white rounded-2xl border border-[#DCE1EC] shadow-xl overflow-hidden">
               {/* Header with College Image */}
               <div className="relative h-24 bg-[#0F2A44] px-5 py-4 text-white flex items-end overflow-hidden">
