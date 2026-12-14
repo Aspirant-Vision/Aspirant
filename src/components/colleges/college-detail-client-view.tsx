@@ -770,13 +770,16 @@ export function CollegeDetailClientView({
 
             {/* RIGHT: Inline Enquiry Form Card (5 cols) */}
             <div className="lg:col-span-5">
-              <div className="bg-white rounded-2xl shadow-2xl overflow-hidden text-[#15182D] max-w-md lg:ml-auto">
-                <div className="bg-[#0A192F] px-5 py-3.5 text-white">
-                  <h2 className="font-display font-bold text-base text-white">
-                    Enquire About {college.name}
+              <div className="bg-white rounded-2xl border border-gray-200/80 shadow-2xl overflow-hidden text-[#15182D] max-w-md lg:ml-auto">
+                <div className="bg-[#0F2A44] px-5 py-4 text-white">
+                  <h2 className="font-display font-bold text-base sm:text-lg text-white leading-snug">
+                    {college.name}
                   </h2>
+                  <p className="text-[11px] text-slate-300 mt-0.5">
+                    Request official fee structure &amp; admission guidance
+                  </p>
                 </div>
-                <div className="p-4 sm:p-5">
+                <div className="p-5 sm:p-6">
                   {leadSuccess ? (
                     <SubmissionSuccessView
                       compact={true}
