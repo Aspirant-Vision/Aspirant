@@ -1895,19 +1895,17 @@ export function CollegeDetailClientView({
           {/* ======================================================== */}
           <aside className="lg:col-span-4 lg:sticky lg:top-[132px] z-20">
             <div className="bg-white rounded-2xl border border-[#DCE1EC] shadow-xl overflow-hidden">
-              {/* Contrasting Executive Header */}
-              <div className="bg-[#15182D] px-5 py-4 text-white">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
-                    <Sparkles className="w-3 h-3" />
-                    Direct Merit Desk 2027
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Live Desk
-                  </span>
-                </div>
-                <h3 className="font-display font-extrabold text-base sm:text-lg text-white leading-snug">
+              {/* Header with College Image */}
+              <div className="relative h-24 bg-[#0F2A44] px-5 py-4 text-white flex items-end overflow-hidden">
+                <Image
+                  src={college.cover_image_url || "/images/auth/campus_modern.jpg"}
+                  alt={college.name}
+                  fill
+                  sizes="400px"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2A44]/95 via-[#0F2A44]/65 to-[#0F2A44]/30" />
+                <h3 className="relative z-10 font-display font-bold text-base sm:text-lg text-white leading-snug line-clamp-2">
                   {college.name}
                 </h3>
               </div>
