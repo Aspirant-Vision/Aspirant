@@ -73,28 +73,28 @@
 }
 
 .tactile-btn-red {
-  background: linear-gradient(180deg, #ea2e3b 0%, #c81622 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  background: linear-gradient(180deg, #1e2547 0%, #15182d 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
   box-shadow: 
-    0 4px 14px rgba(227, 30, 43, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+    0 4px 14px rgba(21, 24, 45, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .tactile-btn-red:hover {
-  background: linear-gradient(180deg, #f03643 0%, #d41a27 100%);
+  background: linear-gradient(180deg, #27305c 0%, #171b52 100%);
   box-shadow: 
-    0 4px 14px rgba(227, 30, 43, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+    0 4px 14px rgba(21, 24, 45, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
 }
 
 .tactile-btn-red:active {
   box-shadow: 
-    0 2px 6px rgba(227, 30, 43, 0.3),
-    inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    0 2px 6px rgba(21, 24, 45, 0.3),
+    inset 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .tactile-btn-white {
