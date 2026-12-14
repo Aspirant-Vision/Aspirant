@@ -59,7 +59,7 @@ const STORY_CHAPTERS: TimelineChapter[] = [
     breakthrough: "Merit counselling workshops",
     impactMetric: "1,200+",
     impactLabel: "Families Guided",
-    image: "/images/auth/campus_library.jpg",
+    image: "/images/about/evo1.jpg",
   },
   {
     year: "2013",
@@ -71,7 +71,7 @@ const STORY_CHAPTERS: TimelineChapter[] = [
     breakthrough: "ROI & fee comparison",
     impactMetric: "850+",
     impactLabel: "Recruiters Tracked",
-    image: "/images/explore-by-goal-v2.webp",
+    image: "/images/about/evo2.jpg",
   },
   {
     year: "2019",
@@ -83,7 +83,7 @@ const STORY_CHAPTERS: TimelineChapter[] = [
     breakthrough: "Merit scholarship guidance",
     impactMetric: "2,500+",
     impactLabel: "Verified Campuses",
-    image: "/images/top_admission.webp",
+    image: "/images/about/evo3.jpg",
   },
   {
     year: "2027",
@@ -95,7 +95,7 @@ const STORY_CHAPTERS: TimelineChapter[] = [
     breakthrough: "Live Student Dashboard",
     impactMetric: "50,000+",
     impactLabel: "Students Guided",
-    image: "/images/auth/campus_modern.jpg",
+    image: "/images/about/evo4.jpg",
   },
 ];
 
@@ -474,7 +474,7 @@ export function AboutPageClient() {
                 {/* Crisp Visual Photo Banner */}
                 <div className="relative h-32 w-full bg-[#15182D] overflow-hidden">
                   <Image
-                    src="/images/hero/students-hero.png"
+                    src="/images/about/why-exist.jpg"
                     alt="Aspirant Vision Student Mentorship"
                     fill
                     priority
@@ -882,20 +882,20 @@ export function AboutPageClient() {
                 {
                   icon: AlertTriangle,
                   color: "text-amber-600 bg-amber-50",
-                  title: "No Sponsored Hype",
+                  title: "Verified Data",
                   desc: "Real NIRF & NAAC data comes first",
                 },
                 {
                   icon: Lock,
                   color: "text-emerald-600 bg-emerald-50",
-                  title: "Zero Phone Leaks",
-                  desc: "One mentor, private portal",
+                  title: "Private &amp; Respectful",
+                  desc: "One dedicated counsellor",
                 },
                 {
                   icon: ShieldCheck,
                   color: "text-[#E31E2B] bg-red-50",
-                  title: "Zero Agency Cuts",
-                  desc: "₹0 fee to any student",
+                  title: "Clear Guidance",
+                  desc: "Honest fee &amp; cutoff details",
                 },
               ].map((card) => {
                 const Icon = card.icon;
