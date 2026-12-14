@@ -550,25 +550,25 @@ export function PublicCourseCatalog({
                     key={course.id}
                     className="bg-white rounded-2xl border border-gray-200/90 p-5 hover:border-gray-400 transition-colors flex flex-col justify-between space-y-4 group"
                   >
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#0F2A44]/5 text-[#0F2A44] border border-[#0F2A44]/15">
                           {course.degree_type}
                         </span>
-                        <span className="text-[11px] text-gray-500 flex items-center gap-1 font-medium bg-gray-50 px-2 py-0.5 rounded-md border border-gray-200/60">
+                        <span className="text-[11px] text-gray-500 flex items-center gap-1 font-medium">
                           <Clock className="w-3.5 h-3.5 text-gray-400" />
                           {course.duration} {course.duration_unit}
                         </span>
                       </div>
 
                       <Link href={`/courses/${course.slug}`}>
-                        <h3 className="font-display font-bold text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors line-clamp-2 leading-snug">
+                        <h3 className="font-display font-bold text-base text-[#15182D] group-hover:text-[#0F2A44] transition-colors line-clamp-2 leading-snug">
                           {course.name}
                         </h3>
                       </Link>
 
                       <div className="text-xs text-gray-500 flex items-center gap-2">
-                        <span className="font-semibold text-gray-800">{course.category}</span>
+                        <span className="font-medium text-gray-700">{course.category}</span>
                         {course.stream && (
                           <>
                             <span>•</span>
@@ -576,53 +576,25 @@ export function PublicCourseCatalog({
                           </>
                         )}
                       </div>
-
-                      {course.short_description && (
-                        <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">
-                          {course.short_description}
-                        </p>
-                      )}
                     </div>
 
                     <div className="space-y-3 pt-3 border-t border-gray-100">
                       {(() => {
                         const collegeType = getCollegeTypeFromCourseCategory(course.category);
-                        const recommendedColleges = getRecommendedCollegesForDiscipline(course.category);
                         return (
-                          <>
-                            <div className="flex items-center justify-between text-xs">
-                              <Link
-                                href={`/colleges?type=${collegeType}`}
-                                className="flex items-center gap-1.5 text-blue-700 hover:text-[#E31E2B] font-semibold bg-blue-50 hover:bg-red-50 px-2.5 py-1 rounded-lg transition-colors group/link"
-                              >
-                                <Building2 className="w-3.5 h-3.5 text-blue-600 group-hover/link:text-[#E31E2B]" />
-                                <span>Top {collegeType} Colleges</span>
-                                <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover/link:text-[#E31E2B]" />
-                              </Link>
-                              <span className="text-gray-500 uppercase text-[10px] font-bold bg-gray-100 px-2 py-0.5 rounded-md">
-                                {course.study_mode?.replace("_", " ")}
-                              </span>
-                            </div>
-
-                            {/* Discipline Campus Recommendations */}
-                            <div className="space-y-1 pt-0.5">
-                              <div className="text-[10px] font-bold text-gray-500 flex items-center gap-1">
-                                <Sparkles className="w-3 h-3 text-[#E31E2B]" />
-                                <span>Recommended Campuses:</span>
-                              </div>
-                              <div className="flex flex-wrap gap-1">
-                                {recommendedColleges.slice(0, 3).map((rec) => (
-                                  <Link
-                                    key={rec.name}
-                                    href={`/colleges/${rec.slug}`}
-                                    className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-gray-50 hover:bg-red-50 text-gray-700 hover:text-[#E31E2B] border border-gray-200 transition-colors"
-                                  >
-                                    {rec.name}
-                                  </Link>
-                                ))}
-                              </div>
-                            </div>
-                          </>
+                          <div className="flex items-center justify-between text-xs">
+                            <Link
+                              href={`/colleges?type=${collegeType}`}
+                              className="flex items-center gap-1.5 text-[#0F2A44] hover:underline font-medium"
+                            >
+                              <Building2 className="w-3.5 h-3.5 text-gray-400" />
+                              <span>Top {collegeType} Colleges</span>
+                              <ArrowUpRight className="w-3 h-3 text-gray-400" />
+                            </Link>
+                            <span className="text-gray-500 uppercase text-[10px] font-semibold bg-gray-100 px-2 py-0.5 rounded-md">
+                              {course.study_mode?.replace("_", " ")}
+                            </span>
+                          </div>
                         );
                       })()}
 
@@ -632,7 +604,7 @@ export function PublicCourseCatalog({
                           variant="outline"
                           size="sm"
                           onClick={() => openModal(`Course Guidance: ${course.name}`)}
-                          className="flex-1 text-xs font-bold border-red-200 text-[#E31E2B] hover:bg-red-50 cursor-pointer"
+                          className="flex-1 text-xs font-semibold border-gray-300 text-[#0F2A44] hover:bg-gray-50 cursor-pointer"
                         >
                           Get Guidance
                         </Button>
@@ -641,7 +613,7 @@ export function PublicCourseCatalog({
                           <Button
                             type="button"
                             size="sm"
-                            className="w-full text-xs font-bold bg-[#15182D] hover:bg-[#E31E2B] text-white transition-colors cursor-pointer"
+                            className="w-full text-xs font-semibold bg-[#0F2A44] hover:bg-[#1a3a5c] text-white transition-colors cursor-pointer"
                           >
                             <span>Explore Details</span>
                             <ChevronRight className="w-3.5 h-3.5 ml-1" />
