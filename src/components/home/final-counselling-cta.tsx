@@ -55,13 +55,10 @@ export function FinalCounsellingCta() {
     <section id="counselling" className="py-5 sm:py-8 lg:py-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* 1. 3 STUDENT PROTECTION & TRANSPARENCY CARDS */}
       <div className="mb-6 sm:mb-10">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-6 gap-2 border-b border-[#E7E9F0] pb-3 sm:pb-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-5 sm:mb-6 gap-2 border-b border-[#E7E9F0] pb-4">
           <div>
-            <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
-              — Admission Guidance
-            </span>
-            <h2 className="font-display text-xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
-              Our Commitment to Transparent College Admission Guidance
+            <h2 className="font-display text-xl sm:text-3xl font-bold text-[#15182D] tracking-tight">
+              Transparent College Admission Guidance
             </h2>
             <p className="text-xs sm:text-sm text-[#687086] mt-1">
               Honest information and clear guidance for every student.
@@ -69,45 +66,38 @@ export function FinalCounsellingCta() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {guaranteeCards.map((card, idx) => {
             const Icon = card.icon;
             return (
               <div
                 key={idx}
                 onClick={() => openModal(card.actionQuery)}
-                className="tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 border border-[#E7E9F0] transition-colors duration-200 cursor-pointer flex flex-col justify-between group bg-white min-w-0"
+                className="rounded-2xl p-5 sm:p-6 border border-gray-200/90 hover:border-gray-300 transition-colors cursor-pointer flex flex-col justify-between group bg-white min-w-0"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
-                    <div className="tactile-icon-box w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-[#E31E2B]">
-                      <Icon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
-                    </div>
-                    <span
-                      className={`text-[9.5px] sm:text-[10px] font-extrabold px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider border ${card.badgeColor}`}
-                    >
-                      {card.badge}
-                    </span>
+                  <div className="w-10 h-10 rounded-xl bg-[#0F2A44]/5 text-[#0F2A44] flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5 stroke-[2]" />
                   </div>
 
-                  <h3 className="font-display font-extrabold text-base sm:text-lg text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug mb-1.5 sm:mb-2">
+                  <h3 className="font-display font-bold text-base sm:text-lg text-[#15182D] group-hover:text-[#0F2A44] transition-colors leading-snug mb-1.5">
                     {card.title}
                   </h3>
 
-                  <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed font-normal mb-3 sm:mb-4">
+                  <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed font-normal mb-4">
                     {card.desc}
                   </p>
                 </div>
 
-                <div className="pt-3 sm:pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#15182D]">
+                <div className="pt-3.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#15182D]">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>{card.highlight}</span>
                   </div>
 
                   <button
                     type="button"
-                    className="tactile-btn-red text-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 group-hover:shadow-md transition-all shrink-0"
+                    className="bg-[#0F2A44] hover:bg-[#1a3a5c] text-white px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1 transition-colors shrink-0"
                   >
                     <span>{card.actionText}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
