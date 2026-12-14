@@ -162,29 +162,12 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* LEFT: Exam Authority, Title & Quick Portals (7 cols) */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-[#15182D] text-white text-[11px] font-bold">
-                  {exam.streamLabel}
-                </span>
-                <span
-                  className={cn(
-                    "px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border",
-                    exam.status === "APPLICATIONS OPEN"
-                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                      : exam.status === "CLOSING SOON"
-                      ? "bg-amber-50 text-amber-800 border-amber-200"
-                      : "bg-red-50 text-[#E31E2B] border-red-200"
-                  )}
-                >
-                  {exam.status}
-                </span>
-                <span className="text-xs font-semibold text-[#687086]">
-                  • {exam.conductingBody}
-                </span>
-              </div>
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-xs font-semibold text-[#687086]">
+                {exam.conductingBody}
+              </p>
 
-              <h1 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#15182D] leading-[1.12] tracking-tight">
+              <h1 className="font-display text-2xl sm:text-4xl lg:text-[40px] font-bold text-[#15182D] leading-[1.15] tracking-tight">
                 {exam.title}
               </h1>
 
@@ -214,37 +197,31 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                   href={exam.officialLinks.officialPortal}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-btn-red inline-flex items-center gap-2 px-5 py-3 rounded-xl text-white text-xs sm:text-sm font-bold"
+                  className="bg-[#0F2A44] hover:bg-[#1a3a5c] transition-colors inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold"
                 >
                   <Globe className="w-4 h-4" />
-                  <span>Official Website ({getHostnameLabel(exam.officialLinks.officialPortal)})</span>
+                  <span>Official Website</span>
                   <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-
-                <a
-                  href={exam.officialLinks.counselingPortal}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tactile-btn-white inline-flex items-center gap-2 px-4 py-3 rounded-xl text-[#15182D] text-xs sm:text-sm font-bold"
-                >
-                  <span>Counselling Portal</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#687086]" />
                 </a>
 
                 <button
                   type="button"
                   onClick={() => openModal(`Exam Guidance & College Mapping: ${exam.shortName}`)}
-                  className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-[#F4F6FA] hover:bg-gray-200/70 text-[#15182D] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-[#0F2A44] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#E31E2B]" />
+                  <Phone className="w-3.5 h-3.5" />
                   <span>Talk to Mentor</span>
                 </button>
               </div>
+
+              <p className="text-[11px] text-[#687086] leading-relaxed pt-1">
+                Disclaimer: Exam dates, syllabus, and eligibility details are sourced from official notifications by {exam.conductingBody}. Always verify final updates on the official exam portal.
+              </p>
             </div>
 
             {/* RIGHT: Dedicated High-Resolution Exam Visual Showcase (5 cols) */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-lg bg-[#15182D] aspect-[16/11]">
+              <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-[#15182D] aspect-[16/10]">
                 <Image
                   src={exam.heroImage}
                   alt={exam.title}
@@ -253,20 +230,6 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1028]/80 via-transparent to-transparent" />
-
-                {/* Floating Calendar Badge */}
-                <div className="absolute top-4 right-4 w-14 rounded-xl overflow-hidden border border-white/30 bg-white text-center shadow-lg">
-                  <div className="bg-[#E31E2B] text-white text-[10px] font-extrabold py-0.5 uppercase tracking-wider">
-                    {exam.month}
-                  </div>
-                  <div className="font-display text-xl font-extrabold text-[#15182D] py-1 leading-none">
-                    {exam.day}
-                  </div>
-                  <div className="text-[9px] font-bold text-[#687086] bg-gray-50 py-0.5 border-t border-gray-100">
-                    {exam.year}
-                  </div>
-                </div>
 
                 {/* Minimal Bottom Caption */}
                 <div className="absolute bottom-4 left-4 right-4 text-white">
