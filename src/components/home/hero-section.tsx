@@ -244,27 +244,15 @@ export function HeroSection() {
 
       {/* 2. CENTERED HERO CONTENT LAYER */}
       <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:pt-12 lg:pb-18">
-        <div className="max-w-3xl mx-auto text-center space-y-3.5 sm:space-y-5 relative min-w-0">
-          {/* Eyebrow Trust Badge */}
-          <div className="relative z-10 flex justify-center">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#E7E9F0] text-[11px] sm:text-xs font-bold text-[#E31E2B] shadow-sm">
-              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E31E2B]" />
-              <span>India&apos;s Trusted College Admission Partner</span>
-            </div>
-          </div>
-
-          {/* Auto-Rotating Headline & Subtitle */}
-          <div key={slideIndex} className="relative z-10 space-y-2.5 animate-in fade-in duration-700">
+        <div className="max-w-3xl mx-auto text-center space-y-5 relative min-w-0">
+          {/* Auto-Rotating Headline */}
+          <div key={slideIndex} className="relative z-10 animate-in fade-in slide-in-from-bottom-2 duration-700">
             <h1 className="font-display text-[28px] sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.14] tracking-tight drop-shadow-sm">
               {HERO_SLIDES[slideIndex].line1} <br />
               <span className="text-[#FF4D58]">
                 {HERO_SLIDES[slideIndex].line2}
               </span>
             </h1>
-
-            <p className="font-body text-xs sm:text-base text-slate-200 font-medium leading-relaxed max-w-xl mx-auto">
-              {HERO_SLIDES[slideIndex].sub}
-            </p>
           </div>
 
           {/* Centered Search Engine Module */}
