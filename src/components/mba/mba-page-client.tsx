@@ -846,13 +846,13 @@ export function MbaPageClient({
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4 border-b border-[#E7E9F0] pb-5">
           <div>
             <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
-              — Verified B-School Catalog 2027–2028
+              
             </span>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#15182D] tracking-tight">
               Top MBA & PGDM Colleges in India
             </h2>
             <p className="text-xs sm:text-sm text-[#687086] mt-1.5 max-w-2xl">
-              Compare institutional rankings, real audited median CTCs, total academic fees, and direct merit counselling options.
+              Compare rankings, placements, fees, and admission options.
             </p>
           </div>
 
