@@ -31,22 +31,22 @@ const HERO_SLIDES = [
   {
     image: "/images/auth/campus_modern.jpg",
     alt: "Modern University Campus",
-    line1: "Discover. Compare. Apply.",
-    line2: "Get Admitted.",
+    line1: "Find Your Right College.",
+    line2: "Plan Your Future.",
     sub: "Find top colleges, compare courses, and get 1-on-1 admission guidance across India.",
   },
   {
     image: "/images/featured_college.webp",
     alt: "Premier Academic Campus",
-    line1: "2,500+ Verified Campuses.",
-    line2: "One Clear Path.",
+    line1: "Explore Courses & Fees.",
+    line2: "Compare With Ease.",
     sub: "Explore verified fees, NIRF rankings, and placement records before you decide.",
   },
   {
     image: "/images/feature_college.webp",
     alt: "University Architecture",
-    line1: "Honest 1-on-1 Guidance.",
-    line2: "Zero Guesswork.",
+    line1: "Search Colleges & Exams.",
+    line2: "All in One Place.",
     sub: "Connect with senior academic advisors for personalised college shortlisting.",
   },
 ];
