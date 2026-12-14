@@ -677,17 +677,17 @@ export function CollegeDetailClientView({
 
   return (
     <div className="min-h-screen bg-[#F7F8FC] pb-24">
-      {/* 1. FULL-BLEED EDITORIAL HERO (KIIT-Inspired Split Hero) */}
-      <section className="relative bg-[#0F2A44] text-white overflow-hidden">
+      {/* 1. FULL-BLEED EDITORIAL HERO */}
+      <section className="relative bg-slate-900 text-white overflow-hidden">
         <Image
           src={getCollegeCoverImage(college.college_type, college.cover_image_url)}
           alt={college.name}
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-35"
+          className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F2A44]/95 via-[#0F2A44]/85 to-[#0F2A44]/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30" />
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -787,40 +787,52 @@ export function CollegeDetailClientView({
                     />
                   ) : (
                     <form onSubmit={handleSidebarSubmit} className="space-y-3">
-                      <input
-                        type="text"
-                        required
-                        value={leadName}
-                        onChange={(e) => setLeadName(e.target.value)}
-                        aria-label="Full Name"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white"
-                      />
-                      <div className="flex rounded-xl border border-gray-200 bg-[#FAFBFD] focus-within:bg-white focus-within:border-[#0F2A44] overflow-hidden">
-                        <span className="px-3 py-2.5 text-xs font-bold text-gray-500 border-r border-gray-200 bg-gray-50 flex items-center">
-                          +91
-                        </span>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-gray-700 mb-1">
+                          Full Name *
+                        </label>
                         <input
-                          type="tel"
+                          type="text"
                           required
-                          value={leadPhone}
-                          onChange={(e) => setLeadPhone(e.target.value)}
-                          aria-label="Mobile Number"
-                          className="w-full px-3 py-2.5 outline-none text-xs sm:text-sm bg-transparent"
+                          value={leadName}
+                          onChange={(e) => setLeadName(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white"
                         />
                       </div>
-                      <select
-                        value={leadCourse}
-                        onChange={(e) => setLeadCourse(e.target.value)}
-                        aria-label="Interested Program"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white cursor-pointer"
-                      >
-                        <option value="">Select Program</option>
-                        {(college.college_courses || []).map((c: any) => (
-                          <option key={c.id} value={c.course?.name || c.custom_course_name || ""}>
-                            {c.course?.name || c.custom_course_name || "Program"}
-                          </option>
-                        ))}
-                      </select>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-gray-700 mb-1">
+                          WhatsApp / Mobile *
+                        </label>
+                        <div className="flex rounded-xl border border-gray-200 bg-[#FAFBFD] focus-within:bg-white focus-within:border-[#0F2A44] overflow-hidden">
+                          <span className="px-3 py-2.5 text-xs font-bold text-gray-500 border-r border-gray-200 bg-gray-50 flex items-center">
+                            +91
+                          </span>
+                          <input
+                            type="tel"
+                            required
+                            value={leadPhone}
+                            onChange={(e) => setLeadPhone(e.target.value)}
+                            className="w-full px-3 py-2.5 outline-none text-xs sm:text-sm bg-transparent"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-gray-700 mb-1">
+                          Program
+                        </label>
+                        <select
+                          value={leadCourse}
+                          onChange={(e) => setLeadCourse(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white cursor-pointer"
+                        >
+                          <option value="">Select Program</option>
+                          {(college.college_courses || []).map((c: any) => (
+                            <option key={c.id} value={c.course?.name || c.custom_course_name || ""}>
+                              {c.course?.name || c.custom_course_name || "Program"}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                       <button
                         type="submit"
                         disabled={isSubmittingLead}
@@ -978,7 +990,7 @@ export function CollegeDetailClientView({
           {/* ======================================================== */}
           {/* LEFT COLUMN: DETAILED SECTIONS (8 COLS)                  */}
           {/* ======================================================== */}
-          <div className="lg:col-span-8 lg:order-2 space-y-8 min-w-0">
+          <div className="lg:col-span-8 space-y-8 min-w-0">
             {/* SECTION 1: OVERVIEW & INSTITUTIONAL FACT SHEET */}
             <section
               id="overview"
@@ -1833,7 +1845,7 @@ export function CollegeDetailClientView({
           {/* Compact height (~500px) so lg:sticky stays pinned 100%   */}
           {/* smoothly from Overview to the bottom of the page.        */}
           {/* ======================================================== */}
-          <aside className="lg:col-span-4 lg:order-1 lg:sticky lg:top-[132px] z-20">
+          <aside className="lg:col-span-4 lg:sticky lg:top-[132px] z-20">
             <div className="bg-white rounded-2xl border border-[#DCE1EC] shadow-xl overflow-hidden">
               {/* Header with College Image */}
               <div className="relative h-24 bg-[#0F2A44] px-5 py-4 text-white flex items-end overflow-hidden">
