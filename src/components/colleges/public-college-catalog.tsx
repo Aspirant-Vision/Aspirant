@@ -245,7 +245,7 @@ export function PublicCollegeCatalog({
       <div className="flex flex-col lg:flex-row items-start gap-8">
         {/* LEFT SIDEBAR: Comprehensive Filter Panel */}
         <aside
-          className={`w-full lg:w-72 xl:w-80 shrink-0 space-y-5 ${
+          className={`w-full lg:w-72 xl:w-80 shrink-0 space-y-5 lg:sticky lg:top-24 ${
             isMobileFilterOpen ? "block" : "hidden lg:block"
           }`}
         >
