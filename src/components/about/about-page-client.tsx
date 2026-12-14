@@ -1085,7 +1085,7 @@ export function AboutPageClient() {
                 Four promises we never compromise on.
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Whether your family chooses an autonomous B-School, BITS, KIIT, or regional college, our standards stay identical—grounded in ISO 9001:2015 aligned counselling governance.
+                Clear, honest support for every student and family—no matter which college you choose.
               </p>
               <div className="pt-2">
                 <button
@@ -1276,7 +1276,7 @@ export function AboutPageClient() {
       {/* EPILOGUE: FINAL INVITATION BANNER                                */}
       {/* ================================================================ */}
       <section className="pt-2 pb-12 sm:pb-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-[#9F0712] via-[#E31E2B] to-[#171B52] p-5 sm:p-10 text-white shadow-2xl overflow-hidden border border-white/15">
+        <div className="relative rounded-2xl sm:rounded-[32px] bg-gradient-to-br from-[#0F2A44] to-[#0A192F] p-5 sm:p-10 text-white shadow-2xl overflow-hidden border border-white/15">
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
               <div className="relative w-24 h-20 sm:w-32 sm:h-24 shrink-0">
@@ -1297,7 +1297,7 @@ export function AboutPageClient() {
                   Ready to Plan Your College Admission With Confidence?
                 </h2>
                 <p className="text-xs sm:text-sm text-white/85">
-                  Sit down with a senior advisor and get your custom shortlist tailored to your rank, city, and budget.
+                  Talk to our counsellors for clear advice on colleges, courses, and admissions.
                 </p>
               </div>
             </div>
@@ -1305,10 +1305,10 @@ export function AboutPageClient() {
             <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full lg:w-auto">
               <button
                 type="button"
-                onClick={() => openModal("About Epilogue: Start Free Counselling")}
+                onClick={() => openModal("About Epilogue: Start Counselling")}
                 className="tactile-btn-white w-full sm:w-auto px-6 py-3.5 rounded-full font-display font-extrabold text-xs sm:text-sm text-[#E31E2B] inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Start Free Counselling</span>
+                <span>Start Counselling</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <Link
