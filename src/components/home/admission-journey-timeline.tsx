@@ -89,16 +89,10 @@ export function AdmissionJourneyTimeline() {
               <div
                 key={step.num}
                 onClick={() => setActiveStep(index)}
-                className={`relative p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 cursor-pointer ${
+                className={`p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 cursor-pointer ${
                   isActive ? "bg-white" : "hover:bg-white/70"
                 }`}
               >
-                {/* Top Active Accent Bar */}
-                <div
-                  className={`absolute top-0 left-0 right-0 h-1 transition-all duration-500 ${
-                    isActive ? "bg-[#0F2A44]" : "bg-transparent"
-                  }`}
-                />
 
                 {/* Top Step Number + Connector Line */}
                 <div className="flex items-center gap-3 mb-5">
