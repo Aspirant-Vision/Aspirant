@@ -267,8 +267,8 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
                 <div className="space-y-2 pt-2 border-t border-[#E7E9F0] text-xs">
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <div className="text-[10.5px] sm:text-[11px] text-[#687086]">Starting Fees</div>
-                      <div className="font-bold text-[#15182D] mt-0.5 truncate">{college.fees}</div>
+                      <div className="text-[10.5px] sm:text-[11px] text-[#687086]">Accreditation</div>
+                      <div className="font-bold text-[#15182D] mt-0.5 truncate">NAAC &amp; UGC</div>
                     </div>
                     <div>
                       <div className="text-[10.5px] sm:text-[11px] text-[#687086]">
