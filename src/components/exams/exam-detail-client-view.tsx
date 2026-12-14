@@ -214,8 +214,8 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                 </button>
               </div>
 
-              <p className="text-[11px] text-[#687086] leading-relaxed pt-1">
-                Disclaimer: Exam dates, syllabus, and eligibility details are sourced from official notifications by {exam.conductingBody}. Always verify final updates on the official exam portal.
+              <p className="text-[11px] text-[#687086]">
+                Source: {exam.conductingBody}
               </p>
             </div>
 
