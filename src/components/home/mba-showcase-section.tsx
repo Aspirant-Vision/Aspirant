@@ -131,16 +131,16 @@ export function MbaShowcaseSection() {
                 </span>
               </div>
 
-              <div className="p-4 space-y-2">
-                <h3 className="font-display font-bold text-sm sm:text-base text-[#15182D] group-hover:text-[#E31E2B] transition-colors leading-snug">
+              <div className="p-4 space-y-2.5">
+                <h3 className="font-display font-bold text-sm sm:text-base text-[#15182D] group-hover:text-[#0F2A44] transition-colors leading-snug">
                   {clg.name}
                 </h3>
                 <div className="flex items-center gap-1 text-[11px] text-[#687086]">
-                  <MapPin className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-[#0F2A44] shrink-0" />
                   <span className="truncate">{clg.location}</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-gray-100 text-[11px]">
+                <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-gray-100 text-[11px]">
                   <div>
                     <span className="text-[#687086] block">Exam</span>
                     <span className="font-bold text-[#15182D]">{clg.exam}</span>
@@ -164,16 +164,16 @@ export function MbaShowcaseSection() {
             <Link
               key={spec.title}
               href="/mba"
-              className="group p-3.5 rounded-2xl bg-white border border-[#E7E9F0] hover:border-[#15182D]/30 transition-all flex items-center gap-3"
+              className="group p-4 rounded-2xl bg-white border border-gray-200 hover:border-[#0F2A44] hover:bg-[#0F2A44] transition-all duration-300 flex items-center gap-3 shadow-xs hover:shadow-md"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#15182D] text-white flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#0F2A44] group-hover:bg-white text-white group-hover:text-[#0F2A44] flex items-center justify-center shrink-0 transition-colors">
                 <Icon className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <div className="font-display font-bold text-xs sm:text-sm text-[#15182D] truncate">
+                <div className="font-display font-bold text-xs sm:text-sm text-[#15182D] group-hover:text-white truncate transition-colors">
                   {spec.title}
                 </div>
-                <div className="text-[10.5px] text-[#687086] truncate">
+                <div className="text-[10.5px] text-[#687086] group-hover:text-slate-300 truncate transition-colors">
                   {spec.tag}
                 </div>
               </div>
