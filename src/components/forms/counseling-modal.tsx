@@ -505,7 +505,7 @@ export function CounselingModal({
         {/* Domain-Specific Simple Visual Header Banner */}
         <div className="relative h-24 sm:h-28 w-full shrink-0 overflow-hidden bg-[#15182D]">
           <Image
-            src={context.area.headerImage}
+            src="/images/auth/campus_modern.jpg"
             alt={context.area.headerTitle}
             fill
             sizes="520px"
