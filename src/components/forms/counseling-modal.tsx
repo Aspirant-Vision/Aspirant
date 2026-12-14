@@ -592,7 +592,7 @@ export function CounselingModal({
                     <input
                       type="text"
                       required
-                      value={formData.name}
+                      value={formData.name} placeholder="Full Name"
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
                     />
@@ -608,7 +608,7 @@ export function CounselingModal({
                       +91
                     </span>
                     <input
-                      type="tel"
+                      type="tel" placeholder="Mobile Number"
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -627,7 +627,7 @@ export function CounselingModal({
                   <div className="relative">
                     <Mail className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
-                      type="email"
+                      type="email" placeholder="Email Address"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}

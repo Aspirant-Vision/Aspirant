@@ -522,7 +522,7 @@ export function AboutPageClient() {
                           <input
                             type="text"
                             required
-                            value={heroName}
+                            value={heroName} placeholder="Full Name"
                             onChange={(e) => setHeroName(e.target.value)}
                             className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white focus:border-[#E31E2B] text-xs sm:text-sm font-medium outline-none transition-colors"
                           />
@@ -538,7 +538,7 @@ export function AboutPageClient() {
                             +91
                           </span>
                           <input
-                            type="tel"
+                            type="tel" placeholder="Mobile Number"
                             required
                             value={heroPhone}
                             onChange={(e) => setHeroPhone(e.target.value)}
@@ -575,7 +575,7 @@ export function AboutPageClient() {
                           <div className="relative">
                             <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <input
-                              type="email"
+                              type="email" placeholder="Email Address"
                               value={heroEmail}
                               onChange={(e) => setHeroEmail(e.target.value)}
                               className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white focus:border-[#E31E2B] text-xs font-medium outline-none transition-colors"

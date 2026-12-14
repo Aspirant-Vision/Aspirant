@@ -213,7 +213,7 @@ export function MinimalLeadForm({
                 <input
                   type="text"
                   required
-                  value={fullName}
+                  value={fullName} placeholder="Full Name"
                   onChange={(e) => setFullName(e.target.value)}
                   className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
                 />
@@ -225,7 +225,7 @@ export function MinimalLeadForm({
                   +91
                 </span>
                 <input
-                  type="tel"
+                  type="tel" placeholder="Mobile Number"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}

@@ -754,7 +754,7 @@ export function MbaPageClient({
                           <input
                             type="text"
                             required
-                            value={heroName}
+                            value={heroName} placeholder="Full Name"
                             onChange={(e) => setHeroName(e.target.value)}
                             className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium"
                           />
@@ -770,7 +770,7 @@ export function MbaPageClient({
                             +91
                           </span>
                           <input
-                            type="tel"
+                            type="tel" placeholder="Mobile Number"
                             required
                             value={heroPhone}
                             onChange={(e) => setHeroPhone(e.target.value)}
@@ -786,7 +786,7 @@ export function MbaPageClient({
                         <div className="relative flex items-center">
                           <Mail className="w-4 h-4 text-[#687086] absolute left-3 pointer-events-none" />
                           <input
-                            type="email"
+                            type="email" placeholder="Email Address"
                             value={heroEmail}
                             onChange={(e) => setHeroEmail(e.target.value)}
                             className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium"
@@ -1267,7 +1267,7 @@ export function MbaPageClient({
                     <input
                       type="text"
                       required
-                      value={leadForm.name}
+                      value={leadForm.name} placeholder="Full Name"
                       onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
                       className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
                     />
@@ -1278,7 +1278,7 @@ export function MbaPageClient({
                       Mobile Number (WhatsApp) <span className="text-[#E31E2B]">*</span>
                     </label>
                     <input
-                      type="tel"
+                      type="tel" placeholder="Mobile Number"
                       required
                       pattern="[0-9]{10}"
                       value={leadForm.phone}
@@ -1294,7 +1294,7 @@ export function MbaPageClient({
                       Email Address
                     </label>
                     <input
-                      type="email"
+                      type="email" placeholder="Email Address"
                       value={leadForm.email}
                       onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })}
                       className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
