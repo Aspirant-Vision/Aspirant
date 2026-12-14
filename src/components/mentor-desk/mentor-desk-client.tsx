@@ -225,22 +225,19 @@ export function MentorDeskClient() {
           {/* Left Panel: Visual + Copy */}
           <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[320px] bg-slate-900 flex items-end p-6 sm:p-8 text-white">
             <Image
-              src="/images/why aspirant vision (1).webp"
-              alt="Counselling Advisory"
+              src="/images/vitaly-gariev-RqR2pnTpmHA-unsplash.jpg"
+              alt="Student Counselling Session"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent" />
-            <div className="relative z-10 space-y-2.5 max-w-md">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E31E2B] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                1-on-1 Advisory
-              </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-white">
-                Not Sure Which Exam or College Fits You?
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent" />
+            <div className="relative z-10 space-y-2 max-w-md">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-white">
+                Need Help Choosing the Right College?
               </h3>
               <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                Get free, unbiased guidance on cutoffs, fees, and college shortlisting.
+                Speak with a counsellor for clear advice on cutoffs, fees, and admissions.
               </p>
             </div>
           </div>
