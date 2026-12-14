@@ -704,19 +704,11 @@ export function CollegeDetailClientView({
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => scrollToSection("updates")}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-white/70 text-[#15182D] text-xs font-bold shadow-xs transition-colors cursor-pointer"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Session 2027–27 • {collegeNotifications.length} Updates</span>
-            </button>
           </div>
         </div>
 
         {/* 3. PROFILE HEADER CARD */}
-        <div className="bg-white rounded-2xl border border-[#E7E9F0] p-5 sm:p-7 -mt-12 sm:-mt-16 relative z-10 shadow-sm space-y-6">
+        <div className="bg-white rounded-2xl border border-gray-200/80 p-5 sm:p-7 -mt-10 sm:-mt-12 relative z-10 shadow-md space-y-6">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             {/* Logo + Identity */}
             <div className="flex items-start gap-4 sm:gap-6 min-w-0">
