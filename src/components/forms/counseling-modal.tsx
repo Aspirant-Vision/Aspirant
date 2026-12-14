@@ -521,9 +521,6 @@ export function CounselingModal({
                 </h2>
               ) : (
                 <>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
-                    {context.area.badge}
-                  </span>
                   <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight truncate">
                     {context.area.headerTitle}
                   </h2>
