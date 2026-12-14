@@ -119,7 +119,7 @@ export default async function PublicCoursesPage({ searchParams }: CoursesPagePro
       <MinimalLeadForm
         badge="Degree & Career Advisory"
         title="Confused Between Curricula or Streams? Get Syllabi & ROI Analysis"
-        subtitle="1-on-1 counseling with senior academic directors to evaluate career ROI, entrance cutoffs, and eligible scholarships."
+        subtitle=""
         buttonLabel="Evaluate My Eligibility"
         source="courses_catalog_cta"
         defaultCourse={requestedCategory !== "all" ? `${requestedCategory} Program` : "Engineering (B.Tech / B.E.)"}
