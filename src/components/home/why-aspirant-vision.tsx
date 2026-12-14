@@ -58,8 +58,6 @@ export function WhyAspirantVision() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          {/* Subtle gradient to enhance depth */}
-          <div className="absolute inset-0 bg-white/40 lg:bg-white/20 pointer-events-none" />
         </div>
 
         {/* Foreground Content */}
@@ -79,22 +77,6 @@ export function WhyAspirantVision() {
             <p className="font-body text-xs sm:text-sm text-[#4B5563] leading-relaxed font-normal">
               We help you compare colleges and choose with confidence.
             </p>
-
-            {/* Quick Trust Checklist */}
-            <div className="space-y-2 pt-1 text-xs sm:text-sm font-semibold text-[#15182D]">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <span>20+ Years of Counselling</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <span>Zero Hidden Fees</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#E31E2B] shrink-0" />
-                <span>2,500+ Partner Campuses</span>
-              </div>
-            </div>
 
             <div className="pt-2">
               <button
