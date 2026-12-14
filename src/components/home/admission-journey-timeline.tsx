@@ -1,15 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
-import {
-  ArrowRight,
-  ChevronRight,
-  Search,
-  Headphones,
-  FileText,
-  GraduationCap,
-} from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 
 const JOURNEY_STEPS = [
@@ -17,29 +9,21 @@ const JOURNEY_STEPS = [
     num: "01",
     title: "Discover",
     desc: "Compare colleges, fees, and courses that fit your goals.",
-    icon: Search,
-    image: "/images/roadmap/step1.jpg",
   },
   {
     num: "02",
     title: "Get Counselling",
-    desc: "Talk 1-on-1 with an advisor to shortlist your best options.",
-    icon: Headphones,
-    image: "/images/roadmap/step2.jpg",
+    desc: "Talk with an advisor to shortlist your best options.",
   },
   {
     num: "03",
     title: "Apply",
     desc: "Get help with forms, documents, and key deadlines.",
-    icon: FileText,
-    image: "/images/roadmap/step3.jpg",
   },
   {
     num: "04",
     title: "Complete Admission",
     desc: "Review your offer, finish formalities, and get campus-ready.",
-    icon: GraduationCap,
-    image: "/images/roadmap/step4.jpg",
   },
 ];
 
@@ -80,89 +64,46 @@ export function AdmissionJourneyTimeline() {
           </button>
         </div>
 
-        {/* 4-Column Animated Divided Step Card with Background Images */}
+        {/* 4-Column Clean Divided Step Card */}
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="rounded-2xl border border-gray-200 bg-white overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 shadow-sm"
+          className="rounded-2xl border border-gray-200 bg-[#FAFBFD] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200"
         >
           {JOURNEY_STEPS.map((step, index) => {
-            const Icon = step.icon;
             const isActive = index === activeStep;
             const isCompleted = index < activeStep;
             return (
               <div
                 key={step.num}
                 onClick={() => setActiveStep(index)}
-                className="relative p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 cursor-pointer overflow-hidden group"
+                className={`p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300 cursor-pointer ${
+                  isActive ? "bg-white" : "hover:bg-white/70"
+                }`}
               >
-                {/* Background Image + Clean Readability Scrim */}
-                <Image
-                  src={step.image}
-                  alt={step.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className={`object-cover object-center transition-transform duration-700 ${
-                    isActive ? "scale-105" : "group-hover:scale-105"
-                  }`}
-                />
-                <div
-                  className={`absolute inset-0 transition-colors duration-500 ${
-                    isActive
-                      ? "bg-gradient-to-t from-[#0F2A44]/95 via-[#0F2A44]/80 to-[#0F2A44]/55"
-                      : "bg-gradient-to-t from-slate-950/90 via-slate-950/75 to-slate-950/50 group-hover:from-[#0F2A44]/95 group-hover:via-[#0F2A44]/80"
-                  }`}
-                />
-
-                {/* Top Step Number + Animated Connector Line */}
-                <div className="relative z-10 flex items-center gap-3 mb-5">
+                {/* Top Step Number + Connector Line */}
+                <div className="flex items-center gap-3 mb-6">
                   <span
-                    className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-all duration-500 ${
-                      isActive
-                        ? "bg-white text-[#0F2A44] scale-110 ring-4 ring-white/25"
-                        : isCompleted
-                        ? "bg-white text-[#0F2A44]"
-                        : "bg-white/20 text-white"
+                    className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      isActive || isCompleted
+                        ? "bg-[#0F2A44] text-white"
+                        : "bg-[#0F2A44]/10 text-[#0F2A44]"
                     }`}
                   >
                     {step.num}
                   </span>
-                  <div className="h-0.5 flex-1 bg-white/25 rounded-full overflow-hidden">
-                    <div
-                      className={`h-full bg-white transition-all duration-700 ease-out ${
-                        isActive || isCompleted ? "w-full" : "w-0"
-                      }`}
-                    />
-                  </div>
+                  <div className="h-px flex-1 bg-gray-200" />
                   {index < JOURNEY_STEPS.length - 1 && (
-                    <ChevronRight
-                      className={`w-4 h-4 shrink-0 transition-all duration-500 ${
-                        isActive
-                          ? "text-white translate-x-0.5"
-                          : "text-white/60"
-                      }`}
-                    />
+                    <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
                   )}
                 </div>
 
-                {/* Icon + Title + Description */}
-                <div className="relative z-10 space-y-2">
-                  <div
-                    className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${
-                      isActive
-                        ? "bg-white text-[#0F2A44] scale-110 shadow-md"
-                        : "bg-white/15 text-white"
-                    }`}
-                  >
-                    {isActive && (
-                      <span className="absolute inset-0 rounded-xl bg-white/30 animate-ping" />
-                    )}
-                    <Icon className="w-4 h-4 relative z-10" />
-                  </div>
-                  <h3 className="font-display font-bold text-base sm:text-lg text-white">
+                {/* Title & Concise Description */}
+                <div>
+                  <h3 className="font-display font-bold text-base sm:text-lg text-[#15182D] mb-1.5">
                     {step.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
