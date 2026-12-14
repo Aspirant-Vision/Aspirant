@@ -1256,7 +1256,7 @@ export function AboutPageClient() {
                 onClick={() => openModal("About Us: Request Office Callback")}
                 className="tactile-btn-red flex-1 py-2.5 px-4 rounded-xl text-white text-xs font-bold cursor-pointer text-center"
               >
-                Book Free Call
+                Book Call
               </button>
               <a
                 href="https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20connect%20with%20an%20admission%20advisor."
