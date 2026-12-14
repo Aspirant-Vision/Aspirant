@@ -70,7 +70,7 @@ export function SubmissionSuccessView({
         <div className="flex items-center gap-3 shrink-0">
           {whatsappMessage && (
             <a
-              href={`https://wa.me/919876543210?text=${encodeURIComponent(whatsappMessage)}`}
+              href={`https://wa.me/919938362938?text=${encodeURIComponent(whatsappMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-2xs"
@@ -150,7 +150,7 @@ export function SubmissionSuccessView({
       <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
         {whatsappMessage && (
           <a
-            href={`https://wa.me/919876543210?text=${encodeURIComponent(whatsappMessage)}`}
+            href={`https://wa.me/919938362938?text=${encodeURIComponent(whatsappMessage)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs"

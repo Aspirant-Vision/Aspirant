@@ -452,11 +452,11 @@ export function AboutPageClient() {
                   <ArrowRight className="w-3.5 h-3.5 text-[#E31E2B]" />
                 </Link>
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+919938362938"
                   className="inline-flex items-center gap-1.5 hover:text-[#E31E2B] transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#E31E2B]" />
-                  <span>+91 98765 43210</span>
+                  <span>+91 99383 62938</span>
                 </a>
                 <a
                   href="mailto:hello@aspirantvision.com"
@@ -621,7 +621,7 @@ export function AboutPageClient() {
                           100% Free • Zero Spam
                         </span>
                         <a
-                          href="https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20free%20admission%20guidance."
+                          href="https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20free%20admission%20guidance."
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-emerald-700 hover:underline inline-flex items-center gap-1 font-bold"
@@ -1250,10 +1250,10 @@ export function AboutPageClient() {
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#E31E2B] shrink-0" />
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+919938362938"
                   className="font-bold hover:text-[#E31E2B] transition-colors"
                 >
-                  +91 98765 43210
+                  +91 99383 62938
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
@@ -1276,7 +1276,7 @@ export function AboutPageClient() {
                 Book Free Call
               </button>
               <a
-                href="https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20connect%20with%20an%20admission%20advisor."
+                href="https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20connect%20with%20an%20admission%20advisor."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"

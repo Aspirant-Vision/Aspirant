@@ -93,8 +93,8 @@ export default function PrivacyPolicyPage() {
                 hello@aspirantvision.com
               </a>{" "}
               or call{" "}
-              <a href="tel:+919876543210" className="text-[#15182D] font-bold hover:underline">
-                +91 98765 43210
+              <a href="tel:+919938362938" className="text-[#15182D] font-bold hover:underline">
+                +91 99383 62938
               </a>{" "}
               (Bhubaneswar, Odisha, India).
             </p>

@@ -458,7 +458,7 @@ export function BlogDetailClientView({
 
                       <div className="pt-2.5 border-t border-gray-100 space-y-2.5">
                         <a
-                          href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                          href={`https://wa.me/919938362938?text=${encodeURIComponent(
                             `Hi Aspirant Vision, I was reading "${post.title}" and need guidance for ${leadStream}.`
                           )}`}
                           target="_blank"

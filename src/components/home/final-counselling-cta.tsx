@@ -186,10 +186,10 @@ export function FinalCounsellingCta() {
             <div className="flex items-center gap-2 text-xs text-red-100 font-semibold pt-1">
               <span>Or speak with a director directly:</span>
               <a
-                href="tel:+919876543210"
+                href="tel:+919938362938"
                 className="text-white underline hover:text-amber-200 font-bold transition-colors"
               >
-                +91 98765 43210
+                +91 99383 62938
               </a>
             </div>
           </div>

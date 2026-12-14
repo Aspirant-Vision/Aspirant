@@ -60,7 +60,7 @@ export function Footer() {
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <a
-              href="https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20free%20admission%20guidance."
+              href="https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20free%20admission%20guidance."
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
@@ -282,10 +282,10 @@ export function Footer() {
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#FF6B6B] shrink-0" />
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+919938362938"
                   className="hover:text-white transition-colors font-bold text-white"
                 >
-                  +91 98765 43210
+                  +91 99383 62938
                 </a>
               </div>
               <div className="flex items-center gap-2 min-w-0">

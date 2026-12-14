@@ -6,7 +6,7 @@ import Link from "next/link";
 export function FloatingWhatsApp() {
   const [isHovered, setIsHovered] = useState(false);
 
-  const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919938362938?text=${encodeURIComponent(
     "Hi Aspirant Vision, I would like to get free admission and college counselling."
   )}`;
 

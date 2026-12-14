@@ -1643,7 +1643,7 @@ export function MbaPageClient({
             </button>
 
             <a
-              href="https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20am%20looking%20for%20MBA%20PGDM%20admissions%20in%20top%20colleges."
+              href="https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20am%20looking%20for%20MBA%20PGDM%20admissions%20in%20top%20colleges."
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3 rounded-full font-bold text-xs sm:text-sm text-white bg-emerald-600 hover:bg-emerald-700 transition-colors flex items-center gap-2"

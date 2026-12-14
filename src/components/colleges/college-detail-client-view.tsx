@@ -794,7 +794,7 @@ export function CollegeDetailClientView({
               </button>
 
               <a
-                href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202027%20admissions%20at%20${encodeURIComponent(
+                href={`https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202027%20admissions%20at%20${encodeURIComponent(
                   college.name
                 )}.`}
                 target="_blank"
@@ -2043,7 +2043,7 @@ export function CollegeDetailClientView({
                     {/* Quick Secondary Action */}
                     <div className="pt-2.5 border-t border-gray-100">
                       <a
-                        href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                        href={`https://wa.me/919938362938?text=${encodeURIComponent(
                           `Hi Aspirant Vision, I need cutoff & fee details for ${college.name} (${leadCourse}).`
                         )}`}
                         target="_blank"
@@ -2183,7 +2183,7 @@ export function CollegeDetailClientView({
       {/* 7. FIXED MOBILE BOTTOM ACTION BAR */}
       <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E7E9F0] p-3 sm:hidden flex items-center gap-2 shadow-lg">
         <a
-          href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202027%20admissions%20at%20${encodeURIComponent(
+          href={`https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202027%20admissions%20at%20${encodeURIComponent(
             college.name
           )}.`}
           target="_blank"

@@ -630,7 +630,7 @@ export function CounselingModal({
                     <input
                       type="tel"
                       required
-                      placeholder="98765 43210"
+                      placeholder="99383 62938"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white font-medium"
@@ -790,7 +790,7 @@ export function CounselingModal({
               {/* Instant WhatsApp Alternative */}
               <div className="text-center pt-1">
                 <a
-                  href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20guidance%20for%20admission%20into%20${encodeURIComponent(
+                  href={`https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20guidance%20for%20admission%20into%20${encodeURIComponent(
                     formData.interestedCollege || formData.city || formData.interestedCourse || "Programs"
                   )}.`}
                   target="_blank"
