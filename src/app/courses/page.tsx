@@ -54,7 +54,7 @@ export default async function PublicCoursesPage({ searchParams }: CoursesPagePro
   return (
     <div className="min-h-screen bg-[#F7F8FC]">
       {/* 1. CLEAN HERO */}
-      <section className="relative pt-6 sm:pt-8 pb-8 sm:pb-10 overflow-hidden border-b border-[#E7E9F0] bg-white">
+      <section className="relative pt-5 pb-6 sm:pb-8 overflow-hidden border-b border-[#E7E9F0] bg-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb Navigation */}
           <nav className="flex items-center gap-1.5 text-xs font-medium text-gray-500 mb-5">

@@ -218,18 +218,18 @@ export function PublicCourseCatalog({
       <div className="flex flex-col lg:flex-row items-start gap-8">
         {/* LEFT SIDEBAR: Comprehensive Filter Panel */}
         <aside
-          className={`w-full lg:w-72 xl:w-80 shrink-0 space-y-5 ${
+          className={`w-full lg:w-64 shrink-0 space-y-5 ${
             isMobileFilterOpen ? "block" : "hidden lg:block"
           }`}
         >
-          <div className="bg-white rounded-2xl border border-gray-200/90 p-5 space-y-6 sticky top-24">
+          <div className="bg-white rounded-2xl border border-gray-200/90 p-4 space-y-5 sticky top-24">
             {/* Sidebar Header */}
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#E31E2B]" />
-                <h3 className="font-display font-extrabold text-sm text-[#15182D]">Filter Programs</h3>
+                <SlidersHorizontal className="w-4 h-4 text-[#0F2A44]" />
+                <h3 className="font-display font-bold text-sm text-[#15182D]">Filters</h3>
                 {activeFiltersCount > 0 && (
-                  <span className="w-5 h-5 rounded-full bg-red-100 text-[#E31E2B] text-[10px] font-extrabold flex items-center justify-center">
+                  <span className="w-5 h-5 rounded-full bg-[#0F2A44]/10 text-[#0F2A44] text-[10px] font-bold flex items-center justify-center">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -239,9 +239,9 @@ export function PublicCourseCatalog({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="text-xs font-bold text-[#E31E2B] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#0F2A44] hover:underline cursor-pointer"
                 >
-                  Reset all
+                  Reset
                 </button>
               )}
             </div>
@@ -402,7 +402,7 @@ export function PublicCourseCatalog({
                 <Button
                   type="submit"
                   size="sm"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 text-xs font-bold px-3 py-1 bg-[#E31E2B] hover:bg-[#c91824] text-white rounded-lg cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 text-xs font-semibold px-3.5 py-1.5 bg-[#0F2A44] hover:bg-[#1a3a5c] text-white rounded-lg cursor-pointer"
                 >
                   Search
                 </Button>
@@ -431,8 +431,8 @@ export function PublicCourseCatalog({
                 <span className="text-gray-400 font-semibold text-[11px]">Applied:</span>
 
                 {selectedCategory !== "all" && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-50 text-[#E31E2B] font-bold text-[11px] border border-red-200">
-                    Discipline: {selectedCategory}
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0F2A44]/5 text-[#0F2A44] font-semibold text-[11px] border border-[#0F2A44]/15">
+                    {selectedCategory}
                     <button
                       type="button"
                       onClick={() => handleCategorySelect("all")}
