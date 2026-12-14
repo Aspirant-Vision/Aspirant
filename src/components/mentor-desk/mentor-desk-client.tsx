@@ -154,26 +154,6 @@ export function MentorDeskClient() {
         </div>
       </section>
 
-      {/* 2. VISUAL SHOWCASE IMAGES */}
-      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {SHOWCASE_IMAGES.map((item) => (
-            <div
-              key={item.title}
-              className="relative h-44 sm:h-52 rounded-2xl overflow-hidden border border-white/80 shadow-md bg-slate-900 group"
-            >
-              <Image
-                src={item.src}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 100vw, 33vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* 3. ENTRANCE EXAM SELECTOR */}
       <section className="py-10 sm:py-14 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6 sm:mb-8">
