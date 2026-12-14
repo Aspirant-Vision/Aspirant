@@ -128,13 +128,16 @@ export function AdmissionJourneyTimeline() {
                 {/* Icon + Title + Description */}
                 <div className="space-y-2">
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors duration-300 ${
+                    className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${
                       isActive
-                        ? "bg-[#0F2A44] text-white"
+                        ? "bg-[#0F2A44] text-white scale-110 shadow-md"
                         : "bg-[#0F2A44]/5 text-[#0F2A44]"
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
+                    {isActive && (
+                      <span className="absolute inset-0 rounded-xl bg-[#0F2A44]/30 animate-ping" />
+                    )}
+                    <Icon className="w-4 h-4 relative z-10" />
                   </div>
                   <h3
                     className={`font-display font-bold text-base sm:text-lg transition-colors duration-300 ${

@@ -346,18 +346,26 @@ export function MentorDeskClient() {
             className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-[#E7E9F0] relative overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Exam Header */}
-            <div className="relative bg-gradient-to-br from-[#15182D] via-[#1C2140] to-[#3B0F1A] px-6 py-5 text-white">
+            {/* Exam Header with Exam Image */}
+            <div className="relative bg-[#0F2A44] px-6 py-6 text-white overflow-hidden">
+              <Image
+                src={selectedExam.image}
+                alt={selectedExam.name}
+                fill
+                sizes="450px"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2A44]/95 via-[#0F2A44]/75 to-[#0F2A44]/40" />
               <button
                 type="button"
                 onClick={() => setSelectedExam(null)}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="relative z-10 float-right w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="pr-8 space-y-1">
+              <div className="relative z-10 pr-8 space-y-1">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E31E2B] text-white text-[10px] font-extrabold uppercase tracking-wider">
                   <GraduationCap className="w-3 h-3" />
                   <span>{selectedExam.stream}</span>
