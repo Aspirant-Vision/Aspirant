@@ -25,11 +25,11 @@ interface EntranceExamTile {
 const ENTRANCE_EXAMS: EntranceExamTile[] = [
   { id: "cat", name: "CAT", stream: "Management (MBA / PGDM)", image: "/images/disciplines/management.jpg" },
   { id: "xat", name: "XAT", stream: "Management (MBA / PGDM)", image: "/images/featured_college.webp" },
-  { id: "ojee", name: "OJEE", stream: "Engineering & Management", image: "/images/auth/auth_campus_highres.jpg" },
+  { id: "ojee", name: "OJEE", stream: "Engineering & Management", image: "/images/about/evo3.jpg" },
   { id: "jee-main", name: "JEE Main", stream: "Engineering (B.Tech / B.E.)", image: "/images/disciplines/engineering.jpg" },
   { id: "neet-ug", name: "NEET UG", stream: "Medical & Healthcare", image: "/images/disciplines/medical.jpg" },
   { id: "clat", name: "CLAT", stream: "Law (BA LL.B / LL.M)", image: "/images/disciplines/law.jpg" },
-  { id: "bitsat", name: "BITSAT", stream: "Engineering (B.Tech)", image: "/images/ss_crops/bits_pilani.png" },
+  { id: "bitsat", name: "BITSAT", stream: "Engineering (B.Tech)", image: "/images/about/evo4.jpg" },
   { id: "cuet", name: "CUET", stream: "UG & PG Programs", image: "/images/auth/campus_modern.jpg" },
   { id: "mat", name: "MAT", stream: "Management (MBA / PGDM)", image: "/images/blogs/guide-courses.jpg" },
   { id: "snap", name: "SNAP", stream: "Management (MBA)", image: "/images/feature_college.webp" },
