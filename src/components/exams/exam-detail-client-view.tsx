@@ -310,7 +310,7 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT MAIN CONTENT (8 COLS) */}
-          <div className="lg:col-span-8 space-y-7 min-w-0">
+          <div className="lg:col-span-12 space-y-6 min-w-0">
             {/* OVERVIEW */}
             <section
               id="overview"
@@ -765,113 +765,6 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
           </div>
 
           {/* RIGHT STICKY SIDEBAR (4 COLS — NOW FLOATS SMOOTHLY!) */}
-          <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-32">
-            {/* Counselling Card */}
-            <div className="bg-white rounded-2xl border border-[#E7E9F0] p-6 shadow-xs space-y-4">
-              <div className="space-y-1">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#E31E2B]">
-                  1-on-1 Rank &amp; College Mapping
-                </span>
-                <h3 className="font-display text-lg font-extrabold text-[#15182D]">
-                  Target Colleges for {exam.shortName}
-                </h3>
-                <p className="text-xs text-[#687086] leading-relaxed">
-                  Share your expected score or percentile to get a realistic 6-college shortlist, fee estimate, and backup plan.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => openModal(`College Shortlist via ${exam.shortName}`)}
-                className="tactile-btn-red w-full py-3 rounded-xl text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Get Free College Shortlist</span>
-              </button>
-            </div>
-
-            {/* Official Portals Box */}
-            <div className="bg-white rounded-2xl border border-[#E7E9F0] p-6 space-y-3">
-              <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
-                <Globe className="w-4 h-4 text-[#E31E2B]" />
-                <span>Official Exam Websites</span>
-              </h3>
-              <div className="divide-y divide-gray-100 text-xs">
-                {officialLinkItems.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-2.5 flex items-center justify-between gap-2 text-[#15182D] hover:text-[#E31E2B] transition-colors group"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-bold truncate">{link.label}</div>
-                      <div className="text-[10px] text-[#687086] group-hover:text-[#E31E2B]/80 truncate">
-                        {link.domain}
-                      </div>
-                    </div>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Application Document Checklist */}
-            <div className="bg-white rounded-2xl border border-[#E7E9F0] p-6 space-y-3">
-              <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-[#E31E2B]" />
-                <span>Application Checklist</span>
-              </h3>
-              <ul className="space-y-2 text-xs text-[#475569]">
-                {[
-                  "Class 10 & 12 Marksheets / Roll Number",
-                  "Government Photo ID (Aadhaar / Passport)",
-                  "Recent Passport Photo & Scanned Signature",
-                  "Category / EWS / PwD Certificate (if applicable)",
-                ].map((doc) => (
-                  <li key={doc} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{doc}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Related Exams */}
-            <div className="bg-white rounded-2xl border border-[#E7E9F0] p-6 space-y-3">
-              <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
-                <Layers className="w-4 h-4 text-[#E31E2B]" />
-                <span>Other Entrance Exams</span>
-              </h3>
-              <div className="space-y-2.5">
-                {otherExams.slice(0, 4).map((rel) => (
-                  <Link
-                    key={rel.slug}
-                    href={`/exams/${rel.slug}`}
-                    className="flex items-center gap-3 p-2.5 rounded-xl bg-[#FAFBFD] hover:bg-white border border-[#E7E9F0] hover:border-[#E31E2B]/40 transition-all group"
-                  >
-                    <div className="relative w-12 h-10 rounded-lg overflow-hidden shrink-0 bg-[#15182D]">
-                      <Image
-                        src={rel.heroImage}
-                        alt={rel.shortName}
-                        fill
-                        sizes="48px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-extrabold text-[#15182D] group-hover:text-[#E31E2B] truncate">
-                        {rel.shortName}
-                      </div>
-                      <div className="text-[10px] text-[#687086] truncate">{rel.examDate}</div>
-                    </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#E31E2B] shrink-0" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </aside>
         </div>
       </div>
     </div>
