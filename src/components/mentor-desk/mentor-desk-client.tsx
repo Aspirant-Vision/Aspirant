@@ -169,13 +169,6 @@ export function MentorDeskClient() {
                 sizes="(max-width: 640px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-              <div className="absolute bottom-3.5 left-4 right-4 text-white">
-                <div className="font-display font-bold text-sm sm:text-base leading-snug">
-                  {item.title}
-                </div>
-                <div className="text-[11px] text-white/80 mt-0.5">{item.caption}</div>
-              </div>
             </div>
           ))}
         </div>
@@ -184,10 +177,7 @@ export function MentorDeskClient() {
       {/* 3. ENTRANCE EXAM SELECTOR */}
       <section className="py-10 sm:py-14 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6 sm:mb-8">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#E31E2B]">
-            Choose Your Entrance Exam
-          </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] mt-1">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D]">
             Select an Exam to Connect With a Counsellor
           </h2>
         </div>
