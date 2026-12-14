@@ -60,21 +60,6 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
       {/* 1. PRESTIGIOUS EDITORIAL HERO (Bright, inspiring, stream-specific campus architectural showcase) */}
       <section className="relative pt-6 sm:pt-10 pb-10 sm:pb-14 overflow-hidden border-b border-[#E7E9F0] bg-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Breadcrumb Navigation & Live Status Pill */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <nav className="flex items-center gap-1.5 text-xs font-semibold text-gray-500">
-              <Link href="/" className="hover:text-[#E31E2B] transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-              <span className="text-gray-600">Institutions</span>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-              <span className="text-[#E31E2B] font-bold">
-                {requestedType !== "all" ? `${meta.typeKey} Colleges` : "Colleges & Universities"}
-              </span>
-            </nav>
-          </div>
-
           {/* Hero Grid: Narrative (Left) + Crisp Architectural Campus Visual (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Headlines, MBA Highlight & Quick Metrics */}
