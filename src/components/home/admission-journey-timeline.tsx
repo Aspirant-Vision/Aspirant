@@ -18,28 +18,28 @@ const JOURNEY_STEPS = [
     title: "Discover",
     desc: "Compare colleges, fees, and courses that fit your goals.",
     icon: Search,
-    image: "/images/auth/campus_modern.jpg",
+    image: "/images/roadmap/step1.jpg",
   },
   {
     num: "02",
     title: "Get Counselling",
     desc: "Talk 1-on-1 with an advisor to shortlist your best options.",
     icon: Headphones,
-    image: "/images/vitaly-gariev-RqR2pnTpmHA-unsplash.jpg",
+    image: "/images/roadmap/step2.jpg",
   },
   {
     num: "03",
     title: "Apply",
     desc: "Get help with forms, documents, and key deadlines.",
     icon: FileText,
-    image: "/images/auth/campus_library.jpg",
+    image: "/images/roadmap/step3.jpg",
   },
   {
     num: "04",
     title: "Complete Admission",
     desc: "Review your offer, finish formalities, and get campus-ready.",
     icon: GraduationCap,
-    image: "/images/auth/auth_campus_highres.jpg",
+    image: "/images/roadmap/step4.jpg",
   },
 ];
 
