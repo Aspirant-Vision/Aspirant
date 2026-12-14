@@ -77,13 +77,8 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-4 space-y-4">
             <Logo inverted={true} />
             <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed max-w-sm font-normal">
-              India&apos;s trusted college admissions advisory helping students discover 2,500+ verified universities with audited NIRF &amp; NAAC insights and ₹0 counselling fees.
+              India&apos;s college admissions advisory helping students discover verified universities with NIRF &amp; NAAC insights.
             </p>
-
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-semibold text-emerald-300">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Zero Donation &amp; Ethical Admissions Charter</span>
-            </div>
 
             {/* Social Channels Strip */}
             <div className="pt-1">
