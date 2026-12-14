@@ -363,22 +363,21 @@ export function PublicCollegeCatalog({
               </div>
             </div>
 
-            {/* Filter Section 4: Fast-Track Counselling Assist */}
-            <div className="pt-4 border-t border-gray-100 space-y-2">
-              <div className="bg-red-50/60 border border-red-200/80 rounded-xl p-3.5 space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#E31E2B]">
-                  <Sparkles className="w-4 h-4" />
-                  <span>Direct Merit Allocation</span>
+            {/* Filter Section 4: Counselling Assist */}
+            <div className="pt-4 border-t border-gray-100">
+              <div className="bg-[#FAFBFD] border border-gray-200 rounded-xl p-4 space-y-2.5">
+                <div className="text-xs font-bold text-[#0F2A44]">
+                  Need Help Shortlisting?
                 </div>
                 <p className="text-[11px] text-gray-600 leading-relaxed">
-                  Have your score evaluated directly for pre-qualified merit seats with 0 donation.
+                  Get personalised guidance on cutoffs, fees, and admission options.
                 </p>
                 <button
                   type="button"
-                  onClick={() => openModal("Directory Sidebar Direct Evaluation")}
-                  className="w-full text-center py-1.5 px-3 rounded-lg bg-[#E31E2B] text-white font-bold text-xs hover:bg-[#c81622] transition-colors cursor-pointer"
+                  onClick={() => openModal("Directory Sidebar Counselling")}
+                  className="w-full text-center py-2 px-3 rounded-lg bg-[#0F2A44] hover:bg-[#1a3a5c] text-white font-semibold text-xs transition-colors cursor-pointer"
                 >
-                  Apply Direct
+                  Get Counselling
                 </button>
               </div>
             </div>
