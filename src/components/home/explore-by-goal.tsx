@@ -153,7 +153,7 @@ export function ExploreByGoal() {
                 Not Sure Which Course or College Is Right for You?
               </h3>
               <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-lg">
-                Talk 1-on-1 with a senior advisor to shortlist the right colleges, compare real fees, and plan your next step with confidence.
+                Speak with our counsellors to compare courses, fees, and colleges that fit your goals.
               </p>
               <div className="pt-1 flex flex-wrap items-center gap-2.5">
                 <button
