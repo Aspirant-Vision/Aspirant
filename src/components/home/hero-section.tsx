@@ -273,11 +273,11 @@ export function HeroSection() {
           {/* Single Clean Search Box */}
           <div
             ref={containerRef}
-            className="relative bg-white rounded-2xl p-2 max-w-xl mx-auto text-left border border-[#E7E9F0] shadow-2xl z-30 min-w-0"
+            className="relative bg-white rounded-full p-1.5 max-w-2xl mx-auto text-left border border-gray-200/80 shadow-2xl z-30 min-w-0"
           >
             <form
               onSubmit={handleSearch}
-              className="flex items-center gap-2 bg-white rounded-xl"
+              className="flex items-center gap-2 bg-white rounded-full"
             >
               {/* Search text input */}
               <div className="relative flex-1 min-w-0 flex items-center">
@@ -303,7 +303,7 @@ export function HeroSection() {
                   }}
                   onKeyDown={handleKeyDown}
                   placeholder="Search colleges, courses or entrance exams..."
-                  className="w-full pl-10 pr-8 py-2.5 sm:py-3 text-xs sm:text-sm bg-transparent outline-none text-[#15182D] placeholder:text-[#687086] font-medium"
+                  className="w-full pl-11 pr-8 py-2.5 sm:py-3 text-xs sm:text-sm bg-transparent border-0 outline-none focus:outline-none focus:ring-0 text-[#15182D] placeholder:text-[#687086] font-medium"
                 />
 
                 {/* Clear button or loading indicator */}
@@ -329,10 +329,10 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Red Search Button */}
+              {/* Navy Search Button */}
               <button
                 type="submit"
-                className="tactile-btn-red text-white py-2.5 px-4 sm:px-5 rounded-xl flex items-center justify-center gap-1.5 shrink-0 font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer"
+                className="bg-[#0F2A44] hover:bg-[#1a3a5c] transition-colors text-white py-2.5 px-5 sm:px-6 rounded-full flex items-center justify-center gap-1.5 shrink-0 font-semibold text-xs sm:text-sm whitespace-nowrap cursor-pointer"
                 aria-label="Search"
               >
                 <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
