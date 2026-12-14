@@ -768,24 +768,69 @@ export function CollegeDetailClientView({
               </div>
             </div>
 
-            {/* RIGHT: Quick Enquiry Card (5 cols) */}
+            {/* RIGHT: Inline Enquiry Form Card (5 cols) */}
             <div className="lg:col-span-5">
               <div className="bg-white rounded-2xl shadow-2xl overflow-hidden text-[#15182D] max-w-md lg:ml-auto">
-                <div className="bg-[#0A192F] px-5 py-4 text-white">
-                  <h2 className="font-display font-bold text-base sm:text-lg text-white">
+                <div className="bg-[#0A192F] px-5 py-3.5 text-white">
+                  <h2 className="font-display font-bold text-base text-white">
                     Enquire About {college.name}
                   </h2>
                 </div>
-                <div className="p-5 space-y-3">
-                  <CounselingTriggerButton
-                    collegeName={college.name}
-                    size="lg"
-                    label="Request Free Counselling"
-                    className="w-full py-3 rounded-xl bg-[#0F2A44] hover:bg-[#1a3a5c] text-white text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center"
-                  />
-                  <p className="text-[11px] text-gray-500 text-center">
-                    Get verified cutoffs, fee structure, and admission guidance.
-                  </p>
+                <div className="p-4 sm:p-5">
+                  {leadSuccess ? (
+                    <SubmissionSuccessView
+                      compact={true}
+                      title="Request Confirmed!"
+                      quote="Our advisor will share fee & cutoff details shortly."
+                      onReset={() => setLeadSuccess(false)}
+                      whatsappMessage={`Hello Aspirant Vision, I just checked admission eligibility for ${college.name}.`}
+                    />
+                  ) : (
+                    <form onSubmit={handleSidebarSubmit} className="space-y-3">
+                      <input
+                        type="text"
+                        required
+                        value={leadName}
+                        onChange={(e) => setLeadName(e.target.value)}
+                        aria-label="Full Name"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white"
+                      />
+                      <div className="flex rounded-xl border border-gray-200 bg-[#FAFBFD] focus-within:bg-white focus-within:border-[#0F2A44] overflow-hidden">
+                        <span className="px-3 py-2.5 text-xs font-bold text-gray-500 border-r border-gray-200 bg-gray-50 flex items-center">
+                          +91
+                        </span>
+                        <input
+                          type="tel"
+                          required
+                          value={leadPhone}
+                          onChange={(e) => setLeadPhone(e.target.value)}
+                          aria-label="Mobile Number"
+                          className="w-full px-3 py-2.5 outline-none text-xs sm:text-sm bg-transparent"
+                        />
+                      </div>
+                      <select
+                        value={leadCourse}
+                        onChange={(e) => setLeadCourse(e.target.value)}
+                        aria-label="Interested Program"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white cursor-pointer"
+                      >
+                        <option value="">Select Program</option>
+                        {(college.college_courses || []).map((c: any) => (
+                          <option key={c.id} value={c.course?.name || c.custom_course_name || ""}>
+                            {c.course?.name || c.custom_course_name || "Program"}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="submit"
+                        disabled={isSubmittingLead}
+                        className="w-full py-3 rounded-xl bg-[#0F2A44] hover:bg-[#1a3a5c] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-70"
+                      >
+                        <span>{isSubmittingLead ? "Submitting..." : "Get Free Counselling"}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>
@@ -933,7 +978,7 @@ export function CollegeDetailClientView({
           {/* ======================================================== */}
           {/* LEFT COLUMN: DETAILED SECTIONS (8 COLS)                  */}
           {/* ======================================================== */}
-          <div className="lg:col-span-12 space-y-8 min-w-0">
+          <div className="lg:col-span-8 lg:order-2 space-y-8 min-w-0">
             {/* SECTION 1: OVERVIEW & INSTITUTIONAL FACT SHEET */}
             <section
               id="overview"
@@ -1788,7 +1833,7 @@ export function CollegeDetailClientView({
           {/* Compact height (~500px) so lg:sticky stays pinned 100%   */}
           {/* smoothly from Overview to the bottom of the page.        */}
           {/* ======================================================== */}
-          <aside className="lg:col-span-12 max-w-2xl mx-auto w-full">
+          <aside className="lg:col-span-4 lg:order-1 lg:sticky lg:top-[132px] z-20">
             <div className="bg-white rounded-2xl border border-[#DCE1EC] shadow-xl overflow-hidden">
               {/* Header with College Image */}
               <div className="relative h-24 bg-[#0F2A44] px-5 py-4 text-white flex items-end overflow-hidden">
