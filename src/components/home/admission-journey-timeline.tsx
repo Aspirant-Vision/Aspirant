@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronRight,
+  Search,
+  Headphones,
+  FileText,
+  GraduationCap,
+} from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 
 const JOURNEY_STEPS = [
@@ -9,21 +16,25 @@ const JOURNEY_STEPS = [
     num: "01",
     title: "Discover",
     desc: "Compare colleges, fees, and courses that fit your goals.",
+    icon: Search,
   },
   {
     num: "02",
     title: "Get Counselling",
     desc: "Talk 1-on-1 with an advisor to shortlist your best options.",
+    icon: Headphones,
   },
   {
     num: "03",
     title: "Apply",
     desc: "Get help with forms, documents, and key deadlines.",
+    icon: FileText,
   },
   {
     num: "04",
     title: "Complete Admission",
     desc: "Review your offer, finish formalities, and get campus-ready.",
+    icon: GraduationCap,
   },
 ];
 
@@ -68,21 +79,29 @@ export function AdmissionJourneyTimeline() {
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="rounded-2xl border border-gray-200 bg-[#FAFBFD] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 shadow-xs"
+          className="rounded-2xl border border-gray-200 bg-[#FAFBFD] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 shadow-sm"
         >
           {JOURNEY_STEPS.map((step, index) => {
+            const Icon = step.icon;
             const isActive = index === activeStep;
             const isCompleted = index < activeStep;
             return (
               <div
                 key={step.num}
                 onClick={() => setActiveStep(index)}
-                className={`p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 cursor-pointer ${
+                className={`relative p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 cursor-pointer ${
                   isActive ? "bg-white" : "hover:bg-white/70"
                 }`}
               >
-                {/* Top Step Number + Animated Connector Line */}
-                <div className="flex items-center gap-3 mb-6">
+                {/* Top Active Accent Bar */}
+                <div
+                  className={`absolute top-0 left-0 right-0 h-1 transition-all duration-500 ${
+                    isActive ? "bg-[#0F2A44]" : "bg-transparent"
+                  }`}
+                />
+
+                {/* Top Step Number + Connector Line */}
+                <div className="flex items-center gap-3 mb-5">
                   <span
                     className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-all duration-500 ${
                       isActive
@@ -112,10 +131,19 @@ export function AdmissionJourneyTimeline() {
                   )}
                 </div>
 
-                {/* Title & Concise Description */}
-                <div>
+                {/* Icon + Title + Description */}
+                <div className="space-y-2">
+                  <div
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors duration-300 ${
+                      isActive
+                        ? "bg-[#0F2A44] text-white"
+                        : "bg-[#0F2A44]/5 text-[#0F2A44]"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </div>
                   <h3
-                    className={`font-display font-bold text-base sm:text-lg mb-1.5 transition-colors duration-300 ${
+                    className={`font-display font-bold text-base sm:text-lg transition-colors duration-300 ${
                       isActive ? "text-[#0F2A44]" : "text-[#15182D]"
                     }`}
                   >
