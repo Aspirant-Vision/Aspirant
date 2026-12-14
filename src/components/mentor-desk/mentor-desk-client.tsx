@@ -24,16 +24,16 @@ interface EntranceExamTile {
 
 const ENTRANCE_EXAMS: EntranceExamTile[] = [
   { id: "cat", name: "CAT", stream: "Management (MBA / PGDM)", image: "/images/CAT.webp" },
-  { id: "xat", name: "XAT", stream: "Management (MBA / PGDM)", image: "/images/CAT.webp" },
+  { id: "xat", name: "XAT", stream: "Management (MBA / PGDM)", image: "/images/featured_college.webp" },
   { id: "ojee", name: "OJEE", stream: "Engineering & Management", image: "/images/ojee 2027.webp" },
   { id: "jee-main", name: "JEE Main", stream: "Engineering (B.Tech / B.E.)", image: "/images/JEE main 2027.webp" },
   { id: "neet-ug", name: "NEET UG", stream: "Medical & Healthcare", image: "/images/Neet ug 2027.webp" },
   { id: "clat", name: "CLAT", stream: "Law (BA LL.B / LL.M)", image: "/images/disciplines/law.jpg" },
   { id: "bitsat", name: "BITSAT", stream: "Engineering (B.Tech)", image: "/images/BItsat2027.webp" },
-  { id: "cuet", name: "CUET", stream: "UG & PG Programs", image: "/images/disciplines/arts.jpg" },
+  { id: "cuet", name: "CUET", stream: "UG & PG Programs", image: "/images/auth/campus_modern.jpg" },
   { id: "mat", name: "MAT", stream: "Management (MBA / PGDM)", image: "/images/disciplines/management.jpg" },
-  { id: "snap", name: "SNAP", stream: "Management (MBA)", image: "/images/disciplines/management.jpg" },
-  { id: "cmat", name: "CMAT", stream: "Management (MBA / PGDM)", image: "/images/disciplines/management.jpg" },
+  { id: "snap", name: "SNAP", stream: "Management (MBA)", image: "/images/feature_college.webp" },
+  { id: "cmat", name: "CMAT", stream: "Management (MBA / PGDM)", image: "/images/auth/campus_library.jpg" },
   { id: "wbjee", name: "WBJEE", stream: "Engineering & Pharmacy", image: "/images/disciplines/engineering.jpg" },
 ];
 
