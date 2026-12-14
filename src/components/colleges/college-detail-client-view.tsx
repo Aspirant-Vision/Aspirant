@@ -746,12 +746,14 @@ export function CollegeDetailClientView({
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <CounselingTriggerButton
-                  collegeName={college.name}
-                  size="lg"
-                  label="Apply for Admission"
-                  className="bg-white text-[#0F2A44] hover:bg-slate-100 text-xs sm:text-sm font-bold px-6 py-3 rounded-xl cursor-pointer shadow-md"
-                />
+                <button
+                  type="button"
+                  onClick={() => openModal(`Admission Enquiry: ${college.name}`)}
+                  className="bg-white text-[#0F2A44] hover:bg-slate-100 text-xs sm:text-sm font-bold px-6 py-3 rounded-xl cursor-pointer shadow-md inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>Apply for Admission</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
                 {college.website_url && (
                   <a
                     href={college.website_url}
