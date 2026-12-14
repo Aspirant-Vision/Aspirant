@@ -175,7 +175,7 @@ export function UpcomingExams({
                     className="tactile-btn-red flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
-                    <span>Explore Exam</span>
+                    <span>Know More</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <a
