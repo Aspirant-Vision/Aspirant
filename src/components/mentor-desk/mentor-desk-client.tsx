@@ -31,10 +31,10 @@ const ENTRANCE_EXAMS: EntranceExamTile[] = [
   { id: "clat", name: "CLAT", stream: "Law (BA LL.B / LL.M)", image: "/images/disciplines/law.jpg" },
   { id: "bitsat", name: "BITSAT", stream: "Engineering (B.Tech)", image: "/images/ss_crops/bits_pilani.png" },
   { id: "cuet", name: "CUET", stream: "UG & PG Programs", image: "/images/auth/campus_modern.jpg" },
-  { id: "mat", name: "MAT", stream: "Management (MBA / PGDM)", image: "/images/disciplines/management.jpg" },
+  { id: "mat", name: "MAT", stream: "Management (MBA / PGDM)", image: "/images/blogs/guide-courses.jpg" },
   { id: "snap", name: "SNAP", stream: "Management (MBA)", image: "/images/feature_college.webp" },
   { id: "cmat", name: "CMAT", stream: "Management (MBA / PGDM)", image: "/images/auth/campus_library.jpg" },
-  { id: "wbjee", name: "WBJEE", stream: "Engineering & Pharmacy", image: "/images/disciplines/engineering.jpg" },
+  { id: "wbjee", name: "WBJEE", stream: "Engineering & Pharmacy", image: "/images/blogs/guide-college.jpg" },
 ];
 
 const SHOWCASE_IMAGES = [
