@@ -16,7 +16,7 @@ export function StickyConsultationTab() {
         style={{
           background: "linear-gradient(180deg, #FF3845 0%, #E31E2B 45%, #B30E19 100%)",
         }}
-        aria-label="Get Free Consultation"
+        aria-label="Get Consultation"
       >
         {/* Sleek top 3D specular highlight */}
         <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/30 to-transparent pointer-events-none" />
@@ -31,7 +31,7 @@ export function StickyConsultationTab() {
           className="relative z-10 my-1.5 font-display font-extrabold text-[8px] sm:text-[9px] tracking-wider uppercase text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)] select-none"
           style={{ writingMode: "vertical-rl" }}
         >
-          Free Consultation
+          Consultation
         </div>
 
         {/* Pulsing Green Online Indicator */}

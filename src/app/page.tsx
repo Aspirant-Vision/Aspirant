@@ -63,7 +63,7 @@ export default async function HomePage() {
         badge="Cutoff & Eligibility Predictor"
         title="Find Colleges Based on Your Entrance Exam Score"
         subtitle="Share your score and course preference to explore eligible colleges."
-        buttonLabel="Get Free Counselling"
+        buttonLabel="Get Counselling"
         supportingText="Get personalised guidance to understand your college options and admission possibilities."
         trustPoints={[
           "No obligation to apply",
@@ -90,7 +90,7 @@ export default async function HomePage() {
         badge="College Shortlisting Desk"
         title="Get a Personalised College Shortlist"
         subtitle=""
-        buttonLabel="Get Free Counselling"
+        buttonLabel="Get Counselling"
         extraFields="preferred_college"
         source="home_college_shortlist_desk"
         defaultCourse="Management (BBA / MBA / PGDM)"
@@ -113,7 +113,7 @@ export default async function HomePage() {
         badge="One-on-One Academic Mentorship"
         title="Need Help Understanding College Cutoffs and Admission Options?"
         subtitle=""
-        buttonLabel="Schedule a Free Counselling Call"
+        buttonLabel="Schedule a Counselling Call"
         supportingText="Get personalised guidance for your college admission planning."
         source="home_exam_strategy"
         defaultCourse="Engineering (B.Tech / M.Tech)"

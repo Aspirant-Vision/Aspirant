@@ -851,7 +851,7 @@ export function CollegeDetailClientView({
                         disabled={isSubmittingLead}
                         className="w-full py-3 rounded-xl bg-[#0F2A44] hover:bg-[#1a3a5c] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-70"
                       >
-                        <span>{isSubmittingLead ? "Submitting..." : "Get Free Counselling"}</span>
+                        <span>{isSubmittingLead ? "Submitting..." : "Get Counselling"}</span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </form>
@@ -1985,7 +1985,7 @@ export function CollegeDetailClientView({
                         </>
                       ) : (
                         <>
-                          <span>Get Free Counselling</span>
+                          <span>Get Counselling</span>
                           <ArrowRight className="w-4 h-4" />
                         </>
                       )}

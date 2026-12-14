@@ -161,7 +161,7 @@ export function ExploreByGoal() {
                   onClick={() => openModal("Direct Academic Advisory Session")}
                   className="tactile-btn-red text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shadow-md cursor-pointer"
                 >
-                  <span>Book Free Counselling</span>
+                  <span>Book Counselling</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 

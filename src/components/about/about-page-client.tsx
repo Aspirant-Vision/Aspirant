@@ -596,7 +596,7 @@ export function AboutPageClient() {
                           </>
                         ) : (
                           <>
-                            <span>Request Free Callback</span>
+                            <span>Request Callback</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
                         )}

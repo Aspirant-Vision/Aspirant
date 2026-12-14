@@ -706,7 +706,7 @@ export function MbaPageClient({
                   className="text-xs sm:text-sm font-bold text-white/90 hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <GraduationCap className="w-4 h-4 text-[#FF4D58]" />
-                  <span>Free Profile Check</span>
+                  <span>Profile Check</span>
                 </button>
               </div>
             </div>
@@ -824,7 +824,7 @@ export function MbaPageClient({
                           </>
                         ) : (
                           <>
-                            <span>Request Free Callback</span>
+                            <span>Request Callback</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
                         )}

@@ -56,7 +56,7 @@ export function Footer() {
               onClick={() => openModal("Footer Executive Advisory Strip")}
               className="tactile-btn-red px-4 py-2.5 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <span>Book Free Consultation</span>
+              <span>Book Consultation</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <a

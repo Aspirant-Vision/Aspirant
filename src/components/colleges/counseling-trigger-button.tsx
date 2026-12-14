@@ -19,7 +19,7 @@ export function CounselingTriggerButton({
   variant = "primary",
   size = "md",
   className = "",
-  label = "Get Free Counselling",
+  label = "Get Counselling",
   showIcon = true,
 }: CounselingTriggerButtonProps) {
   const { openModal } = useCounselingModal();

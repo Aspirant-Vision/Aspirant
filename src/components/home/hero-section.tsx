@@ -377,7 +377,7 @@ export function HeroSection() {
                           }}
                           className="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-[#E31E2B] text-xs font-semibold rounded-lg transition-colors"
                         >
-                          Request Free Counselling
+                          Request Counselling
                         </button>
                       </div>
                     </div>

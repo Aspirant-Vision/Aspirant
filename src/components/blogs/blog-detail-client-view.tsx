@@ -371,7 +371,7 @@ export function BlogDetailClientView({
                       title="Request Logged!"
                       quote="Our senior academic advisor will share a personalized college shortlist and fee comparison shortly."
                       onReset={() => setSubmitted(false)}
-                      whatsappMessage={`Hello Aspirant Vision, I was reading "${post.title}" and want free admission guidance for ${leadStream}.`}
+                      whatsappMessage={`Hello Aspirant Vision, I was reading "${post.title}" and want admission guidance for ${leadStream}.`}
                     />
                   ) : (
                     <form onSubmit={handleLeadSubmit} className="space-y-3.5">
@@ -448,7 +448,7 @@ export function BlogDetailClientView({
                           </>
                         ) : (
                           <>
-                            <span>Request Free Callback</span>
+                            <span>Request Callback</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
                         )}
@@ -469,7 +469,7 @@ export function BlogDetailClientView({
 
                         <div className="flex items-center justify-center gap-1.5 text-[10px] text-[#687086] font-semibold">
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span>100% Free Counseling • Zero Spam</span>
+                          <span>Guided Counseling • Zero Spam</span>
                         </div>
                       </div>
                     </form>

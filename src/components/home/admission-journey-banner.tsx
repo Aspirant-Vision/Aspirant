@@ -46,13 +46,13 @@ export function AdmissionJourneyBanner() {
             </p>
           </div>
 
-          {/* Right: Book Free Counselling Button */}
+          {/* Right: Book Counselling Button */}
           <div className="shrink-0">
             <button
               onClick={() => openModal("Admission Journey Banner")}
               className="bg-white hover:bg-gray-50 text-[#C61D24] px-7 py-3.5 rounded-full font-display font-extrabold text-sm sm:text-base shadow-md transition-colors flex items-center gap-2 group cursor-pointer"
             >
-              <span>Book Free Counselling</span>
+              <span>Book Counselling</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

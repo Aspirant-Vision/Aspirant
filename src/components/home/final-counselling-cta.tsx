@@ -26,7 +26,7 @@ export function FinalCounsellingCta() {
       title: "Zero Advisory Fees – If Applicable",
       desc: "Understand the counselling fee policy and any extra charges clearly before proceeding with your application.",
       highlight: "Clear Fee Terms Upfront",
-      actionText: "Book Free Counselling",
+      actionText: "Book Counselling",
       actionQuery: "Zero Advisory Fees Policy",
     },
     {
@@ -46,7 +46,7 @@ export function FinalCounsellingCta() {
       title: "Merit-Based Admission Support",
       desc: "Understand what institutions look for in a qualified applicant and follow the official steps to complete your application.",
       highlight: "Merit-Aligned Shortlisting",
-      actionText: "Book Free Counselling",
+      actionText: "Book Counselling",
       actionQuery: "Merit-Based Admission Support",
     },
   ];
@@ -93,7 +93,7 @@ export function FinalCounsellingCta() {
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6 pt-2 text-xs font-bold text-white">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-300 stroke-[2.5]" />
-                  <span>100% Free Guidance</span>
+                  <span>Guided Guidance</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-300 stroke-[2.5]" />
@@ -113,7 +113,7 @@ export function FinalCounsellingCta() {
               onClick={() => openModal("Ready to Start Your Journey CTA Banner")}
               className="tactile-btn-white w-full sm:w-auto px-8 py-4 rounded-full font-display font-extrabold text-sm sm:text-base text-[#E31E2B] transition-colors duration-200 flex items-center justify-center gap-3 shadow-md group cursor-pointer"
             >
-              <span>Book Free Counselling</span>
+              <span>Book Counselling</span>
               <ArrowRight className="w-4 h-4 stroke-[3]" />
             </button>
 

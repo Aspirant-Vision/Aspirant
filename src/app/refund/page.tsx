@@ -36,7 +36,7 @@ export default function RefundPolicyPage() {
 
           <section className="space-y-3 text-sm text-[#334155] leading-relaxed">
             <h2 className="font-display text-lg font-extrabold text-[#15182D]">
-              1. 100% Free Advisory Services
+              1. Guided Advisory Services
             </h2>
             <p>
               All 1-on-1 admission counselling, college shortlisting, and cutoff guidance provided by
