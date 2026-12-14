@@ -714,18 +714,9 @@ export function MbaPageClient({
             {/* Right Column: Clean Simple Contact + Appeared Exam Form */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl bg-white border border-[#DCE1EC] shadow-xl overflow-hidden max-w-md lg:ml-auto">
-                <div className="bg-[#15182D] px-5 py-4 text-white">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
-                      Fast-Track Shortlist
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      2027–28 Open
-                    </span>
-                  </div>
-                  <h2 className="font-display text-lg font-extrabold text-white">
-                    Get Your MBA B-School Shortlist
+                <div className="bg-[#0F2A44] px-5 py-4 text-white">
+                  <h2 className="font-display text-lg font-bold text-white">
+                    Talk to an MBA Counsellor
                   </h2>
                 </div>
 
