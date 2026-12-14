@@ -69,15 +69,6 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
                   <Sparkles className="w-3.5 h-3.5 text-red-400" />
                   <span>{meta.badge}</span>
                 </div>
-                <Link
-                  href="/mba"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E31E2B] hover:bg-[#c91622] text-white text-xs font-extrabold tracking-wide shadow-xs transition-colors"
-                >
-                  <span>MBA | PGDM Hub</span>
-                  <span className="px-1.5 py-0.2 rounded-full bg-white text-[#E31E2B] text-[9px] font-black">
-                    2027
-                  </span>
-                </Link>
               </div>
 
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#15182D] tracking-tight leading-[1.14]">
