@@ -8,7 +8,7 @@ export function CareerAccelerationCta() {
   const { openModal } = useCounselingModal();
 
   return (
-    <section className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-10">
+    <section className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-10">
       <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#171B52] via-[#10143E] to-[#171B52] p-4 sm:p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-white/10">
         <div className="absolute top-0 right-0 w-80 h-80 bg-[#E31E2B]/15 rounded-full blur-3xl pointer-events-none" />
 

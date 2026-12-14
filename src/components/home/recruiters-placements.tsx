@@ -87,7 +87,7 @@ export function RecruitersPlacements() {
   const { openModal } = useCounselingModal();
 
   return (
-    <section id="placements" className="py-5 sm:py-8 lg:py-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="placements" className="py-5 sm:py-8 lg:py-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* 1. CLEAN HEADER */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4 border-b border-[#E7E9F0] pb-5">
         <div>

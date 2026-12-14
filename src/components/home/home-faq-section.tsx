@@ -70,7 +70,7 @@ export function HomeFaqSection() {
       id="faq"
       className="py-5 sm:py-8 lg:py-10 bg-[#F7F8FC] border-t border-[#E7E9F0]"
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 sm:mb-10 gap-3 border-b border-[#E7E9F0] pb-4 sm:pb-5">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider mb-2">

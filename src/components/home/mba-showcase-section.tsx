@@ -77,7 +77,7 @@ export function MbaShowcaseSection() {
   const { openModal } = useCounselingModal();
 
   return (
-    <section className="py-5 sm:py-8 lg:py-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-5">
+    <section className="py-5 sm:py-8 lg:py-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-5">
       {/* Editorial Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 border-b border-[#E7E9F0] pb-4">
         <div>

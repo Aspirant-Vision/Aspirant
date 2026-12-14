@@ -65,7 +65,7 @@ export function ScholarshipSupport() {
   ];
 
   return (
-    <section className="py-16 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* Editorial Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4 border-b border-[#E7E9F0] pb-5">
         <div>

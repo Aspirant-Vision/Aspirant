@@ -282,7 +282,7 @@ export function CompareCollegesModule({
       id="compare"
       className="py-6 sm:py-10 bg-[#F7F8FC] border-y border-[#E7E9F0] overflow-x-clip w-full"
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4 min-w-0">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4 min-w-0">
         {/* Compact Header + Program Selector Toolbar */}
         <div className="bg-white rounded-2xl border border-[#E7E9F0] p-3.5 sm:p-5 shadow-2xs space-y-3">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">

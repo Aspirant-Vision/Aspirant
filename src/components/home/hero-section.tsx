@@ -260,7 +260,7 @@ export function HeroSection() {
       </div>
 
       {/* 2. CENTERED HERO CONTENT LAYER */}
-      <div className="relative w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-3xl mx-auto text-center space-y-6 relative min-w-0">
           {/* Typewriter Headline */}
           <div className="relative z-10 min-h-[72px] sm:min-h-[120px] flex items-center justify-center">
