@@ -110,7 +110,7 @@ export function FinalCounsellingCta() {
       </div>
 
       {/* 2. FLAGSHIP BANNER: 3D GRADUATION CAP & DIRECT CONSULTATION */}
-      <div className="relative rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-[#9F0712] via-[#E31E2B] to-[#80050D] p-4 sm:p-8 lg:p-12 text-white shadow-2xl overflow-hidden border border-white/20">
+      <div className="relative rounded-2xl sm:rounded-[32px] bg-gradient-to-br from-[#0F2A44] to-[#0A192F] p-4 sm:p-8 lg:p-12 text-white shadow-2xl overflow-hidden border border-white/10">
         {/* Ambient lighting & radial gloss */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-black/20 rounded-full blur-2xl pointer-events-none" />
