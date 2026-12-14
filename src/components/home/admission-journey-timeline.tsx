@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 
@@ -29,6 +29,16 @@ const JOURNEY_STEPS = [
 
 export function AdmissionJourneyTimeline() {
   const { openModal } = useCounselingModal();
+  const [activeStep, setActiveStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % JOURNEY_STEPS.length);
+    }, 2500);
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   return (
     <section id="journey" className="py-8 sm:py-12 bg-white border-y border-[#E7E9F0]">
@@ -54,35 +64,70 @@ export function AdmissionJourneyTimeline() {
           </button>
         </div>
 
-        {/* 4-Column Divided Step Card */}
-        <div className="rounded-2xl border border-gray-200 bg-[#FAFBFD] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 shadow-xs">
-          {JOURNEY_STEPS.map((step, index) => (
-            <div
-              key={step.num}
-              className="p-6 sm:p-7 flex flex-col justify-between hover:bg-white transition-colors"
-            >
-              {/* Top Step Number + Connector Line */}
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-8 h-8 rounded-full bg-[#0F2A44] text-white text-xs font-bold flex items-center justify-center shrink-0">
-                  {step.num}
-                </span>
-                <div className="h-px flex-1 bg-gray-200" />
-                {index < JOURNEY_STEPS.length - 1 && (
-                  <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
-                )}
-              </div>
+        {/* 4-Column Animated Divided Step Card */}
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="rounded-2xl border border-gray-200 bg-[#FAFBFD] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 shadow-xs"
+        >
+          {JOURNEY_STEPS.map((step, index) => {
+            const isActive = index === activeStep;
+            const isCompleted = index < activeStep;
+            return (
+              <div
+                key={step.num}
+                onClick={() => setActiveStep(index)}
+                className={`p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 cursor-pointer ${
+                  isActive ? "bg-white" : "hover:bg-white/70"
+                }`}
+              >
+                {/* Top Step Number + Animated Connector Line */}
+                <div className="flex items-center gap-3 mb-6">
+                  <span
+                    className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-all duration-500 ${
+                      isActive
+                        ? "bg-[#0F2A44] text-white scale-110 ring-4 ring-[#0F2A44]/15"
+                        : isCompleted
+                        ? "bg-[#0F2A44] text-white"
+                        : "bg-[#0F2A44]/10 text-[#0F2A44]"
+                    }`}
+                  >
+                    {step.num}
+                  </span>
+                  <div className="h-0.5 flex-1 bg-gray-200 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full bg-[#0F2A44] transition-all duration-700 ease-out ${
+                        isActive || isCompleted ? "w-full" : "w-0"
+                      }`}
+                    />
+                  </div>
+                  {index < JOURNEY_STEPS.length - 1 && (
+                    <ChevronRight
+                      className={`w-4 h-4 shrink-0 transition-all duration-500 ${
+                        isActive
+                          ? "text-[#0F2A44] translate-x-0.5"
+                          : "text-gray-400"
+                      }`}
+                    />
+                  )}
+                </div>
 
-              {/* Title & Concise Description */}
-              <div>
-                <h3 className="font-display font-bold text-base sm:text-lg text-[#15182D] mb-1.5">
-                  {step.title}
-                </h3>
-                <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed">
-                  {step.desc}
-                </p>
+                {/* Title & Concise Description */}
+                <div>
+                  <h3
+                    className={`font-display font-bold text-base sm:text-lg mb-1.5 transition-colors duration-300 ${
+                      isActive ? "text-[#0F2A44]" : "text-[#15182D]"
+                    }`}
+                  >
+                    {step.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
