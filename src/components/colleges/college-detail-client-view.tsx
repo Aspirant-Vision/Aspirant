@@ -806,52 +806,52 @@ export function CollegeDetailClientView({
             </div>
           </div>
 
-          {/* Executive 4-Metric Ribbon */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-gray-100">
-            <div className="p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] flex flex-col justify-between">
-              <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider">
+          {/* 4-Column Dark Navy Stats Bar */}
+          <div className="rounded-2xl bg-[#0F2A44] text-white p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+            <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-2">
+              <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
                 NIRF India Ranking
               </span>
-              <span className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] mt-1">
+              <span className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
                 {college.nirf_rank ? `#${college.nirf_rank}` : "Ranked"}
               </span>
-              <span className="text-[10px] text-amber-700 font-semibold mt-0.5">
+              <span className="text-[10px] text-slate-300 mt-0.5">
                 {college.nirf_rank ? "Ministry of Education" : "Accredited Institution"}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] flex flex-col justify-between">
-              <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider">
+            <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
+              <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
                 NAAC Accreditation
               </span>
-              <span className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] mt-1">
+              <span className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
                 {college.naac_grade || college.accreditation_grade || "Approved"}
               </span>
-              <span className="text-[10px] text-emerald-700 font-semibold mt-0.5">
+              <span className="text-[10px] text-emerald-300 font-medium mt-0.5">
                 {college.accreditation_body || "Quality Standard"}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] flex flex-col justify-between">
-              <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider">
+            <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
+              <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
                 Highest Package
               </span>
-              <span className="font-display text-xl sm:text-2xl font-extrabold text-[#E31E2B] mt-1">
+              <span className="font-display text-xl sm:text-2xl font-bold text-amber-300 mt-1">
                 {college.highest_placement ? `₹${college.highest_placement} LPA` : "₹42+ LPA"}
               </span>
-              <span className="text-[10px] text-[#687086] font-medium mt-0.5">
+              <span className="text-[10px] text-slate-300 mt-0.5">
                 Top Verified Offer
               </span>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#FAFBFD] border border-[#E7E9F0] flex flex-col justify-between">
-              <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider">
+            <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
+              <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
                 Average CTC
               </span>
-              <span className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] mt-1">
+              <span className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
                 {college.average_placement ? `₹${college.average_placement} LPA` : "₹7.5 LPA"}
               </span>
-              <span className="text-[10px] text-blue-700 font-semibold mt-0.5">
+              <span className="text-[10px] text-slate-300 mt-0.5">
                 {college.placement_percentage
                   ? `${college.placement_percentage}% Placement Rate`
                   : "Consistent Hiring"}
