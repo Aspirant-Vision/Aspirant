@@ -94,16 +94,15 @@ export function MbaShowcaseSection() {
           <button
             type="button"
             onClick={() => openModal("MBA & PGDM Counselling")}
-            className="tactile-btn-white px-4 py-2 rounded-full text-xs font-bold text-[#15182D] cursor-pointer"
+            className="px-4 py-2 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-[#0F2A44] cursor-pointer transition-colors"
           >
-            Book MBA Counselling
+            Apply MBA
           </button>
           <Link
             href="/mba"
-            className="tactile-btn-red px-4 py-2 rounded-full text-white text-xs font-bold inline-flex items-center gap-1.5"
+            className="bg-[#0F2A44] hover:bg-[#1a3a5c] px-4 py-2 rounded-full text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
           >
-            <Briefcase className="w-3.5 h-3.5" />
-            <span>Explore MBA &amp; PGDM Hub</span>
+            <span>Show Details</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
