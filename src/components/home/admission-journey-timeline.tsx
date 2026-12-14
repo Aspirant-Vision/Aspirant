@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   ChevronRight,
@@ -17,24 +18,28 @@ const JOURNEY_STEPS = [
     title: "Discover",
     desc: "Compare colleges, fees, and courses that fit your goals.",
     icon: Search,
+    image: "/images/auth/campus_modern.jpg",
   },
   {
     num: "02",
     title: "Get Counselling",
     desc: "Talk 1-on-1 with an advisor to shortlist your best options.",
     icon: Headphones,
+    image: "/images/vitaly-gariev-RqR2pnTpmHA-unsplash.jpg",
   },
   {
     num: "03",
     title: "Apply",
     desc: "Get help with forms, documents, and key deadlines.",
     icon: FileText,
+    image: "/images/auth/campus_library.jpg",
   },
   {
     num: "04",
     title: "Complete Admission",
     desc: "Review your offer, finish formalities, and get campus-ready.",
     icon: GraduationCap,
+    image: "/images/auth/auth_campus_highres.jpg",
   },
 ];
 
@@ -75,11 +80,11 @@ export function AdmissionJourneyTimeline() {
           </button>
         </div>
 
-        {/* 4-Column Animated Divided Step Card */}
+        {/* 4-Column Animated Divided Step Card with Background Images */}
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="rounded-2xl border border-gray-200 bg-[#FAFBFD] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 shadow-sm"
+          className="rounded-2xl border border-gray-200 bg-white overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 shadow-sm"
         >
           {JOURNEY_STEPS.map((step, index) => {
             const Icon = step.icon;
@@ -89,13 +94,28 @@ export function AdmissionJourneyTimeline() {
               <div
                 key={step.num}
                 onClick={() => setActiveStep(index)}
-                className={`p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 cursor-pointer ${
-                  isActive ? "bg-white" : "hover:bg-white/70"
-                }`}
+                className="relative p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 cursor-pointer overflow-hidden group"
               >
+                {/* Background Image + Clean Readability Scrim */}
+                <Image
+                  src={step.image}
+                  alt={step.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className={`object-cover object-center transition-transform duration-700 ${
+                    isActive ? "scale-105" : "group-hover:scale-105"
+                  }`}
+                />
+                <div
+                  className={`absolute inset-0 transition-colors duration-500 ${
+                    isActive
+                      ? "bg-white/85 backdrop-blur-[1px]"
+                      : "bg-white/92 group-hover:bg-white/85"
+                  }`}
+                />
 
-                {/* Top Step Number + Connector Line */}
-                <div className="flex items-center gap-3 mb-5">
+                {/* Top Step Number + Animated Connector Line */}
+                <div className="relative z-10 flex items-center gap-3 mb-5">
                   <span
                     className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-all duration-500 ${
                       isActive
@@ -126,12 +146,12 @@ export function AdmissionJourneyTimeline() {
                 </div>
 
                 {/* Icon + Title + Description */}
-                <div className="space-y-2">
+                <div className="relative z-10 space-y-2">
                   <div
                     className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${
                       isActive
                         ? "bg-[#0F2A44] text-white scale-110 shadow-md"
-                        : "bg-[#0F2A44]/5 text-[#0F2A44]"
+                        : "bg-[#0F2A44]/10 text-[#0F2A44]"
                     }`}
                   >
                     {isActive && (
@@ -146,7 +166,7 @@ export function AdmissionJourneyTimeline() {
                   >
                     {step.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#4B5563] leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
