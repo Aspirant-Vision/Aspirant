@@ -60,8 +60,8 @@ export default async function HomePage() {
 
       {/* SECTION 05: Cutoff & Eligibility Predictor */}
       <MinimalLeadForm
-        badge="Cutoff & Eligibility Predictor"
-        title="Find Colleges Based on Your Entrance Exam Score"
+        badge="College Shortlist"
+        title="Get Colleges Matched to Your Course & Exam"
         subtitle="Share your score and course preference to explore eligible colleges."
         buttonLabel="Get Counselling"
         supportingText="Get personalised guidance to understand your college options and admission possibilities."
