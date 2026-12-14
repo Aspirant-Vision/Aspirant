@@ -408,7 +408,7 @@ export function AboutPageClient() {
                 </h1>
 
                 <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-lg font-medium">
-                  ISO 9001:2015 certified guidance connecting Indian students with 2,500+ verified AICTE &amp; UGC universities—with honest placements and ₹0 counselling fees.
+                  ISO 9001:2015 certified guidance connecting Indian students with 2,500+ verified AICTE &amp; UGC universities—with honest placements.
                 </p>
               </div>
 
