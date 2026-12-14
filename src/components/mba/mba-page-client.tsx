@@ -714,8 +714,16 @@ export function MbaPageClient({
             {/* Right Column: Clean Simple Contact + Appeared Exam Form */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl bg-white border border-[#DCE1EC] shadow-xl overflow-hidden max-w-md lg:ml-auto">
-                <div className="bg-[#0F2A44] px-5 py-4 text-white">
-                  <h2 className="font-display text-lg font-bold text-white">
+                <div className="relative h-24 bg-[#0F2A44] px-5 py-4 text-white flex items-end overflow-hidden">
+                  <Image
+                    src="/images/disciplines/management.jpg"
+                    alt="MBA Counselling"
+                    fill
+                    sizes="450px"
+                    className="object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F2A44]/95 via-[#0F2A44]/65 to-[#0F2A44]/30" />
+                  <h2 className="relative z-10 font-display text-lg font-bold text-white">
                     Talk to an MBA Counsellor
                   </h2>
                 </div>
