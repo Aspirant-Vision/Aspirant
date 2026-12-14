@@ -434,10 +434,10 @@ export function AboutPageClient() {
                 <div className="h-7 w-px bg-[#E7E9F0] hidden sm:block" />
                 <div>
                   <div className="font-display font-black text-2xl text-emerald-600 leading-none">
-                    ₹0 Fee
+                    20+ Years
                   </div>
                   <div className="text-[11px] text-[#687086] font-semibold mt-1">
-                    Always Free
+                    Counselling Experience
                   </div>
                 </div>
               </div>
