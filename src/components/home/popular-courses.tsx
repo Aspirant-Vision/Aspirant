@@ -86,7 +86,7 @@ export function PopularCourses() {
   const currentCourse = COURSES.find((c) => c.id === selectedCourseId) || COURSES[0];
 
   return (
-    <section id="popular-courses" className="py-8 sm:py-14 lg:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="popular-courses" className="py-8 sm:py-14 lg:py-16 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 sm:mb-10 gap-4 border-b border-[#E7E9F0] pb-4 sm:pb-5">
         <div>

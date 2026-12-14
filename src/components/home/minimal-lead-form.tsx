@@ -134,7 +134,7 @@ export function MinimalLeadForm({
   };
 
   return (
-    <section className={cn("py-3 sm:py-6 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 w-full", className)}>
+    <section className={cn("py-3 sm:py-6 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 w-full", className)}>
       <div className="relative overflow-hidden bg-white rounded-2xl sm:rounded-3xl border border-[#E7E9F0] p-3.5 sm:p-6 lg:p-7 shadow-xs">
         {backgroundImage && (
           <div className="absolute inset-0 z-0 pointer-events-none">

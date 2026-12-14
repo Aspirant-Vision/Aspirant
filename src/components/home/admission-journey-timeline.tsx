@@ -32,7 +32,7 @@ export function AdmissionJourneyTimeline() {
 
   return (
     <section id="journey" className="py-8 sm:py-12 bg-white border-y border-[#E7E9F0]">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-8 gap-4">
           <div>
