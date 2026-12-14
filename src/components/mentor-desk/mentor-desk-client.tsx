@@ -359,7 +359,7 @@ export function MentorDeskClient() {
               <button
                 type="button"
                 onClick={() => setSelectedExam(null)}
-                className="relative z-10 float-right w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
