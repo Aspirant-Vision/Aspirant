@@ -58,51 +58,74 @@ export function FinalCounsellingCta() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-5 sm:mb-6 gap-2 border-b border-[#E7E9F0] pb-4">
           <div>
             <h2 className="font-display text-xl sm:text-3xl font-bold text-[#15182D] tracking-tight">
-              Transparent College Admission Guidance
+              Clear Support From Shortlist to Seat
             </h2>
             <p className="text-xs sm:text-sm text-[#687086] mt-1">
-              Honest information and clear guidance for every student.
+              Practical guidance at every stage of your college admission.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          {guaranteeCards.map((card, idx) => {
+          {[
+            {
+              num: "01",
+              icon: ShieldCheck,
+              title: "Clarity on Fees & Cutoffs",
+              desc: "Compare official tuition, hostel costs, and previous-year cutoffs before you apply.",
+              actionText: "Check Cutoffs & Fees",
+              actionQuery: "Fees & Cutoffs Clarity",
+            },
+            {
+              num: "02",
+              icon: FileCheck2,
+              title: "Personalised Shortlisting",
+              desc: "Get college recommendations matched to your entrance rank, budget, and preferred city.",
+              actionText: "Get Your Shortlist",
+              actionQuery: "Personalised Shortlisting",
+            },
+            {
+              num: "03",
+              icon: Award,
+              title: "End-to-End Application Help",
+              desc: "Stay on top of deadlines, document verification, and counselling rounds.",
+              actionText: "Talk to an Advisor",
+              actionQuery: "Application Support",
+            },
+          ].map((card) => {
             const Icon = card.icon;
             return (
               <div
-                key={idx}
-                className="rounded-2xl p-5 sm:p-6 border border-gray-200/90 hover:border-gray-300 transition-colors flex flex-col justify-between group bg-white min-w-0"
+                key={card.num}
+                className="rounded-2xl p-6 border border-gray-200/90 hover:border-[#0F2A44]/30 hover:shadow-sm transition-all flex flex-col justify-between bg-white min-w-0 group"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#0F2A44]/5 text-[#0F2A44] flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5 stroke-[2]" />
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#0F2A44]/5 text-[#0F2A44] flex items-center justify-center">
+                      <Icon className="w-5 h-5 stroke-[2]" />
+                    </div>
+                    <span className="text-xs font-bold text-gray-300 group-hover:text-[#0F2A44]/40 transition-colors">
+                      {card.num}
+                    </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-base sm:text-lg text-[#15182D] group-hover:text-[#0F2A44] transition-colors leading-snug mb-1.5">
+                  <h3 className="font-display font-bold text-base sm:text-lg text-[#15182D] leading-snug mb-2">
                     {card.title}
                   </h3>
 
-                  <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed font-normal mb-4">
+                  <p className="text-xs sm:text-[13px] text-[#687086] leading-relaxed mb-5">
                     {card.desc}
                   </p>
                 </div>
 
-                <div className="pt-3.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#15182D]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>{card.highlight}</span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => openModal(card.actionQuery)}
-                    className="bg-[#0F2A44] hover:bg-[#1a3a5c] text-white px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
-                  >
-                    <span>{card.actionText}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => openModal(card.actionQuery)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2A44] hover:underline cursor-pointer self-start"
+                >
+                  <span>{card.actionText}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </button>
               </div>
             );
           })}
