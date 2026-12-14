@@ -88,15 +88,11 @@ export function RecruitersPlacements() {
 
   return (
     <section id="placements" className="py-5 sm:py-8 lg:py-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-      {/* 1. EDITORIAL HEADER */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-10 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-6">
+      {/* 1. CLEAN HEADER */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4 border-b border-[#E7E9F0] pb-5">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider mb-2">
-            <Briefcase className="w-3.5 h-3.5" />
-            <span>Placement &amp; Career Acceleration</span>
-          </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
-            Explore University Placement Records and Career Opportunities
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#15182D] tracking-tight">
+            Placement Records &amp; Career Opportunities
           </h2>
           <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl leading-relaxed">
             Compare colleges by placement reports, hiring companies, and graduate outcomes.
@@ -105,30 +101,27 @@ export function RecruitersPlacements() {
 
         <Link
           href="/colleges"
-          className="tactile-pill inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold text-[#E31E2B] transition-all shrink-0"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#0F2A44] hover:bg-[#1a3a5c] text-white transition-colors shrink-0"
         >
-          <span>Explore College Placement Details</span>
+          <span>Explore Placements</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
 
       {/* 2. KEY PLACEMENT METRICS (6 Metrics) */}
-      <div className="mb-5 sm:mb-8">
-        <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#687086] mb-2.5">
-          Key Placement Metrics Tracked on Aspirant Vision
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
+      <div className="mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {PLACEMENT_METRICS.map((metric) => {
             const Icon = metric.icon;
             return (
               <div
                 key={metric.label}
-                className="tactile-card rounded-xl sm:rounded-2xl p-3.5 sm:p-4 border border-[#E7E9F0] text-center min-w-0 flex flex-col items-center justify-center"
+                className="bg-white rounded-xl p-3.5 border border-gray-200/90 text-center min-w-0 flex flex-col items-center justify-center"
               >
-                <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2 ${metric.color}`}>
-                  <Icon className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
+                <div className="w-8 h-8 rounded-lg bg-[#0F2A44]/5 text-[#0F2A44] flex items-center justify-center mb-2">
+                  <Icon className="w-4 h-4 stroke-[2]" />
                 </div>
-                <div className="font-display font-bold text-xs sm:text-sm text-[#15182D] leading-snug">
+                <div className="font-display font-semibold text-xs text-[#15182D] leading-snug">
                   {metric.label}
                 </div>
               </div>
@@ -151,9 +144,9 @@ export function RecruitersPlacements() {
           <button
             type="button"
             onClick={() => openModal("Explore College Placement Details")}
-            className="text-xs font-bold text-[#E31E2B] hover:text-[#c91622] inline-flex items-center gap-1 cursor-pointer self-start sm:self-auto"
+            className="text-xs font-semibold text-[#0F2A44] hover:underline inline-flex items-center gap-1 cursor-pointer self-start sm:self-auto"
           >
-            <span>Request College Placement Reports</span>
+            <span>Request Placement Reports</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
