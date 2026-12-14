@@ -16,25 +16,25 @@ const CHECKLIST_ITEMS = [
     icon: Award,
     title: "Accreditation & Rankings",
     desc: "Check NAAC grades, NIRF rankings, and UGC/AICTE approvals.",
-    image: "/images/featured_college.webp",
+    image: "/images/roadmap/step1.jpg",
   },
   {
     icon: TrendingUp,
     title: "Fee & Budget Fit",
     desc: "Compare annual tuition, hostel costs, and total program fees.",
-    image: "/images/auth/campus_library.jpg",
+    image: "/images/roadmap/step3.jpg",
   },
   {
     icon: GraduationCap,
     title: "Entrance & Cutoffs",
     desc: "See accepted exams and previous-year cutoff trends.",
-    image: "/images/vitaly-gariev-RqR2pnTpmHA-unsplash.jpg",
+    image: "/images/roadmap/step2.jpg",
   },
   {
     icon: Building2,
     title: "Campus & Location",
     desc: "Explore hostels, labs, and city connectivity before applying.",
-    image: "/images/auth/campus_modern.jpg",
+    image: "/images/roadmap/step4.jpg",
   },
 ];
 
