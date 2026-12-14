@@ -72,8 +72,7 @@ export function FinalCounsellingCta() {
             return (
               <div
                 key={idx}
-                onClick={() => openModal(card.actionQuery)}
-                className="rounded-2xl p-5 sm:p-6 border border-gray-200/90 hover:border-gray-300 transition-colors cursor-pointer flex flex-col justify-between group bg-white min-w-0"
+                className="rounded-2xl p-5 sm:p-6 border border-gray-200/90 hover:border-gray-300 transition-colors flex flex-col justify-between group bg-white min-w-0"
               >
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-[#0F2A44]/5 text-[#0F2A44] flex items-center justify-center mb-4">
@@ -97,7 +96,8 @@ export function FinalCounsellingCta() {
 
                   <button
                     type="button"
-                    className="bg-[#0F2A44] hover:bg-[#1a3a5c] text-white px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1 transition-colors shrink-0"
+                    onClick={() => openModal(card.actionQuery)}
+                    className="bg-[#0F2A44] hover:bg-[#1a3a5c] text-white px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
                   >
                     <span>{card.actionText}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
