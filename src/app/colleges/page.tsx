@@ -118,7 +118,7 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
               <div className="relative rounded-2xl sm:rounded-3xl border border-gray-200/90 overflow-hidden bg-slate-100 aspect-[16/11] sm:aspect-[4/3] lg:aspect-[16/12]">
                 <Image
                   key={meta.image}
-                  src={meta.image}
+                  src={requestedType === "all" ? "/images/colleges-hero.jpg" : meta.image}
                   alt={meta.highlightedText}
                   fill
                   priority
