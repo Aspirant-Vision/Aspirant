@@ -109,8 +109,8 @@ export function AdmissionJourneyTimeline() {
                 <div
                   className={`absolute inset-0 transition-colors duration-500 ${
                     isActive
-                      ? "bg-white/85 backdrop-blur-[1px]"
-                      : "bg-white/92 group-hover:bg-white/85"
+                      ? "bg-gradient-to-t from-[#0F2A44]/95 via-[#0F2A44]/80 to-[#0F2A44]/55"
+                      : "bg-gradient-to-t from-slate-950/90 via-slate-950/75 to-slate-950/50 group-hover:from-[#0F2A44]/95 group-hover:via-[#0F2A44]/80"
                   }`}
                 />
 
@@ -119,17 +119,17 @@ export function AdmissionJourneyTimeline() {
                   <span
                     className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-all duration-500 ${
                       isActive
-                        ? "bg-[#0F2A44] text-white scale-110 ring-4 ring-[#0F2A44]/15"
+                        ? "bg-white text-[#0F2A44] scale-110 ring-4 ring-white/25"
                         : isCompleted
-                        ? "bg-[#0F2A44] text-white"
-                        : "bg-[#0F2A44]/10 text-[#0F2A44]"
+                        ? "bg-white text-[#0F2A44]"
+                        : "bg-white/20 text-white"
                     }`}
                   >
                     {step.num}
                   </span>
-                  <div className="h-0.5 flex-1 bg-gray-200 rounded-full overflow-hidden">
+                  <div className="h-0.5 flex-1 bg-white/25 rounded-full overflow-hidden">
                     <div
-                      className={`h-full bg-[#0F2A44] transition-all duration-700 ease-out ${
+                      className={`h-full bg-white transition-all duration-700 ease-out ${
                         isActive || isCompleted ? "w-full" : "w-0"
                       }`}
                     />
@@ -138,8 +138,8 @@ export function AdmissionJourneyTimeline() {
                     <ChevronRight
                       className={`w-4 h-4 shrink-0 transition-all duration-500 ${
                         isActive
-                          ? "text-[#0F2A44] translate-x-0.5"
-                          : "text-gray-400"
+                          ? "text-white translate-x-0.5"
+                          : "text-white/60"
                       }`}
                     />
                   )}
@@ -150,23 +150,19 @@ export function AdmissionJourneyTimeline() {
                   <div
                     className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${
                       isActive
-                        ? "bg-[#0F2A44] text-white scale-110 shadow-md"
-                        : "bg-[#0F2A44]/10 text-[#0F2A44]"
+                        ? "bg-white text-[#0F2A44] scale-110 shadow-md"
+                        : "bg-white/15 text-white"
                     }`}
                   >
                     {isActive && (
-                      <span className="absolute inset-0 rounded-xl bg-[#0F2A44]/30 animate-ping" />
+                      <span className="absolute inset-0 rounded-xl bg-white/30 animate-ping" />
                     )}
                     <Icon className="w-4 h-4 relative z-10" />
                   </div>
-                  <h3
-                    className={`font-display font-bold text-base sm:text-lg transition-colors duration-300 ${
-                      isActive ? "text-[#0F2A44]" : "text-[#15182D]"
-                    }`}
-                  >
+                  <h3 className="font-display font-bold text-base sm:text-lg text-white">
                     {step.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-[#4B5563] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
