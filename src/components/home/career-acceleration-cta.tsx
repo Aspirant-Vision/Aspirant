@@ -24,33 +24,17 @@ export function CareerAccelerationCta() {
             <p className="text-xs sm:text-sm text-gray-200 leading-relaxed font-normal">
               Get 1-on-1 guidance on course specialisations, placement trends and career paths.
             </p>
-
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1 text-[11px] sm:text-xs text-gray-200 font-medium">
-              {[
-                "Course Guidance",
-                "Placement Insights",
-                "Career Pathways",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#22C55E] shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
           <div className="shrink-0 w-full sm:w-auto text-center">
             <button
               type="button"
               onClick={() => openModal("Career Guidance Session")}
-              className="tactile-btn-red w-full sm:w-auto text-white px-6 py-3 sm:px-8 sm:py-4 rounded-xl sm:rounded-2xl font-display font-extrabold text-xs sm:text-base flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer"
+              className="w-full sm:w-auto bg-white hover:bg-slate-100 text-[#15182D] px-6 py-3 sm:px-8 sm:py-3.5 rounded-xl sm:rounded-2xl font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer"
             >
-              <PhoneCall className="w-4 h-4 shrink-0" />
+              <PhoneCall className="w-4 h-4 text-[#E31E2B] shrink-0" />
               <span>Book a Career Guidance Session</span>
             </button>
-            <span className="text-[11px] text-gray-300 block mt-2 font-medium max-w-xs mx-auto">
-              Connect with our team to discuss your academic and career goals.
-            </span>
           </div>
         </div>
       </div>
