@@ -7,23 +7,23 @@ import { useCounselingModal } from "@/components/forms/counseling-modal-context"
 const JOURNEY_STEPS = [
   {
     num: "01",
-    title: "Discover",
-    desc: "Compare colleges, fees, and courses that fit your goals.",
+    title: "Apply online",
+    desc: "Check eligibility and complete the official application.",
   },
   {
     num: "02",
-    title: "Get Counselling",
-    desc: "Talk with an advisor to shortlist your best options.",
+    title: "Upload documents",
+    desc: "Keep your photograph, signature, and academic documents ready.",
   },
   {
     num: "03",
-    title: "Apply",
-    desc: "Get help with forms, documents, and key deadlines.",
+    title: "Entrance exam",
+    desc: "Follow the syllabus, admit card, and test instructions.",
   },
   {
     num: "04",
-    title: "Complete Admission",
-    desc: "Review your offer, finish formalities, and get campus-ready.",
+    title: "Counselling & allotment",
+    desc: "Check your result and follow the published counselling process.",
   },
 ];
 
