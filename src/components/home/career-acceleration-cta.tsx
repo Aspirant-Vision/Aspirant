@@ -21,9 +21,6 @@ export function CareerAccelerationCta() {
             <h3 className="font-display font-black text-xl sm:text-2xl lg:text-3xl text-white tracking-tight">
               Unsure About Your Career Direction or Future Opportunities?
             </h3>
-            <p className="text-xs sm:text-sm text-gray-200 leading-relaxed font-normal">
-              Get 1-on-1 guidance on course specialisations, placement trends and career paths.
-            </p>
           </div>
 
           <div className="shrink-0 w-full sm:w-auto text-center">
