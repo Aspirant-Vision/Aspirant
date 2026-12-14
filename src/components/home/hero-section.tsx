@@ -56,9 +56,10 @@ export function HeroSection() {
   const { openModal } = useCounselingModal();
 
   const [slideIndex, setSlideIndex] = useState(0);
-  const [activeTab, setActiveTab] = useState<"colleges" | "courses" | "exams">("colleges");
+  const [typedText, setTypedText] = useState("");
+  const [activeTab] = useState<"colleges" | "courses" | "exams">("colleges");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedLocation, setSelectedLocation] = useState("All India");
+  const [selectedLocation] = useState("All India");
 
   // Autocomplete state
   const [isOpen, setIsOpen] = useState(false);
@@ -134,13 +135,29 @@ export function HeroSection() {
     };
   }, [searchQuery, selectedLocation, activeTab, fetchSuggestions]);
 
-  // Auto-rotate hero slides & text every 4.5 seconds
+  // Smooth typewriter effect + synchronized 3-slide background rotation
   useEffect(() => {
-    const timer = setInterval(() => {
+    const fullText = `${HERO_SLIDES[slideIndex].line1} ${HERO_SLIDES[slideIndex].line2}`;
+    let charIndex = 0;
+    setTypedText("");
+
+    const typeInterval = setInterval(() => {
+      charIndex += 1;
+      setTypedText(fullText.slice(0, charIndex));
+      if (charIndex >= fullText.length) {
+        clearInterval(typeInterval);
+      }
+    }, 45);
+
+    const slideTimer = setTimeout(() => {
       setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
+    }, 5000);
+
+    return () => {
+      clearInterval(typeInterval);
+      clearTimeout(slideTimer);
+    };
+  }, [slideIndex]);
 
   // Dismiss dropdown on outside clicks
   useEffect(() => {
@@ -219,14 +236,14 @@ export function HeroSection() {
 
   return (
     <section className="relative w-full min-h-[480px] sm:min-h-[560px] lg:min-h-[600px] flex items-center justify-center overflow-x-clip bg-slate-900">
-      {/* 1. ANIMATED 3-SLIDE UNIVERSITY CAMPUS BACKGROUND */}
+      {/* 1. SMOOTH 3-SLIDE UNIVERSITY CAMPUS BACKGROUND */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         {HERO_SLIDES.map((slide, idx) => (
           <div
             key={slide.image}
             className={cn(
-              "absolute inset-0 transition-all duration-1000 ease-out",
-              idx === slideIndex ? "opacity-100 scale-105" : "opacity-0 scale-100"
+              "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+              idx === slideIndex ? "opacity-100" : "opacity-0"
             )}
           >
             <Image
@@ -239,87 +256,32 @@ export function HeroSection() {
             />
           </div>
         ))}
-        <div className="absolute inset-0 bg-slate-950/60" />
+        <div className="absolute inset-0 bg-slate-950/55" />
       </div>
 
       {/* 2. CENTERED HERO CONTENT LAYER */}
-      <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:pt-12 lg:pb-18">
-        <div className="max-w-3xl mx-auto text-center space-y-5 relative min-w-0">
-          {/* Auto-Rotating Headline */}
-          <div key={slideIndex} className="relative z-10 animate-in fade-in slide-in-from-bottom-2 duration-700">
-            <h1 className="font-display text-[28px] sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.14] tracking-tight drop-shadow-sm">
-              {HERO_SLIDES[slideIndex].line1} <br />
-              <span className="text-[#FF4D58]">
-                {HERO_SLIDES[slideIndex].line2}
-              </span>
+      <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="max-w-3xl mx-auto text-center space-y-6 relative min-w-0">
+          {/* Typewriter Headline */}
+          <div className="relative z-10 min-h-[72px] sm:min-h-[120px] flex items-center justify-center">
+            <h1 className="font-display text-[26px] sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.16] tracking-tight drop-shadow-sm">
+              {typedText}
+              <span className="inline-block w-[3px] h-[0.9em] bg-[#FF4D58] ml-1 align-middle animate-pulse" />
             </h1>
           </div>
 
-          {/* Centered Search Engine Module */}
+          {/* Single Clean Search Box */}
           <div
             ref={containerRef}
-            className="relative bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 max-w-2xl mx-auto text-left border border-[#E7E9F0] shadow-2xl z-30 min-w-0"
+            className="relative bg-white rounded-2xl p-2 max-w-xl mx-auto text-left border border-[#E7E9F0] shadow-2xl z-30 min-w-0"
           >
-            {/* Search Category Tabs with Skeuomorphic Pills */}
-            <div className="flex items-center gap-1.5 sm:gap-2 mb-2 sm:mb-3 pb-2 border-b border-gray-100">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab("colleges");
-                  setSelectedIndex(-1);
-                }}
-                className={cn(
-                  "flex items-center gap-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all",
-                  activeTab === "colleges"
-                    ? "tactile-btn-red text-white"
-                    : "tactile-pill text-[#687086] hover:text-[#15182D]"
-                )}
-              >
-                <Landmark className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                <span>Colleges</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab("courses");
-                  setSelectedIndex(-1);
-                }}
-                className={cn(
-                  "flex items-center gap-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all",
-                  activeTab === "courses"
-                    ? "tactile-btn-red text-white"
-                    : "tactile-pill text-[#687086] hover:text-[#15182D]"
-                )}
-              >
-                <GraduationCap className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                <span>Courses</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab("exams");
-                  setSelectedIndex(-1);
-                }}
-                className={cn(
-                  "flex items-center gap-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all",
-                  activeTab === "exams"
-                    ? "tactile-btn-red text-white"
-                    : "tactile-pill text-[#687086] hover:text-[#15182D]"
-                )}
-              >
-                <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                <span>Exams</span>
-              </button>
-            </div>
-
-            {/* Input & Location Row with Tactile Well */}
             <form
               onSubmit={handleSearch}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2 bg-[#F7F8FC] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 border border-[#E7E9F0] shadow-inner"
+              className="flex items-center gap-2 bg-white rounded-xl"
             >
               {/* Search text input */}
               <div className="relative flex-1 min-w-0 flex items-center">
-                <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 absolute left-3 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#687086] absolute left-3.5 pointer-events-none" />
                 <input
                   ref={inputRef}
                   type="text"
@@ -340,14 +302,8 @@ export function HeroSection() {
                     }
                   }}
                   onKeyDown={handleKeyDown}
-                  placeholder={
-                    activeTab === "courses"
-                      ? "Search courses or entrance exams (e.g. B.Tech, MBA, MBBS, JEE Main)"
-                      : activeTab === "exams"
-                      ? "Search entrance exams (e.g. JEE Main, CAT, NEET, CLAT, OJEE)"
-                      : "Search colleges, courses or entrance exams (e.g. KIIT, RVCE, XLRI, JEE Main)"
-                  }
-                  className="w-full pl-8 sm:pl-10 pr-8 py-2 sm:py-2.5 text-xs sm:text-sm bg-transparent outline-none text-[#15182D] placeholder:text-[#687086] font-medium"
+                  placeholder="Search colleges, courses or entrance exams..."
+                  className="w-full pl-10 pr-8 py-2.5 sm:py-3 text-xs sm:text-sm bg-transparent outline-none text-[#15182D] placeholder:text-[#687086] font-medium"
                 />
 
                 {/* Clear button or loading indicator */}
@@ -373,41 +329,14 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Location Selector */}
-              <div className="flex items-center gap-1.5 border-t sm:border-t-0 sm:border-l border-gray-200 px-2 sm:px-3 py-1.5 sm:py-0 min-w-0">
-                <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#E31E2B] shrink-0" />
-                <select
-                  value={selectedLocation}
-                  onChange={(e) => {
-                    setSelectedLocation(e.target.value);
-                    if (searchQuery.trim().length > 0) {
-                      setIsOpen(true);
-                    }
-                  }}
-                  className="w-full sm:w-auto bg-transparent text-[11px] sm:text-xs font-semibold text-[#15182D] outline-none cursor-pointer"
-                >
-                  <option value="All India">All India</option>
-                  <option value="Odisha">Odisha</option>
-                  <option value="Delhi NCR">Delhi NCR</option>
-                  <option value="Karnataka">Karnataka</option>
-                  <option value="Maharashtra">Maharashtra</option>
-                  <option value="West Bengal">West Bengal</option>
-                  <option value="Tamil Nadu">Tamil Nadu</option>
-                  <option value="Telangana">Telangana</option>
-                  <option value="Gujarat">Gujarat</option>
-                </select>
-              </div>
-
-              {/* Red Tactile Search Button */}
+              {/* Red Search Button */}
               <button
                 type="submit"
-                className="tactile-btn-red text-white py-2.5 px-4 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl flex items-center justify-center gap-2 shrink-0 font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer"
-                aria-label="Search Colleges"
+                className="tactile-btn-red text-white py-2.5 px-4 sm:px-5 rounded-xl flex items-center justify-center gap-1.5 shrink-0 font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer"
+                aria-label="Search"
               >
-                <span>
-                  {activeTab === "courses" ? "Search Courses" : activeTab === "exams" ? "Search Exams" : "Search Colleges"}
-                </span>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+                <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span>Search</span>
               </button>
             </form>
 
@@ -631,31 +560,6 @@ export function HeroSection() {
                 </div>
               </div>
             )}
-
-            {/* Popular Searches Tactile Chips */}
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-2 sm:pt-3 px-0.5 text-xs">
-              <span className="text-[#15182D] font-bold text-[10px] sm:text-[11px]">Popular:</span>
-              <Link
-                href="/mba"
-                className="tactile-pill px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-lg text-[#E31E2B] bg-red-50 font-bold text-[10px] sm:text-[11px] transition-colors flex items-center gap-1 hover:bg-red-100 border border-red-200/60"
-              >
-                <Sparkles className="w-3 h-3" />
-                <span>MBA &amp; PGDM</span>
-              </Link>
-              {popularSearches.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery(item.label);
-                    router.push(item.href);
-                  }}
-                  className="tactile-pill px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-lg text-[#15182D] hover:text-[#E31E2B] font-semibold text-[10px] sm:text-[11px] transition-colors"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
 
