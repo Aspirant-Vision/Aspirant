@@ -14,10 +14,6 @@ export function CareerAccelerationCta() {
 
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-8">
           <div className="space-y-2.5 sm:space-y-3 max-w-2xl text-center lg:text-left">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#FF6B6B] text-[10.5px] sm:text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Career Acceleration Desk</span>
-            </div>
             <h3 className="font-display font-black text-xl sm:text-2xl lg:text-3xl text-white tracking-tight">
               Unsure About Your Career Direction or Future Opportunities?
             </h3>
