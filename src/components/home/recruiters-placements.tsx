@@ -22,13 +22,13 @@ const CHECKLIST_ITEMS = [
     icon: TrendingUp,
     title: "Fee & Budget Fit",
     desc: "Compare annual tuition, hostel costs, and total program fees.",
-    image: "/images/verified fee & cutoff.webp",
+    image: "/images/auth/campus_library.jpg",
   },
   {
     icon: GraduationCap,
     title: "Entrance & Cutoffs",
     desc: "See accepted exams and previous-year cutoff trends.",
-    image: "/images/1 on 1.webp",
+    image: "/images/vitaly-gariev-RqR2pnTpmHA-unsplash.jpg",
   },
   {
     icon: Building2,
