@@ -42,10 +42,10 @@ export function Footer() {
             </div>
             <div>
               <h3 className="font-display font-bold text-sm sm:text-base text-white leading-snug">
-                Need Personalized Guidance for 2027–27 Admissions?
+                Need Help Choosing a College?
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                Get verified branch-wise cutoffs, fee waivers &amp; 1-on-1 senior mentor advice — 100% free.
+                Talk to our counsellors for clear advice on courses, fees, and admissions.
               </p>
             </div>
           </div>
