@@ -167,9 +167,9 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
       {/* 3. INLINE FAST ADMISSION COUNSELLING FORM */}
       <MinimalLeadForm
         badge="Personalized College Shortlist"
-        title="Can't Find Your Dream Campus? Let Advisors Shortlist For You"
-        subtitle="1-on-1 verified admission guidance across cutoffs, fees, and institutional quota seats in 2,500+ top universities."
-        buttonLabel="Get Free College Shortlist"
+        title="Need Help Shortlisting Colleges?"
+        subtitle="Share your preferred stream and we will help you compare cutoffs, fees, and college options."
+        buttonLabel="Get College Shortlist"
         source="colleges_catalog_cta"
         defaultCourse={requestedType !== "all" ? `${requestedType} Curricula` : "Engineering (B.Tech / B.E.)"}
         className="pb-12"
