@@ -1916,12 +1916,9 @@ export function CollegeDetailClientView({
                     Live Desk
                   </span>
                 </div>
-                <h3 className="font-display font-extrabold text-lg text-white leading-snug">
-                  Check Seat &amp; Fee Eligibility
+                <h3 className="font-display font-extrabold text-base sm:text-lg text-white leading-snug">
+                  {college.name}
                 </h3>
-                <p className="text-[11px] text-white/75 mt-1 leading-relaxed">
-                  Verified cutoffs, scholarship slabs &amp; exact fee sheet for {college.name}.
-                </p>
               </div>
 
               {/* Form Surface */}
@@ -2037,14 +2034,14 @@ export function CollegeDetailClientView({
                         </>
                       ) : (
                         <>
-                          <span>Get Free Seat &amp; Fee Check</span>
+                          <span>Get Free Counselling</span>
                           <ArrowRight className="w-4 h-4" />
                         </>
                       )}
                     </button>
 
-                    {/* Quick Secondary Actions + Verified Footer */}
-                    <div className="pt-2.5 border-t border-gray-100 space-y-2.5">
+                    {/* Quick Secondary Action */}
+                    <div className="pt-2.5 border-t border-gray-100">
                       <a
                         href={`https://wa.me/919876543210?text=${encodeURIComponent(
                           `Hi Aspirant Vision, I need cutoff & fee details for ${college.name} (${leadCourse}).`
@@ -2056,11 +2053,6 @@ export function CollegeDetailClientView({
                         <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
                         <span>Instant WhatsApp Advisor</span>
                       </a>
-
-                      <div className="flex items-center justify-center gap-1.5 text-[10px] text-[#687086] font-semibold">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Official Allotment • Zero Donation • 100% Free</span>
-                      </div>
                     </div>
                   </form>
                 )}

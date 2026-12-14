@@ -63,7 +63,7 @@ export default async function HomePage() {
         badge="Cutoff & Eligibility Predictor"
         title="Find Colleges Based on Your Entrance Exam Score"
         subtitle="Share your score and course preference to explore eligible colleges."
-        buttonLabel="Check My Eligibility"
+        buttonLabel="Get Free Counselling"
         supportingText="Get personalised guidance to understand your college options and admission possibilities."
         trustPoints={[
           "No obligation to apply",

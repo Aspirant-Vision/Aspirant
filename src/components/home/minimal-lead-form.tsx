@@ -314,38 +314,6 @@ export function MinimalLeadForm({
               </div>
             </div>
 
-            {supportingText && (
-              <p className="text-[11px] sm:text-xs text-[#687086] font-medium">
-                {supportingText}
-              </p>
-            )}
-
-            {/* Transparent Trust Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#687086] font-medium">
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                {trustPoints.map((pt, i) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#15182D] bg-[#F7F8FC] px-2.5 py-1 rounded-md border border-[#E7E9F0]"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>{pt}</span>
-                  </span>
-                ))}
-              </div>
-
-              <a
-                href={`https://wa.me/919876543210?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20guidance%20for%20admission%20into%20${encodeURIComponent(
-                  course
-                )}.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:text-emerald-800 transition-colors ml-auto sm:ml-0"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Prefer WhatsApp? Chat Now →</span>
-              </a>
-            </div>
           </form>
         )}
         </div>
