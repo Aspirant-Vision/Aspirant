@@ -74,36 +74,15 @@ export function FinalCounsellingCta() {
               />
             </div>
 
-            {/* Typography & Benefit Chips */}
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider border border-white/20">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>Transparent Admission Advisory</span>
-              </div>
-
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight drop-shadow-sm">
+            {/* Typography */}
+            <div className="space-y-2.5">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight tracking-tight">
                 Ready to Start Your Admission Journey?
               </h2>
 
-              <p className="text-xs sm:text-sm text-red-100 max-w-xl leading-relaxed font-normal">
-                Book a free counselling session with our senior experts and get personalised, end-to-end guidance for the right college, stream and fee planning.
+              <p className="text-xs sm:text-sm text-slate-300 max-w-lg leading-relaxed font-normal">
+                Talk to our counsellors for clear advice on colleges, courses, and admissions.
               </p>
-
-              {/* 3 Value Pillars */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6 pt-2 text-xs font-bold text-white">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300 stroke-[2.5]" />
-                  <span>Guided Guidance</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300 stroke-[2.5]" />
-                  <span>Curated College Shortlist</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300 stroke-[2.5]" />
-                  <span>End-to-End Application Support</span>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -111,7 +90,7 @@ export function FinalCounsellingCta() {
           <div className="lg:col-span-4 flex flex-col items-center lg:items-end justify-center gap-3">
             <button
               onClick={() => openModal("Ready to Start Your Journey CTA Banner")}
-              className="tactile-btn-white w-full sm:w-auto px-8 py-4 rounded-full font-display font-extrabold text-sm sm:text-base text-[#E31E2B] transition-colors duration-200 flex items-center justify-center gap-3 shadow-md group cursor-pointer"
+              className="tactile-btn-white w-full sm:w-auto px-8 py-4 rounded-full font-display font-bold text-sm sm:text-base text-[#0F2A44] transition-colors duration-200 flex items-center justify-center gap-3 shadow-md group cursor-pointer"
             >
               <span>Book Counselling</span>
               <ArrowRight className="w-4 h-4 stroke-[3]" />
