@@ -672,6 +672,25 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
               </div>
             </section>
 
+            {/* VISUAL COUNSELLING BANNER */}
+            <div className="relative rounded-2xl bg-[#0F2A44] text-white overflow-hidden p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
+              <div className="space-y-1.5 text-center sm:text-left">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                  Planning Your {exam.shortName} College Shortlist?
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+                  Connect with our counsellors to compare cutoffs, fees, and college options.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => openModal(`Exam Guidance: ${exam.shortName}`)}
+                className="px-6 py-3 rounded-xl bg-white text-[#0F2A44] hover:bg-slate-100 text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0"
+              >
+                Get Counselling
+              </button>
+            </div>
+
             {/* OFFICIAL LINKS & FAQS */}
             <section
               id="resources"
