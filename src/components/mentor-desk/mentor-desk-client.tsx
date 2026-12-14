@@ -277,7 +277,6 @@ export function MentorDeskClient() {
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Full Name *"
                       className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-white focus:border-[#E31E2B] outline-none"
                     />
                   </div>
@@ -290,7 +289,6 @@ export function MentorDeskClient() {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="Mobile / WhatsApp *"
                       className="w-full pl-11 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-white focus:border-[#E31E2B] outline-none"
                     />
                   </div>
@@ -303,7 +301,6 @@ export function MentorDeskClient() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Email Address (Optional)"
                       className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-white focus:border-[#E31E2B] outline-none"
                     />
                   </div>
@@ -404,7 +401,6 @@ export function MentorDeskClient() {
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Full Name *"
                       className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none"
                     />
                   </div>
@@ -418,7 +414,6 @@ export function MentorDeskClient() {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="Mobile / WhatsApp Number *"
                       className="w-full pl-11 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none"
                     />
                   </div>
@@ -429,7 +424,6 @@ export function MentorDeskClient() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Email Address (Optional)"
                       className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none"
                     />
                   </div>
@@ -440,7 +434,6 @@ export function MentorDeskClient() {
                       type="text"
                       value={score}
                       onChange={(e) => setScore(e.target.value)}
-                      placeholder={`${selectedExam.name} Score / Percentile (Optional)`}
                       className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-[#E7E9F0] bg-[#F7F8FC] focus:bg-white focus:border-[#E31E2B] outline-none"
                     />
                   </div>

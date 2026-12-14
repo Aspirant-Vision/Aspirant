@@ -524,7 +524,6 @@ export function AboutPageClient() {
                             required
                             value={heroName}
                             onChange={(e) => setHeroName(e.target.value)}
-                            placeholder="Enter your name"
                             className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white focus:border-[#E31E2B] text-xs sm:text-sm font-medium outline-none transition-colors"
                           />
                         </div>
@@ -543,7 +542,6 @@ export function AboutPageClient() {
                             required
                             value={heroPhone}
                             onChange={(e) => setHeroPhone(e.target.value)}
-                            placeholder="10-digit mobile number"
                             className="w-full h-10 px-3 bg-transparent text-xs sm:text-sm font-medium outline-none"
                           />
                         </div>
@@ -580,7 +578,6 @@ export function AboutPageClient() {
                               type="email"
                               value={heroEmail}
                               onChange={(e) => setHeroEmail(e.target.value)}
-                              placeholder="you@email.com"
                               className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white focus:border-[#E31E2B] text-xs font-medium outline-none transition-colors"
                             />
                           </div>

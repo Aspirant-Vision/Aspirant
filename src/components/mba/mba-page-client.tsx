@@ -755,7 +755,6 @@ export function MbaPageClient({
                           <input
                             type="text"
                             required
-                            placeholder="Enter your name"
                             value={heroName}
                             onChange={(e) => setHeroName(e.target.value)}
                             className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium"
@@ -774,7 +773,6 @@ export function MbaPageClient({
                           <input
                             type="tel"
                             required
-                            placeholder="10-digit mobile number"
                             value={heroPhone}
                             onChange={(e) => setHeroPhone(e.target.value)}
                             className="w-full px-3 py-2.5 text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] outline-none bg-white font-medium"
@@ -790,7 +788,6 @@ export function MbaPageClient({
                           <Mail className="w-4 h-4 text-[#687086] absolute left-3 pointer-events-none" />
                           <input
                             type="email"
-                            placeholder="you@example.com"
                             value={heroEmail}
                             onChange={(e) => setHeroEmail(e.target.value)}
                             className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium"
@@ -880,7 +877,6 @@ export function MbaPageClient({
                 type="text"
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
-                placeholder="Search by college name, exam (CAT, XAT, NMAT), or specialization..."
                 className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-[#F7F8FC] rounded-xl border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
               />
             </div>
@@ -1349,7 +1345,6 @@ export function MbaPageClient({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Rahul Sharma"
                       value={leadForm.name}
                       onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
                       className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
@@ -1364,7 +1359,6 @@ export function MbaPageClient({
                       type="tel"
                       required
                       pattern="[0-9]{10}"
-                      placeholder="10-digit mobile number"
                       value={leadForm.phone}
                       onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
                       className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
@@ -1379,7 +1373,6 @@ export function MbaPageClient({
                     </label>
                     <input
                       type="email"
-                      placeholder="name@example.com"
                       value={leadForm.email}
                       onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })}
                       className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
@@ -1393,7 +1386,6 @@ export function MbaPageClient({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Bhubaneswar, Odisha"
                       value={leadForm.city}
                       onChange={(e) => setLeadForm({ ...leadForm, city: e.target.value })}
                       className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"

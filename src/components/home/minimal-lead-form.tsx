@@ -215,7 +215,6 @@ export function MinimalLeadForm({
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Your Full Name *"
                   className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
                 />
               </div>
@@ -230,7 +229,6 @@ export function MinimalLeadForm({
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Mobile / WhatsApp Number *"
                   className="w-full pl-11 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
                 />
               </div>
@@ -261,7 +259,6 @@ export function MinimalLeadForm({
                       type="text"
                       value={entranceExam}
                       onChange={(e) => setEntranceExam(e.target.value)}
-                      placeholder="Entrance Exam (e.g. JEE, CAT)"
                       className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
                     />
                   </div>
@@ -271,7 +268,6 @@ export function MinimalLeadForm({
                       type="text"
                       value={examScore}
                       onChange={(e) => setExamScore(e.target.value)}
-                      placeholder="Score / Percentile (optional)"
                       className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
                     />
                   </div>
@@ -286,7 +282,6 @@ export function MinimalLeadForm({
                     type="text"
                     value={preferredCollege}
                     onChange={(e) => setPreferredCollege(e.target.value)}
-                    placeholder="Preferred College (optional)"
                     className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
                   />
                 </div>

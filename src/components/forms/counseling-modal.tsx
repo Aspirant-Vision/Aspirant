@@ -595,7 +595,6 @@ export function CounselingModal({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Rahul Sharma"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
@@ -614,7 +613,6 @@ export function CounselingModal({
                     <input
                       type="tel"
                       required
-                      placeholder="99383 62938"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white font-medium"
@@ -634,7 +632,6 @@ export function CounselingModal({
                     <input
                       type="email"
                       required
-                      placeholder="student@gmail.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
@@ -651,7 +648,6 @@ export function CounselingModal({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Bhubaneswar / Patna"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                       className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
@@ -661,7 +657,7 @@ export function CounselingModal({
               </div>
 
               {/* Academic Target Row (Dynamically selects triggered program) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
                 <div>
                   <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
                     Target Program / Stream <span className="text-[#E31E2B]">*</span>
@@ -696,7 +692,6 @@ export function CounselingModal({
                   <Award className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
-                    placeholder={context.area.scorePlaceholder}
                     value={formData.score}
                     onChange={(e) => setFormData({ ...formData, score: e.target.value })}
                     className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#0F2A44]/10 focus:border-[#0F2A44] text-xs sm:text-[13px] outline-none transition-all bg-white"

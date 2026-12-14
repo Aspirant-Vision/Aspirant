@@ -390,7 +390,6 @@ export function BlogDetailClientView({
                           <input
                             type="text"
                             required
-                            placeholder="Enter your full name"
                             value={leadName}
                             onChange={(e) => setLeadName(e.target.value)}
                             className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium transition-all"
@@ -409,7 +408,6 @@ export function BlogDetailClientView({
                           <input
                             type="tel"
                             required
-                            placeholder="10-digit mobile number"
                             value={leadPhone}
                             onChange={(e) => setLeadPhone(e.target.value)}
                             className="w-full px-3 py-2.5 text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] outline-none bg-white font-medium"
