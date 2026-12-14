@@ -92,10 +92,10 @@ export function RecruitersPlacements() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4 border-b border-[#E7E9F0] pb-5">
         <div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#15182D] tracking-tight">
-            Placement Records &amp; Career Opportunities
+            Where Graduates Work
           </h2>
           <p className="text-xs sm:text-sm text-[#687086] mt-1 max-w-2xl leading-relaxed">
-            Compare colleges by placement reports, hiring companies, and graduate outcomes.
+            Explore leading companies recruiting across top campuses in India.
           </p>
         </div>
 
@@ -103,34 +103,12 @@ export function RecruitersPlacements() {
           href="/colleges"
           className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#0F2A44] hover:bg-[#1a3a5c] text-white transition-colors shrink-0"
         >
-          <span>Explore Placements</span>
+          <span>Explore Colleges</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
 
-      {/* 2. KEY PLACEMENT METRICS (6 Metrics) */}
-      <div className="mb-6">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {PLACEMENT_METRICS.map((metric) => {
-            const Icon = metric.icon;
-            return (
-              <div
-                key={metric.label}
-                className="bg-white rounded-xl p-3.5 border border-gray-200/90 text-center min-w-0 flex flex-col items-center justify-center"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#0F2A44]/5 text-[#0F2A44] flex items-center justify-center mb-2">
-                  <Icon className="w-4 h-4 stroke-[2]" />
-                </div>
-                <div className="font-display font-semibold text-xs text-[#15182D] leading-snug">
-                  {metric.label}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 3. PROMINENT CAMPUS RECRUITERS BY INDUSTRY CATEGORY */}
+      {/* 2. PROMINENT CAMPUS RECRUITERS BY INDUSTRY CATEGORY */}
       <div className="tactile-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#E7E9F0] bg-white">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-6">
           <div>
