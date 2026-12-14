@@ -483,17 +483,7 @@ export function AboutPageClient() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0C102C]/90 via-[#0C102C]/55 to-transparent" />
 
-                  <div className="relative z-10 h-full p-5 flex flex-col justify-between text-white">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">
-                        Free 1-on-1 Advisory
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/25 backdrop-blur-xs border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        2027–27 Open
-                      </span>
-                    </div>
-
+                  <div className="relative z-10 h-full p-5 flex flex-col justify-end text-white">
                     <h2 className="font-display font-extrabold text-lg sm:text-xl text-white">
                       Talk to a Senior Counsellor
                     </h2>
