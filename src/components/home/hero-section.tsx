@@ -386,9 +386,9 @@ export function HeroSection() {
                   {/* 1. COLLEGES SECTION */}
                   {suggestions && suggestions.colleges.length > 0 && (
                     <div>
-                      <div className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
-                        <Landmark className="w-3 h-3 text-[#E31E2B]" />
-                        <span>Colleges &amp; Universities ({suggestions.colleges.length})</span>
+                      <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                        <Landmark className="w-3 h-3 text-[#0F2A44]" />
+                        <span>Colleges ({suggestions.colleges.length})</span>
                       </div>
                       <div className="mt-1 space-y-0.5">
                         {suggestions.colleges.map((col) => {
@@ -401,12 +401,12 @@ export function HeroSection() {
                               onClick={() => handleSelectItem(col)}
                               onMouseEnter={() => setSelectedIndex(idx)}
                               className={cn(
-                                "w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-3 transition-colors",
-                                isSelected ? "bg-red-50/80 border border-red-200/60" : "hover:bg-gray-50"
+                                "w-full text-left px-3 py-2 rounded-xl border flex items-center justify-between gap-3 transition-colors",
+                                isSelected ? "bg-[#0F2A44]/5 border-[#0F2A44]/15" : "border-transparent hover:bg-gray-50"
                               )}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <div className="w-8 h-8 rounded-lg bg-gray-100 border border-gray-200/80 flex items-center justify-center shrink-0 overflow-hidden text-gray-600">
+                                <div className="w-8 h-8 rounded-lg bg-[#0F2A44]/5 border border-[#0F2A44]/10 flex items-center justify-center shrink-0 overflow-hidden text-[#0F2A44]">
                                   {col.logoUrl ? (
                                     <Image
                                       src={col.logoUrl}
@@ -416,7 +416,7 @@ export function HeroSection() {
                                       className="object-contain w-full h-full p-0.5"
                                     />
                                   ) : (
-                                    <Building2 className="w-4 h-4 text-[#E31E2B]" />
+                                    <Building2 className="w-4 h-4 text-[#0F2A44]" />
                                   )}
                                 </div>
                                 <div className="min-w-0">
@@ -462,8 +462,8 @@ export function HeroSection() {
                               onClick={() => handleSelectItem(crs)}
                               onMouseEnter={() => setSelectedIndex(idx)}
                               className={cn(
-                                "w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-3 transition-colors",
-                                isSelected ? "bg-[#0F2A44]/5 border border-[#0F2A44]/15" : "hover:bg-gray-50"
+                                "w-full text-left px-3 py-2 rounded-xl border flex items-center justify-between gap-3 transition-colors",
+                                isSelected ? "bg-[#0F2A44]/5 border-[#0F2A44]/15" : "border-transparent hover:bg-gray-50"
                               )}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
@@ -513,8 +513,8 @@ export function HeroSection() {
                               onClick={() => handleSelectItem(exm)}
                               onMouseEnter={() => setSelectedIndex(idx)}
                               className={cn(
-                                "w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-3 transition-colors",
-                                isSelected ? "bg-[#0F2A44]/5 border border-[#0F2A44]/15" : "hover:bg-gray-50"
+                                "w-full text-left px-3 py-2 rounded-xl border flex items-center justify-between gap-3 transition-colors",
+                                isSelected ? "bg-[#0F2A44]/5 border-[#0F2A44]/15" : "border-transparent hover:bg-gray-50"
                               )}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
