@@ -85,19 +85,14 @@ export default async function HomePage() {
         dbCollegeCourses={comparisonData.collegeCourses}
       />
 
-      {/* SECTION 08: Tuition Aid & Fee Concession Desk */}
+      {/* SECTION 08: College Shortlisting Desk */}
       <MinimalLeadForm
-        badge="Tuition Aid & Fee Concession Desk"
-        title="Explore Scholarships and College Fee Assistance"
+        badge="College Shortlisting Desk"
+        title="Get a Personalised College Shortlist"
         subtitle=""
-        buttonLabel="Explore Fee Assistance"
-        trustPoints={[
-          "Guidance on when you qualify for scholarships",
-          "Details about fee reductions",
-          "Help with the documents you need to apply",
-        ]}
+        buttonLabel="Get Free Counselling"
         extraFields="preferred_college"
-        source="home_fee_concession_desk"
+        source="home_college_shortlist_desk"
         defaultCourse="Management (BBA / MBA / PGDM)"
       />
 
