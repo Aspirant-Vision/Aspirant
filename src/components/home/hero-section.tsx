@@ -447,9 +447,9 @@ export function HeroSection() {
                   {/* 2. COURSES SECTION */}
                   {suggestions && suggestions.courses.length > 0 && (
                     <div>
-                      <div className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
-                        <GraduationCap className="w-3 h-3 text-blue-600" />
-                        <span>Degree Curricula &amp; Programs ({suggestions.courses.length})</span>
+                      <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                        <GraduationCap className="w-3 h-3 text-[#0F2A44]" />
+                        <span>Courses ({suggestions.courses.length})</span>
                       </div>
                       <div className="mt-1 space-y-0.5">
                         {suggestions.courses.map((crs) => {
@@ -463,11 +463,11 @@ export function HeroSection() {
                               onMouseEnter={() => setSelectedIndex(idx)}
                               className={cn(
                                 "w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-3 transition-colors",
-                                isSelected ? "bg-blue-50/80 border border-blue-200/60" : "hover:bg-gray-50"
+                                isSelected ? "bg-[#0F2A44]/5 border border-[#0F2A44]/15" : "hover:bg-gray-50"
                               )}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200/80 flex items-center justify-center shrink-0 text-blue-600">
+                                <div className="w-8 h-8 rounded-lg bg-[#0F2A44]/5 border border-[#0F2A44]/10 flex items-center justify-center shrink-0 text-[#0F2A44]">
                                   <GraduationCap className="w-4 h-4" />
                                 </div>
                                 <div className="min-w-0">
@@ -498,9 +498,9 @@ export function HeroSection() {
                   {/* 3. ENTRANCE EXAMS SECTION */}
                   {suggestions && suggestions.exams.length > 0 && (
                     <div>
-                      <div className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
-                        <FileText className="w-3 h-3 text-amber-600" />
-                        <span>Entrance Examinations ({suggestions.exams.length})</span>
+                      <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                        <FileText className="w-3 h-3 text-[#0F2A44]" />
+                        <span>Entrance Exams ({suggestions.exams.length})</span>
                       </div>
                       <div className="mt-1 space-y-0.5">
                         {suggestions.exams.map((exm) => {
@@ -514,11 +514,11 @@ export function HeroSection() {
                               onMouseEnter={() => setSelectedIndex(idx)}
                               className={cn(
                                 "w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-3 transition-colors",
-                                isSelected ? "bg-amber-50/80 border border-amber-200/60" : "hover:bg-gray-50"
+                                isSelected ? "bg-[#0F2A44]/5 border border-[#0F2A44]/15" : "hover:bg-gray-50"
                               )}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200/80 flex items-center justify-center shrink-0 text-amber-600 font-bold text-[11px]">
+                                <div className="w-8 h-8 rounded-lg bg-[#0F2A44]/5 border border-[#0F2A44]/10 flex items-center justify-center shrink-0 text-[#0F2A44] font-bold text-[11px]">
                                   {exm.title.slice(0, 3)}
                                 </div>
                                 <div className="min-w-0">
@@ -552,7 +552,7 @@ export function HeroSection() {
                   <button
                     type="button"
                     onClick={(e) => handleSearch(e)}
-                    className="text-xs font-bold text-[#E31E2B] hover:text-red-700 flex items-center gap-1 transition-colors cursor-pointer"
+                    className="text-xs font-semibold text-[#0F2A44] hover:underline flex items-center gap-1 transition-colors cursor-pointer"
                   >
                     <span>View all results</span>
                     <ArrowRight className="w-3.5 h-3.5" />
