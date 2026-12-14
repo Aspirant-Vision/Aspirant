@@ -150,13 +150,13 @@ const TURNING_POINTS: TurningPointStory[] = [
 const CHARTER_PROMISES = [
   {
     num: "01",
-    title: "₹0 Student Fee. Always.",
-    desc: "We never charge students or families a single rupee for shortlisting, cutoffs, or counselling.",
+    title: "Personalised Guidance.",
+    desc: "Tailored shortlisting and counselling matched to your entrance scores, budget, and goals.",
   },
   {
     num: "02",
-    title: "Zero Cold-Call Spam.",
-    desc: "Your number is never sold to third-party call centers. One dedicated mentor owns your journey.",
+    title: "One Dedicated Advisor.",
+    desc: "Your details stay private. One dedicated mentor guides your entire admission journey.",
   },
   {
     num: "03",
