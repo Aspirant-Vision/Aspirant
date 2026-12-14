@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/home/hero-section";
 import { TrustStatisticsBar } from "@/components/home/trust-statistics-bar";
 import { ExploreByGoal } from "@/components/home/explore-by-goal";
 import { FeaturedColleges } from "@/components/home/featured-colleges";
+import { MbaShowcaseSection } from "@/components/home/mba-showcase-section";
 import { EducationHubs } from "@/components/home/education-hubs";
 import { CompareCollegesModule } from "@/components/home/compare-colleges-module";
 import { AdmissionJourneyTimeline } from "@/components/home/admission-journey-timeline";
@@ -53,6 +54,9 @@ export default async function HomePage() {
 
       {/* SECTION 05: Explore India's Top Institutions (Featured Colleges) */}
       <FeaturedColleges dbColleges={liveFeaturedColleges} />
+
+      {/* MBA & PGDM Dedicated Showcase Section */}
+      <MbaShowcaseSection />
 
       {/* SECTION 05: Cutoff & Eligibility Predictor */}
       <MinimalLeadForm
