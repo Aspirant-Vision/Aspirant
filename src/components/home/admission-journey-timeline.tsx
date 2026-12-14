@@ -32,7 +32,7 @@ export function AdmissionJourneyTimeline() {
 
   return (
     <section id="journey" className="py-8 sm:py-12 bg-white border-y border-[#E7E9F0]">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-8 gap-4">
           <div>
@@ -55,12 +55,15 @@ export function AdmissionJourneyTimeline() {
         </div>
 
         {/* 4-Column Divided Step Card */}
-        <div className="rounded-2xl border border-gray-200 bg-[#FAFBFD] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
+        <div className="rounded-2xl border border-gray-200 bg-[#FAFBFD] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 shadow-xs">
           {JOURNEY_STEPS.map((step, index) => (
-            <div key={step.num} className="p-6 sm:p-7 flex flex-col justify-between">
+            <div
+              key={step.num}
+              className="p-6 sm:p-7 flex flex-col justify-between hover:bg-white transition-colors"
+            >
               {/* Top Step Number + Connector Line */}
               <div className="flex items-center gap-3 mb-6">
-                <span className="w-8 h-8 rounded-full bg-[#0F2A44]/10 text-[#0F2A44] text-xs font-bold flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#0F2A44] text-white text-xs font-bold flex items-center justify-center shrink-0">
                   {step.num}
                 </span>
                 <div className="h-px flex-1 bg-gray-200" />
