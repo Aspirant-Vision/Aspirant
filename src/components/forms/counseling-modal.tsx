@@ -515,19 +515,25 @@ export function CounselingModal({
 
           <div className="relative z-10 h-full px-5 py-3.5 flex items-center justify-between gap-3">
             <div className="min-w-0 space-y-1">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
-                {context.area.badge}
-              </span>
-              <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight truncate">
-                {context.area.headerTitle}
-              </h2>
-              <p className="text-[11px] text-white/80 truncate">
-                {context.city
-                  ? `Regional desk for ${context.city}`
-                  : context.college
-                  ? `Verified cutoffs, fees & seat check for ${context.college}`
-                  : "Verified cutoffs, scholarships & zero-donation counseling"}
-              </p>
+              {context.college ? (
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-white leading-tight truncate">
+                  {context.college}
+                </h2>
+              ) : (
+                <>
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+                    {context.area.badge}
+                  </span>
+                  <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight truncate">
+                    {context.area.headerTitle}
+                  </h2>
+                  <p className="text-[11px] text-white/80 truncate">
+                    {context.city
+                      ? `Regional desk for ${context.city}`
+                      : "Verified cutoffs & admission guidance"}
+                  </p>
+                </>
+              )}
             </div>
 
             <button
@@ -577,28 +583,6 @@ export function CounselingModal({
                 tabIndex={-1}
                 autoComplete="off"
               />
-
-              {/* Context Pill (if triggered by a specific location or college) */}
-              {(context.city || context.college) && (
-                <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
-                  <div className="flex items-center gap-2 truncate">
-                    {context.city ? (
-                      <MapPin className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
-                    ) : (
-                      <Building2 className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
-                    )}
-                    <span className="text-gray-500 text-[11px] font-medium">
-                      {context.city ? "Target Location:" : "Selected Campus:"}
-                    </span>
-                    <span className="font-bold truncate text-[11.5px] text-[#15182D]">
-                      {context.city || context.college}
-                    </span>
-                  </div>
-                  <span className="text-[10px] bg-red-50 text-[#E31E2B] border border-red-200 font-extrabold px-2 py-0.5 rounded-md shrink-0 uppercase tracking-wider">
-                    Verified
-                  </span>
-                </div>
-              )}
 
               {/* Personal Details Row 1 */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -701,53 +685,22 @@ export function CounselingModal({
                     </select>
                   </div>
                 </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
-                    Preferred College / Campus
-                  </label>
-                  <div className="relative">
-                    <Building2 className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="text"
-                      placeholder="e.g. KIIT, RVCE, XLRI or Open"
-                      value={formData.interestedCollege}
-                      onChange={(e) =>
-                        setFormData({ ...formData, interestedCollege: e.target.value })
-                      }
-                      className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white font-medium"
-                    />
-                  </div>
-                </div>
               </div>
 
-              {/* Context-Specific Score & Trust Badges */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
-                    {context.area.scoreLabel}
-                  </label>
-                  <div className="relative">
-                    <Award className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="text"
-                      placeholder={context.area.scorePlaceholder}
-                      value={formData.score}
-                      onChange={(e) => setFormData({ ...formData, score: e.target.value })}
-                      className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between text-[11px] text-gray-600 font-semibold px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 mt-0 sm:mt-5">
-                  <span className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Zero Donation</span>
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                    <span>15-Min Response</span>
-                  </span>
+              {/* Context-Specific Score */}
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
+                  {context.area.scoreLabel}
+                </label>
+                <div className="relative">
+                  <Award className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    placeholder={context.area.scorePlaceholder}
+                    value={formData.score}
+                    onChange={(e) => setFormData({ ...formData, score: e.target.value })}
+                    className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#0F2A44]/10 focus:border-[#0F2A44] text-xs sm:text-[13px] outline-none transition-all bg-white"
+                  />
                 </div>
               </div>
 
