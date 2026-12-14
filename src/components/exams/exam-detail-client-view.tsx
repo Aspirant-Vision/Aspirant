@@ -158,46 +158,53 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
       {/* ================================================================= */}
       {/* 1. EXECUTIVE SPLIT HERO WITH DEDICATED EXAM PHOTOGRAPHY           */}
       {/* ================================================================= */}
-      <section className="relative overflow-hidden bg-white border-b border-[#E7E9F0]">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* LEFT: Exam Authority, Title & Quick Portals (7 cols) */}
-            <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs font-semibold text-[#687086]">
-                {exam.conductingBody}
-              </p>
+            <section className="relative overflow-hidden bg-[#0F2A44] text-white">
+        <Image
+          src={exam.heroImage}
+          alt={exam.title}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F2A44]/95 via-[#0F2A44]/85 to-[#0F2A44]/60" />
 
-              <h1 className="font-display text-2xl sm:text-4xl lg:text-[40px] font-bold text-[#15182D] leading-[1.15] tracking-tight">
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-slate-200">
+                <span>{exam.conductingBody}</span>
+              </div>
+
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.15] tracking-tight">
                 {exam.title}
               </h1>
 
-              {/* Key Snapshot Strip */}
               <div className="grid grid-cols-2 gap-3 pt-1 max-w-md">
-                <div className="p-3 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
+                <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300 block">
                     Form Deadline
                   </span>
-                  <span className="text-xs sm:text-sm font-extrabold text-[#E31E2B] mt-0.5 block">
+                  <span className="text-xs sm:text-sm font-bold text-amber-300 mt-0.5 block">
                     {exam.deadline}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#FAFBFD] border border-[#E7E9F0]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
+                <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300 block">
                     Exam Schedule
                   </span>
-                  <span className="text-xs sm:text-sm font-extrabold text-[#15182D] mt-0.5 block">
+                  <span className="text-xs sm:text-sm font-bold text-white mt-0.5 block">
                     {exam.examDate}
                   </span>
                 </div>
               </div>
 
-              {/* Primary Official Portal & Counselling CTAs */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={exam.officialLinks.officialPortal}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#0F2A44] hover:bg-[#1a3a5c] transition-colors inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold"
+                  className="bg-white text-[#0F2A44] hover:bg-slate-100 transition-colors inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold shadow-md"
                 >
                   <Globe className="w-4 h-4" />
                   <span>Official Website</span>
@@ -207,21 +214,16 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                 <button
                   type="button"
                   onClick={() => openModal(`Exam Guidance & College Mapping: ${exam.shortName}`)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-[#0F2A44] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Talk to Mentor</span>
                 </button>
               </div>
-
-              <p className="text-[11px] text-[#687086]">
-                Source: {exam.conductingBody}
-              </p>
             </div>
 
-            {/* RIGHT: Dedicated High-Resolution Exam Visual Showcase (5 cols) */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-[#15182D] aspect-[16/10]">
+              <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#0A192F] aspect-[16/10]">
                 <Image
                   src={exam.heroImage}
                   alt={exam.title}
@@ -230,18 +232,6 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-center"
                 />
-
-                {/* Minimal Bottom Caption */}
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <div className="text-xs font-semibold text-white/95 flex items-center gap-3">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-emerald-400" />
-                      {exam.duration}
-                    </span>
-                    <span>•</span>
-                    <span>{exam.frequency}</span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
