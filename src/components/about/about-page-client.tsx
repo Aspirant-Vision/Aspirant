@@ -615,11 +615,7 @@ export function AboutPageClient() {
                         )}
                       </button>
 
-                      <div className="flex items-center justify-between gap-2 pt-0.5 text-[10.5px] text-[#687086] font-semibold">
-                        <span className="inline-flex items-center gap-1">
-                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                          100% Free • Zero Spam
-                        </span>
+                      <div className="flex items-center justify-end gap-2 pt-0.5 text-[10.5px] text-[#687086] font-semibold">
                         <a
                           href="https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20free%20admission%20guidance."
                           target="_blank"
