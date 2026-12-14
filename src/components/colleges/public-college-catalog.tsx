@@ -364,9 +364,9 @@ export function PublicCollegeCatalog({
                     key={own.value}
                     type="button"
                     onClick={() => handleOwnershipSelect(own.value)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold text-center transition-colors cursor-pointer truncate ${
+                    className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold text-center transition-colors cursor-pointer truncate ${
                       selectedOwnership === own.value
-                        ? "bg-[#15182D] text-white font-bold"
+                        ? "bg-[#15182D] border-[#15182D] text-white"
                         : "bg-gray-50 border border-gray-200 text-gray-700 hover:bg-gray-100"
                     }`}
                   >
