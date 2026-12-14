@@ -47,7 +47,7 @@ function getHostnameLabel(url: string): string {
 export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewProps) {
   const { openModal } = useCounselingModal();
   const [activeTab, setActiveTab] = useState("overview");
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
   const isManualScrollRef = useRef(false);
   const manualTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
@@ -310,7 +310,7 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT MAIN CONTENT (8 COLS) */}
-          <div className="lg:col-span-12 space-y-6 min-w-0">
+          <div className="lg:col-span-12 space-y-4 min-w-0">
             {/* OVERVIEW */}
             <section
               id="overview"
