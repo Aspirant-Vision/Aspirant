@@ -677,137 +677,124 @@ export function CollegeDetailClientView({
 
   return (
     <div className="min-h-screen bg-[#F7F8FC] pb-24">
-      {/* 1. COVER BANNER */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7">
-        <div className="relative w-full h-56 sm:h-72 lg:h-[340px] rounded-2xl overflow-hidden bg-[#15182D] border border-[#E7E9F0] shadow-sm">
-          <Image
-            src={getCollegeCoverImage(college.college_type, college.cover_image_url)}
-            alt={college.name}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1028]/85 via-[#0B1028]/25 to-transparent" />
+      {/* 1. FULL-BLEED EDITORIAL HERO (KIIT-Inspired Split Hero) */}
+      <section className="relative bg-[#0F2A44] text-white overflow-hidden">
+        <Image
+          src={getCollegeCoverImage(college.college_type, college.cover_image_url)}
+          alt={college.name}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-35"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F2A44]/95 via-[#0F2A44]/85 to-[#0F2A44]/65" />
 
-          {/* Top Badges over cover */}
-          <div className="absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#15182D] text-xs font-bold border border-white/60 shadow-xs flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
-                <span>{disciplineMeta.showcaseTag1}</span>
-              </span>
-              {college.ownership_type && (
-                <span className="px-3 py-1 rounded-full bg-[#15182D]/85 backdrop-blur-md text-white text-xs font-semibold border border-white/20">
-                  {college.ownership_type}
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* LEFT: College Identity & CTAs (7 cols) */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-2 flex items-center justify-center shrink-0 shadow-md overflow-hidden relative">
+                  {college.logo_url ? (
+                    <Image
+                      src={college.logo_url}
+                      alt={college.name}
+                      fill
+                      sizes="80px"
+                      className="object-contain p-1.5"
+                    />
+                  ) : (
+                    <span className="font-display font-extrabold text-2xl text-[#0F2A44]">
+                      {college.name.charAt(0)}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white text-xs font-semibold">
+                    {college.college_type}
+                  </span>
+                  {college.ownership_type && (
+                    <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-xs font-medium">
+                      {college.ownership_type}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-white leading-[1.12] tracking-tight">
+                {college.name}
+              </h1>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-200 font-medium">
+                <span className="flex items-center gap-1.5 text-white font-semibold">
+                  <MapPin className="w-4 h-4 text-amber-300" />
+                  {college.city}, {college.state}
                 </span>
-              )}
-            </div>
-
-          </div>
-        </div>
-
-        {/* 3. PROFILE HEADER CARD */}
-        <div className="bg-white rounded-2xl border border-gray-200/80 p-5 sm:p-7 -mt-10 sm:-mt-12 relative z-10 shadow-md space-y-6">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            {/* Logo + Identity */}
-            <div className="flex items-start gap-4 sm:gap-6 min-w-0">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[#E7E9F0] shadow-xs overflow-hidden relative shrink-0 p-2 flex items-center justify-center">
-                {college.logo_url ? (
-                  <Image
-                    src={college.logo_url}
-                    alt={college.name}
-                    fill
-                    sizes="96px"
-                    className="object-contain p-2"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-red-50 text-[#E31E2B] flex items-center justify-center font-extrabold text-3xl rounded-xl">
-                    {college.name.charAt(0)}
-                  </div>
+                {college.established_year && (
+                  <>
+                    <span className="text-white/30">•</span>
+                    <span>Estd. {college.established_year}</span>
+                  </>
+                )}
+                {college.affiliation && (
+                  <>
+                    <span className="text-white/30">•</span>
+                    <span>{college.affiliation}</span>
+                  </>
                 )}
               </div>
 
-              <div className="space-y-1.5 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
-                    {college.college_type}
-                  </span>
-                  {college.is_featured && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                      ★ Featured Campus
-                    </span>
-                  )}
-                  {college.affiliation && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F7F8FC] text-[#687086] border border-[#E7E9F0]">
-                      {college.affiliation}
-                    </span>
-                  )}
-                </div>
-
-                <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#15182D] tracking-tight leading-tight">
-                  {college.name}
-                </h1>
-
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#687086] pt-0.5 font-medium">
-                  <span className="flex items-center gap-1.5 text-[#15182D] font-semibold">
-                    <MapPin className="w-3.5 h-3.5 text-[#E31E2B]" />
-                    {college.city}, {college.state}
-                  </span>
-                  {college.established_year && (
-                    <>
-                      <span className="text-gray-300">•</span>
-                      <span>Estd. {college.established_year}</span>
-                    </>
-                  )}
-                  <span className="text-gray-300">•</span>
-                  <span className="text-emerald-700 font-semibold flex items-center gap-1">
-                    <BadgeCheck className="w-3.5 h-3.5" />
-                    Verified Institutional Profile
-                  </span>
-                </div>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <CounselingTriggerButton
+                  collegeName={college.name}
+                  size="lg"
+                  label="Apply for Admission"
+                  className="bg-white text-[#0F2A44] hover:bg-slate-100 text-xs sm:text-sm font-bold px-6 py-3 rounded-xl cursor-pointer shadow-md"
+                />
+                {college.website_url && (
+                  <a
+                    href={college.website_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-3 rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2"
+                  >
+                    <Globe className="w-4 h-4" />
+                    <span>Official Website</span>
+                  </a>
+                )}
               </div>
             </div>
 
-            {/* Header Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto shrink-0">
-              <button
-                type="button"
-                onClick={handleToggleShortlist}
-                disabled={isTogglingShortlist}
-                className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
-                  isShortlisted
-                    ? "bg-red-50 border-red-200 text-[#E31E2B]"
-                    : "bg-white hover:bg-gray-50 border-gray-200 text-[#15182D]"
-                }`}
-              >
-                <Bookmark className={`w-4 h-4 ${isShortlisted ? "fill-[#E31E2B] text-[#E31E2B]" : "text-gray-500"}`} />
-                <span>{isShortlisted ? "Shortlisted" : "Shortlist"}</span>
-              </button>
-
-              <a
-                href={`https://wa.me/919938362938?text=Hello%20Aspirant%20Vision,%20I%20would%20like%20to%20enquire%20about%202027%20admissions%20at%20${encodeURIComponent(
-                  college.name
-                )}.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4 text-emerald-600" />
-                <span>WhatsApp Desk</span>
-              </a>
-
-              <CounselingTriggerButton
-                collegeName={college.name}
-                size="lg"
-                label="Apply for 2027–27 Seat"
-                className="tactile-btn-red flex-1 sm:flex-initial text-xs sm:text-sm font-bold px-6 py-3 text-white cursor-pointer"
-              />
+            {/* RIGHT: Quick Enquiry Card (5 cols) */}
+            <div className="lg:col-span-5">
+              <div className="bg-white rounded-2xl shadow-2xl overflow-hidden text-[#15182D] max-w-md lg:ml-auto">
+                <div className="bg-[#0A192F] px-5 py-4 text-white">
+                  <h2 className="font-display font-bold text-base sm:text-lg text-white">
+                    Enquire About {college.name}
+                  </h2>
+                </div>
+                <div className="p-5 space-y-3">
+                  <CounselingTriggerButton
+                    collegeName={college.name}
+                    size="lg"
+                    label="Request Free Counselling"
+                    className="w-full py-3 rounded-xl bg-[#0F2A44] hover:bg-[#1a3a5c] text-white text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center"
+                  />
+                  <p className="text-[11px] text-gray-500 text-center">
+                    Get verified cutoffs, fee structure, and admission guidance.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* 4-Column Dark Navy Stats Bar */}
-          <div className="rounded-2xl bg-[#0F2A44] text-white p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+      {/* 2. DARK NAVY STATS BAR */}
+      <div className="bg-[#0A192F] border-t border-white/10 text-white">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
             <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-2">
               <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
                 NIRF India Ranking
