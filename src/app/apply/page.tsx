@@ -677,51 +677,64 @@ export default function ApplyLandingPage() {
           </div>
         </Reveal>
 
-        <div ref={steps.ref} className="relative">
-          <div className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gray-200">
-            <div
-              className="h-full bg-[#0F2A44] transition-all duration-700 ease-out"
-              style={{ width: steps.inView ? `${((activeStep + 1) / STEPS.length) * 100}%` : "0%" }}
-            />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {STEPS.map((s, i) => {
-              const Icon = s.icon;
-              const isActive = i === activeStep;
-              const isDone = i < activeStep;
-              return (
-                <div
-                  key={s.title}
-                  onClick={() => setActiveStep(i)}
-                  className={`relative text-center p-5 rounded-2xl transition-all duration-500 cursor-pointer ${
-                    isActive ? "bg-white shadow-lg -translate-y-1 border border-[#0F2A44]/20" : "hover:bg-white/60"
-                  }`}
-                >
+        <div ref={steps.ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {STEPS.map((s, i) => {
+            const Icon = s.icon;
+            const isActive = i === activeStep;
+            const isDone = i < activeStep;
+            return (
+              <div
+                key={s.title}
+                onClick={() => setActiveStep(i)}
+                className={`relative rounded-2xl bg-white p-6 border transition-all duration-700 ease-out cursor-pointer ${
+                  isActive
+                    ? "border-[#0F2A44]/40 shadow-xl -translate-y-1.5"
+                    : "border-gray-200/90 shadow-xs hover:border-gray-300"
+                }`}
+              >
+                {/* Smooth Top Progress Bar */}
+                <div className="h-1 w-full bg-gray-100 rounded-full overflow-hidden mb-5">
                   <div
-                    className={`relative z-10 mx-auto w-16 h-16 rounded-2xl border-2 flex items-center justify-center transition-all duration-500 ${
+                    className={`h-full bg-[#0F2A44] rounded-full transition-all duration-700 ease-out ${
+                      isActive || isDone ? "w-full" : "w-0"
+                    }`}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between mb-4">
+                  <div
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-500 ${
                       isActive
-                        ? "bg-[#0F2A44] border-[#0F2A44] text-white scale-110 shadow-lg"
+                        ? "bg-[#0F2A44] text-white scale-105 shadow-md"
                         : isDone
-                        ? "bg-[#0F2A44] border-[#0F2A44] text-white"
-                        : "bg-white border-[#0F2A44]/40 text-[#0F2A44]"
+                        ? "bg-[#0F2A44]/90 text-white"
+                        : "bg-[#0F2A44]/5 text-[#0F2A44]"
                     }`}
                   >
-                    {isActive && (
-                      <span className="absolute inset-0 rounded-2xl bg-[#0F2A44]/30 animate-ping" />
-                    )}
-                    <Icon className="w-6 h-6 relative z-10" />
-                    <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-amber-400 text-[#15182D] text-[11px] font-bold flex items-center justify-center">
-                      {i + 1}
-                    </span>
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className={`font-display font-bold text-lg mt-5 transition-colors ${isActive ? "text-[#0F2A44]" : "text-[#15182D]"}`}>
-                    {s.title}
-                  </h3>
-                  <p className="text-sm text-[#687086] mt-1.5 max-w-[220px] mx-auto leading-relaxed">{s.desc}</p>
+                  <span
+                    className={`text-xs font-bold px-2.5 py-1 rounded-full transition-colors duration-500 ${
+                      isActive
+                        ? "bg-amber-400 text-[#15182D]"
+                        : "bg-gray-100 text-gray-500"
+                    }`}
+                  >
+                    Step 0{i + 1}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
+
+                <h3
+                  className={`font-display font-bold text-lg transition-colors duration-300 ${
+                    isActive ? "text-[#0F2A44]" : "text-[#15182D]"
+                  }`}
+                >
+                  {s.title}
+                </h3>
+                <p className="text-sm text-[#687086] mt-1.5 leading-relaxed">{s.desc}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
