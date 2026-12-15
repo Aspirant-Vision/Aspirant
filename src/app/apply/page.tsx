@@ -214,6 +214,8 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
 
 export default function ApplyLandingPage() {
   const [activeProgram, setActiveProgram] = useState(PROGRAMS[0].id);
+  const [isProgramPaused, setIsProgramPaused] = useState(false);
+  const [activeStep, setActiveStep] = useState(0);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -234,6 +236,25 @@ export default function ApplyLandingPage() {
     }, 5000);
     return () => clearInterval(t);
   }, []);
+
+  useEffect(() => {
+    if (isProgramPaused) return;
+    const t = setInterval(() => {
+      setActiveProgram((prev) => {
+        const idx = PROGRAMS.findIndex((p) => p.id === prev);
+        return PROGRAMS[(idx + 1) % PROGRAMS.length].id;
+      });
+    }, 3500);
+    return () => clearInterval(t);
+  }, [isProgramPaused]);
+
+  useEffect(() => {
+    if (!steps.inView) return;
+    const t = setInterval(() => {
+      setActiveStep((p) => (p + 1) % STEPS.length);
+    }, 2200);
+    return () => clearInterval(t);
+  }, [steps.inView]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -354,9 +375,19 @@ export default function ApplyLandingPage() {
             <div className="lg:col-span-5 relative">
               <Reveal delay={150}>
                 <div className="relative bg-white rounded-3xl shadow-2xl overflow-hidden text-[#15182D] max-w-md lg:ml-auto border border-gray-200/80">
-                  <div className="bg-[#0F2A44] px-6 py-4 text-white">
-                    <h2 className="font-display font-bold text-lg text-white">Start your application</h2>
-                    <p className="text-xs text-slate-300 mt-0.5">Takes less than a minute.</p>
+                  <div className="relative bg-[#0F2A44] px-6 py-5 text-white overflow-hidden">
+                    <Image
+                      src="/images/apply/form-header.jpg"
+                      alt="Counselling Desk"
+                      fill
+                      sizes="450px"
+                      className="object-cover object-center"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F2A44]/95 via-[#0F2A44]/75 to-[#0F2A44]/40" />
+                    <div className="relative z-10">
+                      <h2 className="font-display font-bold text-lg text-white">Start your application</h2>
+                      <p className="text-xs text-slate-200 mt-0.5">Takes less than a minute.</p>
+                    </div>
                   </div>
                   <div className="p-6 pt-5">
                     {submitted ? (
@@ -500,22 +531,31 @@ export default function ApplyLandingPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 4. PROGRAMS — SPLIT WITH SWAPPING IMAGE                      */}
+      {/* 4. PROGRAMS — AUTO-SHUFFLING STACKED CARD DECK               */}
       {/* ============================================================ */}
       <section className="bg-white border-y border-[#E7E9F0] py-14 sm:py-20">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
+          onMouseEnter={() => setIsProgramPaused(true)}
+          onMouseLeave={() => setIsProgramPaused(false)}
+        >
           <Reveal>
-            <div className="max-w-2xl mb-10">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0F2A44]">Programs</span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
-                Find a program that fits you
-              </h2>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0F2A44]">Programs</span>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#15182D] mt-2 tracking-tight">
+                  Find a program that fits you
+                </h2>
+              </div>
+              <span className="text-xs font-medium text-gray-500">
+                Auto-shuffling • Click any track to inspect
+              </span>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-5 space-y-2">
-              {PROGRAMS.map((p) => {
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 space-y-2.5">
+              {PROGRAMS.map((p, idx) => {
                 const active = p.id === activeProgram;
                 return (
                   <button
@@ -529,7 +569,16 @@ export default function ApplyLandingPage() {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-display font-bold text-base sm:text-lg">{p.label}</span>
+                      <span className="flex items-center gap-3">
+                        <span
+                          className={`text-xs font-bold ${
+                            active ? "text-amber-300" : "text-gray-400"
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span className="font-display font-bold text-base sm:text-lg">{p.label}</span>
+                      </span>
                       <ChevronRight
                         className={`w-5 h-5 transition-transform ${active ? "translate-x-1 text-amber-300" : "text-gray-400"}`}
                       />
@@ -546,40 +595,70 @@ export default function ApplyLandingPage() {
               })}
             </div>
 
-            <div className="lg:col-span-7 relative rounded-3xl overflow-hidden min-h-[380px] bg-slate-900">
-              {PROGRAMS.map((p) => (
-                <Image
-                  key={p.id}
-                  src={p.image}
-                  alt={p.label}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  className={`object-cover transition-all duration-700 ${
-                    p.id === activeProgram ? "opacity-100 scale-100" : "opacity-0 scale-105"
-                  }`}
-                />
-              ))}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                <div className="flex flex-wrap gap-2">
-                  {program.courses.map((c, i) => (
-                    <span
-                      key={`${program.id}-${c}`}
-                      style={{ animationDelay: `${i * 60}ms` }}
-                      className="animate-in fade-in slide-in-from-bottom-2 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold"
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
-                <Link
-                  href="/courses"
-                  className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-white hover:text-amber-300 transition-colors"
-                >
-                  View all {program.label.toLowerCase()} courses
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+            {/* Auto-Shuffling 3D Stacked Card Deck */}
+            <div className="lg:col-span-7 relative h-[430px] sm:h-[440px]">
+              {PROGRAMS.map((p, idx) => {
+                const activeIdx = PROGRAMS.findIndex((item) => item.id === activeProgram);
+                const offset = (idx - activeIdx + PROGRAMS.length) % PROGRAMS.length;
+                const isFront = offset === 0;
+                const translateY = offset * 16;
+                const scale = 1 - offset * 0.04;
+                const opacity = offset === 0 ? 1 : offset === 1 ? 0.75 : offset === 2 ? 0.45 : 0;
+                return (
+                  <div
+                    key={p.id}
+                    onClick={() => setActiveProgram(p.id)}
+                    style={{
+                      transform: `translateY(${translateY}px) scale(${scale})`,
+                      zIndex: PROGRAMS.length - offset,
+                      opacity,
+                    }}
+                    className={`absolute inset-x-0 top-0 h-[390px] rounded-3xl overflow-hidden bg-slate-900 shadow-2xl border border-white/15 transition-all duration-700 ease-out cursor-pointer ${
+                      isFront ? "pointer-events-auto" : "pointer-events-auto"
+                    }`}
+                  >
+                    <Image
+                      src={p.image}
+                      alt={p.label}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 55vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
+                    <div className="relative z-10 h-full p-6 sm:p-8 flex flex-col justify-between text-white">
+                      <div className="flex items-center justify-between">
+                        <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold text-white">
+                          0{idx + 1} • {p.label}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+                          {p.label}
+                        </h3>
+                        <div className="flex flex-wrap gap-2">
+                          {p.courses.map((c) => (
+                            <span
+                              key={`${p.id}-${c}`}
+                              className="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold"
+                            >
+                              {c}
+                            </span>
+                          ))}
+                        </div>
+                        <Link
+                          href="/courses"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-amber-300 hover:text-white transition-colors"
+                        >
+                          View all {p.label.toLowerCase()} courses
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -601,28 +680,43 @@ export default function ApplyLandingPage() {
         <div ref={steps.ref} className="relative">
           <div className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gray-200">
             <div
-              className="h-full bg-[#0F2A44] transition-all duration-[1800ms] ease-out"
-              style={{ width: steps.inView ? "100%" : "0%" }}
+              className="h-full bg-[#0F2A44] transition-all duration-700 ease-out"
+              style={{ width: steps.inView ? `${((activeStep + 1) / STEPS.length) * 100}%` : "0%" }}
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {STEPS.map((s, i) => {
               const Icon = s.icon;
+              const isActive = i === activeStep;
+              const isDone = i < activeStep;
               return (
                 <div
                   key={s.title}
-                  style={{ transitionDelay: `${i * 300}ms` }}
-                  className={`relative text-center transition-all duration-700 ${
-                    steps.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                  onClick={() => setActiveStep(i)}
+                  className={`relative text-center p-5 rounded-2xl transition-all duration-500 cursor-pointer ${
+                    isActive ? "bg-white shadow-lg -translate-y-1 border border-[#0F2A44]/20" : "hover:bg-white/60"
                   }`}
                 >
-                  <div className="relative z-10 mx-auto w-16 h-16 rounded-2xl bg-white border-2 border-[#0F2A44] text-[#0F2A44] flex items-center justify-center shadow-md">
-                    <Icon className="w-6 h-6" />
+                  <div
+                    className={`relative z-10 mx-auto w-16 h-16 rounded-2xl border-2 flex items-center justify-center transition-all duration-500 ${
+                      isActive
+                        ? "bg-[#0F2A44] border-[#0F2A44] text-white scale-110 shadow-lg"
+                        : isDone
+                        ? "bg-[#0F2A44] border-[#0F2A44] text-white"
+                        : "bg-white border-[#0F2A44]/40 text-[#0F2A44]"
+                    }`}
+                  >
+                    {isActive && (
+                      <span className="absolute inset-0 rounded-2xl bg-[#0F2A44]/30 animate-ping" />
+                    )}
+                    <Icon className="w-6 h-6 relative z-10" />
                     <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-amber-400 text-[#15182D] text-[11px] font-bold flex items-center justify-center">
                       {i + 1}
                     </span>
                   </div>
-                  <h3 className="font-display font-bold text-lg mt-5">{s.title}</h3>
+                  <h3 className={`font-display font-bold text-lg mt-5 transition-colors ${isActive ? "text-[#0F2A44]" : "text-[#15182D]"}`}>
+                    {s.title}
+                  </h3>
                   <p className="text-sm text-[#687086] mt-1.5 max-w-[220px] mx-auto leading-relaxed">{s.desc}</p>
                 </div>
               );
@@ -764,36 +858,47 @@ export default function ApplyLandingPage() {
             {[
               {
                 img: "/images/apply/city1.jpg",
-                city: "Delhi NCR & North",
+                region: "North India",
+                city: "Delhi NCR",
                 sub: "Engineering, Management & Law hubs",
               },
               {
                 img: "/images/apply/city2.jpg",
-                city: "Bengaluru & South",
+                region: "South India",
+                city: "Bengaluru & Karnataka",
                 sub: "Tech, Research & Design campuses",
               },
               {
                 img: "/images/apply/city3.jpg",
-                city: "Bhubaneswar & East",
+                region: "East India",
+                city: "Bhubaneswar & Odisha",
                 sub: "Fast-growing university corridor",
               },
             ].map((hub, i) => (
               <Reveal key={hub.city} delay={i * 100}>
                 <Link
                   href="/colleges"
-                  className="group relative block rounded-2xl overflow-hidden h-56 bg-slate-900"
+                  className="group relative block rounded-2xl overflow-hidden h-64 bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300"
                 >
                   <Image
                     src={hub.img}
                     alt={hub.city}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-                  <div className="relative z-10 h-full p-6 flex flex-col justify-end text-white">
-                    <h3 className="font-display font-bold text-xl text-white">{hub.city}</h3>
-                    <p className="text-xs text-slate-200 mt-1">{hub.sub}</p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15" />
+                  <div className="relative z-10 h-full p-6 flex flex-col justify-between text-white">
+                    <span className="self-start px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[10px] font-semibold uppercase tracking-wider">
+                      {hub.region}
+                    </span>
+                    <div>
+                      <h3 className="font-display font-bold text-xl text-white">{hub.city}</h3>
+                      <p className="text-xs text-slate-200 mt-1">{hub.sub}</p>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 mt-3 group-hover:translate-x-1 transition-transform">
+                        Explore campuses <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </Reveal>
