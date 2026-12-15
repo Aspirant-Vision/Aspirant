@@ -566,7 +566,7 @@ export default function ApplyLandingPage() {
                     key={p.id}
                     type="button"
                     onClick={() => setActiveProgram(p.id)}
-                    className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                    className={`w-full text-left p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border transition-all duration-300 cursor-pointer ${
                       active
                         ? "bg-[#0F2A44] border-[#0F2A44] text-white shadow-lg"
                         : "bg-white border-gray-200 hover:border-[#0F2A44]/40"
@@ -600,12 +600,12 @@ export default function ApplyLandingPage() {
             </div>
 
             {/* Auto-Shuffling 3D Stacked Card Deck */}
-            <div className="lg:col-span-7 relative h-[430px] sm:h-[440px]">
+            <div className="lg:col-span-7 relative h-[320px] sm:h-[440px]">
               {PROGRAMS.map((p, idx) => {
                 const activeIdx = PROGRAMS.findIndex((item) => item.id === activeProgram);
                 const offset = (idx - activeIdx + PROGRAMS.length) % PROGRAMS.length;
                 const isFront = offset === 0;
-                const translateY = offset * 16;
+                const translateY = offset * 12;
                 const scale = 1 - offset * 0.04;
                 const opacity = offset === 0 ? 1 : offset === 1 ? 0.75 : offset === 2 ? 0.45 : 0;
                 return (
@@ -617,7 +617,7 @@ export default function ApplyLandingPage() {
                       zIndex: PROGRAMS.length - offset,
                       opacity,
                     }}
-                    className={`absolute inset-x-0 top-0 h-[390px] rounded-3xl overflow-hidden bg-slate-900 shadow-2xl border border-white/15 transition-all duration-700 ease-out cursor-pointer ${
+                    className={`absolute inset-x-0 top-0 h-[285px] sm:h-[390px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 shadow-2xl border border-white/15 transition-all duration-700 ease-out cursor-pointer ${
                       isFront ? "pointer-events-auto" : "pointer-events-auto"
                     }`}
                   >
@@ -681,7 +681,7 @@ export default function ApplyLandingPage() {
           </div>
         </Reveal>
 
-        <div ref={steps.ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div ref={steps.ref} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {STEPS.map((s, i) => {
             const Icon = s.icon;
             const isActive = i === activeStep;
@@ -690,7 +690,7 @@ export default function ApplyLandingPage() {
               <div
                 key={s.title}
                 onClick={() => setActiveStep(i)}
-                className={`relative rounded-2xl bg-white p-6 border transition-all duration-700 ease-out cursor-pointer ${
+                className={`relative rounded-2xl bg-white p-4 sm:p-6 border transition-all duration-700 ease-out cursor-pointer ${
                   isActive
                     ? "border-[#0F2A44]/40 shadow-xl -translate-y-1.5"
                     : "border-gray-200/90 shadow-xs hover:border-gray-300"
@@ -764,9 +764,9 @@ export default function ApplyLandingPage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-4 md:h-[460px]">
+          <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-3 sm:gap-4 md:h-[460px]">
             {CAMPUS_LIFE.map((c, i) => (
-              <Reveal key={c.title} delay={i * 80} className={`${c.span} h-48 md:h-full`}>
+              <Reveal key={c.title} delay={i * 80} className={`${c.span} h-32 sm:h-44 md:h-full`}>
                 <div className="group relative w-full h-full rounded-2xl overflow-hidden bg-slate-900">
                   <Image
                     src={c.src}
@@ -833,7 +833,7 @@ export default function ApplyLandingPage() {
             },
           ].map((ex, i) => (
             <Reveal key={ex.title} delay={i * 100}>
-              <div className="group relative rounded-2xl overflow-hidden h-64 bg-slate-900">
+              <div className="group relative rounded-2xl overflow-hidden h-44 sm:h-64 bg-slate-900">
                 <Image
                   src={ex.img}
                   alt={ex.title}
@@ -895,7 +895,7 @@ export default function ApplyLandingPage() {
               <Reveal key={hub.city} delay={i * 100}>
                 <Link
                   href="/colleges"
-                  className="group relative block rounded-2xl overflow-hidden h-64 bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="group relative block rounded-2xl overflow-hidden h-44 sm:h-64 bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300"
                 >
                   <Image
                     src={hub.img}
@@ -931,7 +931,7 @@ export default function ApplyLandingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <Reveal>
             <div className="relative">
-              <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] rounded-3xl overflow-hidden">
+              <div className="relative aspect-[4/3] lg:aspect-[4/5] rounded-3xl overflow-hidden">
                 <Image src="/images/apply/why.jpg" alt="Student studying" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
               </div>
               <div className="absolute -bottom-6 -right-2 sm:right-6 bg-white rounded-2xl shadow-xl p-5 w-56 av-float">
@@ -1098,10 +1098,10 @@ export default function ApplyLandingPage() {
       {/* ============================================================ */}
       <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <Reveal>
-          <div className="relative rounded-3xl overflow-hidden min-h-[280px] flex items-center">
+          <div className="relative rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[280px] flex items-center">
             <Image src="/images/apply/cta.jpg" alt="Student ready for college" fill sizes="100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0F2A44]/95 via-[#0F2A44]/85 to-[#0F2A44]/40" />
-            <div className="relative z-10 p-8 sm:p-12 max-w-xl text-white">
+            <div className="relative z-10 p-6 sm:p-12 max-w-xl text-white">
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
                 Ready to take the first step?
               </h2>
