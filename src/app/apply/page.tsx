@@ -352,32 +352,13 @@ export default function ApplyLandingPage() {
 
             {/* Form */}
             <div className="lg:col-span-5 relative">
-              <div className="hidden lg:flex av-float absolute -left-10 top-10 z-20 items-center gap-2 px-3 py-2 rounded-xl bg-white text-[#15182D] shadow-xl">
-                <span className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <CheckCircle2 className="w-4 h-4" />
-                </span>
-                <div>
-                  <div className="text-[11px] font-bold">Shortlist ready</div>
-                  <div className="text-[10px] text-gray-500">within a few hours</div>
-                </div>
-              </div>
-              <div className="hidden lg:flex av-float-delay absolute -left-6 bottom-12 z-20 items-center gap-2 px-3 py-2 rounded-xl bg-white text-[#15182D] shadow-xl">
-                <span className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-                  <Award className="w-4 h-4" />
-                </span>
-                <div>
-                  <div className="text-[11px] font-bold">NAAC & NIRF</div>
-                  <div className="text-[10px] text-gray-500">verified colleges</div>
-                </div>
-              </div>
-
               <Reveal delay={150}>
-                <div className="relative bg-white rounded-3xl shadow-2xl overflow-hidden text-[#15182D] max-w-md lg:ml-auto">
-                  <div className="px-6 pt-6 pb-2">
-                    <h2 className="font-display font-bold text-xl">Start your application</h2>
-                    <p className="text-xs text-gray-500 mt-1">Takes less than a minute.</p>
+                <div className="relative bg-white rounded-3xl shadow-2xl overflow-hidden text-[#15182D] max-w-md lg:ml-auto border border-gray-200/80">
+                  <div className="bg-[#0F2A44] px-6 py-4 text-white">
+                    <h2 className="font-display font-bold text-lg text-white">Start your application</h2>
+                    <p className="text-xs text-slate-300 mt-0.5">Takes less than a minute.</p>
                   </div>
-                  <div className="p-6 pt-4">
+                  <div className="p-6 pt-5">
                     {submitted ? (
                       <SubmissionSuccessView
                         compact={true}
@@ -674,8 +655,8 @@ export default function ApplyLandingPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-4 md:h-[460px]">
             {CAMPUS_LIFE.map((c, i) => (
-              <Reveal key={c.title} delay={i * 80} className={`${c.span} h-44 md:h-auto`}>
-                <div className="group relative w-full h-full rounded-2xl overflow-hidden">
+              <Reveal key={c.title} delay={i * 80} className={`${c.span} h-48 md:h-full`}>
+                <div className="group relative w-full h-full rounded-2xl overflow-hidden bg-slate-900">
                   <Image
                     src={c.src}
                     alt={c.title}
@@ -683,11 +664,138 @@ export default function ApplyLandingPage() {
                     sizes="(max-width: 768px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute bottom-0 left-0 p-4 translate-y-1 group-hover:translate-y-0 transition-transform">
-                    <span className="font-display font-bold text-sm sm:text-base">{c.title}</span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                  <div className="relative z-10 h-full flex items-end p-4">
+                    <span className="font-display font-bold text-sm sm:text-base text-white drop-shadow-xs">
+                      {c.title}
+                    </span>
                   </div>
                 </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 6B. ENTRANCE EXAMS WE GUIDE FOR                              */}
+      {/* ============================================================ */}
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <Reveal>
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-8">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F2A44]">
+                Entrance Exams
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+                Exams &amp; counselling we support
+              </h2>
+            </div>
+            <Link
+              href="/exams"
+              className="text-sm font-semibold text-[#0F2A44] hover:underline inline-flex items-center gap-1"
+            >
+              View all exams <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              img: "/images/apply/exam1.jpg",
+              tag: "Engineering",
+              title: "JEE Main, BITSAT & State CETs",
+              desc: "Rank-based branch shortlisting and JoSAA / state counselling.",
+            },
+            {
+              img: "/images/apply/exam2.jpg",
+              tag: "Management",
+              title: "CAT, XAT, CMAT & MAT",
+              desc: "B-school comparisons, GD/PI prep, and ROI guidance.",
+            },
+            {
+              img: "/images/apply/exam3.jpg",
+              tag: "Medical & Law",
+              title: "NEET UG & CLAT",
+              desc: "All-India & state quota counselling and NLU shortlisting.",
+            },
+          ].map((ex, i) => (
+            <Reveal key={ex.title} delay={i * 100}>
+              <div className="group relative rounded-2xl overflow-hidden h-64 bg-slate-900">
+                <Image
+                  src={ex.img}
+                  alt={ex.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15" />
+                <div className="relative z-10 h-full p-6 flex flex-col justify-end text-white">
+                  <span className="inline-block self-start px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[11px] font-semibold mb-2">
+                    {ex.tag}
+                  </span>
+                  <h3 className="font-display font-bold text-lg text-white">{ex.title}</h3>
+                  <p className="text-xs text-slate-200 mt-1">{ex.desc}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 6C. POPULAR STUDY DESTINATIONS                               */}
+      {/* ============================================================ */}
+      <section className="bg-white border-y border-[#E7E9F0] py-14 sm:py-16">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F2A44]">
+                Education Hubs
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+                Popular study destinations
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                img: "/images/apply/city1.jpg",
+                city: "Delhi NCR & North",
+                sub: "Engineering, Management & Law hubs",
+              },
+              {
+                img: "/images/apply/city2.jpg",
+                city: "Bengaluru & South",
+                sub: "Tech, Research & Design campuses",
+              },
+              {
+                img: "/images/apply/city3.jpg",
+                city: "Bhubaneswar & East",
+                sub: "Fast-growing university corridor",
+              },
+            ].map((hub, i) => (
+              <Reveal key={hub.city} delay={i * 100}>
+                <Link
+                  href="/colleges"
+                  className="group relative block rounded-2xl overflow-hidden h-56 bg-slate-900"
+                >
+                  <Image
+                    src={hub.img}
+                    alt={hub.city}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+                  <div className="relative z-10 h-full p-6 flex flex-col justify-end text-white">
+                    <h3 className="font-display font-bold text-xl text-white">{hub.city}</h3>
+                    <p className="text-xs text-slate-200 mt-1">{hub.sub}</p>
+                  </div>
+                </Link>
               </Reveal>
             ))}
           </div>
