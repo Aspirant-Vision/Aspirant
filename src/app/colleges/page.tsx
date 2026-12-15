@@ -72,36 +72,12 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
               </div>
 
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#15182D] tracking-tight leading-[1.14]">
-                {meta.titlePrefix} <span className="text-[#E31E2B]">{meta.highlightedText}</span> {meta.titleSuffix}
+                {meta.titlePrefix} <span className="text-[#0F2A44]">{meta.highlightedText}</span> {meta.titleSuffix}
               </h1>
 
-              {/* Quick Metrics Bar */}
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 max-w-xl">
-                <div className="p-3 rounded-xl bg-[#FAFBFD] border border-gray-200/80">
-                  <span className="block font-display font-extrabold text-lg sm:text-2xl text-[#15182D]">
-                    {meta.metric1Value}
-                  </span>
-                  <span className="block text-[11px] text-gray-500 font-medium leading-tight">
-                    {meta.metric1Label}
-                  </span>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAFBFD] border border-gray-200/80">
-                  <span className="block font-display font-extrabold text-lg sm:text-2xl text-[#E31E2B]">
-                    {meta.metric2Value}
-                  </span>
-                  <span className="block text-[11px] text-gray-500 font-medium leading-tight">
-                    {meta.metric2Label}
-                  </span>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FAFBFD] border border-gray-200/80">
-                  <span className="block font-display font-extrabold text-lg sm:text-2xl text-emerald-600">
-                    {meta.metric3Value}
-                  </span>
-                  <span className="block text-[11px] text-gray-500 font-medium leading-tight">
-                    {meta.metric3Label}
-                  </span>
-                </div>
-              </div>
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-xl">
+                {meta.description}
+              </p>
             </div>
 
             {/* Right Column: Crisp High-Resolution Stream-Specific Photography Showcase */}
