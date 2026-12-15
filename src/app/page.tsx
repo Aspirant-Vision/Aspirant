@@ -16,6 +16,7 @@ import { FindIdealCollege } from "@/components/home/find-ideal-college";
 import { BlogsMagazine } from "@/components/home/blogs-magazine";
 import { FinalCounsellingCta } from "@/components/home/final-counselling-cta";
 import { HomeFaqSection } from "@/components/home/home-faq-section";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 // High-converting minimalist lead capture form
 import { MinimalLeadForm } from "@/components/home/minimal-lead-form";
@@ -50,13 +51,21 @@ export default async function HomePage() {
       <TrustStatisticsBar />
 
       {/* SECTION 04: Explore by Your Goal (Interactive Tactile Stream Tiles) */}
-      <ExploreByGoal />
+      <ScrollReveal>
+        <ExploreByGoal />
+      </ScrollReveal>
 
       {/* SECTION 05: Explore India's Top Institutions (Featured Colleges) */}
-      <FeaturedColleges dbColleges={liveFeaturedColleges} />
+      <div className="bg-white/60 border-y border-slate-200/50">
+        <ScrollReveal>
+          <FeaturedColleges dbColleges={liveFeaturedColleges} />
+        </ScrollReveal>
+      </div>
 
       {/* MBA & PGDM Dedicated Showcase Section */}
-      <MbaShowcaseSection />
+      <ScrollReveal>
+        <MbaShowcaseSection />
+      </ScrollReveal>
 
       {/* SECTION 05: Cutoff & Eligibility Predictor */}
       <MinimalLeadForm
@@ -76,14 +85,20 @@ export default async function HomePage() {
       />
 
       {/* SECTION 06: NEW RELEVANT — Top Education Hubs Across India (Regional Discovery) */}
-      <EducationHubs />
+      <div className="bg-white/60 border-y border-slate-200/50">
+        <ScrollReveal>
+          <EducationHubs />
+        </ScrollReveal>
+      </div>
 
       {/* SECTION 07: Compare Colleges Interactive Multi-Column Matrix */}
-      <CompareCollegesModule
-        dbColleges={comparisonData.colleges}
-        dbCourses={comparisonData.courses}
-        dbCollegeCourses={comparisonData.collegeCourses}
-      />
+      <ScrollReveal>
+        <CompareCollegesModule
+          dbColleges={comparisonData.colleges}
+          dbCourses={comparisonData.courses}
+          dbCollegeCourses={comparisonData.collegeCourses}
+        />
+      </ScrollReveal>
 
       {/* SECTION 08: College Shortlisting Desk */}
       <MinimalLeadForm
@@ -97,16 +112,28 @@ export default async function HomePage() {
       />
 
       {/* SECTION 08: Admission Journey (Curved Road with Milestone Markers) */}
-      <AdmissionJourneyTimeline />
+      <div className="bg-white/60 border-y border-slate-200/50">
+        <ScrollReveal>
+          <AdmissionJourneyTimeline />
+        </ScrollReveal>
+      </div>
 
       {/* Career Acceleration Desk CTA Card */}
-      <CareerAccelerationCta />
+      <ScrollReveal>
+        <CareerAccelerationCta />
+      </ScrollReveal>
 
       {/* SECTION 09: Why Aspirant Vision (Editorial Trust & Mentorship Ecosystem) */}
-      <WhyAspirantVision />
+      <ScrollReveal>
+        <WhyAspirantVision />
+      </ScrollReveal>
 
       {/* SECTION 10: Upcoming Entrance Exams & Application Deadlines */}
-      <UpcomingExams exams={liveExams} />
+      <div className="bg-white/60 border-y border-slate-200/50">
+        <ScrollReveal>
+          <UpcomingExams exams={liveExams} />
+        </ScrollReveal>
+      </div>
 
       {/* SECTION 14: One-on-One Academic Mentorship */}
       <MinimalLeadForm
@@ -120,7 +147,9 @@ export default async function HomePage() {
       />
 
       {/* SECTION 15: Real Student Experiences. Real Academic Journeys. */}
-      <StudentSuccessStories />
+      <ScrollReveal>
+        <StudentSuccessStories />
+      </ScrollReveal>
 
       {/* SECTION 16: Direct Admission Advisory Desk */}
       <MinimalLeadForm
@@ -134,19 +163,33 @@ export default async function HomePage() {
       />
 
       {/* SECTION 12: Top University Recruiters & Career Ecosystem */}
-      <RecruitersPlacements />
+      <div className="bg-white/60 border-y border-slate-200/50">
+        <ScrollReveal>
+          <RecruitersPlacements />
+        </ScrollReveal>
+      </div>
 
       {/* SECTION 14: Find Your Ideal College (Interactive Multi-Criteria Finder Tool) */}
-      <FindIdealCollege />
+      <ScrollReveal>
+        <FindIdealCollege />
+      </ScrollReveal>
 
       {/* SECTION 15: Blogs & Admission Guides (Editorial Magazine Layout) */}
-      <BlogsMagazine blogs={liveBlogs} />
+      <div className="bg-white/60 border-y border-slate-200/50">
+        <ScrollReveal>
+          <BlogsMagazine blogs={liveBlogs} />
+        </ScrollReveal>
+      </div>
 
       {/* SECTION 20: Student Protection and Admission Guidance */}
-      <FinalCounsellingCta />
+      <ScrollReveal>
+        <FinalCounsellingCta />
+      </ScrollReveal>
 
       {/* SECTION 21: Frequently Asked Questions */}
-      <HomeFaqSection />
+      <ScrollReveal>
+        <HomeFaqSection />
+      </ScrollReveal>
     </div>
   );
 }

@@ -79,18 +79,18 @@ export function TrustStatisticsBar() {
 
   return (
     <div className="w-full relative z-20 -mt-2 sm:-mt-8 px-3 sm:px-6 lg:px-8">
-      <div className="max-w-[1240px] mx-auto tactile-card rounded-2xl lg:rounded-full py-3 px-3 sm:py-4 sm:px-6 lg:px-10 shadow-lg">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-6 lg:divide-x divide-gray-100">
+      <div className="max-w-[1240px] mx-auto tactile-card bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl lg:rounded-full py-3.5 px-3.5 sm:py-4 sm:px-6 lg:px-10 shadow-[0_20px_50px_-15px_rgba(21,24,45,0.12)]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-6 lg:divide-x divide-slate-200/70">
           {stats.map((s, idx) => {
             const Icon = s.icon;
             return (
               <div
                 key={idx}
-                className={`flex items-center gap-2 sm:gap-3.5 group cursor-pointer min-w-0 ${
+                className={`flex items-center gap-2 sm:gap-3.5 group cursor-pointer min-w-0 transition-transform duration-200 hover:-translate-y-0.5 ${
                   idx !== 0 ? "lg:pl-6 xl:pl-8" : ""
                 }`}
               >
-                <div className="tactile-icon-box w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center text-[#E31E2B] shrink-0">
+                <div className="tactile-icon-box w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center text-[#E31E2B] shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#E31E2B]/10">
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">
