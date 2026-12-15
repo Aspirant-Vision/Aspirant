@@ -471,7 +471,56 @@ export default function ApplyLandingPage() {
         </div>
       </section>
 
-      {/* 6. BOTTOM CTA */}
+      {/* 6. STUDENTS SPEAK */}
+      <section className="py-10 bg-white border-t border-[#E7E9F0]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#15182D]">
+              Students Speak
+            </h2>
+            <p className="text-xs sm:text-sm text-[#687086] mt-1">
+              Hear from students who found their right college with Aspirant Vision.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                name: "Priya Sharma",
+                college: "BITS Pilani • B.Tech CSE",
+                quote: "Comparing branch cutoffs and fees in one place made my decision clear and stress-free.",
+              },
+              {
+                name: "Rahul Mehta",
+                college: "XLRI Jamshedpur • MBA",
+                quote: "The counsellor helped me shortlist the right B-schools and prepare for my interviews.",
+              },
+              {
+                name: "Ankita Patra",
+                college: "KIIT University • AI & DS",
+                quote: "Walking my parents through the official fee structure gave us complete confidence.",
+              },
+            ].map((s) => (
+              <div
+                key={s.name}
+                className="p-6 rounded-2xl bg-[#FAFBFD] border border-gray-200/90 space-y-3"
+              >
+                <p className="text-xs sm:text-[13px] text-[#4B5563] leading-relaxed">
+                  &ldquo;{s.quote}&rdquo;
+                </p>
+                <div className="pt-2 border-t border-gray-200/70">
+                  <div className="font-display font-bold text-sm text-[#15182D]">
+                    {s.name}
+                  </div>
+                  <div className="text-[11px] text-[#687086]">{s.college}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. BOTTOM CTA */}
       <section className="pb-12 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-[#0F2A44] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center sm:text-left">
