@@ -239,21 +239,15 @@ export default function ApplyLandingPage() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      const el = programTrackRef.current;
-      if (!el || window.innerWidth < 1024) return;
-      const rect = el.getBoundingClientRect();
-      const total = el.offsetHeight - window.innerHeight;
-      if (total <= 0) return;
-      const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      const progress = scrolled / total;
-      const idx = Math.min(PROGRAMS.length - 1, Math.floor(progress * PROGRAMS.length * 0.999));
-      setActiveProgram(PROGRAMS[idx].id);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (isProgramPaused) return;
+    const t = setInterval(() => {
+      setActiveProgram((prev) => {
+        const idx = PROGRAMS.findIndex((p) => p.id === prev);
+        return PROGRAMS[(idx + 1) % PROGRAMS.length].id;
+      });
+    }, 3500);
+    return () => clearInterval(t);
+  }, [isProgramPaused]);
 
   useEffect(() => {
     if (!steps.inView) return;
@@ -521,15 +515,15 @@ export default function ApplyLandingPage() {
       {/* ============================================================ */}
       {/* 3. ANIMATED STATS                                            */}
       {/* ============================================================ */}
-      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 100}>
-              <div className="text-center lg:text-left">
-                <div className="font-display text-4xl sm:text-5xl font-bold text-[#0F2A44] tracking-tight">
+              <div className="bg-white rounded-2xl border border-gray-200/80 p-6 shadow-xs text-center lg:text-left hover:shadow-md transition-shadow">
+                <div className="font-display text-3xl sm:text-4xl font-bold text-[#0F2A44] tracking-tight">
                   <CountUp value={s.value} suffix={s.suffix} />
                 </div>
-                <div className="mt-2 h-0.5 w-10 bg-amber-400 rounded-full mx-auto lg:mx-0" />
+                <div className="mt-2.5 h-0.5 w-10 bg-amber-400 rounded-full mx-auto lg:mx-0" />
                 <div className="text-xs sm:text-sm text-[#687086] mt-2 font-medium">{s.label}</div>
               </div>
             </Reveal>
@@ -538,14 +532,14 @@ export default function ApplyLandingPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 4. PROGRAMS — SCROLL-PINNED STACKED CARD DECK                */}
+      {/* 4. PROGRAMS — AUTO-SHUFFLING STACKED CARD DECK               */}
       {/* ============================================================ */}
       <section
         ref={programTrackRef}
-        className="relative bg-white border-y border-[#E7E9F0] lg:h-[240vh]"
+        className="relative bg-white border-y border-[#E7E9F0]"
       >
         <div
-          className="lg:sticky lg:top-20 py-12 sm:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
+          className="py-14 sm:py-18 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
           onMouseEnter={() => setIsProgramPaused(true)}
           onMouseLeave={() => setIsProgramPaused(false)}
         >
@@ -558,7 +552,7 @@ export default function ApplyLandingPage() {
                 </h2>
               </div>
               <span className="text-xs font-medium text-gray-500">
-                Scroll or click a track to explore
+                Auto-shuffling • Click any track to inspect
               </span>
             </div>
           </Reveal>
