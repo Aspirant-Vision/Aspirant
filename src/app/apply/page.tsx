@@ -159,7 +159,7 @@ export default function ApplyLandingPage() {
       {/* 1. SPLIT HERO WITH INLINE APPLICATION FORM */}
       <section
         id="apply-form"
-        className="relative bg-[#0F2A44] text-white overflow-hidden"
+        className="relative bg-slate-900 text-white overflow-hidden"
       >
         <Image
           src="/images/colleges-hero.jpg"
@@ -167,9 +167,9 @@ export default function ApplyLandingPage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-25"
+          className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F2A44]/95 via-[#0F2A44]/85 to-[#0F2A44]/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/25" />
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -420,6 +420,75 @@ export default function ApplyLandingPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 5. WHY APPLY WITH US */}
+      <section className="py-12 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#15182D]">
+            Why Students Choose Aspirant Vision
+          </h2>
+          <p className="text-xs sm:text-sm text-[#687086] mt-1">
+            Structured support from shortlisting to final admission.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              icon: ShieldCheck,
+              title: "Verified Cutoffs & Fees",
+              desc: "Compare official tuition, hostel costs, and previous-year cutoffs before applying.",
+            },
+            {
+              icon: CheckCircle2,
+              title: "Dedicated Counsellor",
+              desc: "Get personalised guidance matched to your entrance score, budget, and city.",
+            },
+            {
+              icon: Phone,
+              title: "End-to-End Tracking",
+              desc: "Stay updated on form deadlines, document checks, and counselling rounds.",
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="p-6 rounded-2xl bg-white border border-gray-200/90 space-y-3 hover:shadow-sm transition-shadow"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#0F2A44]/5 text-[#0F2A44] flex items-center justify-center">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="font-display font-bold text-base text-[#15182D]">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-[#687086] leading-relaxed">{item.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 6. BOTTOM CTA */}
+      <section className="pb-12 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-[#0F2A44] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="space-y-1.5 text-center sm:text-left">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              Ready to Start Your Admission?
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300">
+              Fill out the application form above to connect with our counsellors.
+            </p>
+          </div>
+          <a
+            href="#apply-form"
+            className="px-6 py-3 rounded-xl bg-white text-[#0F2A44] hover:bg-slate-100 text-xs sm:text-sm font-bold transition-colors shrink-0 inline-flex items-center gap-2"
+          >
+            <span>Apply Now</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </section>
     </div>
