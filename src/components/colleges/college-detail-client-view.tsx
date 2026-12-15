@@ -104,9 +104,9 @@ function resolveFacilityFallbackImage(
     return gallery[index % gallery.length];
   }
   if (lower.includes("campus") || lower.includes("hostel") || lower.includes("sport")) {
-    return "/images/auth/campus_modern.jpg";
+    const fallbacks = ["/images/apply/life1.jpg", "/images/apply/life2.jpg", "/images/apply/life3.jpg", "/images/apply/life5.jpg"]; return fallbacks[index % fallbacks.length];
   }
-  return getCollegeCoverImage(collegeType, coverUrl);
+  return ["/images/apply/life1.jpg", "/images/apply/life2.jpg", "/images/apply/life3.jpg", "/images/apply/life5.jpg"][index % 4];
 }
 
 function getFacilityDefaultDetail(name: string): {
@@ -173,21 +173,21 @@ const TOP_RECRUITERS_LIST = [
 function getFacilityIcon(name: string) {
   const lower = name.toLowerCase();
   if (lower.includes("wi-fi") || lower.includes("wifi") || lower.includes("internet"))
-    return <Wifi className="w-4 h-4 text-[#E31E2B] shrink-0" />;
-  if (lower.includes("library")) return <Library className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+    return <Wifi className="w-4 h-4 text-[#0F2A44] shrink-0" />;
+  if (lower.includes("library")) return <Library className="w-4 h-4 text-[#0F2A44] shrink-0" />;
   if (lower.includes("sport") || lower.includes("gym"))
-    return <Dumbbell className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+    return <Dumbbell className="w-4 h-4 text-[#0F2A44] shrink-0" />;
   if (lower.includes("lab") || lower.includes("research"))
-    return <Microscope className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+    return <Microscope className="w-4 h-4 text-[#0F2A44] shrink-0" />;
   if (lower.includes("cafe") || lower.includes("food") || lower.includes("mess"))
-    return <Utensils className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+    return <Utensils className="w-4 h-4 text-[#0F2A44] shrink-0" />;
   if (lower.includes("transport") || lower.includes("bus"))
-    return <Bus className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+    return <Bus className="w-4 h-4 text-[#0F2A44] shrink-0" />;
   if (lower.includes("medical") || lower.includes("hospital") || lower.includes("health"))
-    return <HeartPulse className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+    return <HeartPulse className="w-4 h-4 text-[#0F2A44] shrink-0" />;
   if (lower.includes("placement") || lower.includes("incubation"))
-    return <Briefcase className="w-4 h-4 text-[#E31E2B] shrink-0" />;
-  if (lower.includes("hostel")) return <Building2 className="w-4 h-4 text-[#E31E2B] shrink-0" />;
+    return <Briefcase className="w-4 h-4 text-[#0F2A44] shrink-0" />;
+  if (lower.includes("hostel")) return <Building2 className="w-4 h-4 text-[#0F2A44] shrink-0" />;
   return <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />;
 }
 
@@ -807,7 +807,7 @@ export function CollegeDetailClientView({
                         <input
                           type="text"
                           required
-                          value={leadName}
+                          value={leadName} placeholder="Full Name"
                           onChange={(e) => setLeadName(e.target.value)}
                           className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white"
                         />
@@ -823,7 +823,7 @@ export function CollegeDetailClientView({
                           <input
                             type="tel"
                             required
-                            value={leadPhone}
+                            value={leadPhone} placeholder="Mobile Number"
                             onChange={(e) => setLeadPhone(e.target.value)}
                             className="w-full px-3 py-2.5 outline-none text-xs sm:text-sm bg-transparent"
                           />
@@ -974,7 +974,7 @@ export function CollegeDetailClientView({
                         "text-[10px] px-1.5 py-0.5 rounded-full font-extrabold leading-none",
                         isActive
                           ? "bg-white/20 text-white"
-                          : "bg-red-50 text-[#E31E2B] border border-red-200/80"
+                          : "bg-red-50 text-[#0F2A44] border border-red-200/80"
                       )}
                     >
                       {tab.badge}
@@ -1011,7 +1011,7 @@ export function CollegeDetailClientView({
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                  <Building2 className="w-5 h-5 text-[#E31E2B]" />
+                  <Building2 className="w-5 h-5 text-[#0F2A44]" />
                   <span>Overview &amp; Institutional Fact Sheet</span>
                 </h2>
                 <span className="text-xs text-[#687086] font-semibold">
@@ -1072,7 +1072,7 @@ export function CollegeDetailClientView({
               {highlights.length > 0 && (
                 <div className="pt-4 border-t border-gray-100 space-y-3">
                   <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#0F2A44]" />
                     <span>Key Institutional Highlights</span>
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1098,7 +1098,7 @@ export function CollegeDetailClientView({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
                 <div>
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                    <BellRing className="w-5 h-5 text-[#E31E2B]" />
+                    <BellRing className="w-5 h-5 text-[#0F2A44]" />
                     <span>Notifications &amp; Admission Bulletin</span>
                   </h2>
                   <p className="text-xs text-[#687086] mt-0.5">
@@ -1109,9 +1109,9 @@ export function CollegeDetailClientView({
                 <button
                   type="button"
                   onClick={() => openModal(`Admission & Cutoff Alerts (${college.college_type}): ${college.name}`)}
-                  className="tactile-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#15182D] hover:text-[#E31E2B] text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
+                  className="tactile-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#15182D] hover:text-[#0F2A44] text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
                 >
-                  <Bell className="w-3.5 h-3.5 text-[#E31E2B]" />
+                  <Bell className="w-3.5 h-3.5 text-[#0F2A44]" />
                   <span>Subscribe to Updates</span>
                 </button>
               </div>
@@ -1175,7 +1175,7 @@ export function CollegeDetailClientView({
                       <button
                         type="button"
                         onClick={() => openModal(`Notice Enquiry: ${college.name} — ${notice.title}`)}
-                        className="text-xs font-bold text-[#E31E2B] hover:text-[#B5121B] inline-flex items-center gap-1 shrink-0 self-start sm:mt-1 cursor-pointer"
+                        className="text-xs font-bold text-[#0F2A44] hover:text-[#B5121B] inline-flex items-center gap-1 shrink-0 self-start sm:mt-1 cursor-pointer"
                       >
                         <span>Check Eligibility</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -1194,14 +1194,14 @@ export function CollegeDetailClientView({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
                 <div>
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                    <GraduationCap className="w-5 h-5 text-[#E31E2B]" />
+                    <GraduationCap className="w-5 h-5 text-[#0F2A44]" />
                     <span>Programs &amp; Official Fee Structure</span>
                   </h2>
                   <p className="text-xs text-[#687086] mt-0.5">
                     Explore verified degree courses, specialization tracks, durations, and fee details.
                   </p>
                 </div>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-50 text-[#E31E2B] border border-red-200 self-start sm:self-auto">
+                <span className="text-xs font-bold px-3 py-1 rounded-full bg-red-50 text-[#0F2A44] border border-red-200 self-start sm:self-auto">
                   {totalProgramsCount} {totalProgramsCount === 1 ? "Program" : "Programs"} Available
                 </span>
               </div>
@@ -1222,7 +1222,7 @@ export function CollegeDetailClientView({
                       className={cn(
                         "px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0",
                         degreeFilter === tab.id
-                          ? "bg-white shadow-2xs text-[#E31E2B] border border-[#E7E9F0]"
+                          ? "bg-white shadow-2xs text-[#0F2A44] border border-[#E7E9F0]"
                           : "text-[#687086] hover:text-[#15182D]"
                       )}
                     >
@@ -1270,7 +1270,7 @@ export function CollegeDetailClientView({
                         setDegreeFilter("all");
                         setCourseSearch("");
                       }}
-                      className="text-xs font-bold text-[#E31E2B] hover:underline cursor-pointer"
+                      className="text-xs font-bold text-[#0F2A44] hover:underline cursor-pointer"
                     >
                       Reset Filters
                     </button>
@@ -1294,7 +1294,7 @@ export function CollegeDetailClientView({
                           >
                             <div className="space-y-1.5 min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#0F2A44] border border-red-200">
                                   {c.degree_type || "Degree"}
                                 </span>
                                 <span className="text-xs text-gray-300">•</span>
@@ -1310,7 +1310,7 @@ export function CollegeDetailClientView({
                               </div>
 
                               <Link href={`/courses/${c.slug}`}>
-                                <h3 className="font-bold text-sm sm:text-base text-[#15182D] hover:text-[#E31E2B] transition-colors leading-snug">
+                                <h3 className="font-bold text-sm sm:text-base text-[#15182D] hover:text-[#0F2A44] transition-colors leading-snug">
                                   {cc.course_name_override || c.name}
                                 </h3>
                               </Link>
@@ -1360,7 +1360,7 @@ export function CollegeDetailClientView({
                     <div className="space-y-3">
                       {filteredCourses.length > 0 && (
                         <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#687086] pt-2">
-                          <IndianRupee className="w-3.5 h-3.5 text-[#E31E2B]" />
+                          <IndianRupee className="w-3.5 h-3.5 text-[#0F2A44]" />
                           <span>Institution Program Fee Schedule</span>
                         </div>
                       )}
@@ -1389,7 +1389,7 @@ export function CollegeDetailClientView({
                                   {prog.title}
                                 </td>
                                 <td className="px-4 py-3.5">
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
+                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#0F2A44] border border-red-200">
                                     {prog.degreeType}
                                   </span>
                                 </td>
@@ -1429,7 +1429,7 @@ export function CollegeDetailClientView({
                           >
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#E31E2B] border border-red-200">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#0F2A44] border border-red-200">
                                   {prog.degreeType}
                                 </span>
                                 <h3 className="font-bold text-sm text-[#15182D] mt-1 leading-snug">
@@ -1481,7 +1481,7 @@ export function CollegeDetailClientView({
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                  <FileCheck className="w-5 h-5 text-[#E31E2B]" />
+                  <FileCheck className="w-5 h-5 text-[#0F2A44]" />
                   <span>Admissions 2027 &amp; Eligibility Roadmap</span>
                 </h2>
                 <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -1585,7 +1585,7 @@ export function CollegeDetailClientView({
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-[#E31E2B]" />
+                  <TrendingUp className="w-5 h-5 text-[#0F2A44]" />
                   <span>Placements &amp; Industry Recruiters</span>
                 </h2>
                 <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
@@ -1598,7 +1598,7 @@ export function CollegeDetailClientView({
                   <span className="text-[10px] font-bold text-[#687086] uppercase tracking-wider block">
                     Highest Placement Package
                   </span>
-                  <span className="font-display text-2xl font-extrabold text-[#E31E2B] block mt-1">
+                  <span className="font-display text-2xl font-extrabold text-[#0F2A44] block mt-1">
                     {college.highest_placement ? `₹${college.highest_placement} LPA` : "₹42+ LPA"}
                   </span>
                   <span className="text-[11px] text-[#687086]">Top National / Global Offer</span>
@@ -1633,7 +1633,7 @@ export function CollegeDetailClientView({
                   {activeRecruiters.map((rec) => (
                     <span
                       key={rec}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#FAFBFD] hover:bg-red-50 text-[#15182D] hover:text-[#E31E2B] border border-[#E7E9F0] text-xs font-semibold transition-colors"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#FAFBFD] hover:bg-red-50 text-[#15182D] hover:text-[#0F2A44] border border-[#E7E9F0] text-xs font-semibold transition-colors"
                     >
                       {rec}
                     </span>
@@ -1650,7 +1650,7 @@ export function CollegeDetailClientView({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
                 <div>
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                    <Layers className="w-5 h-5 text-[#E31E2B]" />
+                    <Layers className="w-5 h-5 text-[#0F2A44]" />
                     <span>Campus Infrastructure &amp; Facilities</span>
                   </h2>
                   <p className="text-xs text-[#687086] mt-0.5">
@@ -1724,7 +1724,7 @@ export function CollegeDetailClientView({
                               {item.title}
                             </h3>
                             {item.capacityOrSpecs && (
-                              <p className="text-[11px] font-semibold text-[#E31E2B] mt-0.5">
+                              <p className="text-[11px] font-semibold text-[#0F2A44] mt-0.5">
                                 {item.capacityOrSpecs}
                               </p>
                             )}
@@ -1771,7 +1771,7 @@ export function CollegeDetailClientView({
               >
                 <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                    <Award className="w-5 h-5 text-[#E31E2B]" />
+                    <Award className="w-5 h-5 text-[#0F2A44]" />
                     <span>Scholarships &amp; Fee Concessions ({scholarships.length})</span>
                   </h2>
                 </div>
@@ -1827,7 +1827,7 @@ export function CollegeDetailClientView({
               >
                 <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                    <Landmark className="w-5 h-5 text-[#E31E2B]" />
+                    <Landmark className="w-5 h-5 text-[#0F2A44]" />
                     <span>Campus Visuals &amp; Facilities Tour</span>
                   </h2>
                 </div>
@@ -1888,7 +1888,7 @@ export function CollegeDetailClientView({
                 ) : (
                   <form onSubmit={handleSidebarSubmit} className="space-y-3.5">
                     {leadError && (
-                      <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-[#E31E2B] font-semibold">
+                      <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-[#0F2A44] font-semibold">
                         {leadError}
                       </div>
                     )}
@@ -1903,7 +1903,7 @@ export function CollegeDetailClientView({
                         <input
                           type="text"
                           required
-                          value={leadName}
+                          value={leadName} placeholder="Full Name"
                           onChange={(e) => setLeadName(e.target.value)}
                           className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium transition-all"
                         />
@@ -1922,7 +1922,7 @@ export function CollegeDetailClientView({
                         <input
                           type="tel"
                           required
-                          value={leadPhone}
+                          value={leadPhone} placeholder="Mobile Number"
                           onChange={(e) => setLeadPhone(e.target.value)}
                           className="w-full px-3 py-2.5 text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] outline-none bg-white font-medium"
                         />
@@ -2018,7 +2018,7 @@ export function CollegeDetailClientView({
         <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-xs font-bold text-[#E31E2B] mb-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-xs font-bold text-[#0F2A44] mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Compare Alternatives</span>
               </div>
@@ -2031,7 +2031,7 @@ export function CollegeDetailClientView({
             </div>
             <Link
               href={`/colleges?type=${encodeURIComponent(college.college_type || "Engineering")}`}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E31E2B] hover:text-[#B5121B] transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2A44] hover:text-[#B5121B] transition-colors self-start sm:self-auto"
             >
               <span>View All {college.college_type || "Engineering"} Colleges</span>
               <ChevronRight className="w-4 h-4" />
@@ -2081,7 +2081,7 @@ export function CollegeDetailClientView({
 
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div>
-                    <h3 className="font-bold text-sm text-[#15182D] line-clamp-2 group-hover:text-[#E31E2B] transition-colors leading-snug">
+                    <h3 className="font-bold text-sm text-[#15182D] line-clamp-2 group-hover:text-[#0F2A44] transition-colors leading-snug">
                       {rel.name}
                     </h3>
                     <p className="text-[11px] text-[#687086] mt-1">
