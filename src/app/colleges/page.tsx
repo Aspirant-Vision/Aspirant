@@ -64,13 +64,6 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Headlines, MBA Highlight & Quick Metrics */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#15182D] text-white text-xs font-bold uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5 text-red-400" />
-                  <span>{meta.badge}</span>
-                </div>
-              </div>
-
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#15182D] tracking-tight leading-[1.14]">
                 {meta.titlePrefix} <span className="text-[#0F2A44]">{meta.highlightedText}</span> {meta.titleSuffix}
               </h1>
