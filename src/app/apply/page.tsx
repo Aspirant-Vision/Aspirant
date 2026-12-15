@@ -229,6 +229,7 @@ export default function ApplyLandingPage() {
   const [submitted, setSubmitted] = useState(false);
 
   const steps = useInView<HTMLDivElement>(0.3);
+  const programTrackRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -238,15 +239,21 @@ export default function ApplyLandingPage() {
   }, []);
 
   useEffect(() => {
-    if (isProgramPaused) return;
-    const t = setInterval(() => {
-      setActiveProgram((prev) => {
-        const idx = PROGRAMS.findIndex((p) => p.id === prev);
-        return PROGRAMS[(idx + 1) % PROGRAMS.length].id;
-      });
-    }, 3500);
-    return () => clearInterval(t);
-  }, [isProgramPaused]);
+    const onScroll = () => {
+      const el = programTrackRef.current;
+      if (!el || window.innerWidth < 1024) return;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const scrolled = Math.min(Math.max(-rect.top, 0), total);
+      const progress = scrolled / total;
+      const idx = Math.min(PROGRAMS.length - 1, Math.floor(progress * PROGRAMS.length * 0.999));
+      setActiveProgram(PROGRAMS[idx].id);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!steps.inView) return;
@@ -531,16 +538,19 @@ export default function ApplyLandingPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 4. PROGRAMS — AUTO-SHUFFLING STACKED CARD DECK               */}
+      {/* 4. PROGRAMS — SCROLL-PINNED STACKED CARD DECK                */}
       {/* ============================================================ */}
-      <section className="bg-white border-y border-[#E7E9F0] py-14 sm:py-20">
+      <section
+        ref={programTrackRef}
+        className="relative bg-white border-y border-[#E7E9F0] lg:h-[240vh]"
+      >
         <div
-          className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
+          className="lg:sticky lg:top-20 py-12 sm:py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8"
           onMouseEnter={() => setIsProgramPaused(true)}
           onMouseLeave={() => setIsProgramPaused(false)}
         >
           <Reveal>
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-8">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0F2A44]">Programs</span>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#15182D] mt-2 tracking-tight">
@@ -548,7 +558,7 @@ export default function ApplyLandingPage() {
                 </h2>
               </div>
               <span className="text-xs font-medium text-gray-500">
-                Auto-shuffling • Click any track to inspect
+                Scroll or click a track to explore
               </span>
             </div>
           </Reveal>
