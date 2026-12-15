@@ -65,7 +65,7 @@ const PROGRAMS = [
 const STATS = [
   { value: 2500, suffix: "+", label: "Partner Campuses" },
   { value: 50000, suffix: "+", label: "Students Guided" },
-  { value: 20, suffix: "+", label: "Years of Counselling" },
+  { value: 20, suffix: "+", label: "Years Experience" },
   { value: 28, suffix: "", label: "States Covered" },
 ];
 
@@ -515,16 +515,16 @@ export default function ApplyLandingPage() {
       {/* ============================================================ */}
       {/* 3. ANIMATED STATS                                            */}
       {/* ============================================================ */}
-      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {STATS.map((s, i) => (
-            <Reveal key={s.label} delay={i * 100}>
-              <div className="bg-white rounded-2xl border border-gray-200/80 p-6 shadow-xs text-center lg:text-left hover:shadow-md transition-shadow">
-                <div className="font-display text-3xl sm:text-4xl font-bold text-[#0F2A44] tracking-tight">
+            <Reveal key={s.label} delay={i * 100} className="h-full">
+              <div className="h-full bg-white rounded-xl sm:rounded-2xl border border-gray-200/80 p-3.5 sm:p-6 shadow-xs text-center lg:text-left hover:shadow-md transition-shadow flex flex-col justify-center">
+                <div className="font-display text-2xl sm:text-4xl font-bold text-[#0F2A44] tracking-tight">
                   <CountUp value={s.value} suffix={s.suffix} />
                 </div>
-                <div className="mt-2.5 h-0.5 w-10 bg-amber-400 rounded-full mx-auto lg:mx-0" />
-                <div className="text-xs sm:text-sm text-[#687086] mt-2 font-medium">{s.label}</div>
+                <div className="mt-2 h-0.5 w-8 sm:w-10 bg-amber-400 rounded-full mx-auto lg:mx-0" />
+                <div className="text-[11px] sm:text-sm text-[#687086] mt-1.5 font-medium">{s.label}</div>
               </div>
             </Reveal>
           ))}
