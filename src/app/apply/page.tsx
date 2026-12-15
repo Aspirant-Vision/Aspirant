@@ -312,7 +312,7 @@ export default function ApplyLandingPage() {
               </Reveal>
 
               <Reveal delay={100}>
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.05] tracking-tight">
                   Your college journey
                   <br />
                   <span className="text-amber-300">starts here.</span>
@@ -634,19 +634,19 @@ export default function ApplyLandingPage() {
       {/* ============================================================ */}
       {/* 6. CAMPUS LIFE — BENTO GALLERY                               */}
       {/* ============================================================ */}
-      <section className="bg-[#0F2A44] text-white py-14 sm:py-20">
+      <section className="bg-[#F7F8FC] text-[#15182D] py-12 sm:py-16 border-t border-[#E7E9F0]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-8">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Campus life</span>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0F2A44]">Campus life</span>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#15182D] mt-2 tracking-tight">
                   See where you could be next year
                 </h2>
               </div>
               <Link
                 href="/colleges"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-[#0F2A44] text-sm font-semibold hover:bg-slate-100 transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F2A44] text-white text-sm font-semibold hover:bg-[#1a3a5c] transition-colors"
               >
                 Explore colleges <ArrowRight className="w-4 h-4" />
               </Link>
@@ -862,14 +862,14 @@ export default function ApplyLandingPage() {
       {/* ============================================================ */}
       {/* 8. STUDENTS SPEAK — ROTATING SPOTLIGHT                       */}
       {/* ============================================================ */}
-      <section className="bg-white border-y border-[#E7E9F0] py-14 sm:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="bg-white border-y border-[#E7E9F0] py-10 sm:py-12">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Reveal>
             <span className="text-xs font-bold uppercase tracking-wider text-[#0F2A44]">Students speak</span>
-            <Quote className="w-12 h-12 text-amber-400 mx-auto mt-6" />
+            <Quote className="w-9 h-9 text-amber-400 mx-auto mt-3" />
           </Reveal>
 
-          <div className="relative min-h-[180px] mt-4">
+          <div className="relative min-h-[100px] sm:min-h-[84px] mt-3">
             {TESTIMONIALS.map((t, i) => (
               <div
                 key={t.name}
@@ -877,19 +877,19 @@ export default function ApplyLandingPage() {
                   i === activeTestimonial ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
                 }`}
               >
-                <p className="font-display text-xl sm:text-2xl font-medium leading-relaxed text-[#15182D]">
+                <p className="font-display text-lg sm:text-xl font-medium leading-relaxed text-[#15182D]">
                   “{t.quote}”
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-6">
-            <div className="font-display font-bold text-base">{testimonial.name}</div>
-            <div className="text-sm text-[#687086]">{testimonial.college}</div>
+          <div className="mt-4">
+            <div className="font-display font-bold text-base text-[#15182D]">{testimonial.name}</div>
+            <div className="text-xs text-[#687086]">{testimonial.college}</div>
           </div>
 
-          <div className="flex items-center justify-center gap-4 mt-8">
+          <div className="flex items-center justify-center gap-4 mt-5">
             <button
               type="button"
               aria-label="Previous"
@@ -926,36 +926,41 @@ export default function ApplyLandingPage() {
       {/* ============================================================ */}
       {/* 9. FAQ                                                       */}
       {/* ============================================================ */}
-      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4">
             <Reveal>
               <span className="text-xs font-bold uppercase tracking-wider text-[#0F2A44]">FAQ</span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#15182D] mt-2 tracking-tight">
                 Questions before you apply?
               </h2>
-              <p className="text-sm text-[#687086] mt-3">
+              <p className="text-sm text-[#687086] mt-2">
                 Still unsure? Talk to us—we&apos;re happy to help.
               </p>
             </Reveal>
           </div>
-          <div className="lg:col-span-8 space-y-3">
+          <div className="lg:col-span-8 space-y-2.5">
             {FAQS.map((f, i) => {
               const open = openFaq === i;
               return (
-                <Reveal key={f.q} delay={i * 80}>
-                  <div className={`rounded-2xl border transition-colors ${open ? "border-[#0F2A44] bg-white" : "border-gray-200 bg-white"}`}>
+                <Reveal key={f.q} delay={i * 60}>
+                  <div className={`rounded-2xl border transition-all ${open ? "border-[#0F2A44] bg-white shadow-xs" : "border-gray-200 bg-white hover:border-gray-300"}`}>
                     <button
                       type="button"
                       onClick={() => setOpenFaq(open ? null : i)}
-                      className="w-full flex items-center justify-between gap-4 p-5 text-left cursor-pointer"
+                      className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
                     >
-                      <span className="font-display font-semibold text-sm sm:text-base">{f.q}</span>
-                      <ChevronDown className={`w-5 h-5 shrink-0 text-[#0F2A44] transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                      <span className="flex items-center gap-3">
+                        <span className="w-6 h-6 rounded-md bg-[#0F2A44]/5 text-[#0F2A44] text-[11px] font-bold flex items-center justify-center shrink-0">
+                          0{i + 1}
+                        </span>
+                        <span className="font-display font-semibold text-sm sm:text-base text-[#15182D]">{f.q}</span>
+                      </span>
+                      <ChevronDown className={`w-4 h-4 shrink-0 text-[#0F2A44] transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
                     </button>
                     <div className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                      <p className="overflow-hidden px-5 text-sm text-[#687086] leading-relaxed">
-                        <span className="block pb-5">{f.a}</span>
+                      <p className="overflow-hidden px-5 pl-14 text-sm text-[#687086] leading-relaxed">
+                        <span className="block pb-4">{f.a}</span>
                       </p>
                     </div>
                   </div>
@@ -969,13 +974,13 @@ export default function ApplyLandingPage() {
       {/* ============================================================ */}
       {/* 10. FINAL CTA — FULL-BLEED IMAGE                             */}
       {/* ============================================================ */}
-      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <Reveal>
-          <div className="relative rounded-3xl overflow-hidden min-h-[320px] flex items-center">
+          <div className="relative rounded-3xl overflow-hidden min-h-[280px] flex items-center">
             <Image src="/images/apply/cta.jpg" alt="Student ready for college" fill sizes="100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0F2A44] via-[#0F2A44]/85 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0F2A44]/95 via-[#0F2A44]/85 to-[#0F2A44]/40" />
             <div className="relative z-10 p-8 sm:p-12 max-w-xl text-white">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
                 Ready to take the first step?
               </h2>
               <p className="text-sm sm:text-base text-slate-200 mt-3">
