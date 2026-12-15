@@ -317,25 +317,25 @@ function TopNavBarContent() {
           {/* Student Profile / Login State */}
           <NavUserProfile />
 
-          {/* Apply Now CTA with Tactile Red Pill */}
-          <button
-            onClick={() => openModal("Apply Now")}
+          {/* Apply Now CTA */}
+          <Link
+            href="/apply"
             className="tactile-btn-red inline-flex items-center gap-1.5 text-white px-5 py-2 rounded-full text-xs font-bold transition-all"
           >
             <span>Apply Now</span>
             <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
-          </button>
+          </Link>
         </div>
 
         {/* Mobile Hamburger */}
         <div className="flex items-center gap-2 lg:hidden">
-          <button
-            onClick={() => openModal("Apply Now")}
+          <Link
+            href="/apply"
             className="tactile-btn-red text-white px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1 sm:hidden"
           >
             <span>Apply</span>
             <ArrowUpRight className="w-3 h-3" />
-          </button>
+          </Link>
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-2 text-[#15182D] hover:bg-gray-100 rounded-lg"
