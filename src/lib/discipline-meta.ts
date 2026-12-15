@@ -170,7 +170,7 @@ export const DEFAULT_COLLEGE_DISCIPLINE: DisciplineMeta = {
   titleSuffix: "& Universities",
   description:
     "Explore accredited institutions with verified NIRF rankings, NAAC A++ grades, verified placement packages, and ethical direct merit counselling assistance.",
-  image: "/images/auth/auth_campus_highres.jpg",
+  image: "/images/colleges-hero.jpg",
   showcaseTag1: "🏛️ Verified Campuses",
   showcaseTag2: "NIRF & NAAC A++",
   captionTitle: "BITS, XLRI, KIMS & Top Autonomous Campuses",
@@ -357,7 +357,7 @@ export function getCourseDisciplineMeta(category?: string | null): DisciplineMet
       titleSuffix: "in India",
       description:
         "Discover premier BCA, MCA, and Software Engineering programs with industry-aligned syllabi in Cloud Computing, AI/ML, Full-Stack Development, and audited campus placements.",
-      image: "/images/disciplines/engineering.jpg",
+      image: "/images/about/evo4.jpg",
       showcaseTag1: "💻 Computer Applications & IT",
       showcaseTag2: "AICTE & UGC Aligned",
       captionTitle: "BCA, MCA, Cloud & Software Engineering Programs",
