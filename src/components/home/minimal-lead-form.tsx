@@ -213,6 +213,7 @@ export function MinimalLeadForm({
                 <input
                   type="text"
                   required
+                  aria-label="Full Name"
                   value={fullName} placeholder="Full Name"
                   onChange={(e) => setFullName(e.target.value)}
                   className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
@@ -226,6 +227,7 @@ export function MinimalLeadForm({
                 </span>
                 <input
                   type="tel" placeholder="Mobile Number"
+                  aria-label="Mobile Number"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
@@ -257,6 +259,7 @@ export function MinimalLeadForm({
                     <BookOpen className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
+                      aria-label="Entrance Exam"
                       value={entranceExam} placeholder="Entrance Exam"
                       onChange={(e) => setEntranceExam(e.target.value)}
                       className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
@@ -266,6 +269,7 @@ export function MinimalLeadForm({
                     <Award className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
+                      aria-label="Score or Percentile"
                       value={examScore} placeholder="Score / Percentile"
                       onChange={(e) => setExamScore(e.target.value)}
                       className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
@@ -280,6 +284,7 @@ export function MinimalLeadForm({
                   <Building2 className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
+                    aria-label="Preferred College or Location"
                     value={preferredCollege} placeholder="Preferred College / Location"
                     onChange={(e) => setPreferredCollege(e.target.value)}
                     className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"

@@ -1,0 +1,14 @@
+# Aspirant Vision
+
+> India's college admissions advisory platform helping students discover institutions, compare courses and entrance exams, and connect with senior academic counsellors.
+
+## Core Pages
+- [Home](https://aspirantvision.com/): Search colleges, courses, and entrance exams, compare institutions, and request admission counselling.
+- [Colleges Directory](https://aspirantvision.com/colleges): Browse and filter colleges across India by stream, state, ownership, and entrance exams.
+- [Courses Directory](https://aspirantvision.com/courses): Explore undergraduate and postgraduate programs across Engineering, Management, Medical, and Law.
+- [Entrance Exams](https://aspirantvision.com/exams): Track exam schedules, eligibility, syllabus, and counselling timelines.
+- [MBA & PGDM Hub](https://aspirantvision.com/mba): Dedicated portal for MBA and PGDM admissions, specializations, and B-school guidance.
+- [Apply Now](https://aspirantvision.com/apply): Submit an admission enquiry and connect with an academic counsellor.
+- [Mentor Desk](https://aspirantvision.com/contact): Reach the Aspirant Vision counselling desk for personalised shortlisting.
+- [Blogs & Guides](https://aspirantvision.com/blogs): Admission guides, exam prep insights, and campus comparison articles.
+- [About Us](https://aspirantvision.com/about): Learn about Aspirant Vision's mission and student-first advisory approach.

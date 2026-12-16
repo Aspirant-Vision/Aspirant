@@ -302,6 +302,7 @@ export function HeroSection() {
                     }
                   }}
                   onKeyDown={handleKeyDown}
+                  aria-label="Search colleges, courses or entrance exams"
                   placeholder="Search colleges, courses or entrance exams..."
                   className="w-full pl-11 pr-8 py-2.5 sm:py-3 text-xs sm:text-sm bg-transparent border-0 outline-none focus:outline-none focus:ring-0 text-[#15182D] placeholder:text-[#687086] font-medium"
                 />

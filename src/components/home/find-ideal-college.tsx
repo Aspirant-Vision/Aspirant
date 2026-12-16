@@ -214,10 +214,11 @@ export function FindIdealCollege() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
             {/* Field 1: Preferred Course */}
             <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
+              <label htmlFor="finder-course" className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Preferred Course / Stream
               </label>
               <select
+                id="finder-course"
                 value={selectedCourseLabel}
                 onChange={(e) => setSelectedCourseLabel(e.target.value)}
                 className="w-full bg-white text-[#15182D] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold outline-none cursor-pointer"
@@ -232,10 +233,11 @@ export function FindIdealCollege() {
 
             {/* Field 2: Preferred Location */}
             <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
+              <label htmlFor="finder-location" className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Preferred Location
               </label>
               <select
+                id="finder-location"
                 value={selectedState}
                 onChange={(e) => setSelectedState(e.target.value)}
                 className="w-full bg-white text-[#15182D] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold outline-none cursor-pointer"
@@ -250,10 +252,11 @@ export function FindIdealCollege() {
 
             {/* Field 3: Budget Range */}
             <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
+              <label htmlFor="finder-budget" className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Tuition Budget Range
               </label>
               <select
+                id="finder-budget"
                 value={selectedBudget}
                 onChange={(e) => setSelectedBudget(e.target.value)}
                 className="w-full bg-white text-[#15182D] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold outline-none cursor-pointer"
@@ -268,10 +271,11 @@ export function FindIdealCollege() {
 
             {/* Field 4: Institution Ownership */}
             <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
+              <label htmlFor="finder-ownership" className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Institution Type
               </label>
               <select
+                id="finder-ownership"
                 value={selectedOwnership}
                 onChange={(e) => setSelectedOwnership(e.target.value)}
                 className="w-full bg-white text-[#15182D] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold outline-none cursor-pointer"
@@ -286,10 +290,11 @@ export function FindIdealCollege() {
 
             {/* Field 5: Entrance Exam */}
             <div className="space-y-1 bg-white/5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/10">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
+              <label htmlFor="finder-exam" className="text-[11px] font-bold uppercase tracking-wider text-gray-300 block">
                 Entrance Exam Taken / Planning
               </label>
               <select
+                id="finder-exam"
                 value={selectedExam}
                 onChange={(e) => setSelectedExam(e.target.value)}
                 className="w-full bg-white text-[#15182D] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold outline-none cursor-pointer"
