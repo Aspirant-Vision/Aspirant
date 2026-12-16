@@ -12,8 +12,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://aspirantvision.com"),
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
   },
   title: {
     default: "Aspirant Vision | Your Gateway to Academic Excellence",
