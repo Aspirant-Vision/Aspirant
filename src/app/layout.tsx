@@ -52,7 +52,11 @@ export const metadata: Metadata = {
     type: "website",
   },
   icons: {
-    icon: "/images/logo/monogram.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/images/logo/monogram.png", type: "image/png", sizes: "256x256" },
+    ],
+    shortcut: "/favicon.ico",
     apple: "/images/logo/monogram.png",
   },
 };
