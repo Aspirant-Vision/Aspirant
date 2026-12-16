@@ -12,7 +12,6 @@ interface EducationHub {
   stateParam: string;
   collegesCount: string;
   image: string;
-  topInstitutes: string[];
   highlight: string;
   ctaLabel: string;
 }
@@ -24,7 +23,6 @@ const HUBS: EducationHub[] = [
     stateParam: "Delhi",
     collegesCount: "North India",
     image: "/images/featured_college.webp",
-    topInstitutes: ["DTU", "FMS Delhi", "NSUT", "IP University"],
     highlight: "Engineering, business & law hub",
     ctaLabel: "Explore Colleges in Delhi NCR",
   },
@@ -34,7 +32,6 @@ const HUBS: EducationHub[] = [
     stateParam: "Odisha",
     collegesCount: "East India",
     image: "/images/campuses/kiit.png",
-    topInstitutes: ["KIIT University", "SOA University", "XIM University", "Centurion University"],
     highlight: "Fast-growing university cluster",
     ctaLabel: "Explore Colleges in Odisha",
   },
@@ -44,7 +41,6 @@ const HUBS: EducationHub[] = [
     stateParam: "Karnataka",
     collegesCount: "South India",
     image: "/images/feature_college.webp",
-    topInstitutes: ["RVCE", "PES University", "BMSCE", "Christ University"],
     highlight: "Tech, engineering & research hub",
     ctaLabel: "Explore Colleges in Karnataka",
   },
@@ -54,7 +50,6 @@ const HUBS: EducationHub[] = [
     stateParam: "Maharashtra",
     collegesCount: "West India",
     image: "/images/campuses/soa.png",
-    topInstitutes: ["SPJIMR", "COEP Tech", "VJTI Mumbai", "NMIMS Mumbai"],
     highlight: "Finance, tech & management hub",
     ctaLabel: "Explore Colleges in Maharashtra",
   },
@@ -125,23 +120,6 @@ export function EducationHubs() {
                     <p className="text-[11px] text-white/90 font-medium">
                       {hub.highlight}
                     </p>
-                  </div>
-                </div>
-
-                {/* Key Institutions List */}
-                <div className="p-3.5 sm:p-4 space-y-2">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#687086]">
-                    Top Institutions
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {hub.topInstitutes.map((inst) => (
-                      <span
-                        key={inst}
-                        className="text-[11px] font-semibold bg-[#F7F8FC] px-2 py-0.5 rounded-md border border-[#E7E9F0] text-[#15182D]"
-                      >
-                        {inst}
-                      </span>
-                    ))}
                   </div>
                 </div>
               </div>

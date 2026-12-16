@@ -1,54 +1,16 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
-  Briefcase,
   LineChart,
-  MapPin,
   Sparkles,
   TrendingUp,
   Users,
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
-
-const MBA_COLLEGES = [
-  {
-    name: "XLRI Jamshedpur",
-    location: "Jamshedpur, Jharkhand",
-    exam: "XAT",
-    nirf: "#9 NIRF Mgmt",
-    avgCtc: "₹29.8 LPA",
-    image: "/images/featured_college.webp",
-  },
-  {
-    name: "SPJIMR Mumbai",
-    location: "Mumbai, Maharashtra",
-    exam: "CAT / GMAT",
-    nirf: "#20 NIRF Mgmt",
-    avgCtc: "₹33.0 LPA",
-    image: "/images/feature_college.webp",
-  },
-  {
-    name: "SIBM Pune",
-    location: "Pune, Maharashtra",
-    exam: "SNAP",
-    nirf: "#13 NIRF Mgmt",
-    avgCtc: "₹28.1 LPA",
-    image: "/images/campuses/soa.png",
-  },
-  {
-    name: "XIM University",
-    location: "Bhubaneswar, Odisha",
-    exam: "XAT / CAT / XGMT",
-    nirf: "Top 50 Mgmt",
-    avgCtc: "₹19.5 LPA",
-    image: "/images/campuses/kiit.png",
-  },
-];
 
 const MBA_SPECIALIZATIONS = [
   {
@@ -106,54 +68,6 @@ export function MbaShowcaseSection() {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
-      </div>
-
-      {/* 4 MBA College Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {MBA_COLLEGES.map((clg) => (
-          <Link
-            key={clg.name}
-            href="/mba"
-            className="tactile-card rounded-2xl overflow-hidden bg-white group flex flex-col justify-between border border-[#E7E9F0] hover:border-[#15182D]/30 transition-all"
-          >
-            <div>
-              <div className="relative h-32 w-full bg-gray-100 overflow-hidden">
-                <Image
-                  src={clg.image}
-                  alt={clg.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 25vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <span className="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-md bg-[#15182D]/90 text-white text-[10px] font-bold">
-                  {clg.nirf}
-                </span>
-              </div>
-
-              <div className="p-4 space-y-2.5">
-                <h3 className="font-display font-bold text-sm sm:text-base text-[#15182D] group-hover:text-[#0F2A44] transition-colors leading-snug">
-                  {clg.name}
-                </h3>
-                <div className="flex items-center gap-1 text-[11px] text-[#687086]">
-                  <MapPin className="w-3.5 h-3.5 text-[#0F2A44] shrink-0" />
-                  <span className="truncate">{clg.location}</span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-gray-100 text-[11px]">
-                  <div>
-                    <span className="text-[#687086] block">Exam</span>
-                    <span className="font-bold text-[#15182D]">{clg.exam}</span>
-                  </div>
-                  <div>
-                    <span className="text-[#687086] block">Avg CTC</span>
-                    <span className="font-bold text-emerald-700">{clg.avgCtc}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Link>
-        ))}
       </div>
 
       {/* 4 Specialisations Strip */}
