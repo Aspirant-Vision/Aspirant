@@ -10,6 +10,7 @@ const nextConfig = {
     ],
     unoptimized: false,
     formats: ['image/webp', 'image/avif'],
+    minimumCacheTTL: 2592000,
   },
   compress: true,
   poweredByHeader: false,

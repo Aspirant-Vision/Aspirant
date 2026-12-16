@@ -152,8 +152,8 @@ export function MinimalLeadForm({
         {/* Minimal Impressive Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 sm:gap-4 mb-3.5 sm:mb-5 pb-3 sm:pb-4 border-b border-gray-100">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 text-[#E31E2B] text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-wider border border-red-100 mb-1.5">
-              <Sparkles className="w-3 h-3 text-[#E31E2B]" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 text-[#C81420] text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-wider border border-red-100 mb-1.5">
+              <Sparkles className="w-3 h-3 text-[#C81420]" />
               <span>{badge}</span>
             </div>
             <h3 className="font-display text-base sm:text-xl lg:text-2xl font-extrabold text-[#15182D] tracking-tight">
@@ -222,7 +222,7 @@ export function MinimalLeadForm({
 
               {/* Field 2: Mobile Number */}
               <div className="relative">
-                <span className="text-xs font-bold text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 select-none">
+                <span className="text-xs font-bold text-gray-600 absolute left-3.5 top-1/2 -translate-y-1/2 select-none">
                   +91
                 </span>
                 <input

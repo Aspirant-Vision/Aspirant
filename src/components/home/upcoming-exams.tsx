@@ -30,7 +30,7 @@ export function UpcomingExams({
         {/* Editorial Section Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 sm:mb-8 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-6">
           <div>
-            <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
+            <span className="text-[#C81420] font-bold text-xs uppercase tracking-wider block mb-1">
               — Entrance Examinations Directory
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
@@ -43,7 +43,7 @@ export function UpcomingExams({
 
           <Link
             href="/exams"
-            className="tactile-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[#E31E2B] text-xs font-bold transition-all shrink-0"
+            className="tactile-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[#C81420] text-xs font-bold transition-all shrink-0"
           >
             <span>Explore All Entrance Exams</span>
             <ArrowRight className="w-3.5 h-3.5" />

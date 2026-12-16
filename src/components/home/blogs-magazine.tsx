@@ -9,7 +9,7 @@ import { BLOGS_MOCK_CATALOG, type BlogArticleDocument } from "@/lib/blogs/data";
 function getCategoryStyle(category: string): string {
   switch (category) {
     case "Admission Guide":
-      return "bg-red-50 text-[#E31E2B] border border-red-100";
+      return "bg-red-50 text-[#C81420] border border-red-100";
     case "Career":
       return "bg-amber-50 text-amber-700 border border-amber-200";
     case "Counselling":
@@ -39,7 +39,7 @@ export function BlogsMagazine({
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-6 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-5">
         <div>
-          <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
+          <span className="text-[#C81420] font-bold text-xs uppercase tracking-wider block mb-1">
             — Latest Insights
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
@@ -49,7 +49,7 @@ export function BlogsMagazine({
 
         <Link
           href="/blogs"
-          className="tactile-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#E31E2B] text-xs font-bold transition-all shrink-0"
+          className="tactile-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#C81420] text-xs font-bold transition-all shrink-0"
         >
           <span>Explore All Blogs</span>
           <ArrowRight className="w-3.5 h-3.5" />

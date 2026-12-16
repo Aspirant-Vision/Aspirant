@@ -64,7 +64,7 @@ export function EducationHubs() {
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 sm:mb-10 gap-3 sm:gap-4 border-b border-[#E7E9F0] pb-3.5 sm:pb-5">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E2B] text-xs font-bold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#C81420] text-xs font-bold uppercase tracking-wider mb-2">
             <Compass className="w-3.5 h-3.5" />
             <span>Explore Top Education Hubs Across India</span>
           </div>
@@ -128,7 +128,7 @@ export function EducationHubs() {
               <div className="px-3.5 pb-3.5 pt-2.5 sm:px-4 sm:pb-4 border-t border-gray-100 flex items-center justify-between gap-2">
                 <Link
                   href={`/colleges?state=${encodeURIComponent(hub.stateParam)}`}
-                  className="text-xs font-bold text-[#E31E2B] hover:text-[#c91622] inline-flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-bold text-[#C81420] hover:text-[#a8101a] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>{hub.ctaLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" />

@@ -251,6 +251,7 @@ export function HeroSection() {
               alt={slide.alt}
               fill
               priority={idx === 0}
+              fetchPriority={idx === 0 ? "high" : "low"}
               sizes="100vw"
               className="object-cover object-center"
             />
