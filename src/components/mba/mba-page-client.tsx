@@ -467,13 +467,7 @@ export function MbaPageClient({
       });
     }
 
-    return EXAMS_DATA.map((item) => ({
-      slug: item.exam.toLowerCase().includes("cat") ? "cat" : undefined,
-      exam: item.exam,
-      conductor: item.conductor,
-      period: item.period,
-      targetCutoff: item.targetCutoff,
-    }));
+    return [];
   }, [sanityMbaExams]);
 
   // Map database-added MBA / PGDM / Management colleges into BSchool cards
@@ -519,9 +513,7 @@ export function MbaPageClient({
       };
     });
 
-    const dbNames = new Set(mappedDb.map((d) => d.name.toLowerCase().trim()));
-    const remainingCurated = TOP_BSCHOOLS.filter((s) => !dbNames.has(s.name.toLowerCase().trim()));
-    return [...mappedDb, ...remainingCurated];
+    return mappedDb;
   }, [dbMbaColleges]);
 
   // Filters state
