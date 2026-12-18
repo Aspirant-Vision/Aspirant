@@ -2,6 +2,7 @@ import React from "react";
 import { HeroSection } from "@/components/home/hero-section";
 import { TrustStatisticsBar } from "@/components/home/trust-statistics-bar";
 import { ExploreByGoal } from "@/components/home/explore-by-goal";
+import { AssociatedColleges } from "@/components/home/associated-colleges";
 import { FeaturedColleges } from "@/components/home/featured-colleges";
 import { MbaShowcaseSection } from "@/components/home/mba-showcase-section";
 import { EducationHubs } from "@/components/home/education-hubs";
@@ -29,13 +30,15 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function HomePage() {
-  const [featuredRes, comparisonRes, liveExams, liveBlogs] = await Promise.all([
+  const [featuredRes, associatedRes, comparisonRes, liveExams, liveBlogs] = await Promise.all([
     getPublicCollegesAction({ isFeatured: true, pageSize: 8 }),
+    getPublicCollegesAction({ pageSize: 12 }),
     getPublicComparisonDatasetAction(),
     getAllExams(),
     getAllBlogs(),
   ]);
   const liveFeaturedColleges = featuredRes.success ? featuredRes.data.colleges : [];
+  const liveAssociatedColleges = associatedRes.success ? associatedRes.data.colleges : [];
   const comparisonData = comparisonRes.success
     ? comparisonRes.data
     : { colleges: [], courses: [], collegeCourses: [] };
@@ -50,9 +53,14 @@ export default async function HomePage() {
       {/* SECTION 03: Tactile Trust and Statistics Pill Bar */}
       <TrustStatisticsBar />
 
-      {/* SECTION 04: Explore by Your Goal (Interactive Tactile Stream Tiles) */}
+      {/* SECTION 04: Explore by Your Goal (Interactive Tactile Stream Tiles + Direct Academic Advisory) */}
       <ScrollReveal>
         <ExploreByGoal />
+      </ScrollReveal>
+
+      {/* Associated Partner Colleges Section */}
+      <ScrollReveal>
+        <AssociatedColleges colleges={liveAssociatedColleges} />
       </ScrollReveal>
 
       {/* SECTION 05: Explore India's Top Institutions (Featured Colleges) */}
