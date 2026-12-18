@@ -668,7 +668,7 @@ export function MbaPageClient({
               </div>
 
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-white leading-[1.1] tracking-tight">
-                Direct <span className="text-[#FF4D58]">MBA | PGDM</span> Admissions in Top B-Schools
+                Apply <span className="text-[#FF4D58]">MBA | PGDM</span> Admissions in Top B-Schools
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg text-white/85 leading-relaxed max-w-xl">
@@ -934,13 +934,6 @@ export function MbaPageClient({
                     <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-white/90 backdrop-blur-xs text-[#15182D]">
                       {college.tier}
                     </span>
-
-                    {college.directMeritEligible && (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white flex items-center gap-1">
-                        <Check className="w-3 h-3 stroke-[3]" />
-                        Direct Merit Available
-                      </span>
-                    )}
                   </div>
 
                   <div className="absolute bottom-3 left-3 right-3 text-white">
@@ -1022,20 +1015,30 @@ export function MbaPageClient({
 
               {/* Action Buttons */}
               <div className="p-4 sm:p-5 pt-0 grid grid-cols-2 gap-2">
-                <button
-                  onClick={() => openModal(`MBA Cutoff Inquiry: ${college.name}`)}
+                <Link
+                  href={college.slug ? `/colleges/${college.slug}` : "/colleges"}
                   className="tactile-pill py-2.5 rounded-xl text-xs font-bold text-[#15182D] hover:text-[#E31E2B] transition-colors flex items-center justify-center gap-1 border border-[#E7E9F0]"
                 >
-                  <span>Check Cutoff</span>
-                </button>
+                  <span>Details</span>
+                </Link>
 
-                <button
-                  onClick={() => openModal(`Apply for MBA / PGDM: ${college.name}`)}
-                  className="tactile-btn-red py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1"
-                >
-                  <span>Apply Now</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                {college.slug ? (
+                  <Link
+                    href={`/colleges/${college.slug}/apply`}
+                    className="tactile-btn-red py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1"
+                  >
+                    <span>Apply Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => openModal(`Apply for MBA / PGDM: ${college.name}`)}
+                    className="tactile-btn-red py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1"
+                  >
+                    <span>Apply Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             </div>
           ))}
