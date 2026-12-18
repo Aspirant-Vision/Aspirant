@@ -251,17 +251,33 @@ export function CollegeDetailClientView({
   // Extract structured extras stored in ranking_information (plus legacy fallbacks)
   const collegeExtras = useMemo(() => extractCollegeExtras(college), [college]);
   const adminPrograms: CollegeProgramItem[] = collegeExtras.programs;
+  const collegeProgramOptions = useMemo(() => {
+    const names: string[] = [];
+    const seen = new Set<string>();
+    for (const cc of offeredCourses) {
+      const n = (cc.courses?.name || cc.course_name_override || "").trim();
+      if (n && !seen.has(n.toLowerCase())) {
+        seen.add(n.toLowerCase());
+        names.push(n);
+      }
+    }
+    for (const p of adminPrograms) {
+      const n = (p.title || "").trim();
+      if (n && !seen.has(n.toLowerCase())) {
+        seen.add(n.toLowerCase());
+        names.push(n);
+      }
+    }
+    return names;
+  }, [offeredCourses, adminPrograms]);
+
   const activeRecruiters =
     collegeExtras.topRecruiters.length > 0 ? collegeExtras.topRecruiters : TOP_RECRUITERS_LIST;
 
   const [leadName, setLeadName] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
   const [leadScore, setLeadScore] = useState("");
-  const [leadCourse, setLeadCourse] = useState(
-    offeredCourses[0]?.courses?.name ||
-      collegeExtras.programs[0]?.title ||
-      "B.Tech Computer Science"
-  );
+  const [leadCourse, setLeadCourse] = useState(collegeProgramOptions[0] || "");
   const [isSubmittingLead, setIsSubmittingLead] = useState(false);
   const [leadSuccess, setLeadSuccess] = useState(false);
   const [leadError, setLeadError] = useState<string | null>(null);
@@ -689,7 +705,7 @@ export function CollegeDetailClientView({
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30" />
 
-        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="relative z-10 max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 py-10 sm:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* LEFT: College Identity & CTAs (7 cols) */}
             <div className="lg:col-span-7 space-y-5">
@@ -746,14 +762,13 @@ export function CollegeDetailClientView({
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => openModal(`Admission Enquiry: ${college.name}`)}
-                  className="bg-white text-[#0F2A44] hover:bg-slate-100 text-xs sm:text-sm font-bold px-6 py-3 rounded-xl cursor-pointer shadow-md inline-flex items-center gap-2 transition-colors"
+                <Link
+                  href={`/colleges/${college.slug}/apply`}
+                  className="bg-white text-[#0F2A44] hover:bg-slate-100 text-sm sm:text-base font-bold px-6 py-3 rounded-xl cursor-pointer shadow-md inline-flex items-center gap-2 transition-colors"
                 >
                   <span>Apply for Admission</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </Link>
                 {college.website_url && (
                   <a
                     href={college.website_url}
@@ -836,14 +851,18 @@ export function CollegeDetailClientView({
                         <select
                           value={leadCourse}
                           onChange={(e) => setLeadCourse(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white cursor-pointer"
+                          aria-label="Program"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-sm bg-[#FAFBFD] focus:bg-white cursor-pointer"
                         >
-                          <option value="">Select Program</option>
-                          {(college.college_courses || []).map((c: any) => (
-                            <option key={c.id} value={c.course?.name || c.custom_course_name || ""}>
-                              {c.course?.name || c.custom_course_name || "Program"}
-                            </option>
-                          ))}
+                          {collegeProgramOptions.length > 0 ? (
+                            collegeProgramOptions.map((prog) => (
+                              <option key={prog} value={prog}>
+                                {prog}
+                              </option>
+                            ))
+                          ) : (
+                            <option value="General Admission">General Admission</option>
+                          )}
                         </select>
                       </div>
                       <button
@@ -865,7 +884,7 @@ export function CollegeDetailClientView({
 
       {/* 2. DARK NAVY STATS BAR */}
       <div className="bg-[#0A192F] border-t border-white/10 text-white">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div className="max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 py-5">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
             <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-2">
               <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
@@ -922,7 +941,7 @@ export function CollegeDetailClientView({
 
       {/* 4. STICKY IN-PAGE NAVIGATION BAR (Mobile dropdown + desktop tabs — zero horizontal scroll) */}
       <div className="sticky top-[60px] sm:top-[68px] z-30 bg-white/95 backdrop-blur-md border-y border-[#E7E9F0] shadow-xs mt-6">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 py-2 sm:py-0">
+        <div className="max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-3 py-2 sm:py-0">
           {/* Mobile Section Switcher Dropdown */}
           <div className="sm:hidden flex-1 min-w-0">
             <select
@@ -998,7 +1017,7 @@ export function CollegeDetailClientView({
       </div>
 
       {/* 5. MAIN CONTENT DUAL-COLUMN GRID */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* ======================================================== */}
           {/* LEFT COLUMN: DETAILED SECTIONS (8 COLS)                  */}
@@ -1025,7 +1044,7 @@ export function CollegeDetailClientView({
                 </p>
               )}
 
-              <div className="text-xs sm:text-sm text-[#475569] leading-relaxed whitespace-pre-line space-y-3">
+              <div className="text-sm sm:text-base text-[#475569] leading-relaxed whitespace-pre-line space-y-3">
                 {college.description ||
                   `${college.name} is an accredited institution offering structured degree curricula, dedicated research infrastructure, and placement-oriented career mentorship for students across India.`}
               </div>
@@ -1560,7 +1579,7 @@ export function CollegeDetailClientView({
                   <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider">
                     Detailed Eligibility Criteria
                   </h3>
-                  <div className="text-xs sm:text-sm text-[#475569] leading-relaxed whitespace-pre-line bg-[#FAFBFD] p-4 rounded-2xl border border-[#E7E9F0]">
+                  <div className="text-sm sm:text-base text-[#475569] leading-relaxed whitespace-pre-line bg-[#FAFBFD] p-4 rounded-2xl border border-[#E7E9F0]">
                     {college.eligibility_overview}
                   </div>
                 </div>
@@ -1571,7 +1590,7 @@ export function CollegeDetailClientView({
                   <h3 className="text-xs font-extrabold text-[#15182D] uppercase tracking-wider">
                     Counselling &amp; Verification Process
                   </h3>
-                  <div className="text-xs sm:text-sm text-[#475569] leading-relaxed whitespace-pre-line bg-[#FAFBFD] p-4 rounded-2xl border border-[#E7E9F0]">
+                  <div className="text-sm sm:text-base text-[#475569] leading-relaxed whitespace-pre-line bg-[#FAFBFD] p-4 rounded-2xl border border-[#E7E9F0]">
                     {college.admission_process}
                   </div>
                 </div>
@@ -1939,21 +1958,18 @@ export function CollegeDetailClientView({
                         <select
                           value={leadCourse}
                           onChange={(e) => setLeadCourse(e.target.value)}
-                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-semibold cursor-pointer transition-all"
+                          aria-label="Target Degree or Program"
+                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-[#15182D] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-semibold cursor-pointer transition-all"
                         >
-                          {offeredCourses.map((cc) => (
-                            <option key={cc.id} value={cc.courses?.name || cc.course_name_override}>
-                              {cc.courses?.name || cc.course_name_override}
-                            </option>
-                          ))}
-                          {adminPrograms.map((p, idx) => (
-                            <option key={`adm-${idx}`} value={p.title}>
-                              {p.title}
-                            </option>
-                          ))}
-                          {offeredCourses.length === 0 && adminPrograms.length === 0 && (
-                            <option value="B.Tech / General Admission">
-                              B.Tech / General Admission
+                          {collegeProgramOptions.length > 0 ? (
+                            collegeProgramOptions.map((prog) => (
+                              <option key={prog} value={prog}>
+                                {prog}
+                              </option>
+                            ))
+                          ) : (
+                            <option value="General Admission">
+                              General Admission
                             </option>
                           )}
                         </select>
@@ -2015,7 +2031,7 @@ export function CollegeDetailClientView({
 
       {/* 6. SIMILAR & ALTERNATIVE COLLEGES */}
       {relatedColleges.length > 0 && (
-        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+        <section className="max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 pt-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-xs font-bold text-[#0F2A44] mb-2">
@@ -2025,7 +2041,7 @@ export function CollegeDetailClientView({
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
                 Similar &amp; Partner Institutions
               </h2>
-              <p className="text-xs sm:text-sm text-[#687086] mt-1">
+              <p className="text-sm sm:text-base text-[#687086] mt-1">
                 Explore comparable {college.college_type} campuses with verified accreditations, high placements, and direct merit counseling.
               </p>
             </div>
@@ -2145,14 +2161,13 @@ export function CollegeDetailClientView({
           <span>WhatsApp Desk</span>
         </a>
 
-        <button
-          type="button"
-          onClick={() => openModal(`Admission Guidance (${college.college_type}): ${college.name}`)}
+        <Link
+          href={`/colleges/${college.slug}/apply`}
           className="tactile-btn-red flex-1 py-2.5 px-3 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-1.5"
         >
           <Sparkles className="w-4 h-4" />
           <span>Apply for Seat</span>
-        </button>
+        </Link>
       </div>
     </div>
   );
