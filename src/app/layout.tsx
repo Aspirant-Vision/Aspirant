@@ -106,6 +106,7 @@ export default function RootLayout({
                   "@id": "https://www.aspirantvision.com/#organization",
                   name: "Aspirant Vision",
                   url: "https://www.aspirantvision.com/",
+                  logo: "https://www.aspirantvision.com/images/logo/monogram.png",
                   email: "info@aspirantvision.com",
                   telephone: "+91 99383 62938",
                   address: {
