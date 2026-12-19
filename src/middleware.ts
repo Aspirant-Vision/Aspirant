@@ -9,6 +9,12 @@ import { getSafeRedirectUrl } from "@/lib/validation/auth";
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
+  // 0. Forward stray Supabase PKCE auth codes on "/" to "/auth/callback"
+  if (pathname === "/" && request.nextUrl.searchParams.has("code")) {
+    const callbackUrl = new URL(`/auth/callback${search}`, request.url);
+    return NextResponse.redirect(callbackUrl);
+  }
+
   // 1. Refresh Supabase session tokens
   const { supabaseResponse, user } = await updateSession(request);
 

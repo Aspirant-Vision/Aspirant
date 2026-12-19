@@ -25,7 +25,7 @@ const envSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z
     .string()
     .url("NEXT_PUBLIC_SITE_URL must be a valid URL")
-    .default("https://aspirant-vision.vercel.app"),
+    .default("https://aspirantvision.com"),
 
   // Server-Only Variables (NEVER exposed to the browser)
   SUPABASE_SERVICE_ROLE_KEY: z

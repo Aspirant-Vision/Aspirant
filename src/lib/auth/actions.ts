@@ -1,7 +1,22 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+
+async function getRequestOrigin(): Promise<string> {
+  try {
+    const hdrs = await headers();
+    const host = hdrs.get("x-forwarded-host") || hdrs.get("host");
+    const proto = hdrs.get("x-forwarded-proto") || (host?.includes("localhost") ? "http" : "https");
+    if (host) {
+      return `${proto}://${host}`.replace(/\/$/, "");
+    }
+  } catch {
+    // Fallback outside request context
+  }
+  return (env.NEXT_PUBLIC_SITE_URL || "https://aspirantvision.com").replace(/\/$/, "");
+}
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   studentRegisterSchema,
@@ -78,7 +93,7 @@ export async function registerStudentAction(
     const supabase = await createClient();
 
     // Call Supabase Auth - Enforce student role assignment strictly
-    const siteUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    const siteUrl = await getRequestOrigin();
     const { data: authData, error: authError } = await supabase.auth.signUp({
       email,
       password: parsed.data.password,
@@ -389,7 +404,7 @@ export async function forgotPasswordAction(
 
     const email = sanitizeEmail(parsed.data.email);
     const supabase = await createClient();
-    const siteUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    const siteUrl = await getRequestOrigin();
 
     await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${siteUrl}/auth/callback?next=/reset-password`,
@@ -548,7 +563,7 @@ export async function sendStaffInviteAction(
       new_values: { email, role, expiresAt },
     });
 
-    const siteUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    const siteUrl = await getRequestOrigin();
     const invitationUrl = `${siteUrl}/accept-invite?token=${token}`;
 
     return {
