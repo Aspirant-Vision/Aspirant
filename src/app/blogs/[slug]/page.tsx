@@ -18,6 +18,10 @@ export async function generateMetadata({
   return {
     title: post.seoTitle || `${post.title} | Aspirant Vision`,
     description: post.seoDescription || post.excerpt,
+    robots: {
+      index: false,
+      follow: false,
+    },
   };
 }
 

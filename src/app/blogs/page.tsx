@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "Blogs & Admission Guides | Aspirant Vision",
   description:
     "Read verified college admission guides, entrance exam preparation strategies, scholarship insights, and ROI comparisons managed via Sanity CMS.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export const dynamic = "force-dynamic";
