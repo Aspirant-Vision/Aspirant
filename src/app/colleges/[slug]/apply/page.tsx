@@ -24,8 +24,12 @@ export async function generateMetadata({
 
   const college = res.data;
   return {
-    title: `Apply to ${college.name} | Aspirant Vision`,
-    description: `Submit your admission enquiry for ${college.name}. Explore available courses, fee structure, and admission guidance.`,
+    title: `${college.name} Admission 2027 Application Form and Fees`,
+    description: `Submit your ${college.name} admission 2027 application form and check verified program fees, eligibility, and counselling support.`,
+    keywords: [
+      `${college.name} admission 2027 application form and fees`,
+      `${college.name} apply online 2027`,
+    ],
   };
 }
 

@@ -25,15 +25,20 @@ export async function generateMetadata({
   }
 
   const college = res.data;
-  const pageTitle = college.seo_title || `${college.name} - Admissions, Fees, Ranking & Placements | Aspirant Vision`;
+  const pageTitle = college.seo_title || `${college.name} Courses, Fees and Placement Report 2027`;
   const pageDesc =
     college.seo_description ||
     college.short_description ||
-    `Explore ${college.name} admissions, courses, fees, scholarships, NIRF rankings, and placement statistics on Aspirant Vision.`;
+    `Explore ${college.name} courses, fees and placement report 2027, eligibility, rankings, and admission process on Aspirant Vision.`;
 
   return {
     title: pageTitle,
     description: pageDesc,
+    keywords: [
+      `${college.name} courses fees and placement report 2027`,
+      `${college.name} admission 2027`,
+      `${college.name} fee structure`,
+    ],
     alternates: {
       canonical: college.canonical_url || `https://aspirantvision.com/colleges/${college.slug}`,
     },

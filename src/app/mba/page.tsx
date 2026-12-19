@@ -1,7 +1,19 @@
 import React from "react";
+import type { Metadata } from "next";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAllExams } from "@/lib/exams/data";
 import { MbaPageClient } from "@/components/mba/mba-page-client";
+
+export const metadata: Metadata = {
+  title: "AICTE Approved PGDM and MBA Colleges in India Fees 2027",
+  description:
+    "Compare AICTE approved PGDM and MBA colleges in India, fees for 2027, accepted entrance exams (CAT, XAT, CMAT, MAT), and placement records.",
+  keywords: [
+    "aicte approved pgdm and mba colleges in india fees 2027",
+    "MBA Admissions India 2027",
+    "PGDM Colleges India Fees",
+  ],
+};
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;

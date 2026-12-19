@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { AboutPageClient } from "@/components/about/about-page-client";
 
 export const metadata: Metadata = {
-  title: "About Us — India's Transparent College Admissions Advisory",
+  title: "Aspirant Vision | College Admissions Advisory India",
   description:
-    "Discover Aspirant Vision's mission, 20+ years of senior academic counselling, zero-donation admission charter, and nationwide university partnerships across India.",
+    "Aspirant Vision college admissions advisory in India — 20+ years of senior academic counselling, transparent fee comparisons, and nationwide university partnerships.",
+  keywords: [
+    "aspirant vision college admissions advisory india",
+    "About Aspirant Vision",
+    "College Admissions India",
+  ],
 };
 
 export default function AboutPage() {

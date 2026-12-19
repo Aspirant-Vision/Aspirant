@@ -9,15 +9,15 @@ import { getCollegeDisciplineMeta } from "@/lib/discipline-meta";
 import { ShieldCheck, Award, Building2, GraduationCap, Sparkles, ChevronRight, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Explore Colleges & Universities in India | Aspirant Vision",
+  title: "Private Universities in India with Fee Structure & Placements 2027",
   description:
-    "Discover top engineering, medical, management, and autonomous universities across India. Verified NIRF rankings, accreditation details, and placement analytics.",
+    "Explore private universities in India with fee structure and placements for 2027. Compare NIRF rankings, NAAC grades, courses, and admission timelines.",
   keywords: [
+    "private universities in india with fee structure and placements 2027",
     "Top Colleges India",
     "Engineering Admissions",
     "Medical Colleges",
     "MBA Admissions",
-    "NIRF Rankings 2025",
     "Autonomous Institutes",
     "Aspirant Vision Colleges",
   ],
