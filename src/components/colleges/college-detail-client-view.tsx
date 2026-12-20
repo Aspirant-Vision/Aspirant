@@ -1302,7 +1302,7 @@ export function CollegeDetailClientView({
                 </div>
 
                 {/* Right Column: Selected Category Program Cards (8 cols) */}
-                <div className="lg:col-span-8 rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD]/70 p-3.5 sm:p-4 space-y-3">
+                <div className="lg:col-span-8 rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD]/70 p-3.5 sm:p-4 space-y-3 min-h-[380px] flex flex-col">
                   {/* Right Panel Header + Search */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[#E7E9F0]">
                     <div className="flex items-center gap-2.5">
@@ -1374,7 +1374,7 @@ export function CollegeDetailClientView({
                       )}
                     </div>
                   ) : (
-                    <div className="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
+                    <div className="space-y-2.5 max-h-[430px] overflow-y-auto pr-1 [scrollbar-gutter:stable]">
                       {/* Linked Course Catalog Cards */}
                       {filteredCourses.map((cc: any) => {
                         const c = cc.courses;
