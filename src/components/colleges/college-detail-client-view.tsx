@@ -523,14 +523,13 @@ export function CollegeDetailClientView({
 
   // Navigation tabs configuration
   const navTabs = useMemo(() => {
-    const tabs = [
+    const tabs: Array<{
+      id: string;
+      label: string;
+      badge?: number;
+      isLive?: boolean;
+    }> = [
       { id: "overview", label: "Overview" },
-      {
-        id: "updates",
-        label: "Notifications",
-        badge: collegeNotifications.length,
-        isLive: true,
-      },
       {
         id: "courses",
         label: "Programs & Fees",
@@ -546,6 +545,12 @@ export function CollegeDetailClientView({
     if (gallery.length > 0) {
       tabs.push({ id: "gallery", label: "Photos" });
     }
+    tabs.push({
+      id: "updates",
+      label: "Notifications",
+      badge: collegeNotifications.length,
+      isLive: true,
+    });
     return tabs;
   }, [collegeNotifications.length, totalProgramsCount, scholarships.length, gallery.length]);
 
@@ -1229,81 +1234,148 @@ export function CollegeDetailClientView({
                 </span>
               </div>
 
-              {/* Filter Tabs & Search Bar */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#FAFBFD] p-2.5 rounded-2xl border border-[#E7E9F0]">
-                <div className="flex flex-wrap items-center gap-1 text-xs font-bold">
+              {/* Split-Panel UPES-Style Program Selector + Cards */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                {/* Left Column: Degree / School Selector Cards (4 cols) */}
+                <div className="lg:col-span-4 space-y-2.5">
                   {[
-                    { id: "all", label: "All Degrees" },
-                    { id: "ug", label: "Undergraduate (UG)" },
-                    { id: "pg", label: "Postgraduate (PG)" },
-                    { id: "diploma", label: "Diploma" },
-                  ].map((tab) => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setDegreeFilter(tab.id)}
-                      className={cn(
-                        "px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0",
-                        degreeFilter === tab.id
-                          ? "bg-white shadow-2xs text-[#0F2A44] border border-[#E7E9F0]"
-                          : "text-[#687086] hover:text-[#15182D]"
-                      )}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
+                    {
+                      id: "all",
+                      label: "All Programmes",
+                      sub: "Complete course directory",
+                      icon: GraduationCap,
+                    },
+                    {
+                      id: "ug",
+                      label: "Undergraduate (UG)",
+                      sub: "Bachelor's & honours degrees",
+                      icon: BookOpen,
+                    },
+                    {
+                      id: "pg",
+                      label: "Postgraduate (PG)",
+                      sub: "Master's, MBA & PGDM",
+                      icon: Award,
+                    },
+                    {
+                      id: "diploma",
+                      label: "Diploma & Certificates",
+                      sub: "Skill & short-term tracks",
+                      icon: FileCheck,
+                    },
+                  ].map((tab) => {
+                    const TabIcon = tab.icon;
+                    const isActive = degreeFilter === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setDegreeFilter(tab.id)}
+                        className={cn(
+                          "w-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer",
+                          isActive
+                            ? "bg-[#0F2A44]/[0.04] border-[#0F2A44] shadow-sm ring-1 ring-[#0F2A44]/20"
+                            : "bg-white border-[#E7E9F0] hover:border-[#0F2A44]/40 hover:bg-[#FAFBFD]"
+                        )}
+                      >
+                        <div
+                          className={cn(
+                            "w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-colors",
+                            isActive
+                              ? "bg-[#0F2A44] text-white border-[#0F2A44]"
+                              : "bg-[#F7F8FC] text-[#0F2A44] border-[#E7E9F0]"
+                          )}
+                        >
+                          <TabIcon className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="font-display font-bold text-sm sm:text-base text-[#15182D] leading-snug">
+                            {tab.label}
+                          </div>
+                          <div className="text-xs text-[#687086] mt-0.5 truncate">
+                            {tab.sub}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={courseSearch}
-                    onChange={(e) => setCourseSearch(e.target.value)}
-                    className="w-full sm:w-52 pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[#E7E9F0] bg-white outline-none focus:border-[#E31E2B]"
-                  />
-                </div>
-              </div>
+                {/* Right Column: Selected Category Program Cards (8 cols) */}
+                <div className="lg:col-span-8 rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD]/60 p-4 sm:p-5 space-y-4">
+                  {/* Right Panel Header + Search */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E7E9F0]">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-white border border-[#E7E9F0] flex items-center justify-center text-[#0F2A44] shrink-0">
+                        <GraduationCap className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-display font-extrabold text-base sm:text-lg text-[#15182D]">
+                          {degreeFilter === "ug"
+                            ? "Undergraduate Programmes"
+                            : degreeFilter === "pg"
+                            ? "Postgraduate Programmes"
+                            : degreeFilter === "diploma"
+                            ? "Diploma & Certificate Programmes"
+                            : "All Available Programmes"}
+                        </h3>
+                        <p className="text-xs text-[#687086]">
+                          Available programmes, fee structure &amp; specializations
+                        </p>
+                      </div>
+                    </div>
 
-              {/* Combined Programs Display */}
-              {filteredCourses.length === 0 && filteredAdminPrograms.length === 0 ? (
-                <div className="text-center py-8 bg-[#FAFBFD] rounded-2xl border border-dashed border-gray-200 space-y-2.5 px-4">
-                  <BookOpen className="w-8 h-8 text-gray-300 mx-auto" />
-                  <div className="text-xs font-bold text-[#15182D]">
-                    {totalProgramsCount === 0
-                      ? `Request Official ${college.name} Fee Brochure`
-                      : "No matching programs found"}
+                    <div className="relative shrink-0">
+                      <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={courseSearch}
+                        onChange={(e) => setCourseSearch(e.target.value)}
+                        placeholder="Search course..."
+                        aria-label="Search course"
+                        className="w-full sm:w-48 pl-8 pr-3 py-2 text-xs rounded-xl border border-[#E7E9F0] bg-white outline-none focus:border-[#0F2A44]"
+                      />
+                    </div>
                   </div>
-                  <p className="text-[11px] text-[#687086] max-w-md mx-auto">
-                    {totalProgramsCount === 0
-                      ? "Program-wise fee schedules for this campus are shared directly by our admissions desk on request."
-                      : "Try clearing your degree filter or search query to view all listed courses."}
-                  </p>
-                  {totalProgramsCount === 0 ? (
-                    <CounselingTriggerButton
-                      collegeName={`${college.name} - Fee Brochure`}
-                      size="sm"
-                      label="Request Complete Fee Sheet"
-                      className="tactile-btn-red text-xs font-bold px-4 py-2 text-white mt-1"
-                    />
+
+                  {/* Empty State */}
+                  {filteredCourses.length === 0 && filteredAdminPrograms.length === 0 ? (
+                    <div className="text-center py-8 bg-white rounded-2xl border border-dashed border-gray-200 space-y-2.5 px-4">
+                      <BookOpen className="w-8 h-8 text-gray-300 mx-auto" />
+                      <div className="text-sm font-bold text-[#15182D]">
+                        {totalProgramsCount === 0
+                          ? `Request Official ${college.name} Fee Brochure`
+                          : "No matching programs found"}
+                      </div>
+                      <p className="text-xs text-[#687086] max-w-md mx-auto">
+                        {totalProgramsCount === 0
+                          ? "Program-wise fee schedules for this campus are shared directly by our admissions desk on request."
+                          : "Try switching the degree category on the left or clearing your search."}
+                      </p>
+                      {totalProgramsCount === 0 ? (
+                        <Link
+                          href={`/colleges/${college.slug}/apply`}
+                          className="tactile-btn-red inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl text-white mt-1"
+                        >
+                          <span>Request Fee Brochure</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDegreeFilter("all");
+                            setCourseSearch("");
+                          }}
+                          className="text-xs font-bold text-[#0F2A44] hover:underline cursor-pointer"
+                        >
+                          Show All Programmes
+                        </button>
+                      )}
+                    </div>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDegreeFilter("all");
-                        setCourseSearch("");
-                      }}
-                      className="text-xs font-bold text-[#0F2A44] hover:underline cursor-pointer"
-                    >
-                      Reset Filters
-                    </button>
-                  )}
-                </div>
-              ) : (
-                <div className="space-y-6">
-                  {/* Linked Course Catalog Rows */}
-                  {filteredCourses.length > 0 && (
-                    <div className="divide-y divide-gray-100">
+                    <div className="space-y-3">
+                      {/* Linked Course Catalog Cards */}
                       {filteredCourses.map((cc: any) => {
                         const c = cc.courses;
                         if (!c) return null;
@@ -1313,188 +1385,115 @@ export function CollegeDetailClientView({
                         return (
                           <div
                             key={cc.id}
-                            className="py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-[#FAFBFD] px-3 rounded-2xl transition-colors"
+                            className="bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-2xs hover:shadow-sm"
                           >
                             <div className="space-y-1.5 min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#0F2A44] border border-red-200">
+                                <span className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-red-50 text-[#C81420] border border-red-200">
                                   {c.degree_type || "Degree"}
                                 </span>
-                                <span className="text-xs text-gray-300">•</span>
-                                <span className="text-xs text-[#687086] font-medium">
-                                  {c.duration} {c.duration_unit}
-                                </span>
-                                {c.stream && (
-                                  <>
-                                    <span className="text-xs text-gray-300">•</span>
-                                    <span className="text-xs text-[#687086] truncate">{c.stream}</span>
-                                  </>
+                                {c.duration && (
+                                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#687086]">
+                                    <Clock className="w-3.5 h-3.5" />
+                                    {c.duration} {c.duration_unit}
+                                  </span>
+                                )}
+                                {tuitionFee && (
+                                  <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#15182D]">
+                                    <IndianRupee className="w-3.5 h-3.5 text-[#0F2A44]" />
+                                    {Number(tuitionFee).toLocaleString("en-IN")} / yr
+                                  </span>
                                 )}
                               </div>
 
                               <Link href={`/courses/${c.slug}`}>
-                                <h3 className="font-bold text-sm sm:text-base text-[#15182D] hover:text-[#0F2A44] transition-colors leading-snug">
+                                <h4 className="font-display font-bold text-base sm:text-lg text-[#15182D] hover:text-[#0F2A44] transition-colors leading-snug">
                                   {cc.course_name_override || c.name}
-                                </h3>
+                                </h4>
                               </Link>
 
-                              <div className="text-xs text-[#687086]">
+                              <p className="text-xs sm:text-sm text-[#687086]">
+                                {c.stream ? `${c.stream} • ` : ""}
                                 Intake: {cc.intake_capacity || "Full Batch Allocation"}
-                              </div>
+                              </p>
                             </div>
 
-                            <div className="flex items-center gap-4 shrink-0 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-2.5 sm:pt-0">
-                              {tuitionFee && (
-                                <div className="text-left sm:text-right">
-                                  <span className="text-[10px] text-[#687086] block font-bold uppercase tracking-wider">
-                                    Annual Fee
-                                  </span>
-                                  <span className="text-sm sm:text-base font-extrabold text-[#15182D]">
-                                    ₹{Number(tuitionFee).toLocaleString("en-IN")}
-                                  </span>
-                                </div>
-                              )}
-
-                              <div className="flex items-center gap-2">
-                                <CounselingTriggerButton
-                                  collegeName={`${college.name} - ${c.name}`}
-                                  variant="primary"
-                                  size="sm"
-                                  label="Apply"
-                                  showIcon={false}
-                                  className="tactile-btn-red text-xs font-bold px-4 py-2 text-white"
-                                />
-                                <Link
-                                  href={`/courses/${c.slug}`}
-                                  className="px-3 py-2 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-xs font-bold text-[#15182D] transition-colors"
-                                >
-                                  Details
-                                </Link>
-                              </div>
+                            <div className="flex items-center gap-2.5 shrink-0">
+                              <Link
+                                href={`/colleges/${college.slug}/apply`}
+                                className="tactile-btn-red px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+                              >
+                                <span>Apply Now</span>
+                                <ArrowRight className="w-3.5 h-3.5" />
+                              </Link>
+                              <Link
+                                href={`/courses/${c.slug}`}
+                                className="px-3.5 py-2.5 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-xs font-bold text-[#15182D] transition-colors"
+                              >
+                                Details
+                              </Link>
                             </div>
                           </div>
                         );
                       })}
-                    </div>
-                  )}
 
-                  {/* Admin-Added Programs Table & Mobile Cards */}
-                  {filteredAdminPrograms.length > 0 && (
-                    <div className="space-y-3">
-                      {filteredCourses.length > 0 && (
-                        <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#687086] pt-2">
-                          <IndianRupee className="w-3.5 h-3.5 text-[#0F2A44]" />
-                          <span>Institution Program Fee Schedule</span>
-                        </div>
-                      )}
-
-                      <div className="hidden sm:block overflow-x-auto rounded-2xl border border-[#E7E9F0]">
-                        <table className="min-w-full text-sm">
-                          <thead>
-                            <tr className="bg-[#FAFBFD] text-[11px] font-bold text-[#687086] uppercase tracking-wider border-b border-[#E7E9F0]">
-                              <th className="px-4 py-3 text-left">#</th>
-                              <th className="px-4 py-3 text-left">Program / Course</th>
-                              <th className="px-4 py-3 text-left">Degree</th>
-                              <th className="px-4 py-3 text-left">Specialization</th>
-                              <th className="px-4 py-3 text-left">Duration</th>
-                              <th className="px-4 py-3 text-left">Total Fee</th>
-                              <th className="px-4 py-3 text-left">Seats</th>
-                              <th className="px-4 py-3 text-right">Action</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-gray-100">
-                            {filteredAdminPrograms.map((prog, i) => (
-                              <tr key={i} className="hover:bg-[#FAFBFD] transition-colors">
-                                <td className="px-4 py-3.5 text-xs text-gray-400 font-semibold">
-                                  {i + 1}
-                                </td>
-                                <td className="px-4 py-3.5 font-bold text-[#15182D] max-w-[220px] leading-snug">
-                                  {prog.title}
-                                </td>
-                                <td className="px-4 py-3.5">
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#0F2A44] border border-red-200">
-                                    {prog.degreeType}
-                                  </span>
-                                </td>
-                                <td className="px-4 py-3.5 text-xs text-[#687086]">
-                                  {prog.specialization || "General"}
-                                </td>
-                                <td className="px-4 py-3.5 text-xs text-[#687086]">
-                                  {prog.duration || "—"}
-                                </td>
-                                <td className="px-4 py-3.5 font-extrabold text-[#15182D] whitespace-nowrap">
-                                  {prog.fee}
-                                </td>
-                                <td className="px-4 py-3.5 text-xs text-[#687086]">
-                                  {prog.seats || "—"}
-                                </td>
-                                <td className="px-4 py-3.5 text-right">
-                                  <CounselingTriggerButton
-                                    collegeName={`${college.name} - ${prog.title}`}
-                                    variant="primary"
-                                    size="sm"
-                                    label="Apply"
-                                    showIcon={false}
-                                    className="tactile-btn-red text-xs font-bold px-3.5 py-1.5 text-white"
-                                  />
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-
-                      <div className="sm:hidden space-y-3">
-                        {filteredAdminPrograms.map((prog, i) => (
-                          <div
-                            key={i}
-                            className="border border-[#E7E9F0] rounded-2xl p-4 space-y-2.5 bg-[#FAFBFD]"
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <div>
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#0F2A44] border border-red-200">
-                                  {prog.degreeType}
-                                </span>
-                                <h3 className="font-bold text-sm text-[#15182D] mt-1 leading-snug">
-                                  {prog.title}
-                                </h3>
-                                {prog.specialization && (
-                                  <p className="text-xs text-[#687086]">{prog.specialization}</p>
-                                )}
-                              </div>
-                              <span className="text-base font-extrabold text-[#15182D] shrink-0">
-                                {prog.fee}
+                      {/* Admin-Added Program Cards */}
+                      {filteredAdminPrograms.map((prog, i) => (
+                        <div
+                          key={`${prog.title}-${i}`}
+                          className="bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-2xs hover:shadow-sm"
+                        >
+                          <div className="space-y-1.5 min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-red-50 text-[#C81420] border border-red-200">
+                                {prog.degreeType || "Program"}
                               </span>
-                            </div>
-                            <div className="flex items-center gap-4 text-xs text-[#687086]">
                               {prog.duration && (
-                                <span className="flex items-center gap-1">
-                                  <Clock className="w-3 h-3" />
+                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#687086]">
+                                  <Clock className="w-3.5 h-3.5" />
                                   {prog.duration}
                                 </span>
                               )}
                               {prog.seats && (
-                                <span className="flex items-center gap-1">
-                                  <Users className="w-3 h-3" />
+                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#687086]">
+                                  <Users className="w-3.5 h-3.5" />
                                   {prog.seats} Seats
                                 </span>
                               )}
+                              {prog.fee && (
+                                <span className="inline-flex items-center gap-0.5 text-xs sm:text-sm font-extrabold text-[#15182D] bg-[#F7F8FC] px-2.5 py-0.5 rounded-md border border-[#E7E9F0]">
+                                  <IndianRupee className="w-3.5 h-3.5 text-[#C81420]" />
+                                  {prog.fee}
+                                </span>
+                              )}
                             </div>
-                            <CounselingTriggerButton
-                              collegeName={`${college.name} - ${prog.title}`}
-                              variant="primary"
-                              size="sm"
-                              label="Apply for Admission"
-                              showIcon={false}
-                              className="tactile-btn-red w-full text-xs font-bold py-2 text-white justify-center"
-                            />
+
+                            <h4 className="font-display font-bold text-base sm:text-lg text-[#15182D] leading-snug">
+                              {prog.title}
+                            </h4>
+
+                            {prog.specialization && (
+                              <p className="text-xs sm:text-sm text-[#687086] leading-relaxed">
+                                {prog.specialization}
+                              </p>
+                            )}
                           </div>
-                        ))}
-                      </div>
+
+                          <div className="shrink-0">
+                            <Link
+                              href={`/colleges/${college.slug}/apply`}
+                              className="tactile-btn-red w-full sm:w-auto px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                            >
+                              <span>Apply Now</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   )}
                 </div>
-              )}
+              </div>
             </section>
 
             {/* SECTION 4: ADMISSION OVERVIEW & ELIGIBILITY 2027 */}
