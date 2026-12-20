@@ -146,13 +146,13 @@ export function AdmissionJourneyTimeline() {
                   scale: isActive ? 1.015 : 1,
                 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
-                className={`relative rounded-2xl p-5 sm:p-6 border cursor-pointer transition-all duration-300 flex flex-col justify-between min-h-[210px] ${
+                className={`relative rounded-2xl p-5 sm:p-6 pb-14 sm:pb-16 border cursor-pointer transition-all duration-300 overflow-hidden min-h-[210px] ${
                   isActive
                     ? "bg-white border-[#C81420]/45 shadow-[0_22px_50px_-15px_rgba(15,42,68,0.18)]"
                     : "bg-white/95 border-[#E7E9F0] shadow-xs hover:border-[#0F2A44]/30"
                 }`}
               >
-                <div>
+                <div className="relative z-10">
                   <div className="flex items-center justify-between mb-4">
                     <motion.div
                       animate={isActive ? { scale: [1, 1.08, 1] } : { scale: 1 }}
@@ -193,29 +193,21 @@ export function AdmissionJourneyTimeline() {
                   </p>
                 </div>
 
-                {/* Prominent Bottom Step Number */}
-                <div className="mt-5 pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                  <span
-                    className={`text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 ${
-                      isActive ? "text-[#C81420]" : "text-[#94A3B8]"
-                    }`}
-                  >
-                    {isActive ? "Active Step" : isDone ? "Completed" : "Upcoming"}
-                  </span>
-                  <motion.span
-                    animate={isActive ? { scale: 1.08 } : { scale: 1 }}
-                    transition={{ duration: 0.3 }}
-                    className={`font-display font-black text-3xl sm:text-4xl leading-none tracking-tight select-none transition-colors duration-300 ${
-                      isActive
-                        ? "text-[#C81420]"
-                        : isDone
-                        ? "text-[#0F2A44]"
-                        : "text-[#0F2A44]/25"
-                    }`}
-                  >
-                    0{i + 1}
-                  </motion.span>
-                </div>
+                {/* Prominent Corner Step Number */}
+                <motion.span
+                  aria-hidden="true"
+                  animate={isActive ? { scale: 1.06 } : { scale: 1 }}
+                  transition={{ duration: 0.35 }}
+                  className={`absolute bottom-2.5 right-4 font-display font-black text-5xl sm:text-6xl leading-none tracking-tighter select-none pointer-events-none transition-all duration-300 ${
+                    isActive
+                      ? "bg-gradient-to-br from-[#0F2A44] via-[#C81420] to-amber-500 bg-clip-text text-transparent opacity-90"
+                      : isDone
+                      ? "text-[#0F2A44]/40"
+                      : "text-[#0F2A44]/15"
+                  }`}
+                >
+                  0{i + 1}
+                </motion.span>
               </motion.div>
             );
           })}
