@@ -70,6 +70,15 @@ export default async function HomePage() {
         </ScrollReveal>
       </div>
 
+      {/* SECTION 06: Side-by-Side Comparison (Placed after first 3 main sections) */}
+      <ScrollReveal>
+        <CompareCollegesModule
+          dbColleges={comparisonData.colleges}
+          dbCourses={comparisonData.courses}
+          dbCollegeCourses={comparisonData.collegeCourses}
+        />
+      </ScrollReveal>
+
       {/* MBA & PGDM Dedicated Showcase Section */}
       <ScrollReveal>
         <MbaShowcaseSection />
@@ -92,21 +101,12 @@ export default async function HomePage() {
         defaultCourse="Engineering (B.Tech / M.Tech)"
       />
 
-      {/* SECTION 06: NEW RELEVANT — Top Education Hubs Across India (Regional Discovery) */}
+      {/* SECTION 06: Top Education Hubs Across India (Regional Discovery) */}
       <div className="bg-white/60 border-y border-slate-200/50">
         <ScrollReveal>
           <EducationHubs />
         </ScrollReveal>
       </div>
-
-      {/* SECTION 07: Compare Colleges Interactive Multi-Column Matrix */}
-      <ScrollReveal>
-        <CompareCollegesModule
-          dbColleges={comparisonData.colleges}
-          dbCourses={comparisonData.courses}
-          dbCollegeCourses={comparisonData.collegeCourses}
-        />
-      </ScrollReveal>
 
       {/* SECTION 08: College Shortlisting Desk */}
       <MinimalLeadForm
