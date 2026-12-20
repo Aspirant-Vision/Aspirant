@@ -146,66 +146,43 @@ export function AdmissionJourneyTimeline() {
                   scale: isActive ? 1.015 : 1,
                 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
-                className={`relative rounded-2xl p-5 sm:p-6 border cursor-pointer transition-colors duration-300 overflow-hidden ${
+                className={`relative rounded-2xl p-5 sm:p-6 border cursor-pointer transition-all duration-300 flex flex-col justify-between min-h-[210px] ${
                   isActive
-                    ? "bg-white border-[#C81420]/40 shadow-[0_22px_50px_-15px_rgba(15,42,68,0.16)]"
-                    : "bg-white/90 border-[#E7E9F0] shadow-xs hover:border-[#0F2A44]/30"
+                    ? "bg-white border-[#C81420]/45 shadow-[0_22px_50px_-15px_rgba(15,42,68,0.18)]"
+                    : "bg-white/95 border-[#E7E9F0] shadow-xs hover:border-[#0F2A44]/30"
                 }`}
               >
-                {/* Animated Top Accent Line */}
-                <div className="h-1 w-full bg-[#F1F5F9] rounded-full overflow-hidden mb-5">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-[#0F2A44] to-[#C81420] rounded-full"
-                    initial={false}
-                    animate={{ width: isActive || isDone ? "100%" : "0%" }}
-                    transition={{ duration: 0.55, ease: "easeOut" }}
-                  />
-                </div>
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <motion.div
+                      animate={isActive ? { scale: [1, 1.08, 1] } : { scale: 1 }}
+                      transition={{ duration: 0.6 }}
+                      className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                        isActive
+                          ? "bg-gradient-to-br from-[#0F2A44] to-[#C81420] text-white shadow-md"
+                          : isDone
+                          ? "bg-[#0F2A44] text-white"
+                          : "bg-[#F7F8FC] text-[#0F2A44] border border-[#E7E9F0]"
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </motion.div>
 
-                {/* Watermark Step Number */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute -bottom-3 right-3 font-display font-black text-6xl select-none pointer-events-none transition-colors duration-300 ${
-                    isActive ? "text-[#C81420]/[0.07]" : "text-slate-900/[0.03]"
-                  }`}
-                >
-                  0{i + 1}
-                </span>
+                    <span
+                      className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full transition-colors duration-300 ${
+                        isActive
+                          ? "bg-amber-400 text-[#15182D] shadow-xs"
+                          : isDone
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          : "bg-[#F7F8FC] text-[#687086] border border-[#E7E9F0]"
+                      }`}
+                    >
+                      {step.tag}
+                    </span>
+                  </div>
 
-                <div className="flex items-center justify-between mb-4 relative z-10">
-                  <motion.div
-                    animate={isActive ? { scale: [1, 1.08, 1] } : { scale: 1 }}
-                    transition={{ duration: 0.6 }}
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${
-                      isActive
-                        ? "bg-gradient-to-br from-[#0F2A44] to-[#C81420] text-white shadow-md"
-                        : isDone
-                        ? "bg-[#0F2A44] text-white"
-                        : "bg-[#F7F8FC] text-[#0F2A44] border border-[#E7E9F0]"
-                    }`}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </motion.div>
-
-                  <span
-                    className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full transition-colors duration-300 ${
-                      isActive
-                        ? "bg-amber-400 text-[#15182D] shadow-xs"
-                        : isDone
-                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                        : "bg-[#F7F8FC] text-[#687086] border border-[#E7E9F0]"
-                    }`}
-                  >
-                    Step 0{i + 1}
-                  </span>
-                </div>
-
-                <div className="relative z-10">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C81420]">
-                    {step.tag}
-                  </span>
                   <h3
-                    className={`font-display font-bold text-lg mt-0.5 transition-colors duration-300 ${
+                    className={`font-display font-bold text-lg transition-colors duration-300 ${
                       isActive ? "text-[#0F2A44]" : "text-[#15182D]"
                     }`}
                   >
@@ -214,6 +191,30 @@ export function AdmissionJourneyTimeline() {
                   <p className="text-sm text-[#687086] mt-1.5 leading-relaxed">
                     {step.desc}
                   </p>
+                </div>
+
+                {/* Prominent Bottom Step Number */}
+                <div className="mt-5 pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
+                  <span
+                    className={`text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 ${
+                      isActive ? "text-[#C81420]" : "text-[#94A3B8]"
+                    }`}
+                  >
+                    {isActive ? "Active Step" : isDone ? "Completed" : "Upcoming"}
+                  </span>
+                  <motion.span
+                    animate={isActive ? { scale: 1.08 } : { scale: 1 }}
+                    transition={{ duration: 0.3 }}
+                    className={`font-display font-black text-3xl sm:text-4xl leading-none tracking-tight select-none transition-colors duration-300 ${
+                      isActive
+                        ? "text-[#C81420]"
+                        : isDone
+                        ? "text-[#0F2A44]"
+                        : "text-[#0F2A44]/25"
+                    }`}
+                  >
+                    0{i + 1}
+                  </motion.span>
                 </div>
               </motion.div>
             );
