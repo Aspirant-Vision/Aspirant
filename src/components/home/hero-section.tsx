@@ -78,20 +78,35 @@ function renderHighlightedHeadline(text: string) {
   const tokens = text.split(/(\b[A-Za-z]+\b)/g);
   return tokens.map((token, idx) => {
     if (HIGHLIGHT_WORDS.has(token.toLowerCase())) {
+      const gradId = `hero-stroke-${idx}`;
       return (
-        <span key={idx} className="relative inline-block text-amber-300">
+        <span key={idx} className="relative inline-block text-white pb-1">
           {token}
           <svg
             aria-hidden="true"
-            viewBox="0 0 120 12"
+            viewBox="0 0 200 18"
             preserveAspectRatio="none"
-            className="absolute left-0 -bottom-1.5 w-full h-2.5 sm:h-3 pointer-events-none"
+            className="absolute -left-[2%] -bottom-0.5 sm:-bottom-1 w-[104%] h-3 sm:h-3.5 pointer-events-none drop-shadow-[0_2px_6px_rgba(255,77,88,0.45)]"
           >
+            <defs>
+              <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FF3B4E" />
+                <stop offset="55%" stopColor="#FF6B4A" />
+                <stop offset="100%" stopColor="#FBBF24" />
+              </linearGradient>
+            </defs>
+            {/* Tapered calligraphic primary swoosh */}
             <path
-              d="M2 9.5 C 32 2.5, 88 2.5, 118 8.5"
+              d="M3 12.5 C 52 3.5, 138 2.5, 197 9.5 C 140 6.5, 55 8.5, 4 15.5 Z"
+              fill={`url(#${gradId})`}
+            />
+            {/* Delicate secondary underline accent */}
+            <path
+              d="M28 16 C 78 12.2, 136 11.8, 182 14.2"
               fill="none"
-              stroke="#FF4D58"
-              strokeWidth="4"
+              stroke="#FBBF24"
+              strokeOpacity="0.65"
+              strokeWidth="1.6"
               strokeLinecap="round"
             />
           </svg>
