@@ -70,15 +70,6 @@ export default async function HomePage() {
         </ScrollReveal>
       </div>
 
-      {/* SECTION 06: Side-by-Side Comparison (Placed after first 3 main sections) */}
-      <ScrollReveal>
-        <CompareCollegesModule
-          dbColleges={comparisonData.colleges}
-          dbCourses={comparisonData.courses}
-          dbCollegeCourses={comparisonData.collegeCourses}
-        />
-      </ScrollReveal>
-
       {/* MBA & PGDM Dedicated Showcase Section */}
       <ScrollReveal>
         <MbaShowcaseSection />
@@ -131,9 +122,18 @@ export default async function HomePage() {
         <CareerAccelerationCta />
       </ScrollReveal>
 
-      {/* SECTION 09: Why Aspirant Vision (Editorial Trust & Mentorship Ecosystem) */}
+      {/* SECTION 09: What to Check Before Applying (Why Aspirant Vision) */}
       <ScrollReveal>
         <WhyAspirantVision />
+      </ScrollReveal>
+
+      {/* Side-by-Side Comparison (Placed directly below What to Check Before Applying) */}
+      <ScrollReveal>
+        <CompareCollegesModule
+          dbColleges={comparisonData.colleges}
+          dbCourses={comparisonData.courses}
+          dbCollegeCourses={comparisonData.collegeCourses}
+        />
       </ScrollReveal>
 
       {/* SECTION 10: Upcoming Entrance Exams & Application Deadlines */}
