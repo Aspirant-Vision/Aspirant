@@ -154,6 +154,13 @@ export default async function HomePage() {
         defaultCourse="Engineering (B.Tech / M.Tech)"
       />
 
+      {/* Latest Insights (Blogs & Admission Guides — Placed above Testimonials) */}
+      <div className="bg-white/60 border-y border-slate-200/50">
+        <ScrollReveal>
+          <BlogsMagazine blogs={liveBlogs} />
+        </ScrollReveal>
+      </div>
+
       {/* SECTION 15: Real Student Experiences. Real Academic Journeys. */}
       <ScrollReveal>
         <StudentSuccessStories />
@@ -181,13 +188,6 @@ export default async function HomePage() {
       <ScrollReveal>
         <FindIdealCollege />
       </ScrollReveal>
-
-      {/* SECTION 15: Blogs & Admission Guides (Editorial Magazine Layout) */}
-      <div className="bg-white/60 border-y border-slate-200/50">
-        <ScrollReveal>
-          <BlogsMagazine blogs={liveBlogs} />
-        </ScrollReveal>
-      </div>
 
       {/* SECTION 20: Student Protection and Admission Guidance */}
       <ScrollReveal>
