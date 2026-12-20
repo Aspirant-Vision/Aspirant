@@ -1235,20 +1235,20 @@ export function CollegeDetailClientView({
               </div>
 
               {/* Split-Panel UPES-Style Program Selector + Cards */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
                 {/* Left Column: Degree / School Selector Cards (4 cols) */}
-                <div className="lg:col-span-4 space-y-2.5">
+                <div className="lg:col-span-4 space-y-2">
                   {[
                     {
                       id: "all",
                       label: "All Programmes",
-                      sub: "Complete course directory",
+                      sub: "Complete directory",
                       icon: GraduationCap,
                     },
                     {
                       id: "ug",
                       label: "Undergraduate (UG)",
-                      sub: "Bachelor's & honours degrees",
+                      sub: "Bachelor's degrees",
                       icon: BookOpen,
                     },
                     {
@@ -1260,7 +1260,7 @@ export function CollegeDetailClientView({
                     {
                       id: "diploma",
                       label: "Diploma & Certificates",
-                      sub: "Skill & short-term tracks",
+                      sub: "Short-term tracks",
                       icon: FileCheck,
                     },
                   ].map((tab) => {
@@ -1272,27 +1272,27 @@ export function CollegeDetailClientView({
                         type="button"
                         onClick={() => setDegreeFilter(tab.id)}
                         className={cn(
-                          "w-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer",
+                          "w-full text-left p-2.5 sm:p-3 rounded-xl border transition-all flex items-center gap-3 cursor-pointer",
                           isActive
-                            ? "bg-[#0F2A44]/[0.04] border-[#0F2A44] shadow-sm ring-1 ring-[#0F2A44]/20"
+                            ? "bg-[#0F2A44]/[0.05] border-[#0F2A44] shadow-xs ring-1 ring-[#0F2A44]/15"
                             : "bg-white border-[#E7E9F0] hover:border-[#0F2A44]/40 hover:bg-[#FAFBFD]"
                         )}
                       >
                         <div
                           className={cn(
-                            "w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-colors",
+                            "w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border transition-colors",
                             isActive
                               ? "bg-[#0F2A44] text-white border-[#0F2A44]"
                               : "bg-[#F7F8FC] text-[#0F2A44] border-[#E7E9F0]"
                           )}
                         >
-                          <TabIcon className="w-5 h-5" />
+                          <TabIcon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
-                          <div className="font-display font-bold text-sm sm:text-base text-[#15182D] leading-snug">
+                          <div className="font-display font-bold text-sm text-[#15182D] leading-tight">
                             {tab.label}
                           </div>
-                          <div className="text-xs text-[#687086] mt-0.5 truncate">
+                          <div className="text-[11px] text-[#687086] mt-0.5 truncate">
                             {tab.sub}
                           </div>
                         </div>
@@ -1302,15 +1302,15 @@ export function CollegeDetailClientView({
                 </div>
 
                 {/* Right Column: Selected Category Program Cards (8 cols) */}
-                <div className="lg:col-span-8 rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD]/60 p-4 sm:p-5 space-y-4">
+                <div className="lg:col-span-8 rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD]/70 p-3.5 sm:p-4 space-y-3">
                   {/* Right Panel Header + Search */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E7E9F0]">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-white border border-[#E7E9F0] flex items-center justify-center text-[#0F2A44] shrink-0">
-                        <GraduationCap className="w-5 h-5" />
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[#E7E9F0]">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-lg bg-white border border-[#E7E9F0] flex items-center justify-center text-[#0F2A44] shrink-0">
+                        <GraduationCap className="w-4 h-4" />
                       </div>
                       <div>
-                        <h3 className="font-display font-extrabold text-base sm:text-lg text-[#15182D]">
+                        <h3 className="font-display font-extrabold text-sm sm:text-base text-[#15182D]">
                           {degreeFilter === "ug"
                             ? "Undergraduate Programmes"
                             : degreeFilter === "pg"
@@ -1319,8 +1319,8 @@ export function CollegeDetailClientView({
                             ? "Diploma & Certificate Programmes"
                             : "All Available Programmes"}
                         </h3>
-                        <p className="text-xs text-[#687086]">
-                          Available programmes, fee structure &amp; specializations
+                        <p className="text-[11px] text-[#687086]">
+                          Fees, duration &amp; specializations
                         </p>
                       </div>
                     </div>
@@ -1333,24 +1333,24 @@ export function CollegeDetailClientView({
                         onChange={(e) => setCourseSearch(e.target.value)}
                         placeholder="Search course..."
                         aria-label="Search course"
-                        className="w-full sm:w-48 pl-8 pr-3 py-2 text-xs rounded-xl border border-[#E7E9F0] bg-white outline-none focus:border-[#0F2A44]"
+                        className="w-full sm:w-44 pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[#E7E9F0] bg-white outline-none focus:border-[#0F2A44]"
                       />
                     </div>
                   </div>
 
                   {/* Empty State */}
                   {filteredCourses.length === 0 && filteredAdminPrograms.length === 0 ? (
-                    <div className="text-center py-8 bg-white rounded-2xl border border-dashed border-gray-200 space-y-2.5 px-4">
-                      <BookOpen className="w-8 h-8 text-gray-300 mx-auto" />
-                      <div className="text-sm font-bold text-[#15182D]">
+                    <div className="text-center py-6 bg-white rounded-xl border border-dashed border-gray-200 space-y-2 px-4">
+                      <BookOpen className="w-7 h-7 text-gray-300 mx-auto" />
+                      <div className="text-xs sm:text-sm font-bold text-[#15182D]">
                         {totalProgramsCount === 0
                           ? `Request Official ${college.name} Fee Brochure`
                           : "No matching programs found"}
                       </div>
                       <p className="text-xs text-[#687086] max-w-md mx-auto">
                         {totalProgramsCount === 0
-                          ? "Program-wise fee schedules for this campus are shared directly by our admissions desk on request."
-                          : "Try switching the degree category on the left or clearing your search."}
+                          ? "Program-wise fee schedules are shared directly by our admissions desk."
+                          : "Try switching the category or clearing your search."}
                       </p>
                       {totalProgramsCount === 0 ? (
                         <Link
@@ -1374,7 +1374,7 @@ export function CollegeDetailClientView({
                       )}
                     </div>
                   ) : (
-                    <div className="space-y-3">
+                    <div className="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
                       {/* Linked Course Catalog Cards */}
                       {filteredCourses.map((cc: any) => {
                         const c = cc.courses;
@@ -1385,50 +1385,50 @@ export function CollegeDetailClientView({
                         return (
                           <div
                             key={cc.id}
-                            className="bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-2xs hover:shadow-sm"
+                            className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all shadow-2xs hover:shadow-sm"
                           >
-                            <div className="space-y-1.5 min-w-0 flex-1">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-red-50 text-[#C81420] border border-red-200">
+                            <div className="space-y-1 min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#C81420] border border-red-200">
                                   {c.degree_type || "Degree"}
                                 </span>
                                 {c.duration && (
-                                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#687086]">
-                                    <Clock className="w-3.5 h-3.5" />
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#687086]">
+                                    <Clock className="w-3 h-3" />
                                     {c.duration} {c.duration_unit}
                                   </span>
                                 )}
                                 {tuitionFee && (
-                                  <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#15182D]">
-                                    <IndianRupee className="w-3.5 h-3.5 text-[#0F2A44]" />
+                                  <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[#15182D] bg-[#F7F8FC] px-2 py-0.5 rounded border border-[#E7E9F0]">
+                                    <IndianRupee className="w-3 h-3 text-[#C81420]" />
                                     {Number(tuitionFee).toLocaleString("en-IN")} / yr
                                   </span>
                                 )}
                               </div>
 
                               <Link href={`/courses/${c.slug}`}>
-                                <h4 className="font-display font-bold text-base sm:text-lg text-[#15182D] hover:text-[#0F2A44] transition-colors leading-snug">
+                                <h4 className="font-display font-bold text-sm sm:text-base text-[#15182D] hover:text-[#0F2A44] transition-colors leading-snug">
                                   {cc.course_name_override || c.name}
                                 </h4>
                               </Link>
 
-                              <p className="text-xs sm:text-sm text-[#687086]">
+                              <p className="text-xs text-[#687086] line-clamp-1">
                                 {c.stream ? `${c.stream} • ` : ""}
                                 Intake: {cc.intake_capacity || "Full Batch Allocation"}
                               </p>
                             </div>
 
-                            <div className="flex items-center gap-2.5 shrink-0">
+                            <div className="flex items-center gap-2 shrink-0">
                               <Link
                                 href={`/colleges/${college.slug}/apply`}
-                                className="tactile-btn-red px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+                                className="tactile-btn-red px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
                               >
                                 <span>Apply Now</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
                               </Link>
                               <Link
                                 href={`/courses/${c.slug}`}
-                                className="px-3.5 py-2.5 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-xs font-bold text-[#15182D] transition-colors"
+                                className="px-3 py-2 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-xs font-bold text-[#15182D] transition-colors"
                               >
                                 Details
                               </Link>
@@ -1441,39 +1441,39 @@ export function CollegeDetailClientView({
                       {filteredAdminPrograms.map((prog, i) => (
                         <div
                           key={`${prog.title}-${i}`}
-                          className="bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-2xs hover:shadow-sm"
+                          className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all shadow-2xs hover:shadow-sm"
                         >
-                          <div className="space-y-1.5 min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-red-50 text-[#C81420] border border-red-200">
+                          <div className="space-y-1 min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#C81420] border border-red-200">
                                 {prog.degreeType || "Program"}
                               </span>
                               {prog.duration && (
-                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#687086]">
-                                  <Clock className="w-3.5 h-3.5" />
+                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#687086]">
+                                  <Clock className="w-3 h-3" />
                                   {prog.duration}
                                 </span>
                               )}
                               {prog.seats && (
-                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#687086]">
-                                  <Users className="w-3.5 h-3.5" />
+                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#687086]">
+                                  <Users className="w-3 h-3" />
                                   {prog.seats} Seats
                                 </span>
                               )}
                               {prog.fee && (
-                                <span className="inline-flex items-center gap-0.5 text-xs sm:text-sm font-extrabold text-[#15182D] bg-[#F7F8FC] px-2.5 py-0.5 rounded-md border border-[#E7E9F0]">
-                                  <IndianRupee className="w-3.5 h-3.5 text-[#C81420]" />
+                                <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[#15182D] bg-[#F7F8FC] px-2 py-0.5 rounded border border-[#E7E9F0]">
+                                  <IndianRupee className="w-3 h-3 text-[#C81420]" />
                                   {prog.fee}
                                 </span>
                               )}
                             </div>
 
-                            <h4 className="font-display font-bold text-base sm:text-lg text-[#15182D] leading-snug">
+                            <h4 className="font-display font-bold text-sm sm:text-base text-[#15182D] leading-snug">
                               {prog.title}
                             </h4>
 
                             {prog.specialization && (
-                              <p className="text-xs sm:text-sm text-[#687086] leading-relaxed">
+                              <p className="text-xs text-[#687086] line-clamp-2 leading-relaxed">
                                 {prog.specialization}
                               </p>
                             )}
@@ -1482,7 +1482,7 @@ export function CollegeDetailClientView({
                           <div className="shrink-0">
                             <Link
                               href={`/colleges/${college.slug}/apply`}
-                              className="tactile-btn-red w-full sm:w-auto px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                              className="tactile-btn-red w-full sm:w-auto px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                             >
                               <span>Apply Now</span>
                               <ArrowRight className="w-3.5 h-3.5" />
