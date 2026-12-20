@@ -80,33 +80,33 @@ function renderHighlightedHeadline(text: string) {
     if (HIGHLIGHT_WORDS.has(token.toLowerCase())) {
       const gradId = `hero-stroke-${idx}`;
       return (
-        <span key={idx} className="relative inline-block text-white pb-1">
+        <span key={idx} className="relative inline-block text-amber-300 pb-1.5">
           {token}
           <svg
             aria-hidden="true"
-            viewBox="0 0 200 18"
+            viewBox="0 0 220 22"
             preserveAspectRatio="none"
-            className="absolute -left-[2%] -bottom-0.5 sm:-bottom-1 w-[104%] h-3 sm:h-3.5 pointer-events-none drop-shadow-[0_2px_6px_rgba(255,77,88,0.45)]"
+            className="absolute -left-[3%] -bottom-0.5 sm:-bottom-1 w-[106%] h-3.5 sm:h-4 pointer-events-none drop-shadow-[0_3px_8px_rgba(255,77,88,0.55)]"
           >
             <defs>
               <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#FF3B4E" />
-                <stop offset="55%" stopColor="#FF6B4A" />
-                <stop offset="100%" stopColor="#FBBF24" />
+                <stop offset="50%" stopColor="#FF6B4A" />
+                <stop offset="100%" stopColor="#FDE047" />
               </linearGradient>
             </defs>
-            {/* Tapered calligraphic primary swoosh */}
+            {/* Bold sweeping brush swoosh */}
             <path
-              d="M3 12.5 C 52 3.5, 138 2.5, 197 9.5 C 140 6.5, 55 8.5, 4 15.5 Z"
+              d="M4 15.5 C 58 3.5, 152 2.5, 216 11.5 C 154 7.5, 62 9.5, 5 18.5 Z"
               fill={`url(#${gradId})`}
             />
-            {/* Delicate secondary underline accent */}
+            {/* Crisp secondary highlight stroke */}
             <path
-              d="M28 16 C 78 12.2, 136 11.8, 182 14.2"
+              d="M24 19.5 C 82 14.5, 148 13.8, 198 16.5"
               fill="none"
-              stroke="#FBBF24"
-              strokeOpacity="0.65"
-              strokeWidth="1.6"
+              stroke="#FEF08A"
+              strokeOpacity="0.85"
+              strokeWidth="2"
               strokeLinecap="round"
             />
           </svg>
