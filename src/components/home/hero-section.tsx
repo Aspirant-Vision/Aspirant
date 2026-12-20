@@ -49,7 +49,58 @@ const HERO_SLIDES = [
     line2: "All in One Place.",
     sub: "Connect with senior academic advisors for personalised college shortlisting.",
   },
+  {
+    image: "/images/hero/campus_golden_hour.webp",
+    alt: "Golden Hour University Campus",
+    line1: "Compare Real Fees.",
+    line2: "Choose Your College.",
+    sub: "Verified campus insights, entrance cutoffs, and placement reports across India.",
+  },
+  {
+    image: "/images/hero/campus_courtyard.webp",
+    alt: "University Library Courtyard",
+    line1: "Plan Your Courses.",
+    line2: "Build Your Future.",
+    sub: "From shortlisting to admission — personalised guidance at every step.",
+  },
 ];
+
+const HIGHLIGHT_WORDS = new Set([
+  "college",
+  "colleges",
+  "future",
+  "courses",
+  "fees",
+  "exams",
+]);
+
+function renderHighlightedHeadline(text: string) {
+  const tokens = text.split(/(\b[A-Za-z]+\b)/g);
+  return tokens.map((token, idx) => {
+    if (HIGHLIGHT_WORDS.has(token.toLowerCase())) {
+      return (
+        <span key={idx} className="relative inline-block text-amber-300">
+          {token}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 12"
+            preserveAspectRatio="none"
+            className="absolute left-0 -bottom-1.5 w-full h-2.5 sm:h-3 pointer-events-none"
+          >
+            <path
+              d="M2 9.5 C 32 2.5, 88 2.5, 118 8.5"
+              fill="none"
+              stroke="#FF4D58"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+          </svg>
+        </span>
+      );
+    }
+    return <React.Fragment key={idx}>{token}</React.Fragment>;
+  });
+}
 
 export function HeroSection() {
   const router = useRouter();
@@ -266,8 +317,8 @@ export function HeroSection() {
         <div className="max-w-3xl mx-auto text-center space-y-6 relative min-w-0">
           {/* Typewriter Headline */}
           <div className="relative z-10 min-h-[72px] sm:min-h-[120px] flex items-center justify-center">
-            <h1 className="font-display text-[26px] sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.16] tracking-tight drop-shadow-sm">
-              {typedText}
+            <h1 className="font-display text-[26px] sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.2] tracking-tight drop-shadow-sm">
+              {renderHighlightedHeadline(typedText)}
               <span className="inline-block w-[3px] h-[0.9em] bg-[#FF4D58] ml-1 align-middle animate-pulse" />
             </h1>
           </div>

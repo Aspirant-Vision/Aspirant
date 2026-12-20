@@ -910,31 +910,35 @@ export function CollegeDetailClientView({
               </span>
             </div>
 
-            <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
-              <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
-                Highest Package
-              </span>
-              <span className="font-display text-xl sm:text-2xl font-bold text-amber-300 mt-1">
-                {college.highest_placement ? `₹${college.highest_placement} LPA` : "₹42+ LPA"}
-              </span>
-              <span className="text-[10px] text-slate-300 mt-0.5">
-                Top Verified Offer
-              </span>
-            </div>
+            {college.highest_placement && (
+              <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
+                <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
+                  Highest Package
+                </span>
+                <span className="font-display text-xl sm:text-2xl font-bold text-amber-300 mt-1">
+                  ₹{college.highest_placement} LPA
+                </span>
+                <span className="text-[10px] text-slate-300 mt-0.5">
+                  Top Verified Offer
+                </span>
+              </div>
+            )}
 
-            <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
-              <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
-                Average CTC
-              </span>
-              <span className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
-                {college.average_placement ? `₹${college.average_placement} LPA` : "₹7.5 LPA"}
-              </span>
-              <span className="text-[10px] text-slate-300 mt-0.5">
-                {college.placement_percentage
-                  ? `${college.placement_percentage}% Placement Rate`
-                  : "Consistent Hiring"}
-              </span>
-            </div>
+            {college.average_placement && (
+              <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
+                <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
+                  Average CTC
+                </span>
+                <span className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
+                  ₹{college.average_placement} LPA
+                </span>
+                <span className="text-[10px] text-slate-300 mt-0.5">
+                  {college.placement_percentage
+                    ? `${college.placement_percentage}% Placement Rate`
+                    : "Verified Placement Data"}
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -1618,7 +1622,7 @@ export function CollegeDetailClientView({
                     Highest Placement Package
                   </span>
                   <span className="font-display text-2xl font-extrabold text-[#0F2A44] block mt-1">
-                    {college.highest_placement ? `₹${college.highest_placement} LPA` : "₹42+ LPA"}
+                    {college.highest_placement ? `₹${college.highest_placement} LPA` : "Not Mentioned"}
                   </span>
                   <span className="text-[11px] text-[#687086]">Top National / Global Offer</span>
                 </div>
@@ -1628,7 +1632,7 @@ export function CollegeDetailClientView({
                     Average Batch CTC
                   </span>
                   <span className="font-display text-2xl font-extrabold text-[#15182D] block mt-1">
-                    {college.average_placement ? `₹${college.average_placement} LPA` : "₹7.5 LPA"}
+                    {college.average_placement ? `₹${college.average_placement} LPA` : "Not Mentioned"}
                   </span>
                   <span className="text-[11px] text-[#687086]">Median / Mean Annual CTC</span>
                 </div>
@@ -1638,7 +1642,7 @@ export function CollegeDetailClientView({
                     Placement Rate
                   </span>
                   <span className="font-display text-2xl font-extrabold text-emerald-700 block mt-1">
-                    {college.placement_percentage ? `${college.placement_percentage}%` : "94%+"}
+                    {college.placement_percentage ? `${college.placement_percentage}%` : "Not Mentioned"}
                   </span>
                   <span className="text-[11px] text-[#687086]">Eligible Registered Batch</span>
                 </div>
