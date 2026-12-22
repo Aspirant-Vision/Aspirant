@@ -309,13 +309,16 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
                   View College
                 </button>
               )}
-              <Link
-                href="#compare"
-                onClick={(e) => e.stopPropagation()}
-                className="tactile-btn-white py-2 sm:py-2.5 px-3 rounded-xl text-[#15182D] text-xs font-bold transition-all text-center block"
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openModal(college.name, { imageUrl: college.image });
+                }}
+                className="tactile-btn-red py-2 sm:py-2.5 px-3 rounded-xl text-white text-xs font-bold transition-all text-center cursor-pointer"
               >
-                Compare College
-              </Link>
+                Apply Now
+              </button>
             </div>
           </div>
         ))}

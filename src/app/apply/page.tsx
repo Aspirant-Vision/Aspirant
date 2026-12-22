@@ -224,6 +224,7 @@ export default function ApplyLandingPage() {
   const [email, setEmail] = useState("");
   const [course, setCourse] = useState("Engineering (B.Tech / M.Tech)");
   const [city, setCity] = useState("");
+  const [stateName, setStateName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -271,14 +272,15 @@ export default function ApplyLandingPage() {
     }
     setIsSubmitting(true);
     try {
+      const combinedLocation = [city.trim(), stateName.trim()].filter(Boolean).join(", ");
       const res = await submitPublicEnquiryAction({
         fullName: fullName.trim(),
         phone: cleanPhone,
         email:
           email.trim() || `applicant_${cleanPhone.replace(/[^0-9]/g, "")}@aspirantvision.lead`,
-        preferredLocation: city.trim() || "All India",
+        preferredLocation: combinedLocation || "All India",
         currentQualification: course,
-        enquiryMessage: `[Apply Landing Page] Course: ${course} | City: ${city.trim() || "Not specified"}`,
+        enquiryMessage: `[Apply Landing Page] Course: ${course} | City: ${city.trim() || "Not specified"} | State: ${stateName.trim() || "Not specified"}`,
         source: "apply_landing_page",
         landingPage: "/apply",
         consentStatus: true,
@@ -440,31 +442,54 @@ export default function ApplyLandingPage() {
                             className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-gray-200 focus:border-[#0F2A44] focus:ring-4 focus:ring-[#0F2A44]/10 outline-none text-sm bg-[#FAFBFD] focus:bg-white transition-all"
                           />
                         </div>
+                        <div className="relative">
+                          <GraduationCap className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <select
+                            value={course}
+                            onChange={(e) => setCourse(e.target.value)}
+                            aria-label="Program"
+                            className="w-full pl-10 pr-3 py-3 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] cursor-pointer"
+                          >
+                            <option value="Engineering (B.Tech / M.Tech)">Engineering</option>
+                            <option value="Management (MBA / PGDM)">Management</option>
+                            <option value="Medical & Allied Health">Medical</option>
+                            <option value="Law (BA LL.B / LL.M)">Law</option>
+                            <option value="Design & Architecture">Design</option>
+                          </select>
+                        </div>
                         <div className="grid grid-cols-2 gap-3">
-                          <div className="relative">
-                            <GraduationCap className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                            <select
-                              value={course}
-                              onChange={(e) => setCourse(e.target.value)}
-                              aria-label="Program"
-                              className="w-full pl-9 pr-2 py-3 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] cursor-pointer"
-                            >
-                              <option value="Engineering (B.Tech / M.Tech)">Engineering</option>
-                              <option value="Management (MBA / PGDM)">Management</option>
-                              <option value="Medical & Allied Health">Medical</option>
-                              <option value="Law (BA LL.B / LL.M)">Law</option>
-                              <option value="Design & Architecture">Design</option>
-                            </select>
-                          </div>
                           <div className="relative">
                             <MapPin className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <input
                               type="text"
+                              required
                               placeholder="City"
                               value={city}
                               onChange={(e) => setCity(e.target.value)}
                               className="w-full pl-9 pr-2 py-3 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-sm bg-[#FAFBFD]"
                             />
+                          </div>
+                          <div>
+                            <select
+                              required
+                              value={stateName}
+                              onChange={(e) => setStateName(e.target.value)}
+                              aria-label="State"
+                              className="w-full px-3 py-3 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] cursor-pointer"
+                            >
+                              <option value="">State</option>
+                              {[
+                                "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Delhi NCR",
+                                "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala",
+                                "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland",
+                                "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+                                "Uttar Pradesh", "Uttarakhand", "West Bengal", "Chandigarh", "Puducherry", "Other",
+                              ].map((st) => (
+                                <option key={st} value={st}>
+                                  {st}
+                                </option>
+                              ))}
+                            </select>
                           </div>
                         </div>
                         <button

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
 import { CollegeRow } from "@/lib/college/actions";
 import { extractCollegeExtras } from "@/lib/college/extras";
+import { CounselingTriggerButton } from "@/components/colleges/counseling-trigger-button";
 
 interface AssociatedCollegesProps {
   colleges: CollegeRow[];
@@ -61,12 +62,6 @@ export function AssociatedColleges({ colleges }: AssociatedCollegesProps) {
             : college.naac_grade
             ? `NAAC ${college.naac_grade}`
             : null;
-          const thirdMetricLabel = college.entrance_exams ? "Entrance" : "Type";
-          const thirdMetricValue =
-            college.entrance_exams?.split(/[,/|]+/)[0]?.trim() ||
-            college.ownership_type ||
-            college.college_type ||
-            "Recognised";
 
           return (
             <div
@@ -117,8 +112,8 @@ export function AssociatedColleges({ colleges }: AssociatedCollegesProps) {
                     {college.name}
                   </Link>
 
-                  {/* 3-Column Compact Metric Strip */}
-                  <div className="grid grid-cols-3 gap-2 py-2 px-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] text-[11px]">
+                  {/* 2-Column Compact Metric Strip (Entrance removed) */}
+                  <div className="grid grid-cols-2 gap-2 py-2 px-3 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] text-[11px]">
                     <div className="min-w-0">
                       <span className="text-[10px] text-[#687086] block font-medium">
                         Course Fee
@@ -127,7 +122,7 @@ export function AssociatedColleges({ colleges }: AssociatedCollegesProps) {
                         {firstFee || "View Fees"}
                       </span>
                     </div>
-                    <div className="min-w-0 border-x border-[#E7E9F0] px-2">
+                    <div className="min-w-0 border-l border-[#E7E9F0] pl-3">
                       <span className="text-[10px] text-[#687086] block font-medium">
                         Avg Package
                       </span>
@@ -137,25 +132,25 @@ export function AssociatedColleges({ colleges }: AssociatedCollegesProps) {
                           : "On Request"}
                       </span>
                     </div>
-                    <div className="min-w-0 pl-1">
-                      <span className="text-[10px] text-[#687086] block font-medium">
-                        {thirdMetricLabel}
-                      </span>
-                      <span className="font-bold text-[#15182D] truncate block mt-0.5">
-                        {thirdMetricValue}
-                      </span>
-                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Compact Footer CTA */}
-              <div className="px-4 pb-4">
+              <div className="px-4 pb-4 flex items-center gap-2">
+                <CounselingTriggerButton
+                  collegeName={college.name}
+                  imageUrl={bannerSrc}
+                  label="Start Application"
+                  size="sm"
+                  showIcon={false}
+                  className="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold"
+                />
                 <Link
                   href={`/colleges/${college.slug}`}
-                  className="tactile-btn-red w-full py-2.5 px-4 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                  className="py-2.5 px-3 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-[#15182D] text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors shrink-0"
                 >
-                  <span>Apply Now</span>
+                  <span>Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

@@ -43,6 +43,7 @@ import {
 import { createCollegeAction, updateCollegeAction, CollegeRow } from "@/lib/college/actions";
 import {
   extractCollegeExtras,
+  COLLEGE_SCHOOL_PRESETS,
   FACILITY_CATEGORIES,
   NOTIFICATION_CATEGORIES,
 } from "@/lib/college/extras";
@@ -117,6 +118,17 @@ const RECRUITER_PRESETS = [
   "L&T",
   "HDFC Bank",
   "ICICI Bank",
+];
+
+const FACILITY_SPEC_PRESETS = [
+  "1,50,000+ Volumes • 24x7 Wi-Fi • Digital E-Journals",
+  "Industry-Standard Labs • Hands-on Practical Sessions",
+  "24x7 Security • Furnished Rooms • Hygienic Mess",
+  "Outdoor Courts • Indoor Fitness • Coaching Support",
+  "Smart Classrooms • AV Projection • AC Seminar Halls",
+  "500+ Seating Auditorium • Live Streaming Setup",
+  "Campus-Wide High-Speed Wi-Fi • 24x7 Power Backup",
+  "Dedicated Placement Cell • Mock Interviews & Training",
 ];
 
 interface CollegeFormProps {
@@ -679,13 +691,24 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
               <h2 className="text-sm font-bold text-gray-900">C. Contact Information</h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Official Website</label>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Email</label>
+                <input
+                  type="email"
+                  {...register("email")}
+                  placeholder="info@college.edu.in"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                />
+                {errors.email && <p className="text-[11px] text-red-600 mt-1">{errors.email.message}</p>}
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Website</label>
                 <input
                   type="url"
                   {...register("websiteUrl")}
-                  placeholder="https://home.iitd.ac.in"
+                  placeholder="https://www.college.edu.in"
                   className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
                 />
                 {errors.websiteUrl && (
@@ -694,59 +717,13 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">General Office Email</label>
-                <input
-                  type="email"
-                  {...register("email")}
-                  placeholder="info@iitd.ac.in"
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
-                />
-                {errors.email && <p className="text-[11px] text-red-600 mt-1">{errors.email.message}</p>}
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Primary Telephone</label>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Contact Number</label>
                 <input
                   type="text"
                   {...register("phone")}
-                  placeholder="+91 11 2659 7135"
+                  placeholder="+91 98765 43210"
                   className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
                 />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Alternate Phone</label>
-                <input
-                  type="text"
-                  {...register("alternatePhone")}
-                  placeholder="+91 11 2659 1000"
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  Admission Desk Contact Person / Phone
-                </label>
-                <input
-                  type="text"
-                  {...register("admissionContact")}
-                  placeholder="Admission Cell / +91 98765 43210"
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Admission Desk Email</label>
-                <input
-                  type="email"
-                  {...register("admissionEmail")}
-                  placeholder="admissions@iitd.ac.in"
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
-                />
-                {errors.admissionEmail && (
-                  <p className="text-[11px] text-red-600 mt-1">{errors.admissionEmail.message}</p>
-                )}
               </div>
             </div>
           </div>
@@ -1226,15 +1203,41 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
                             </select>
                           </div>
 
-                          <div className="sm:col-span-2">
-                            <label className="block text-xs font-semibold text-gray-700 mb-1">
+                          <div className="sm:col-span-2 space-y-2">
+                            <label className="block text-xs font-semibold text-gray-700">
                               Capacity / Key Specifications{" "}
                               <span className="text-gray-400">(optional)</span>
                             </label>
+                            <select
+                              value={
+                                FACILITY_SPEC_PRESETS.includes(
+                                  watchedDetailedFacilities[index]?.capacityOrSpecs || ""
+                                )
+                                  ? watchedDetailedFacilities[index]?.capacityOrSpecs || ""
+                                  : ""
+                              }
+                              onChange={(e) => {
+                                if (e.target.value) {
+                                  setValue(
+                                    `detailedFacilities.${index}.capacityOrSpecs` as any,
+                                    e.target.value,
+                                    { shouldValidate: true }
+                                  );
+                                }
+                              }}
+                              className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                            >
+                              <option value="">Choose a specification preset...</option>
+                              {FACILITY_SPEC_PRESETS.map((preset) => (
+                                <option key={preset} value={preset}>
+                                  {preset}
+                                </option>
+                              ))}
+                            </select>
                             <input
                               type="text"
                               {...register(`detailedFacilities.${index}.capacityOrSpecs` as any)}
-                              placeholder="e.g. 1,50,000+ Volumes • 24x7 High-Speed Wi-Fi • 600 Seats"
+                              placeholder="Or enter custom specification (e.g. 1,50,000+ Volumes • 600 Seats)"
                               className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
                             />
                           </div>
@@ -1372,28 +1375,51 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
 
           {/* SECTION H2: Programs & Courses Offered (Wide Main Column) */}
           <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
               <div className="flex items-center gap-2">
                 <GraduationCap className="w-4 h-4 text-[#E31E2B]" />
                 <h2 className="text-sm font-bold text-gray-900">H. Programs &amp; Courses Offered</h2>
               </div>
-              <button
-                type="button"
-                onClick={() =>
-                  appendProgram({
-                    title: "",
-                    degreeType: "",
-                    specialization: "",
-                    duration: "",
-                    fee: "",
-                    seats: "",
-                  } as any)
-                }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E31E2B] hover:bg-[#c91824] text-white text-xs font-semibold transition-colors"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                Add Program
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    appendProgram({
+                      title: "",
+                      degreeType: "",
+                      school: "School of Business",
+                      entryType: "school",
+                      specialization: "",
+                      duration: "",
+                      fee: "",
+                      seats: "",
+                    } as any)
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F2A44] hover:bg-[#1a3a5c] text-white text-xs font-semibold transition-colors"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Add by School
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    appendProgram({
+                      title: "",
+                      degreeType: "",
+                      school: "",
+                      entryType: "program",
+                      specialization: "",
+                      duration: "",
+                      fee: "",
+                      seats: "",
+                    } as any)
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E31E2B] hover:bg-[#c91824] text-white text-xs font-semibold transition-colors"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Add by Program
+                </button>
+              </div>
             </div>
 
             {programFields.length === 0 && (
@@ -1435,6 +1461,23 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
                         placeholder="e.g. Bachelor of Technology (B.Tech)"
                         className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
                       />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                        School / Department <span className="text-gray-400">(optional)</span>
+                      </label>
+                      <select
+                        {...register(`programs.${index}.school` as any)}
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                      >
+                        <option value="">No School / General</option>
+                        {COLLEGE_SCHOOL_PRESETS.map((sch) => (
+                          <option key={sch} value={sch}>
+                            {sch}
+                          </option>
+                        ))}
+                      </select>
                     </div>
 
                     <div>

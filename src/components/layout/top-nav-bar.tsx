@@ -151,11 +151,15 @@ function TopNavBarContent() {
       special: true,
     },
     {
-      name: "Exams",
+      name: "Exams & Mentor Desk",
       href: "/exams",
-      active: pathname === "/exams" || pathname.startsWith("/exams/"),
+      active:
+        pathname === "/exams" ||
+        pathname.startsWith("/exams/") ||
+        isMentorDeskActive,
       hasDropdown: true,
       subItems: [
+        { label: "Mentor Desk (1-on-1 Guidance)", href: "/mentor-desk" },
         { label: "All Entrance Exams", href: "/exams" },
         { label: "JEE Main 2027", href: "/exams/jee-main" },
         { label: "CAT 2025 / 2027", href: "/exams/cat" },
@@ -164,11 +168,6 @@ function TopNavBarContent() {
         { label: "OJEE 2027", href: "/exams/ojee" },
         { label: "CLAT 2027", href: "/exams/clat" },
       ],
-    },
-    {
-      name: "Mentor Desk",
-      href: "/mentor-desk",
-      active: isMentorDeskActive,
     },
     {
       name: "Blogs",

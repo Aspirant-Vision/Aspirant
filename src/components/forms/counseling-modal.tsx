@@ -25,7 +25,44 @@ interface CounselingModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialCollege?: string;
+  backgroundImageUrl?: string | null;
+  redirectUrl?: string | null;
 }
+
+const INDIAN_STATES_LIST = [
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chhattisgarh",
+  "Delhi NCR",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal",
+  "Chandigarh",
+  "Puducherry",
+  "Other",
+];
 
 type AreaKey =
   | "management"
@@ -377,6 +414,8 @@ export function CounselingModal({
   isOpen,
   onClose,
   initialCollege = "",
+  backgroundImageUrl = null,
+  redirectUrl = null,
 }: CounselingModalProps) {
   const pathname = usePathname() || "/";
   const [submitted, setSubmitted] = useState(false);
@@ -393,9 +432,9 @@ export function CounselingModal({
     phone: "",
     email: "",
     city: context.city || "",
+    state: "",
     interestedCollege: context.college || "",
     interestedCourse: context.course || "",
-    score: "",
     consent: true,
     honeypot: "",
   });
@@ -439,6 +478,16 @@ export function CounselingModal({
       return;
     }
 
+    if (!formData.city.trim()) {
+      setErrorMessage("Please enter your city.");
+      return;
+    }
+
+    if (!formData.state.trim()) {
+      setErrorMessage("Please select your state.");
+      return;
+    }
+
     if (!formData.interestedCourse) {
       setErrorMessage("Please select your target program / stream.");
       return;
@@ -454,19 +503,24 @@ export function CounselingModal({
       const utmCampaign = urlParams?.get("utm_campaign") || null;
       const landingPage = typeof window !== "undefined" ? window.location.pathname : "/";
       const referringPage = typeof document !== "undefined" ? document.referrer : null;
+      const combinedLocation = [formData.city.trim(), formData.state.trim()].filter(Boolean).join(", ");
 
       const res = await submitPublicEnquiryAction({
         fullName: formData.name.trim(),
         email: formData.email.trim(),
         phone: cleanPhone,
-        preferredLocation: formData.city.trim() || context.city || "India",
+        preferredLocation: combinedLocation || context.city || "India",
         enquiryMessage: `College: ${formData.interestedCollege || "Open to counseling"} | Program: ${
           formData.interestedCourse
-        }${formData.city ? ` | Location: ${formData.city}` : ""}${
-          formData.score ? ` | Score/Rank: ${formData.score}` : ""
+        } | City: ${formData.city.trim()} | State: ${formData.state.trim()}${
+          redirectUrl ? ` | Action: Official Website Visit` : ""
         }`,
         consentStatus: formData.consent,
-        source: initialCollege ? `modal_${initialCollege.slice(0, 30)}` : "website_modal",
+        source: redirectUrl
+          ? "official_website_gate"
+          : initialCollege
+          ? `modal_${initialCollege.slice(0, 30)}`
+          : "website_modal",
         landingPage,
         referringPage,
         utmSource,
@@ -482,6 +536,11 @@ export function CounselingModal({
         );
       } else {
         setSubmitted(true);
+        if (redirectUrl && typeof window !== "undefined") {
+          setTimeout(() => {
+            window.open(redirectUrl, "_blank", "noopener,noreferrer");
+          }, 800);
+        }
       }
     } catch (err: unknown) {
       console.error("[CounselingModal] Submission caught error:", err);
@@ -492,6 +551,8 @@ export function CounselingModal({
       setIsSubmitting(false);
     }
   };
+
+  const resolvedHeaderImage = backgroundImageUrl || "/images/auth/campus_modern.jpg";
 
   return (
     <div
@@ -505,20 +566,27 @@ export function CounselingModal({
         {/* Domain-Specific Simple Visual Header Banner */}
         <div className="relative h-24 sm:h-28 w-full shrink-0 overflow-hidden bg-[#15182D]">
           <Image
-            src="/images/auth/campus_modern.jpg"
-            alt={context.area.headerTitle}
+            src={resolvedHeaderImage}
+            alt={context.college || context.area.headerTitle}
             fill
             sizes="520px"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E132B]/95 via-[#0E132B]/80 to-[#0E132B]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E132B]/95 via-[#0E132B]/78 to-[#0E132B]/40" />
 
           <div className="relative z-10 h-full px-5 py-3.5 flex items-center justify-between gap-3">
             <div className="min-w-0 space-y-1">
               {context.college ? (
-                <h2 className="font-display text-lg sm:text-xl font-extrabold text-white leading-tight truncate">
-                  {context.college}
-                </h2>
+                <>
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-white leading-tight truncate">
+                    {context.college}
+                  </h2>
+                  {redirectUrl && (
+                    <p className="text-[11px] text-amber-300 font-semibold truncate">
+                      Submit details to visit official website
+                    </p>
+                  )}
+                </>
               ) : (
                 <>
                   <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight truncate">
@@ -547,17 +615,34 @@ export function CounselingModal({
         {/* Modal Body */}
         <div className="overflow-y-auto overflow-x-hidden p-4 sm:p-5 flex-1 space-y-3.5">
           {submitted ? (
-            <SubmissionSuccessView
-              title="Thank You!"
-              quote="Your request has been received. Our senior advisor will reach out to you shortly."
-              onClose={() => {
-                setSubmitted(false);
-                onClose();
-              }}
-              whatsappMessage={`Hello Aspirant Vision, I just submitted my enquiry for ${
-                formData.interestedCollege || formData.city || formData.interestedCourse
-              }.`}
-            />
+            <div className="space-y-4">
+              <SubmissionSuccessView
+                title={redirectUrl ? "Redirecting to Official Website..." : "Thank You!"}
+                quote={
+                  redirectUrl
+                    ? `Your details are confirmed. Opening ${context.college || "the official college website"} in a new tab.`
+                    : "Your request has been received. Our senior advisor will reach out to you shortly."
+                }
+                onClose={() => {
+                  setSubmitted(false);
+                  onClose();
+                }}
+                whatsappMessage={`Hello Aspirant Vision, I just submitted my enquiry for ${
+                  formData.interestedCollege || formData.city || formData.interestedCourse
+                }.`}
+              />
+              {redirectUrl && (
+                <a
+                  href={redirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tactile-btn-red text-white w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
+                >
+                  <span>Proceed to Official Website</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              )}
+            </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3.5">
               {errorMessage && (
@@ -618,81 +703,85 @@ export function CounselingModal({
                 </div>
               </div>
 
-              {/* Personal Details Row 2 */}
+              {/* Email Address */}
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
+                  Email Address <span className="text-[#E31E2B]">*</span>
+                </label>
+                <div className="relative">
+                  <Mail className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="email"
+                    placeholder="Email Address"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
+                  />
+                </div>
+              </div>
+
+              {/* City & State Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
-                    Email Address <span className="text-[#E31E2B]">*</span>
-                  </label>
-                  <div className="relative">
-                    <Mail className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="email" placeholder="Email Address"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
-                    Current City / State <span className="text-[#E31E2B]">*</span>
+                    City <span className="text-[#E31E2B]">*</span>
                   </label>
                   <div className="relative">
                     <MapPin className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       required
+                      placeholder="Enter City"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                       className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
                     />
                   </div>
                 </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
+                    State <span className="text-[#E31E2B]">*</span>
+                  </label>
+                  <select
+                    required
+                    value={formData.state}
+                    onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white font-medium text-gray-800 cursor-pointer"
+                  >
+                    <option value="">Select State</option>
+                    {INDIAN_STATES_LIST.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               {/* Academic Target Row (Dynamically selects triggered program) */}
               <div>
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
-                    Target Program / Stream <span className="text-[#E31E2B]">*</span>
-                  </label>
-                  <div className="relative">
-                    <GraduationCap className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <select
-                      required
-                      value={formData.interestedCourse}
-                      onChange={(e) =>
-                        setFormData({ ...formData, interestedCourse: e.target.value })
-                      }
-                      className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white font-semibold text-gray-800 cursor-pointer"
-                    >
-                      <option value="">Select Desired Program...</option>
-                      {selectOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              {/* Context-Specific Score */}
-              <div>
                 <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
-                  {context.area.scoreLabel}
+                  Target Program / Stream <span className="text-[#E31E2B]">*</span>
                 </label>
                 <div className="relative">
-                  <Award className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={formData.score}
-                    onChange={(e) => setFormData({ ...formData, score: e.target.value })}
-                    className="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#0F2A44]/10 focus:border-[#0F2A44] text-xs sm:text-[13px] outline-none transition-all bg-white"
-                  />
+                  <GraduationCap className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <select
+                    required
+                    value={formData.interestedCourse}
+                    onChange={(e) =>
+                      setFormData({ ...formData, interestedCourse: e.target.value })
+                    }
+                    className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white font-semibold text-gray-800 cursor-pointer"
+                  >
+                    <option value="">Select Desired Program...</option>
+                    {selectOptions.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
 

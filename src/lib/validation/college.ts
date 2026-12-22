@@ -175,6 +175,8 @@ export const collegeSchema = z.object({
       z.object({
         title: z.string().min(1, "Program title is required"),
         degreeType: z.string().min(1, "Degree type is required"),
+        school: z.string().optional().nullable(),
+        entryType: z.enum(["school", "program"]).optional(),
         specialization: z.string().optional().nullable(),
         duration: z.string().optional().nullable(),
         fee: z.string().min(1, "Fee is required"),

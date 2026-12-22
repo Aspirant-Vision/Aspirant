@@ -27,6 +27,7 @@ import {
   Sparkles,
   Award,
   ArrowRight,
+  Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/crm/status-badge";
@@ -38,6 +39,7 @@ import {
   recordLeadInteractionAction,
   createFollowUpAction,
   completeFollowUpAction,
+  deleteLeadAction,
 } from "@/lib/crm/actions";
 import { LeadPriority, LeadStatus } from "@/types/database.types";
 import { cn } from "@/lib/utils";
@@ -107,6 +109,28 @@ export function LeadDetailClient({
   const [interactionOutcome, setInteractionOutcome] = useState("");
   const [durationMin, setDurationMin] = useState<number>(5);
   const [isLoggingInteraction, setIsLoggingInteraction] = useState(false);
+
+  // Delete Lead State
+  const [isDeletingLead, setIsDeletingLead] = useState(false);
+
+  const handleDeleteLead = async () => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete the lead for "${currentLead.full_name}"? This action cannot be undone from the list.`
+    );
+    if (!confirmed) return;
+    setIsDeletingLead(true);
+    try {
+      const res = await deleteLeadAction(currentLead.id);
+      if (!res.success) {
+        alert(res.error?.message || "Failed to delete lead");
+      } else {
+        router.push("/admin/leads");
+        router.refresh();
+      }
+    } finally {
+      setIsDeletingLead(false);
+    }
+  };
 
   // Handlers
   const handleAddNote = async (e: React.FormEvent) => {
@@ -385,6 +409,19 @@ export function LeadDetailClient({
                 <span>Edit Profile</span>
               </Button>
             </Link>
+
+            {currentUserRole !== "counsellor" && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleDeleteLead}
+                disabled={isDeletingLead}
+                className="text-xs border-red-200 text-red-700 hover:bg-red-50"
+              >
+                <Trash2 className="w-3.5 h-3.5 mr-1.5" />
+                <span>{isDeletingLead ? "Deleting..." : "Delete Lead"}</span>
+              </Button>
+            )}
           </div>
         </div>
       </div>

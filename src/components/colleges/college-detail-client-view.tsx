@@ -170,6 +170,14 @@ const TOP_RECRUITERS_LIST = [
   "ICICI Bank",
 ];
 
+const INDIAN_STATES_LIST = [
+  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Delhi NCR",
+  "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala",
+  "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland",
+  "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+  "Uttar Pradesh", "Uttarakhand", "West Bengal", "Chandigarh", "Puducherry", "Other",
+];
+
 function getFacilityIcon(name: string) {
   const lower = name.toLowerCase();
   if (lower.includes("wi-fi") || lower.includes("wifi") || lower.includes("internet"))
@@ -238,6 +246,7 @@ export function CollegeDetailClientView({
 
   // Courses filtering & search (covers both catalog courses and admin-added programs)
   const [degreeFilter, setDegreeFilter] = useState("all");
+  const [schoolFilter, setSchoolFilter] = useState("all");
   const [courseSearch, setCourseSearch] = useState("");
 
   // Notification category filter
@@ -276,7 +285,8 @@ export function CollegeDetailClientView({
 
   const [leadName, setLeadName] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
-  const [leadScore, setLeadScore] = useState("");
+  const [leadCity, setLeadCity] = useState("");
+  const [leadState, setLeadState] = useState("");
   const [leadCourse, setLeadCourse] = useState(collegeProgramOptions[0] || "");
   const [isSubmittingLead, setIsSubmittingLead] = useState(false);
   const [leadSuccess, setLeadSuccess] = useState(false);
@@ -500,14 +510,30 @@ export function CollegeDetailClientView({
     return nameMatch && degreeMatch;
   });
 
-  // Filter admin-added programs with the exact same degree/search controls
+  // School-wise program categorization list
+  const availableSchools = useMemo(() => {
+    const schools = new Set<string>();
+    for (const prog of adminPrograms) {
+      if (prog.school && prog.school.trim()) {
+        schools.add(prog.school.trim());
+      }
+    }
+    return Array.from(schools);
+  }, [adminPrograms]);
+
+  // Filter admin-added programs with the exact same degree/school/search controls
   const filteredAdminPrograms = adminPrograms.filter((prog) => {
     const q = courseSearch.trim().toLowerCase();
     const matchesSearch =
       !q ||
       prog.title.toLowerCase().includes(q) ||
       prog.degreeType.toLowerCase().includes(q) ||
+      (prog.school || "").toLowerCase().includes(q) ||
       (prog.specialization || "").toLowerCase().includes(q);
+
+    const matchesSchool =
+      schoolFilter === "all" ||
+      (prog.school || "").trim().toLowerCase() === schoolFilter.toLowerCase();
 
     const deg = prog.degreeType.toLowerCase();
     const matchesDegree =
@@ -518,7 +544,7 @@ export function CollegeDetailClientView({
         (deg.startsWith("m.") || deg === "mba" || deg === "pgdm" || deg === "llm" || deg === "md" || deg === "ma")) ||
       (degreeFilter === "diploma" && (deg.includes("diploma") || deg.includes("certificate")));
 
-    return matchesSearch && matchesDegree;
+    return matchesSearch && matchesDegree && matchesSchool;
   });
 
   // Navigation tabs configuration
@@ -621,14 +647,15 @@ export function CollegeDetailClientView({
     setIsSubmittingLead(true);
     try {
       const email = `lead_${clean.replace(/[^0-9]/g, "")}@aspirantvision.in`;
+      const combinedLocation = [leadCity.trim(), leadState.trim()].filter(Boolean).join(", ");
       const res = await submitPublicEnquiryAction({
         fullName: leadName.trim(),
         phone: clean,
         email,
         interestedCollegeId: college.id,
-        preferredLocation: college.city || "Direct Profile Form",
-        enquiryMessage: `Direct Seat Check: ${college.name} | Target: ${leadCourse}${
-          leadScore.trim() ? ` | Score/Boards: ${leadScore.trim()}` : ""
+        preferredLocation: combinedLocation || college.city || "Direct Profile Form",
+        enquiryMessage: `Direct Application: ${college.name} | Target: ${leadCourse}${
+          combinedLocation ? ` | Location: ${combinedLocation}` : ""
         }`,
         source: `college_profile_${college.slug}`,
         landingPage: `/colleges/${college.slug}`,
@@ -775,15 +802,19 @@ export function CollegeDetailClientView({
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 {college.website_url && (
-                  <a
-                    href={college.website_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openModal(college.name, {
+                        imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
+                        redirectUrl: college.website_url,
+                      })
+                    }
+                    className="px-5 py-3 rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                   >
                     <Globe className="w-4 h-4" />
                     <span>Official Website</span>
-                  </a>
+                  </button>
                 )}
               </div>
             </div>
@@ -870,12 +901,46 @@ export function CollegeDetailClientView({
                           )}
                         </select>
                       </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                          <label className="block text-[11px] font-semibold text-gray-700 mb-1">
+                            City *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={leadCity}
+                            placeholder="City"
+                            onChange={(e) => setLeadCity(e.target.value)}
+                            className="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-semibold text-gray-700 mb-1">
+                            State *
+                          </label>
+                          <select
+                            required
+                            value={leadState}
+                            onChange={(e) => setLeadState(e.target.value)}
+                            aria-label="State"
+                            className="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white cursor-pointer"
+                          >
+                            <option value="">Select State</option>
+                            {INDIAN_STATES_LIST.map((st) => (
+                              <option key={st} value={st}>
+                                {st}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
                       <button
                         type="submit"
                         disabled={isSubmittingLead}
                         className="w-full py-3 rounded-xl bg-[#0F2A44] hover:bg-[#1a3a5c] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-70"
                       >
-                        <span>{isSubmittingLead ? "Submitting..." : "Get Counselling"}</span>
+                        <span>{isSubmittingLead ? "Submitting..." : "Submit Application"}</span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </form>
@@ -887,64 +952,73 @@ export function CollegeDetailClientView({
         </div>
       </section>
 
-      {/* 2. DARK NAVY STATS BAR */}
+      {/* 2. DARK NAVY STATS BAR (Auto-expands evenly without gaps) */}
       <div className="bg-[#0A192F] border-t border-white/10 text-white">
         <div className="max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 py-5">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
-            <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-2">
-              <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
-                NIRF India Ranking
-              </span>
-              <span className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
-                {college.nirf_rank ? `#${college.nirf_rank}` : "Ranked"}
-              </span>
-              <span className="text-[10px] text-slate-300 mt-0.5">
-                {college.nirf_rank ? "Ministry of Education" : "Accredited Institution"}
-              </span>
-            </div>
+          {(() => {
+            const statCards: Array<{
+              label: string;
+              value: string;
+              sub: string;
+              subClass?: string;
+            }> = [
+              {
+                label: "NIRF India Ranking",
+                value: college.nirf_rank ? `#${college.nirf_rank}` : "Ranked",
+                sub: college.nirf_rank ? "Ministry of Education" : "Recognised Institution",
+              },
+              ...(college.average_placement
+                ? [
+                    {
+                      label: "Average CTC",
+                      value: `₹${college.average_placement} LPA`,
+                      sub: college.placement_percentage
+                        ? `${college.placement_percentage}% Placement Rate`
+                        : "Verified Placement Data",
+                      subClass: "text-emerald-300 font-medium",
+                    },
+                  ]
+                : []),
+              {
+                label: "Programs Offered",
+                value: totalProgramsCount > 0 ? `${totalProgramsCount} Courses` : college.college_type || "Multi-Stream",
+                sub: college.ownership_type || "Recognised Programs",
+              },
+              {
+                label: college.established_year ? "Established" : "Campus Location",
+                value: college.established_year
+                  ? String(college.established_year)
+                  : [college.city, college.state].filter(Boolean).join(", ") || "India",
+                sub: college.established_year
+                  ? [college.city, college.state].filter(Boolean).join(", ") || "India"
+                  : college.country || "India",
+              },
+            ];
 
-            <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
-              <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
-                NAAC Accreditation
-              </span>
-              <span className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
-                {college.naac_grade || college.accreditation_grade || "Approved"}
-              </span>
-              <span className="text-[10px] text-emerald-300 font-medium mt-0.5">
-                {college.accreditation_body || "Quality Standard"}
-              </span>
-            </div>
-
-            {college.highest_placement && (
-              <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
-                <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
-                  Highest Package
-                </span>
-                <span className="font-display text-xl sm:text-2xl font-bold text-amber-300 mt-1">
-                  ₹{college.highest_placement} LPA
-                </span>
-                <span className="text-[10px] text-slate-300 mt-0.5">
-                  Top Verified Offer
-                </span>
+            return (
+              <div className="grid grid-cols-2 md:grid-flow-col md:auto-cols-fr gap-4 sm:gap-6 divide-y sm:divide-y-0 md:divide-x divide-white/15">
+                {statCards.map((card, i) => (
+                  <div
+                    key={card.label}
+                    className={cn(
+                      "flex flex-col justify-between pt-2 sm:pt-0",
+                      i === 0 ? "md:pl-2" : "md:pl-6"
+                    )}
+                  >
+                    <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
+                      {card.label}
+                    </span>
+                    <span className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
+                      {card.value}
+                    </span>
+                    <span className={cn("text-[10px] text-slate-300 mt-0.5", card.subClass)}>
+                      {card.sub}
+                    </span>
+                  </div>
+                ))}
               </div>
-            )}
-
-            {college.average_placement && (
-              <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:pl-6">
-                <span className="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
-                  Average CTC
-                </span>
-                <span className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
-                  ₹{college.average_placement} LPA
-                </span>
-                <span className="text-[10px] text-slate-300 mt-0.5">
-                  {college.placement_percentage
-                    ? `${college.placement_percentage}% Placement Rate`
-                    : "Verified Placement Data"}
-                </span>
-              </div>
-            )}
-          </div>
+            );
+          })()}
         </div>
       </div>
 
@@ -1016,6 +1090,7 @@ export function CollegeDetailClientView({
           <div className="hidden md:flex items-center gap-2 shrink-0">
             <CounselingTriggerButton
               collegeName={college.name}
+              imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
               size="sm"
               label="Apply Now"
               showIcon={false}
@@ -1118,103 +1193,7 @@ export function CollegeDetailClientView({
               )}
             </section>
 
-            {/* SECTION 2: COLLEGE NOTIFICATIONS & LATEST UPDATES */}
-            <section
-              id="updates"
-              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
-                <div>
-                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                    <BellRing className="w-5 h-5 text-[#0F2A44]" />
-                    <span>Notifications &amp; Admission Bulletin</span>
-                  </h2>
-                  <p className="text-xs text-[#687086] mt-0.5">
-                    Official admission status, exam cutoffs, and verified fee announcements.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => openModal(`Admission & Cutoff Alerts (${college.college_type}): ${college.name}`)}
-                  className="tactile-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#15182D] hover:text-[#0F2A44] text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
-                >
-                  <Bell className="w-3.5 h-3.5 text-[#0F2A44]" />
-                  <span>Subscribe to Updates</span>
-                </button>
-              </div>
-
-              {/* Segmented Filter Control */}
-              <div className="inline-flex flex-wrap items-center gap-1 bg-[#F4F6FA] p-1 rounded-xl border border-[#E7E9F0]">
-                {(["All", "Admissions", "Exams & Cutoffs", "Fees & Aid", "General"] as const).map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setNoticeFilter(cat)}
-                    className={cn(
-                      "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
-                      noticeFilter === cat
-                        ? "bg-white text-[#15182D] shadow-2xs"
-                        : "text-[#687086] hover:text-[#15182D]"
-                    )}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-
-              {/* Clean Notice Bulletin List (No colorful side strips) */}
-              <div className="rounded-2xl border border-[#E7E9F0] divide-y divide-[#E7E9F0] overflow-hidden bg-white">
-                {filteredNotices.map((notice) => {
-                  const dotColor =
-                    notice.badgeTone === "red"
-                      ? "bg-[#E31E2B]"
-                      : notice.badgeTone === "emerald"
-                      ? "bg-emerald-500"
-                      : notice.badgeTone === "amber"
-                      ? "bg-amber-500"
-                      : "bg-slate-400";
-
-                  return (
-                    <div
-                      key={notice.id}
-                      className="p-4 sm:p-5 hover:bg-[#FAFBFD] transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-3"
-                    >
-                      <div className="space-y-1.5 flex-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F4F6FA] border border-[#E7E9F0] font-bold text-[#15182D]">
-                            <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", dotColor)} />
-                            {notice.badge}
-                          </span>
-                          <span className="font-semibold text-[#687086]">{notice.category}</span>
-                          <span className="text-gray-300">•</span>
-                          <span className="text-[#687086] inline-flex items-center gap-1">
-                            <Calendar className="w-3 h-3" />
-                            {notice.dateLabel}
-                          </span>
-                        </div>
-
-                        <h3 className="font-display text-sm sm:text-[15px] font-bold text-[#15182D] leading-snug">
-                          {notice.title}
-                        </h3>
-                        <p className="text-xs text-[#687086] leading-relaxed">{notice.summary}</p>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => openModal(`Notice Enquiry: ${college.name} — ${notice.title}`)}
-                        className="text-xs font-bold text-[#0F2A44] hover:text-[#B5121B] inline-flex items-center gap-1 shrink-0 self-start sm:mt-1 cursor-pointer"
-                      >
-                        <span>Check Eligibility</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* SECTION 3: PROGRAMS & FEE EXPLORER (UNIFIED CATALOG + ADMIN PROGRAMS) */}
+            {/* SECTION 2: PROGRAMS & FEE EXPLORER (UNIFIED CATALOG + ADMIN PROGRAMS) */}
             <section
               id="courses"
               className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-6 shadow-2xs"
@@ -1338,6 +1317,42 @@ export function CollegeDetailClientView({
                     </div>
                   </div>
 
+                  {/* School-wise Program Categorization */}
+                  {availableSchools.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] mr-1">
+                        School:
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setSchoolFilter("all")}
+                        className={cn(
+                          "px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer",
+                          schoolFilter === "all"
+                            ? "bg-[#0F2A44] text-white border-[#0F2A44]"
+                            : "bg-white text-[#475569] border-[#E7E9F0] hover:border-[#0F2A44]/40"
+                        )}
+                      >
+                        All Schools
+                      </button>
+                      {availableSchools.map((sch) => (
+                        <button
+                          key={sch}
+                          type="button"
+                          onClick={() => setSchoolFilter(sch)}
+                          className={cn(
+                            "px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer",
+                            schoolFilter === sch
+                              ? "bg-[#0F2A44] text-white border-[#0F2A44]"
+                              : "bg-white text-[#475569] border-[#E7E9F0] hover:border-[#0F2A44]/40"
+                          )}
+                        >
+                          {sch}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
                   {/* Empty State */}
                   {filteredCourses.length === 0 && filteredAdminPrograms.length === 0 ? (
                     <div className="text-center py-6 bg-white rounded-xl border border-dashed border-gray-200 space-y-2 px-4">
@@ -1398,12 +1413,6 @@ export function CollegeDetailClientView({
                                     {c.duration} {c.duration_unit}
                                   </span>
                                 )}
-                                {tuitionFee && (
-                                  <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[#15182D] bg-[#F7F8FC] px-2 py-0.5 rounded border border-[#E7E9F0]">
-                                    <IndianRupee className="w-3 h-3 text-[#C81420]" />
-                                    {Number(tuitionFee).toLocaleString("en-IN")} / yr
-                                  </span>
-                                )}
                               </div>
 
                               <Link href={`/courses/${c.slug}`}>
@@ -1418,20 +1427,35 @@ export function CollegeDetailClientView({
                               </p>
                             </div>
 
-                            <div className="flex items-center gap-2 shrink-0">
-                              <Link
-                                href={`/colleges/${college.slug}/apply`}
-                                className="tactile-btn-red px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
-                              >
-                                <span>Apply Now</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </Link>
-                              <Link
-                                href={`/courses/${c.slug}`}
-                                className="px-3 py-2 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-xs font-bold text-[#15182D] transition-colors"
-                              >
-                                Details
-                              </Link>
+                            <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
+                              {tuitionFee && (
+                                <div className="text-left sm:text-right">
+                                  <span className="text-[10px] font-semibold text-[#687086] uppercase tracking-wider block leading-none">
+                                    Annual Fee
+                                  </span>
+                                  <span className="inline-flex items-center gap-0.5 text-sm font-extrabold text-[#0F2A44] mt-0.5">
+                                    <IndianRupee className="w-3.5 h-3.5 text-[#C81420]" />
+                                    {Number(tuitionFee).toLocaleString("en-IN")}
+                                    <span className="text-[10px] font-medium text-[#687086]">/yr</span>
+                                  </span>
+                                </div>
+                              )}
+                              <div className="flex items-center gap-2">
+                                <CounselingTriggerButton
+                                  collegeName={college.name}
+                                  imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
+                                  size="sm"
+                                  label="Apply Now"
+                                  showIcon={false}
+                                  className="tactile-btn-red px-4 py-2 rounded-xl text-white text-xs font-bold whitespace-nowrap"
+                                />
+                                <Link
+                                  href={`/courses/${c.slug}`}
+                                  className="px-3 py-2 rounded-xl border border-[#E7E9F0] hover:border-[#15182D] text-xs font-bold text-[#15182D] transition-colors"
+                                >
+                                  Details
+                                </Link>
+                              </div>
                             </div>
                           </div>
                         );
@@ -1448,6 +1472,11 @@ export function CollegeDetailClientView({
                               <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-[#C81420] border border-red-200">
                                 {prog.degreeType || "Program"}
                               </span>
+                              {prog.school && (
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-[#0F2A44] border border-blue-200">
+                                  {prog.school}
+                                </span>
+                              )}
                               {prog.duration && (
                                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#687086]">
                                   <Clock className="w-3 h-3" />
@@ -1458,12 +1487,6 @@ export function CollegeDetailClientView({
                                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#687086]">
                                   <Users className="w-3 h-3" />
                                   {prog.seats} Seats
-                                </span>
-                              )}
-                              {prog.fee && (
-                                <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[#15182D] bg-[#F7F8FC] px-2 py-0.5 rounded border border-[#E7E9F0]">
-                                  <IndianRupee className="w-3 h-3 text-[#C81420]" />
-                                  {prog.fee}
                                 </span>
                               )}
                             </div>
@@ -1479,20 +1502,128 @@ export function CollegeDetailClientView({
                             )}
                           </div>
 
-                          <div className="shrink-0">
-                            <Link
-                              href={`/colleges/${college.slug}/apply`}
-                              className="tactile-btn-red w-full sm:w-auto px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
-                            >
-                              <span>Apply Now</span>
-                              <ArrowRight className="w-3.5 h-3.5" />
-                            </Link>
+                          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
+                            {prog.fee && (
+                              <div className="text-left sm:text-right">
+                                <span className="text-[10px] font-semibold text-[#687086] uppercase tracking-wider block leading-none">
+                                  Program Fee
+                                </span>
+                                <span className="inline-flex items-center gap-0.5 text-sm font-extrabold text-[#0F2A44] mt-0.5">
+                                  <IndianRupee className="w-3.5 h-3.5 text-[#C81420]" />
+                                  {prog.fee.replace(/^₹\s*/, "")}
+                                </span>
+                              </div>
+                            )}
+                            <CounselingTriggerButton
+                              collegeName={college.name}
+                              imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
+                              size="sm"
+                              label="Apply Now"
+                              showIcon={false}
+                              className="tactile-btn-red px-4 py-2 rounded-xl text-white text-xs font-bold whitespace-nowrap"
+                            />
                           </div>
                         </div>
                       ))}
                     </div>
                   )}
                 </div>
+              </div>
+            </section>
+
+            {/* SECTION 3: COLLEGE NOTIFICATIONS & LATEST UPDATES */}
+            <section
+              id="updates"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
+                <div>
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
+                    <BellRing className="w-5 h-5 text-[#0F2A44]" />
+                    <span>Notifications &amp; Admission Bulletin</span>
+                  </h2>
+                  <p className="text-xs text-[#687086] mt-0.5">
+                    Official admission status, exam cutoffs, and verified fee announcements.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => openModal(`Admission & Cutoff Alerts (${college.college_type}): ${college.name}`)}
+                  className="tactile-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#15182D] hover:text-[#0F2A44] text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
+                >
+                  <Bell className="w-3.5 h-3.5 text-[#0F2A44]" />
+                  <span>Subscribe to Updates</span>
+                </button>
+              </div>
+
+              {/* Segmented Filter Control */}
+              <div className="inline-flex flex-wrap items-center gap-1 bg-[#F4F6FA] p-1 rounded-xl border border-[#E7E9F0]">
+                {(["All", "Admissions", "Exams & Cutoffs", "Fees & Aid", "General"] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setNoticeFilter(cat)}
+                    className={cn(
+                      "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                      noticeFilter === cat
+                        ? "bg-white text-[#15182D] shadow-2xs"
+                        : "text-[#687086] hover:text-[#15182D]"
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              {/* Clean Notice Bulletin List (No colorful side strips) */}
+              <div className="rounded-2xl border border-[#E7E9F0] divide-y divide-[#E7E9F0] overflow-hidden bg-white">
+                {filteredNotices.map((notice) => {
+                  const dotColor =
+                    notice.badgeTone === "red"
+                      ? "bg-[#E31E2B]"
+                      : notice.badgeTone === "emerald"
+                      ? "bg-emerald-500"
+                      : notice.badgeTone === "amber"
+                      ? "bg-amber-500"
+                      : "bg-slate-400";
+
+                  return (
+                    <div
+                      key={notice.id}
+                      className="p-4 sm:p-5 hover:bg-[#FAFBFD] transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+                    >
+                      <div className="space-y-1.5 flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F4F6FA] border border-[#E7E9F0] font-bold text-[#15182D]">
+                            <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", dotColor)} />
+                            {notice.badge}
+                          </span>
+                          <span className="font-semibold text-[#687086]">{notice.category}</span>
+                          <span className="text-gray-300">•</span>
+                          <span className="text-[#687086] inline-flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {notice.dateLabel}
+                          </span>
+                        </div>
+
+                        <h3 className="font-display text-sm sm:text-[15px] font-bold text-[#15182D] leading-snug">
+                          {notice.title}
+                        </h3>
+                        <p className="text-xs text-[#687086] leading-relaxed">{notice.summary}</p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => openModal(`Notice Enquiry: ${college.name} — ${notice.title}`)}
+                        className="text-xs font-bold text-[#0F2A44] hover:text-[#B5121B] inline-flex items-center gap-1 shrink-0 self-start sm:mt-1 cursor-pointer"
+                      >
+                        <span>Check Eligibility</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             </section>
 
@@ -1979,17 +2110,40 @@ export function CollegeDetailClientView({
                       </div>
                     </div>
 
-                    {/* Optional Entrance Percentile / 12th Marks */}
-                    <div>
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
-                        Entrance Percentile / 12th % <span className="font-normal text-[#94A3B8]">(Optional)</span>
-                      </label>
-                      <input
-                        type="text"
-                        value={leadScore}
-                        onChange={(e) => setLeadScore(e.target.value)}
-                        className="w-full px-3.5 py-2 rounded-xl border border-[#CBD5E1] text-xs text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium transition-all"
-                      />
+                    {/* City & State */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                          City *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={leadCity}
+                          placeholder="City"
+                          onChange={(e) => setLeadCity(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] text-xs text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium transition-all"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                          State *
+                        </label>
+                        <select
+                          required
+                          value={leadState}
+                          onChange={(e) => setLeadState(e.target.value)}
+                          aria-label="State"
+                          className="w-full px-2.5 py-2 rounded-xl border border-[#CBD5E1] text-xs text-[#15182D] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium cursor-pointer transition-all"
+                        >
+                          <option value="">State</option>
+                          {INDIAN_STATES_LIST.map((st) => (
+                            <option key={st} value={st}>
+                              {st}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
 
                     <button
@@ -2000,11 +2154,11 @@ export function CollegeDetailClientView({
                       {isSubmittingLead ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Checking Allocation...</span>
+                          <span>Submitting...</span>
                         </>
                       ) : (
                         <>
-                          <span>Get Counselling</span>
+                          <span>Submit Application</span>
                           <ArrowRight className="w-4 h-4" />
                         </>
                       )}
@@ -2136,9 +2290,10 @@ export function CollegeDetailClientView({
                     </Link>
                     <CounselingTriggerButton
                       collegeName={rel.name}
+                      imageUrl={getCollegeCoverImage(rel.college_type, rel.cover_image_url)}
                       variant="primary"
                       size="sm"
-                      label="Enquire"
+                      label="Apply Now"
                       showIcon={false}
                       className="tactile-btn-red px-4 py-2 rounded-xl text-xs font-bold text-white shrink-0"
                     />

@@ -15,6 +15,7 @@ import {
   BookOpen,
   Award,
   Building2,
+  MapPin,
 } from "lucide-react";
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
 import { SubmissionSuccessView } from "@/components/ui/submission-success-view";
@@ -44,6 +45,14 @@ const STREAM_OPTIONS = [
   "Science & Humanities (B.Sc / M.Sc)",
 ];
 
+const INDIAN_STATES_LIST = [
+  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Delhi NCR",
+  "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala",
+  "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland",
+  "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+  "Uttar Pradesh", "Uttarakhand", "West Bengal", "Chandigarh", "Puducherry", "Other",
+];
+
 export function MinimalLeadForm({
   badge,
   title,
@@ -63,6 +72,8 @@ export function MinimalLeadForm({
 }: MinimalLeadFormProps) {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("");
+  const [stateName, setStateName] = useState("");
   const [course, setCourse] = useState(defaultCourse);
   const [entranceExam, setEntranceExam] = useState("");
   const [examScore, setExamScore] = useState("");
@@ -106,15 +117,17 @@ export function MinimalLeadForm({
         .filter(Boolean)
         .join(" | ");
 
+      const combinedLocation = [city.trim(), stateName.trim()].filter(Boolean).join(", ");
+
       const res = await submitPublicEnquiryAction({
         fullName: fullName.trim(),
         phone: cleanPhone,
         email,
-        preferredLocation: preferredCollege.trim() || "Website Fast Form",
+        preferredLocation: combinedLocation || preferredCollege.trim() || "Website Fast Form",
         currentQualification: course,
         enquiryMessage: `[${title}] Preferred Course: ${course}${
-          extraDetails ? ` | ${extraDetails}` : ""
-        } | Source: ${source}`,
+          combinedLocation ? ` | Location: ${combinedLocation}` : ""
+        }${extraDetails ? ` | ${extraDetails}` : ""} | Source: ${source}`,
         source,
         landingPage: typeof window !== "undefined" ? window.location.pathname : "/",
         consentStatus: true,
@@ -197,16 +210,7 @@ export function MinimalLeadForm({
               autoComplete="off"
             />
 
-            <div
-              className={cn(
-                "grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3",
-                extraFields === "exam_score"
-                  ? "lg:grid-cols-6"
-                  : extraFields === "preferred_college"
-                  ? "lg:grid-cols-5"
-                  : "lg:grid-cols-4"
-              )}
-            >
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
               {/* Field 1: Full Name */}
               <div className="relative">
                 <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -235,7 +239,39 @@ export function MinimalLeadForm({
                 />
               </div>
 
-              {/* Field 3: Preferred Course */}
+              {/* Field 3: City */}
+              <div className="relative">
+                <MapPin className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  required
+                  aria-label="City"
+                  value={city}
+                  placeholder="City"
+                  onChange={(e) => setCity(e.target.value)}
+                  className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
+                />
+              </div>
+
+              {/* Field 4: State */}
+              <div className="relative">
+                <select
+                  required
+                  value={stateName}
+                  onChange={(e) => setStateName(e.target.value)}
+                  aria-label="State"
+                  className="w-full px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white text-gray-800 outline-none cursor-pointer shadow-inner"
+                >
+                  <option value="">Select State</option>
+                  {INDIAN_STATES_LIST.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Field 5: Preferred Course */}
               <div className="relative">
                 <GraduationCap className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <select
@@ -293,7 +329,7 @@ export function MinimalLeadForm({
               )}
 
               {/* Submit Button */}
-              <div>
+              <div className={extraFields === "exam_score" ? "" : extraFields === "preferred_college" ? "sm:col-span-2 lg:col-span-2" : "sm:col-span-2 lg:col-span-3"}>
                 <button
                   type="submit"
                   disabled={isSubmitting}

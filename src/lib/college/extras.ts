@@ -3,9 +3,25 @@
  * `colleges.ranking_information` (JSONB), keeping live Supabase writes 100% compatible.
  */
 
+export const COLLEGE_SCHOOL_PRESETS = [
+  "School of Business",
+  "School of Technology",
+  "School of Engineering",
+  "School of Computer Applications",
+  "School of Management",
+  "School of Law",
+  "School of Healthcare & Pharmacy",
+  "School of Design & Architecture",
+  "School of Sciences",
+  "School of Humanities & Arts",
+  "Other",
+] as const;
+
 export interface CollegeProgramItem {
   title: string;
   degreeType: string;
+  school?: string | null;
+  entryType?: "school" | "program";
   specialization?: string | null;
   duration?: string | null;
   fee: string;

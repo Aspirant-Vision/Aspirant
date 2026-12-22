@@ -362,6 +362,106 @@ export async function updateCollegeAction(
 }
 
 // ------------------------------------------------------------------------------
+// 3. MANAGE COLLEGE PROGRAMS (FOR ADMIN LEAD MANAGEMENT & COLLEGE EDIT)
+// ------------------------------------------------------------------------------
+export async function getCollegeProgramsAction(
+  collegeId: string
+): Promise<ApiResponse<any[]>> {
+  try {
+    await requireAdmin();
+    const supabase = await createClient();
+
+    const { data, error } = await supabase
+      .from("colleges")
+      .select("id, ranking_information")
+      .eq("id", collegeId)
+      .single();
+
+    if (error || !data) {
+      return {
+        success: false,
+        error: { code: "NOT_FOUND", message: error?.message || "College not found" },
+      };
+    }
+
+    const rawInfo =
+      data.ranking_information && typeof data.ranking_information === "object"
+        ? (data.ranking_information as Record<string, any>)
+        : {};
+    const programs = Array.isArray(rawInfo.programs) ? rawInfo.programs : [];
+    return { success: true, data: programs };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: { code: "INTERNAL_ERROR", message: (err as Error).message || "Failed to load programs" },
+    };
+  }
+}
+
+export async function updateCollegeProgramsAction(
+  collegeId: string,
+  programs: any[]
+): Promise<ApiResponse<{ count: number }>> {
+  try {
+    const adminUser = await requireAdmin();
+    const supabase = await createClient();
+
+    const { data: current, error: fetchError } = await supabase
+      .from("colleges")
+      .select("id, slug, ranking_information")
+      .eq("id", collegeId)
+      .single();
+
+    if (fetchError || !current) {
+      return {
+        success: false,
+        error: { code: "NOT_FOUND", message: fetchError?.message || "College not found" },
+      };
+    }
+
+    const existingInfo =
+      current.ranking_information && typeof current.ranking_information === "object"
+        ? (current.ranking_information as Record<string, any>)
+        : {};
+
+    const updatedInfo = {
+      ...existingInfo,
+      programs: Array.isArray(programs) ? programs : [],
+    };
+
+    const { error: updateError } = await supabase
+      .from("colleges")
+      .update({
+        ranking_information: updatedInfo as any,
+        updated_by: adminUser.id,
+      })
+      .eq("id", collegeId);
+
+    if (updateError) {
+      return {
+        success: false,
+        error: { code: "UPDATE_FAILED", message: updateError.message },
+      };
+    }
+
+    revalidatePath("/admin/colleges");
+    revalidatePath(`/admin/colleges/${collegeId}`);
+    revalidatePath("/colleges");
+    if (current.slug) {
+      revalidatePath(`/colleges/${current.slug}`);
+    }
+    revalidatePath("/");
+
+    return { success: true, data: { count: updatedInfo.programs.length } };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: { code: "INTERNAL_ERROR", message: (err as Error).message || "Failed to update programs" },
+    };
+  }
+}
+
+// ------------------------------------------------------------------------------
 // 3. TOGGLE PUBLISH / UNPUBLISH
 // ------------------------------------------------------------------------------
 export async function togglePublishCollegeAction(

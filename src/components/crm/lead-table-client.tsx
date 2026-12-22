@@ -34,6 +34,7 @@ import {
   Square,
   RefreshCw,
   ShieldAlert,
+  Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/crm/status-badge";
@@ -44,8 +45,15 @@ import {
   assignLeadAction,
   batchAssignLeadsAction,
   batchUpdateLeadStatusAction,
+  deleteLeadAction,
+  batchDeleteLeadsAction,
   exportLeadsCsvAction,
 } from "@/lib/crm/actions";
+import {
+  getCollegeProgramsAction,
+  updateCollegeProgramsAction,
+} from "@/lib/college/actions";
+import { COLLEGE_SCHOOL_PRESETS, CollegeProgramItem } from "@/lib/college/extras";
 import { LeadPriority, LeadStatus } from "@/types/database.types";
 import { cn } from "@/lib/utils";
 
@@ -135,6 +143,129 @@ export function LeadTableClient({
 
   // CSV Export State
   const [isExporting, setIsExporting] = useState(false);
+
+  // Delete Lead States
+  const [deletingLeadId, setDeletingLeadId] = useState<string | null>(null);
+  const [isBatchDeleting, setIsBatchDeleting] = useState(false);
+
+  // Manage College Courses Modal State (in Lead Management section)
+  const [isCourseModalOpen, setIsCourseModalOpen] = useState(false);
+  const [manageCollegeId, setManageCollegeId] = useState(colleges[0]?.id || "");
+  const [collegePrograms, setCollegePrograms] = useState<CollegeProgramItem[]>([]);
+  const [isLoadingPrograms, setIsLoadingPrograms] = useState(false);
+  const [isSavingPrograms, setIsSavingPrograms] = useState(false);
+  const [programModalMsg, setProgramModalMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [newProgEntryType, setNewProgEntryType] = useState<"program" | "school">("program");
+  const [newProgSchool, setNewProgSchool] = useState<string>("School of Business");
+  const [newProgTitle, setNewProgTitle] = useState("");
+  const [newProgDegree, setNewProgDegree] = useState("MBA");
+  const [newProgDuration, setNewProgDuration] = useState("2 Years");
+  const [newProgFee, setNewProgFee] = useState("");
+  const [newProgSeats, setNewProgSeats] = useState("");
+
+  const loadProgramsForCollege = async (colId: string) => {
+    if (!colId) return;
+    setIsLoadingPrograms(true);
+    setProgramModalMsg(null);
+    try {
+      const res = await getCollegeProgramsAction(colId);
+      if (res.success && Array.isArray(res.data)) {
+        setCollegePrograms(res.data as CollegeProgramItem[]);
+      } else {
+        setCollegePrograms([]);
+      }
+    } finally {
+      setIsLoadingPrograms(false);
+    }
+  };
+
+  const handleOpenCourseModal = () => {
+    const firstId = manageCollegeId || colleges[0]?.id || "";
+    setManageCollegeId(firstId);
+    setIsCourseModalOpen(true);
+    if (firstId) loadProgramsForCollege(firstId);
+  };
+
+  const handleAddCollegeProgram = () => {
+    if (!newProgTitle.trim() || !newProgFee.trim()) {
+      setProgramModalMsg({ type: "err", text: "Program title and fee are required." });
+      return;
+    }
+    const item: CollegeProgramItem = {
+      title: newProgTitle.trim(),
+      degreeType: newProgDegree || "Other",
+      school: newProgEntryType === "school" ? newProgSchool : "",
+      entryType: newProgEntryType,
+      duration: newProgDuration.trim() || null,
+      fee: newProgFee.trim(),
+      seats: newProgSeats.trim() || null,
+    };
+    setCollegePrograms((prev) => [...prev, item]);
+    setNewProgTitle("");
+    setNewProgFee("");
+    setNewProgSeats("");
+    setProgramModalMsg(null);
+  };
+
+  const handleSaveCollegePrograms = async () => {
+    if (!manageCollegeId) return;
+    setIsSavingPrograms(true);
+    setProgramModalMsg(null);
+    try {
+      const res = await updateCollegeProgramsAction(manageCollegeId, collegePrograms);
+      if (res.success) {
+        setProgramModalMsg({
+          type: "ok",
+          text: `Saved ${res.data.count} program(s) successfully.`,
+        });
+      } else {
+        setProgramModalMsg({
+          type: "err",
+          text: res.error?.message || "Failed to save college programs.",
+        });
+      }
+    } finally {
+      setIsSavingPrograms(false);
+    }
+  };
+
+  const handleDeleteLead = async (lead: any) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete the lead for "${lead.full_name}"?`
+    );
+    if (!confirmed) return;
+    setDeletingLeadId(lead.id);
+    try {
+      const res = await deleteLeadAction(lead.id);
+      if (!res.success) {
+        alert(res.error?.message || "Failed to delete lead");
+      } else {
+        fetchLeads(page);
+      }
+    } finally {
+      setDeletingLeadId(null);
+    }
+  };
+
+  const handleBatchDeleteLeads = async () => {
+    if (selectedLeadIds.size === 0) return;
+    const confirmed = window.confirm(
+      `Are you sure you want to delete all ${selectedLeadIds.size} selected leads?`
+    );
+    if (!confirmed) return;
+    setIsBatchDeleting(true);
+    try {
+      const res = await batchDeleteLeadsAction(Array.from(selectedLeadIds));
+      if (!res.success) {
+        alert(res.error?.message || "Failed to delete selected leads");
+      } else {
+        setSelectedLeadIds(new Set());
+        fetchLeads(page);
+      }
+    } finally {
+      setIsBatchDeleting(false);
+    }
+  };
 
   const fetchLeads = async (
     newPage = page,
@@ -426,6 +557,18 @@ export function LeadTableClient({
                 <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
                 <span>Select {unassignedCountOnPage} Unassigned</span>
               </button>
+            )}
+
+            {!isCounsellorOnly && colleges.length > 0 && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleOpenCourseModal}
+                className="text-xs border-blue-200 text-[#0F2A44] hover:bg-blue-50"
+              >
+                <GraduationCap className="w-3.5 h-3.5 mr-1.5" />
+                <span>Manage College Courses</span>
+              </Button>
             )}
 
             {!isCounsellorOnly && (
@@ -977,6 +1120,23 @@ export function LeadTableClient({
                                   <UserCheck className="w-3.5 h-3.5" />
                                 </button>
                               )}
+
+                              {/* Delete Lead Button */}
+                              {!isCounsellorOnly && (
+                                <button
+                                  type="button"
+                                  disabled={deletingLeadId === lead.id}
+                                  className="h-8 w-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
+                                  title="Delete Lead"
+                                  onClick={() => handleDeleteLead(lead)}
+                                >
+                                  {deletingLeadId === lead.id ? (
+                                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                  ) : (
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                              )}
                             </div>
                           </td>
                         </tr>
@@ -1194,6 +1354,17 @@ export function LeadTableClient({
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Update Status</span>
+          </button>
+
+          {/* Action 3B: Batch Delete Leads */}
+          <button
+            type="button"
+            onClick={handleBatchDeleteLeads}
+            disabled={isBatchDeleting}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white transition-colors cursor-pointer disabled:opacity-60"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{isBatchDeleting ? "Deleting..." : "Delete"}</span>
           </button>
 
           {/* Action 4: Clear Selection */}
@@ -1605,6 +1776,272 @@ export function LeadTableClient({
                 </Button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* 10. MANAGE COLLEGE COURSES MODAL */}
+      {isCourseModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col border border-gray-200 shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/60">
+              <div>
+                <h3 className="font-bold text-sm sm:text-base text-gray-900 flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-[#0F2A44]" />
+                  <span>Manage College Courses &amp; Schools</span>
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  Add, categorize by school, or remove courses for any college directly from Lead Management.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsCourseModalOpen(false)}
+                className="text-gray-400 hover:text-gray-700 p-1 rounded-lg cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-5 flex-1">
+              {/* Select College */}
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                  Select College
+                </label>
+                <select
+                  value={manageCollegeId}
+                  onChange={(e) => {
+                    const id = e.target.value;
+                    setManageCollegeId(id);
+                    loadProgramsForCollege(id);
+                  }}
+                  className="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-[#0F2A44]/20"
+                >
+                  {colleges.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {programModalMsg && (
+                <div
+                  className={cn(
+                    "p-3 rounded-xl text-xs font-semibold border",
+                    programModalMsg.type === "ok"
+                      ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                      : "bg-red-50 text-red-700 border-red-200"
+                  )}
+                >
+                  {programModalMsg.text}
+                </div>
+              )}
+
+              {/* Add Course / School Form */}
+              <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-gray-800">Add New Entry</span>
+                  <div className="inline-flex rounded-lg border border-gray-200 bg-white p-0.5 text-[11px] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setNewProgEntryType("program")}
+                      className={cn(
+                        "px-2.5 py-1 rounded-md transition-colors cursor-pointer",
+                        newProgEntryType === "program"
+                          ? "bg-[#E31E2B] text-white"
+                          : "text-gray-600 hover:text-gray-900"
+                      )}
+                    >
+                      By Program
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNewProgEntryType("school")}
+                      className={cn(
+                        "px-2.5 py-1 rounded-md transition-colors cursor-pointer",
+                        newProgEntryType === "school"
+                          ? "bg-[#0F2A44] text-white"
+                          : "text-gray-600 hover:text-gray-900"
+                      )}
+                    >
+                      By School
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {newProgEntryType === "school" && (
+                    <div className="sm:col-span-2">
+                      <label className="block text-[11px] font-semibold text-gray-600 mb-1">
+                        School / Department
+                      </label>
+                      <select
+                        value={newProgSchool}
+                        onChange={(e) => setNewProgSchool(e.target.value)}
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-gray-300 bg-white"
+                      >
+                        {COLLEGE_SCHOOL_PRESETS.map((sch) => (
+                          <option key={sch} value={sch}>
+                            {sch}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+                  <div className="sm:col-span-2">
+                    <input
+                      type="text"
+                      placeholder="Program / Course Title (e.g. MBA in Finance)"
+                      value={newProgTitle}
+                      onChange={(e) => setNewProgTitle(e.target.value)}
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-gray-300 bg-white"
+                    />
+                  </div>
+
+                  <select
+                    value={newProgDegree}
+                    onChange={(e) => setNewProgDegree(e.target.value)}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-gray-300 bg-white"
+                  >
+                    <option value="B.Tech">B.Tech</option>
+                    <option value="M.Tech">M.Tech</option>
+                    <option value="MBA">MBA</option>
+                    <option value="PGDM">PGDM</option>
+                    <option value="BBA">BBA</option>
+                    <option value="BCA">BCA</option>
+                    <option value="MCA">MCA</option>
+                    <option value="B.Sc">B.Sc</option>
+                    <option value="MBBS">MBBS</option>
+                    <option value="B.Pharm">B.Pharm</option>
+                    <option value="LLB">LLB</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="Other">Other</option>
+                  </select>
+
+                  <input
+                    type="text"
+                    placeholder="Duration (e.g. 2 Years)"
+                    value={newProgDuration}
+                    onChange={(e) => setNewProgDuration(e.target.value)}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-gray-300 bg-white"
+                  />
+
+                  <input
+                    type="text"
+                    placeholder="Fee (e.g. ₹4.5 LPA) *"
+                    value={newProgFee}
+                    onChange={(e) => setNewProgFee(e.target.value)}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-gray-300 bg-white"
+                  />
+
+                  <input
+                    type="text"
+                    placeholder="Seats (Optional, e.g. 120)"
+                    value={newProgSeats}
+                    onChange={(e) => setNewProgSeats(e.target.value)}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-gray-300 bg-white"
+                  />
+                </div>
+
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={handleAddCollegeProgram}
+                  className="text-xs bg-[#0F2A44] hover:bg-[#1a3a5c] text-white"
+                >
+                  <Plus className="w-3.5 h-3.5 mr-1" />
+                  Add to List
+                </Button>
+              </div>
+
+              {/* Existing Programs List */}
+              <div className="space-y-2">
+                <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+                  Current Programs ({collegePrograms.length})
+                </h4>
+
+                {isLoadingPrograms ? (
+                  <div className="py-6 text-center text-xs text-gray-500 flex items-center justify-center gap-2">
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Loading programs...</span>
+                  </div>
+                ) : collegePrograms.length === 0 ? (
+                  <div className="py-6 text-center text-xs text-gray-400 border border-dashed border-gray-200 rounded-xl">
+                    No programs added for this college yet.
+                  </div>
+                ) : (
+                  <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                    {collegePrograms.map((prog, idx) => (
+                      <div
+                        key={`${prog.title}-${idx}`}
+                        className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-gray-200 text-xs"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-bold text-gray-900">{prog.title}</span>
+                            <span className="px-1.5 py-0.5 rounded bg-red-50 text-[#E31E2B] text-[10px] font-bold">
+                              {prog.degreeType}
+                            </span>
+                            {prog.school && (
+                              <span className="px-1.5 py-0.5 rounded bg-blue-50 text-[#0F2A44] text-[10px] font-bold">
+                                {prog.school}
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[11px] text-gray-500 mt-0.5">
+                            Fee: <strong className="text-gray-800">{prog.fee}</strong>
+                            {prog.duration ? ` • ${prog.duration}` : ""}
+                            {prog.seats ? ` • ${prog.seats} Seats` : ""}
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCollegePrograms((prev) => prev.filter((_, i) => i !== idx))
+                          }
+                          className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 cursor-pointer shrink-0"
+                          title="Remove program"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="px-6 py-4 border-t border-gray-100 bg-gray-50/60 flex items-center justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setIsCourseModalOpen(false)}
+                className="text-xs"
+              >
+                Close
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                disabled={isSavingPrograms || !manageCollegeId}
+                onClick={handleSaveCollegePrograms}
+                className="text-xs bg-[#E31E2B] hover:bg-[#c91824] text-white"
+              >
+                {isSavingPrograms ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />
+                    <span>Saving...</span>
+                  </>
+                ) : (
+                  <span>Save Changes</span>
+                )}
+              </Button>
+            </div>
           </div>
         </div>
       )}

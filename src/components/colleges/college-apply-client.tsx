@@ -33,6 +33,14 @@ interface CollegeApplyClientProps {
   programs: CollegeProgramItem[];
 }
 
+const INDIAN_STATES_LIST = [
+  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Delhi NCR",
+  "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala",
+  "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland",
+  "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+  "Uttar Pradesh", "Uttarakhand", "West Bengal", "Chandigarh", "Puducherry", "Other",
+];
+
 export function CollegeApplyClient({
   college,
   programOptions,
@@ -43,8 +51,9 @@ export function CollegeApplyClient({
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [city, setCity] = useState("");
+  const [stateName, setStateName] = useState("");
   const [selectedProgram, setSelectedProgram] = useState(programOptions[0] || "");
-  const [score, setScore] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -56,15 +65,16 @@ export function CollegeApplyClient({
     try {
       const cleanPhone = phone.replace(/\D/g, "");
       const safeEmail = email.trim() || `${cleanPhone || "applicant"}@aspirantvision.local`;
+      const combinedLocation = [city.trim(), stateName.trim()].filter(Boolean).join(", ");
       const res = await submitPublicEnquiryAction({
         fullName: fullName.trim(),
         phone: cleanPhone || phone.trim(),
         email: safeEmail,
         interestedCollegeId: college.id,
-        preferredLocation: college.city || college.state || "India",
-        enquiryMessage: `College Apply Landing: ${college.name} | Program: ${selectedProgram || college.college_type || "General Admission"}${
-          score.trim() ? ` | Score/Percentile: ${score.trim()}` : ""
-        }`,
+        preferredLocation: combinedLocation || college.city || college.state || "India",
+        enquiryMessage: `College Apply Landing: ${college.name} | Program: ${
+          selectedProgram || college.college_type || "General Admission"
+        } | City: ${city.trim() || "N/A"} | State: ${stateName.trim() || "N/A"}`,
         source: `college_apply_${college.slug}`,
         landingPage: `/colleges/${college.slug}/apply`,
         consentStatus: true,
@@ -199,7 +209,8 @@ export function CollegeApplyClient({
                         setFullName("");
                         setPhone("");
                         setEmail("");
-                        setScore("");
+                        setCity("");
+                        setStateName("");
                       }}
                       whatsappMessage={`Hello Aspirant Vision, I applied for ${selectedProgram || college.college_type} at ${college.name}.`}
                     />
@@ -304,22 +315,49 @@ export function CollegeApplyClient({
                         </div>
                       </div>
 
-                      <div>
-                        <label
-                          htmlFor="apply-score"
-                          className="block text-xs font-bold text-gray-700 mb-1"
-                        >
-                          Entrance Exam / Percentage{" "}
-                          <span className="text-gray-400 font-normal">(Optional)</span>
-                        </label>
-                        <input
-                          id="apply-score"
-                          type="text"
-                          value={score}
-                          onChange={(e) => setScore(e.target.value)}
-                          placeholder="e.g. CAT 85%ile / Graduation 75%"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-sm bg-[#FAFBFD] focus:bg-white"
-                        />
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label
+                            htmlFor="apply-city"
+                            className="block text-xs font-bold text-gray-700 mb-1"
+                          >
+                            City *
+                          </label>
+                          <div className="relative flex items-center">
+                            <MapPin className="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" />
+                            <input
+                              id="apply-city"
+                              type="text"
+                              required
+                              value={city}
+                              onChange={(e) => setCity(e.target.value)}
+                              placeholder="Enter your city"
+                              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-sm bg-[#FAFBFD] focus:bg-white"
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label
+                            htmlFor="apply-state"
+                            className="block text-xs font-bold text-gray-700 mb-1"
+                          >
+                            State *
+                          </label>
+                          <select
+                            id="apply-state"
+                            required
+                            value={stateName}
+                            onChange={(e) => setStateName(e.target.value)}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-sm bg-[#FAFBFD] focus:bg-white cursor-pointer"
+                          >
+                            <option value="">Select State</option>
+                            {INDIAN_STATES_LIST.map((st) => (
+                              <option key={st} value={st}>
+                                {st}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
                       </div>
 
                       <button

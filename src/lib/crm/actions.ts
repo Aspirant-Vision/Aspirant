@@ -1851,6 +1851,82 @@ export async function linkLeadToStudentAction(
 }
 
 // ==============================================================================
+// 10B. DELETE LEADS (SINGLE & BATCH)
+// ==============================================================================
+
+export async function deleteLeadAction(
+  leadId: string
+): Promise<ApiResponse<{ id: string }>> {
+  try {
+    const admin = await requireAdmin();
+    const supabase = await createClient();
+
+    const { error } = await supabase
+      .from("leads")
+      .update({ deleted_at: new Date().toISOString() })
+      .eq("id", leadId);
+
+    if (error) {
+      return { success: false, error: { code: "DELETE_FAILED", message: error.message } };
+    }
+
+    await supabase.from("audit_logs").insert({
+      actor_id: admin.id,
+      action: "LEAD_DELETED",
+      entity_type: "leads",
+      entity_id: leadId,
+      new_values: { deleted_at: new Date().toISOString() },
+    });
+
+    revalidatePath("/admin/leads");
+    revalidatePath("/admin/my-leads");
+    revalidatePath("/admin/dashboard");
+    return { success: true, data: { id: leadId } };
+  } catch (err: unknown) {
+    const msg = (err as Error).message || "Failed to delete lead";
+    return { success: false, error: { code: "INTERNAL_ERROR", message: msg } };
+  }
+}
+
+export async function batchDeleteLeadsAction(
+  leadIds: string[]
+): Promise<ApiResponse<{ count: number }>> {
+  try {
+    const admin = await requireAdmin();
+    if (!leadIds || leadIds.length === 0) {
+      return { success: false, error: { code: "VALIDATION_ERROR", message: "No leads selected." } };
+    }
+    const supabase = await createClient();
+    const nowIso = new Date().toISOString();
+
+    const { error } = await supabase
+      .from("leads")
+      .update({ deleted_at: nowIso })
+      .in("id", leadIds);
+
+    if (error) {
+      return { success: false, error: { code: "DELETE_FAILED", message: error.message } };
+    }
+
+    await supabase.from("audit_logs").insert({
+      actor_id: admin.id,
+      action: "LEADS_BATCH_DELETED",
+      entity_type: "leads",
+      entity_id: leadIds[0],
+      new_values: { count: leadIds.length, leadIds },
+    });
+
+    revalidatePath("/admin/leads");
+    revalidatePath("/admin/my-leads");
+    revalidatePath("/admin/dashboard");
+    return { success: true, data: { count: leadIds.length } };
+  } catch (err: unknown) {
+    const msg = (err as Error).message || "Failed to delete selected leads";
+    return { success: false, error: { code: "INTERNAL_ERROR", message: msg } };
+  }
+}
+
+// ==============================================================================
 // 11. AUDITED SERVER-SIDE CSV EXPORT
 // ==============================================================================
 
