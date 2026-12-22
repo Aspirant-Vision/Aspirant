@@ -40,7 +40,7 @@ export function ScholarshipSupport() {
       title: "Merit-Based Scholarships",
       benefit: "Up to 100% Tuition Waiver",
       description:
-        "Students securing 85%+ in Class 12 or top percentiles in JEE/CAT/NEET qualify for direct institutional tuition fee waivers.",
+        "Students securing 85%+ in Class 12 or top percentiles in JEE/CAT/NEET qualify for merit-based institutional tuition fee waivers.",
       eligibility: "Based on 12th Board marks or Entrance Score",
       badge: "Highest Savings",
     },
@@ -60,7 +60,7 @@ export function ScholarshipSupport() {
       description:
         "Special grants for single girl child, defense personnel dependents, state domicile students, and national sports achievers.",
       eligibility: "Statutory verified certificates required",
-      badge: "Direct University Quota",
+      badge: "University Merit Quota",
     },
   ];
 

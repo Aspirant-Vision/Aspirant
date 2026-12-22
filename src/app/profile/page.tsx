@@ -1352,7 +1352,7 @@ export default function ProfilePage() {
                 <div className="pt-3 border-t border-slate-100">
                   <button
                     type="button"
-                    onClick={() => openModal("Direct Counsellor Callback")}
+                    onClick={() => openModal("Counsellor Callback")}
                     className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Headphones className="w-3.5 h-3.5" />
@@ -1433,7 +1433,7 @@ export default function ProfilePage() {
                           type="button"
                           onClick={() =>
                             openModal(
-                              `Direct Admission: ${item.college?.name || "Campus"}`
+                              `Admission Enquiry: ${item.college?.name || "Campus"}`
                             )
                           }
                           className="flex-1 py-2 px-3 rounded-lg bg-[#E31E2B] hover:bg-[#c81824] text-white text-[11px] font-bold transition-colors cursor-pointer"
@@ -1760,7 +1760,7 @@ export default function ProfilePage() {
                       <button
                         type="button"
                         onClick={() =>
-                          openModal(`Direct Admission: ${item.college?.name || "Campus"}`)
+                          openModal(`Admission Enquiry: ${item.college?.name || "Campus"}`)
                         }
                         className="flex-1 py-2 px-3 rounded-xl bg-[#E31E2B] hover:bg-[#c81824] text-white text-xs font-bold transition-colors cursor-pointer"
                       >
@@ -2047,7 +2047,7 @@ export default function ProfilePage() {
                     type="text"
                     value={prefExam}
                     onChange={(e) => setPrefExam(e.target.value)}
-                    placeholder="e.g., JEE Main, CAT, Direct Merit"
+                    placeholder="e.g., JEE Main, CAT, Merit-Based"
                     className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#E31E2B] text-xs font-medium outline-none"
                   />
                 </div>

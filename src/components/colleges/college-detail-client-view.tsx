@@ -409,7 +409,7 @@ export function CollegeDetailClientView({
           college.admission_start_date || college.admission_end_date
             ? `Admission window: ${college.admission_start_date || "Open Now"} to ${
                 college.admission_end_date || "Until Seats Fill"
-              }. Direct merit screening and branch counseling active.`
+              }. Merit screening and branch counseling active.`
             : "Online application screening, document verification, and 1-on-1 merit seat counseling are currently active for 2027–27 intake.",
         isUrgent: college.admission_status === "open" || college.admission_status === "closing_soon",
       },
@@ -1568,7 +1568,7 @@ export function CollegeDetailClientView({
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 {[
                   { n: "1", title: "Profile Screening", desc: "Submit 10th/12th marks & target stream" },
-                  { n: "2", title: "Entrance / Cutoff", desc: "Rank matching or direct merit review" },
+                  { n: "2", title: "Entrance / Cutoff", desc: "Rank matching or merit-based review" },
                   { n: "3", title: "Seat Allocation", desc: "1-on-1 counselling & scholarship lock" },
                   { n: "4", title: "Campus Allotment", desc: "Official offer letter & enrollment", final: true },
                 ].map((step) => (
@@ -2218,7 +2218,7 @@ export function CollegeDetailClientView({
                 Similar &amp; Partner Institutions
               </h2>
               <p className="text-sm sm:text-base text-[#687086] mt-1">
-                Explore comparable {college.college_type} campuses with verified accreditations, high placements, and direct merit counseling.
+                Explore comparable {college.college_type} campuses with verified accreditations, high placements, and personal merit counseling.
               </p>
             </div>
             <Link

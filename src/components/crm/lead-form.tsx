@@ -311,7 +311,7 @@ export function LeadForm({
               <option value="website_modal">Website Modal</option>
               <option value="organic">Organic Search</option>
               <option value="referral">Referral</option>
-              <option value="direct">Direct Contact</option>
+              <option value="direct">Personal Contact</option>
               <option value="social">Social Media</option>
               <option value="call_in">Inbound Call</option>
               <option value="event">Education Fair / Event</option>

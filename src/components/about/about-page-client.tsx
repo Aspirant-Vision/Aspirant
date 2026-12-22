@@ -459,11 +459,11 @@ export function AboutPageClient() {
                   <span>+91 99383 62938</span>
                 </a>
                 <a
-                  href="mailto:hello@aspirantvision.com"
+                  href="mailto:info@aspirantvision.com"
                   className="inline-flex items-center gap-1.5 hover:text-[#E31E2B] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#E31E2B]" />
-                  <span>hello@aspirantvision.com</span>
+                  <span>info@aspirantvision.com</span>
                 </a>
               </div>
             </div>
@@ -1242,10 +1242,10 @@ export function AboutPageClient() {
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#E31E2B] shrink-0" />
                 <a
-                  href="mailto:hello@aspirantvision.com"
+                  href="mailto:info@aspirantvision.com"
                   className="hover:text-[#E31E2B] transition-colors"
                 >
-                  hello@aspirantvision.com
+                  info@aspirantvision.com
                 </a>
               </div>
             </div>

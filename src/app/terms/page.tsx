@@ -63,7 +63,7 @@ export default function TermsOfServicePage() {
 
           <section className="space-y-3 text-sm text-[#334155] leading-relaxed">
             <h2 className="font-display text-lg font-extrabold text-[#15182D]">
-              3. Zero-Donation &amp; Direct Tuition Rule
+              3. Zero-Donation &amp; Official Tuition Rule
             </h2>
             <p>
               Aspirant Vision provides free academic counselling and does not solicit capitation or
@@ -78,8 +78,8 @@ export default function TermsOfServicePage() {
             </h2>
             <p>
               Questions regarding these terms may be sent to{" "}
-              <a href="mailto:hello@aspirantvision.com" className="text-[#E31E2B] font-bold hover:underline">
-                hello@aspirantvision.com
+              <a href="mailto:info@aspirantvision.com" className="text-[#E31E2B] font-bold hover:underline">
+                info@aspirantvision.com
               </a>
               .
             </p>

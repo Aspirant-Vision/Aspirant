@@ -702,7 +702,7 @@ export function CompareCollegesModule({
                           </span>
                         </div>
                         <div className="text-[10px] text-[#687086] truncate">
-                          {col.entrance_exams || "Direct Merit / National Cutoff"}
+                          {col.entrance_exams || "Merit-Based / National Cutoff"}
                         </div>
                       </td>
                     ))}

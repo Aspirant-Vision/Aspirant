@@ -166,9 +166,9 @@ export default async function HomePage() {
         <StudentSuccessStories />
       </ScrollReveal>
 
-      {/* SECTION 16: Direct Admission Advisory Desk */}
+      {/* SECTION 16: Personal Admission Guidance Desk */}
       <MinimalLeadForm
-        badge="Direct Admission Advisory Desk"
+        badge="Personal Admission Guidance"
         title="Need Guidance for the 2027–28 Admission Session?"
         subtitle=""
         buttonLabel="Get Admission Guidance"

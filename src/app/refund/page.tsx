@@ -60,8 +60,8 @@ export default function RefundPolicyPage() {
           <section className="space-y-2 text-sm text-[#334155] leading-relaxed pt-2 border-t border-[#E7E9F0]">
             <p>
               Need assistance with an institutional fee query? Reach us at{" "}
-              <a href="mailto:hello@aspirantvision.com" className="text-[#E31E2B] font-bold hover:underline">
-                hello@aspirantvision.com
+              <a href="mailto:info@aspirantvision.com" className="text-[#E31E2B] font-bold hover:underline">
+                info@aspirantvision.com
               </a>
               .
             </p>

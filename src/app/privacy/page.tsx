@@ -89,8 +89,8 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p>
               For privacy inquiries, Google OAuth data removal requests, or compliance questions, contact{" "}
-              <a href="mailto:hello@aspirantvision.com" className="text-[#E31E2B] font-bold hover:underline">
-                hello@aspirantvision.com
+              <a href="mailto:info@aspirantvision.com" className="text-[#E31E2B] font-bold hover:underline">
+                info@aspirantvision.com
               </a>{" "}
               or call{" "}
               <a href="tel:+919938362938" className="text-[#15182D] font-bold hover:underline">

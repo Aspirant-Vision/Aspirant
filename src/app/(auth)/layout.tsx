@@ -41,7 +41,7 @@ export default function AuthLayout({
               Shape your future with the right university.
             </h1>
             <p className="text-sm text-slate-300 leading-relaxed font-normal">
-              Direct merit counselling, official cutoff analytics, and personalized guidance for
+              Guided merit counselling, official cutoff analytics, and personalized guidance for
               India&apos;s premier institutions.
             </p>
           </div>
@@ -49,7 +49,7 @@ export default function AuthLayout({
           {/* Bottom: Minimalist Quote */}
           <div className="border-t border-white/15 pt-4 text-xs text-slate-300 max-w-md">
             <p className="italic font-light leading-relaxed">
-              &ldquo;Securing admission was direct, transparent, and completely stress-free.&rdquo;
+              &ldquo;Securing admission was simple, transparent, and completely stress-free.&rdquo;
             </p>
             <p className="mt-1 font-medium text-white/90">
               Priya Sengupta &mdash; B.Tech &apos;26

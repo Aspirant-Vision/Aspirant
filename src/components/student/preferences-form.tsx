@@ -258,7 +258,7 @@ export function PreferencesForm({ initialData }: PreferencesFormProps) {
               type="text"
               {...register("entranceExamPreference")}
               className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-red-500 focus:outline-none"
-              placeholder="e.g. Entrance Exam Merit, Direct Admission / Management Quota, Scholarship Seats"
+              placeholder="e.g. Entrance Exam Merit, Guided Admission / Management Quota, Scholarship Seats"
             />
           </div>
         </div>

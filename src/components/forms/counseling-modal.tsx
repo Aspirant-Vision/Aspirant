@@ -174,7 +174,7 @@ const AREA_PROFILES: Record<AreaKey, AreaProfile> = {
   general: {
     key: "general",
     badge: "Session 2027–27",
-    headerTitle: "Direct Admission & Merit Guidance",
+    headerTitle: "Personal Admission & Merit Guidance",
     headerImage: "/images/blogs/guide-counselling.jpg",
     defaultCourse: "",
     scoreLabel: "Latest Score / Entrance Rank (Optional)",
@@ -920,7 +920,7 @@ export function CounselingModal({
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-semibold text-emerald-700 bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/60 transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Prefer direct chat? Connect on WhatsApp</span>
+                  <span>Prefer a quick chat? Connect on WhatsApp</span>
                 </a>
               </div>
             </form>

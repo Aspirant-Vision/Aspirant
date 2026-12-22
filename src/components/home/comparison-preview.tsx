@@ -33,7 +33,7 @@ export function ComparisonPreview() {
 
             <ul className="space-y-4 pt-2">
               {[
-                "Direct placement data & CTC comparisons",
+                "Clear placement data & CTC comparisons",
                 "Transparent fee structure & scholarship analysis",
                 "Campus infrastructure & lab walkthroughs",
               ].map((feature, i) => (

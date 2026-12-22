@@ -13,7 +13,7 @@ export function TopAnnouncementBar() {
           </span>
           <span className="font-semibold text-secondary-fixed">Admissions 2025 Open:</span>
           <span className="text-white/85 text-[11px] md:text-xs">
-            Direct & Merit Seats available at KIIT, SOA, Centurion & C.V. Raman.
+            Merit &amp; Guided Seats available at KIIT, SOA, Centurion &amp; C.V. Raman.
           </span>
         </div>
 

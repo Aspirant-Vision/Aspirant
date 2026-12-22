@@ -53,7 +53,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => openModal("Footer Executive Advisory Strip")}
+              onClick={() => openModal("Talk to Counsellor")}
               className="tactile-btn-red px-4 py-2.5 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <span>Book Consultation</span>
@@ -286,16 +286,50 @@ export function Footer() {
               <div className="flex items-center gap-2 min-w-0">
                 <Mail className="w-3.5 h-3.5 text-[#FF6B6B] shrink-0" />
                 <a
-                  href="mailto:hello@aspirantvision.com"
+                  href="mailto:info@aspirantvision.com"
                   className="hover:text-white transition-colors truncate"
                 >
-                  hello@aspirantvision.com
+                  info@aspirantvision.com
                 </a>
               </div>
               <div className="flex items-center gap-2 pt-1.5 border-t border-white/10 text-[11px] text-slate-400">
                 <Clock className="w-3 h-3 text-emerald-400 shrink-0" />
                 <span>Mon–Sat • 9:30 AM – 7:30 PM</span>
               </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=HIG-86+Lumbini+Vihar+Near+Care+Hospital+Chandrasekharpur+Bhubaneswar+Odisha+751021"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-white/25 transition-all group"
+              >
+                <span className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 shadow-[0_4px_10px_rgba(227,30,43,0.35)]">
+                  <svg viewBox="0 0 32 32" className="w-5 h-5" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="pin3d" cx="35%" cy="28%" r="70%">
+                        <stop offset="0%" stopColor="#FF7B84" />
+                        <stop offset="55%" stopColor="#E31E2B" />
+                        <stop offset="100%" stopColor="#991B1B" />
+                      </radialGradient>
+                    </defs>
+                    <ellipse cx="16" cy="27.5" rx="6.5" ry="2.2" fill="rgba(0,0,0,0.45)" />
+                    <path
+                      d="M16 3C10.48 3 6 7.48 6 13c0 6.8 10 14 10 14s10-7.2 10-14C26 7.48 21.52 3 16 3z"
+                      fill="url(#pin3d)"
+                    />
+                    <circle cx="16" cy="12.5" r="4" fill="#FFFFFF" />
+                    <circle cx="14.7" cy="11.3" r="1.2" fill="#FEE2E2" />
+                  </svg>
+                </span>
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-bold text-white leading-tight group-hover:text-amber-300 transition-colors">
+                    View on Map
+                  </span>
+                  <span className="block text-[10px] text-slate-400 truncate">
+                    Get directions
+                  </span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-white shrink-0 transition-colors" />
+              </a>
             </div>
           </div>
         </div>

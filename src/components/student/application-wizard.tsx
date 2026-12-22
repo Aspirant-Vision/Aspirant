@@ -516,7 +516,7 @@ export function ApplicationWizard({
 
                     <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-xs">
                       <span className="text-[11px] text-gray-400">
-                        {cc.course?.eligibility_criteria || "Direct / Entrance eligibility"}
+                        {cc.course?.eligibility_criteria || "Merit / Entrance eligibility"}
                       </span>
                       <span
                         className={`font-bold ${isSelected ? "text-primary" : "text-gray-400"}`}

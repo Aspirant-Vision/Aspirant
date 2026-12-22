@@ -218,7 +218,7 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
               )}
             </div>
             <p className="text-[11px] text-gray-400">
-              Supported formats: JPG, PNG, WebP (Max: 2MB). Direct upload to secure storage.
+              Supported formats: JPG, PNG, WebP (Max: 2MB). Uploaded safely to secure storage.
             </p>
           </div>
         </div>

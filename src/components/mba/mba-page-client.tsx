@@ -47,7 +47,7 @@ interface BSchool {
   id: string;
   name: string;
   location: string;
-  tier: "Tier 1 Dream" | "Top Private" | "Direct Merit / High ROI";
+  tier: "Tier 1 Dream" | "Top Private" | "Merit / High ROI";
   region: "Delhi NCR" | "Mumbai & West" | "Bangalore & South" | "East & Bhubaneswar" | "National";
   nirfRank?: string;
   accreditation: string;
@@ -205,14 +205,14 @@ const TOP_BSCHOOLS: BSchool[] = [
     id: "bimtech-noida",
     name: "BIMTECH (Birla Institute of Management Technology)",
     location: "Greater Noida, Delhi NCR",
-    tier: "Direct Merit / High ROI",
+    tier: "Merit / High ROI",
     region: "Delhi NCR",
     nirfRank: "Top 50 India",
     accreditation: "AACSB Accredited | AICTE",
     avgPackage: "₹11.2 LPA",
     highestPackage: "₹24.4 LPA",
     fees: "₹14.0 Lakhs",
-    exams: ["CAT", "XAT", "CMAT", "MAT", "Direct Merit"],
+    exams: ["CAT", "XAT", "CMAT", "MAT", "Merit-Based"],
     directMeritEligible: true,
     scholarshipAvailable: true,
     image: "/images/featured_college.webp",
@@ -222,14 +222,14 @@ const TOP_BSCHOOLS: BSchool[] = [
     id: "welingkar-mumbai",
     name: "Prin. L.N. Welingkar Institute (WeSchool)",
     location: "Mumbai & Bengaluru",
-    tier: "Direct Merit / High ROI",
+    tier: "Merit / High ROI",
     region: "Mumbai & West",
     nirfRank: "#68 Management",
     accreditation: "NBA | SAQS | AICTE",
     avgPackage: "₹12.5 LPA",
     highestPackage: "₹25.4 LPA",
     fees: "₹15.0 Lakhs",
-    exams: ["CAT", "XAT", "CMAT", "ATMA", "Direct Merit"],
+    exams: ["CAT", "XAT", "CMAT", "ATMA", "Merit-Based"],
     directMeritEligible: true,
     scholarshipAvailable: true,
     image: "/images/campuses/cv-raman.png",
@@ -239,7 +239,7 @@ const TOP_BSCHOOLS: BSchool[] = [
     id: "ksom-bhubaneswar",
     name: "KIIT School of Management (KSOM)",
     location: "Bhubaneswar, Odisha",
-    tier: "Direct Merit / High ROI",
+    tier: "Merit / High ROI",
     region: "East & Bhubaneswar",
     nirfRank: "#59 Management",
     accreditation: "NAAC A++ | UGC | AICTE",
@@ -256,14 +256,14 @@ const TOP_BSCHOOLS: BSchool[] = [
     id: "bgu-bhubaneswar",
     name: "Birla Global University (BGU)",
     location: "Bhubaneswar, Odisha",
-    tier: "Direct Merit / High ROI",
+    tier: "Merit / High ROI",
     region: "East & Bhubaneswar",
     nirfRank: "Top Private Odisha",
     accreditation: "UGC Recognised | State University",
     avgPackage: "₹8.5 LPA",
     highestPackage: "₹18.0 LPA",
     fees: "₹9.2 Lakhs",
-    exams: ["CAT", "XAT", "MAT", "Direct Merit"],
+    exams: ["CAT", "XAT", "MAT", "Merit-Based"],
     directMeritEligible: true,
     scholarshipAvailable: true,
     image: "/images/campuses/soa.png",
@@ -290,14 +290,14 @@ const TOP_BSCHOOLS: BSchool[] = [
     id: "jaipuria-noida",
     name: "Jaipuria Institute of Management",
     location: "Noida / Lucknow / Jaipur",
-    tier: "Direct Merit / High ROI",
+    tier: "Merit / High ROI",
     region: "Delhi NCR",
     nirfRank: "Top 75 Management",
     accreditation: "AACSB Member | NBA | AIU",
     avgPackage: "₹11.4 LPA",
     highestPackage: "₹22.0 LPA",
     fees: "₹12.5 Lakhs",
-    exams: ["CAT", "XAT", "CMAT", "MAT", "Direct Merit"],
+    exams: ["CAT", "XAT", "CMAT", "MAT", "Merit-Based"],
     directMeritEligible: true,
     scholarshipAvailable: true,
     image: "/images/auth/campus_modern.jpg",
@@ -397,10 +397,10 @@ const EXAMS_DATA = [
     period: "Multiple Windows (Feb, May, Sept, Dec)",
     colleges: "1,000+ AICTE Approved PGDM & MBA Institutions across India",
     difficulty: "Moderate to Easy",
-    targetCutoff: "80 – 95%ile (Top PGDM Merit) | Direct Counselling Available",
+    targetCutoff: "80 – 95%ile (Top PGDM Merit) | Guided Counselling Available",
   },
   {
-    exam: "Direct Merit / Profile-Based",
+    exam: "Merit / Profile-Based",
     conductor: "Institutional Partner Admission",
     period: "Rolling Admissions (Session 2027–28)",
     colleges: "350+ Partner AICTE & UGC Recognized B-Schools",
@@ -417,7 +417,7 @@ const FAQS = [
   },
   {
     q: "Can I get admission into a top B-School if my CAT score is below 85%ile?",
-    a: "Yes, absolutely! Top institutions like Great Lakes, TAPMI, BIMTECH, Welingkar, FORE, and KSOM evaluate candidates on a holistic profile basis. They look at your 10th/12th/Graduation consistency, extra-curricular accomplishments, work experience, and performance in personal interview (GD-PI-WAT). Furthermore, Aspirant Vision provides official institutional direct counselling guidance for pre-qualified merit seats in leading accredited B-Schools.",
+    a: "Yes, absolutely! Top institutions like Great Lakes, TAPMI, BIMTECH, Welingkar, FORE, and KSOM evaluate candidates on a holistic profile basis. They look at your 10th/12th/Graduation consistency, extra-curricular accomplishments, work experience, and performance in personal interview (GD-PI-WAT). Furthermore, Aspirant Vision provides official guided counselling for pre-qualified merit seats in leading accredited B-Schools.",
   },
   {
     q: "What is the expected ROI (Return on Investment) of a 2-Year MBA/PGDM?",
@@ -494,7 +494,7 @@ export function MbaPageClient({
         ? "Tier 1 Dream"
         : c.is_featured
         ? "Top Private"
-        : "Direct Merit / High ROI";
+        : "Merit / High ROI";
 
       return {
         id: c.id,
@@ -942,7 +942,7 @@ export function MbaPageClient({
           {/* Tier Pills */}
           <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-gray-100">
             <span className="text-[11px] font-bold text-[#687086] mr-1">Category:</span>
-            {["All", "Tier 1 Dream", "Top Private", "Direct Merit / High ROI"].map((tier) => (
+            {["All", "Tier 1 Dream", "Top Private", "Merit / High ROI"].map((tier) => (
               <button
                 key={tier}
                 onClick={() => setSelectedTier(tier)}
@@ -1094,7 +1094,7 @@ export function MbaPageClient({
                 </h2>
               </div>
               <span className="text-xs font-semibold text-[#687086]">
-                Direct admission enquiries open
+                Guided admission enquiries open
               </span>
             </div>
 
@@ -1352,7 +1352,7 @@ export function MbaPageClient({
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Academic Value:</strong> Direct eligibility for government posts and Ph.D abroad.</span>
+                  <span><strong>Academic Value:</strong> Eligible for government posts and Ph.D abroad.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />

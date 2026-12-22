@@ -92,7 +92,7 @@ export function EnquiryModal({
             <div>
               <h3 className="text-base font-bold text-gray-900">Ask Counsellor / New Enquiry</h3>
               <p className="text-[11px] text-gray-500">
-                Direct enquiry to our expert admission desk
+                Personal enquiry to our admission desk
               </p>
             </div>
           </div>
@@ -172,7 +172,7 @@ export function EnquiryModal({
               {...register("message")}
               rows={4}
               className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-red-500 focus:outline-none"
-              placeholder="Tell us what you'd like guidance on: cutoffs, fee structure, scholarships, eligibility, hostel facilities, or direct admission procedures..."
+              placeholder="Tell us what you'd like guidance on: cutoffs, fee structure, scholarships, eligibility, hostel facilities, or admission procedures..."
             />
             {errors.message && (
               <p className="text-[11px] text-red-600 font-medium">{errors.message.message}</p>
