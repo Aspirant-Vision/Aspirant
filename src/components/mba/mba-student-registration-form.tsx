@@ -52,35 +52,15 @@ const INDIAN_STATES_LIST = [
 
 const CITY_OPTIONS = [
   "Bhubaneswar",
-  "Cuttack",
-  "Rourkela",
-  "Berhampur",
-  "Sambalpur",
-  "Puri",
-  "Balasore",
+  "Delhi",
+  "Mumbai",
   "Bengaluru",
   "Hyderabad",
   "Pune",
-  "Mumbai",
-  "Delhi",
-  "Noida",
-  "Gurugram",
   "Kolkata",
   "Chennai",
   "Ahmedabad",
   "Jaipur",
-  "Lucknow",
-  "Indore",
-  "Patna",
-  "Ranchi",
-  "Guwahati",
-  "Kochi",
-  "Chandigarh",
-  "Dehradun",
-  "Nagpur",
-  "Visakhapatnam",
-  "Coimbatore",
-  "Bhopal",
   "Other",
 ] as const;
 
@@ -441,33 +421,18 @@ export function MbaStudentRegistrationForm({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
-                        Email Address <span className="text-[#E31E2B]">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="student@example.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
-                        Parent / Guardian Contact
-                      </label>
-                      <input
-                        type="tel"
-                        placeholder="10-digit number"
-                        value={guardianPhone}
-                        onChange={(e) => setGuardianPhone(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
-                      />
-                    </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
+                      Email Address <span className="text-[#E31E2B]">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="student@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
