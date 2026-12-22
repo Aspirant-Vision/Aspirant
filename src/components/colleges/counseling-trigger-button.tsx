@@ -8,6 +8,7 @@ import { Sparkles, PhoneCall, GraduationCap } from "lucide-react";
 interface CounselingTriggerButtonProps {
   collegeName: string;
   imageUrl?: string | null;
+  logoUrl?: string | null;
   redirectUrl?: string | null;
   variant?: "primary" | "outline" | "white";
   size?: "sm" | "md" | "lg" | "xl";
@@ -19,6 +20,7 @@ interface CounselingTriggerButtonProps {
 export function CounselingTriggerButton({
   collegeName,
   imageUrl,
+  logoUrl,
   redirectUrl,
   variant = "primary",
   size = "md",
@@ -45,7 +47,7 @@ export function CounselingTriggerButton({
       type="button"
       variant={variant === "primary" ? "primary" : "outline"}
       size={size}
-      onClick={() => openModal(`Admission Guidance: ${collegeName}`, { imageUrl, redirectUrl })}
+      onClick={() => openModal(`Admission Guidance: ${collegeName}`, { imageUrl, logoUrl, redirectUrl })}
       className={`${getVariantStyles()} ${className}`}
     >
       {showIcon && <Sparkles className="w-4 h-4 mr-1.5" />}

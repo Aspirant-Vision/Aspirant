@@ -141,6 +141,7 @@ export function AssociatedColleges({ colleges }: AssociatedCollegesProps) {
                 <CounselingTriggerButton
                   collegeName={college.name}
                   imageUrl={bannerSrc}
+                  logoUrl={college.logo_url}
                   label="Start Application"
                   size="sm"
                   showIcon={false}

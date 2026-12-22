@@ -692,6 +692,7 @@ export function PublicCollegeCatalog({
                           onClick={() =>
                             openModal(college.name, {
                               imageUrl: college.cover_image_url || "/images/auth/auth_campus_highres.jpg",
+                              logoUrl: college.logo_url,
                             })
                           }
                           className="flex-1 text-xs font-bold border-red-200 text-[#E31E2B] hover:bg-red-50 hover:text-[#c91824] cursor-pointer"

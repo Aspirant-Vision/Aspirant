@@ -26,6 +26,7 @@ interface CounselingModalProps {
   onClose: () => void;
   initialCollege?: string;
   backgroundImageUrl?: string | null;
+  logoUrl?: string | null;
   redirectUrl?: string | null;
 }
 
@@ -415,6 +416,7 @@ export function CounselingModal({
   onClose,
   initialCollege = "",
   backgroundImageUrl = null,
+  logoUrl = null,
   redirectUrl = null,
 }: CounselingModalProps) {
   const pathname = usePathname() || "/";
@@ -564,7 +566,9 @@ export function CounselingModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Domain-Specific Simple Visual Header Banner */}
-        <div className="relative h-24 sm:h-28 w-full shrink-0 overflow-hidden bg-[#15182D]">
+        <div
+          className={`relative ${logoUrl ? "h-32 sm:h-36" : "h-24 sm:h-28"} w-full shrink-0 overflow-hidden bg-[#15182D]`}
+        >
           <Image
             src={resolvedHeaderImage}
             alt={context.college || context.area.headerTitle}
@@ -575,10 +579,21 @@ export function CounselingModal({
           <div className="absolute inset-0 bg-gradient-to-r from-[#0E132B]/95 via-[#0E132B]/78 to-[#0E132B]/40" />
 
           <div className="relative z-10 h-full px-5 py-3.5 flex items-center justify-between gap-3">
-            <div className="min-w-0 space-y-1">
+            <div className="min-w-0 space-y-2">
+              {logoUrl && (
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white p-1.5 shadow-md border border-white/40 relative overflow-hidden shrink-0">
+                  <Image
+                    src={logoUrl}
+                    alt={`${context.college || "College"} logo`}
+                    fill
+                    sizes="48px"
+                    className="object-contain p-1"
+                  />
+                </div>
+              )}
               {context.college ? (
-                <>
-                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-white leading-tight truncate">
+                <div className="space-y-0.5">
+                  <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight truncate">
                     {context.college}
                   </h2>
                   {redirectUrl && (
@@ -586,9 +601,9 @@ export function CounselingModal({
                       Submit details to visit official website
                     </p>
                   )}
-                </>
+                </div>
               ) : (
-                <>
+                <div className="space-y-0.5">
                   <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight truncate">
                     {context.area.headerTitle}
                   </h2>
@@ -597,7 +612,7 @@ export function CounselingModal({
                       ? `Regional desk for ${context.city}`
                       : "Verified cutoffs & admission guidance"}
                   </p>
-                </>
+                </div>
               )}
             </div>
 

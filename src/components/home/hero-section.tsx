@@ -324,7 +324,7 @@ export function HeroSection() {
             />
           </div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 via-slate-950/10 to-slate-950/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/15 to-slate-950/80" />
       </div>
 
       {/* 2. CENTERED HERO CONTENT LAYER */}

@@ -799,6 +799,7 @@ export function CollegeDetailClientView({
                   onClick={() =>
                     openModal(college.name, {
                       imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
+                      logoUrl: college.logo_url,
                     })
                   }
                   className="bg-white text-[#0F2A44] hover:bg-slate-100 text-sm sm:text-base font-bold px-6 py-3 rounded-xl cursor-pointer shadow-md inline-flex items-center gap-2 transition-colors"
@@ -812,6 +813,7 @@ export function CollegeDetailClientView({
                     onClick={() =>
                       openModal(college.name, {
                         imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
+                      logoUrl: college.logo_url,
                         redirectUrl: college.website_url,
                       })
                     }
@@ -1096,6 +1098,7 @@ export function CollegeDetailClientView({
             <CounselingTriggerButton
               collegeName={college.name}
               imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
+              logoUrl={college.logo_url}
               size="sm"
               label="Apply Now"
               showIcon={false}
@@ -1378,6 +1381,7 @@ export function CollegeDetailClientView({
                           onClick={() =>
                             openModal(college.name, {
                               imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
+                      logoUrl: college.logo_url,
                             })
                           }
                           className="tactile-btn-red inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl text-white mt-1 cursor-pointer"
@@ -1454,6 +1458,7 @@ export function CollegeDetailClientView({
                                 <CounselingTriggerButton
                                   collegeName={college.name}
                                   imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
+              logoUrl={college.logo_url}
                                   size="sm"
                                   label="Apply Now"
                                   showIcon={false}
@@ -1527,6 +1532,7 @@ export function CollegeDetailClientView({
                             <CounselingTriggerButton
                               collegeName={college.name}
                               imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
+              logoUrl={college.logo_url}
                               size="sm"
                               label="Apply Now"
                               showIcon={false}
@@ -2302,6 +2308,7 @@ export function CollegeDetailClientView({
                     <CounselingTriggerButton
                       collegeName={rel.name}
                       imageUrl={getCollegeCoverImage(rel.college_type, rel.cover_image_url)}
+                      logoUrl={rel.logo_url}
                       variant="primary"
                       size="sm"
                       label="Apply Now"
@@ -2335,6 +2342,7 @@ export function CollegeDetailClientView({
           onClick={() =>
             openModal(college.name, {
               imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
+                      logoUrl: college.logo_url,
             })
           }
           className="tactile-btn-red flex-1 py-2.5 px-3 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
