@@ -38,7 +38,7 @@ export function ExamsDirectoryClient({ exams }: ExamsDirectoryClientProps) {
   }, [exams, category, query]);
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC] pb-20">
+    <div className="bg-[#F7F8FC] pb-12">
       {/* Header Banner */}
       <section className="bg-[#121633] text-white relative overflow-hidden border-b border-[#E7E9F0]">
         <div className="absolute inset-0 z-0 pointer-events-none">
@@ -63,6 +63,15 @@ export function ExamsDirectoryClient({ exams }: ExamsDirectoryClientProps) {
           <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
             Explore complete syllabus patterns, official portal links, cutoff benchmarks, and accepting campuses across India&apos;s top entrance tests.
           </p>
+          <div className="pt-2">
+            <a
+              href="#mentor-desk"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#0F2A44] hover:bg-slate-100 text-xs sm:text-sm font-bold transition-colors shadow-sm"
+            >
+              <span>Talk to Mentor Desk</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </section>
 

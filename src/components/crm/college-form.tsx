@@ -1513,14 +1513,39 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
                       </select>
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-semibold text-gray-700">
                         Specialization <span className="text-gray-400">(optional)</span>
                       </label>
+                      <select
+                        defaultValue=""
+                        onChange={(e) => {
+                          if (e.target.value) {
+                            setValue(`programs.${index}.specialization` as any, e.target.value, {
+                              shouldValidate: true,
+                            });
+                          }
+                        }}
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                      >
+                        <option value="">Select specialization preset...</option>
+                        <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                        <option value="Artificial Intelligence & Machine Learning">AI &amp; Machine Learning</option>
+                        <option value="Data Science & Analytics">Data Science &amp; Analytics</option>
+                        <option value="Finance & FinTech">Finance &amp; FinTech</option>
+                        <option value="Marketing & Strategy">Marketing &amp; Strategy</option>
+                        <option value="Business Analytics">Business Analytics</option>
+                        <option value="Human Resources (HR)">Human Resources (HR)</option>
+                        <option value="Operations & Supply Chain">Operations &amp; Supply Chain</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Electrical & Electronics">Electrical &amp; Electronics</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
+                      </select>
                       <input
                         type="text"
                         {...register(`programs.${index}.specialization` as any)}
-                        placeholder="e.g. Computer Science & Engineering"
+                        placeholder="Or type custom specialization"
                         className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
                       />
                     </div>

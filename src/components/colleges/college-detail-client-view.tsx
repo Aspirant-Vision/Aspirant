@@ -794,13 +794,18 @@ export function CollegeDetailClientView({
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  href={`/colleges/${college.slug}/apply`}
+                <button
+                  type="button"
+                  onClick={() =>
+                    openModal(college.name, {
+                      imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
+                    })
+                  }
                   className="bg-white text-[#0F2A44] hover:bg-slate-100 text-sm sm:text-base font-bold px-6 py-3 rounded-xl cursor-pointer shadow-md inline-flex items-center gap-2 transition-colors"
                 >
                   <span>Apply for Admission</span>
                   <ArrowRight className="w-4 h-4" />
-                </Link>
+                </button>
                 {college.website_url && (
                   <button
                     type="button"
@@ -1368,13 +1373,18 @@ export function CollegeDetailClientView({
                           : "Try switching the category or clearing your search."}
                       </p>
                       {totalProgramsCount === 0 ? (
-                        <Link
-                          href={`/colleges/${college.slug}/apply`}
-                          className="tactile-btn-red inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl text-white mt-1"
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openModal(college.name, {
+                              imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
+                            })
+                          }
+                          className="tactile-btn-red inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl text-white mt-1 cursor-pointer"
                         >
                           <span>Request Fee Brochure</span>
                           <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                        </button>
                       ) : (
                         <button
                           type="button"
@@ -1528,102 +1538,6 @@ export function CollegeDetailClientView({
                     </div>
                   )}
                 </div>
-              </div>
-            </section>
-
-            {/* SECTION 3: COLLEGE NOTIFICATIONS & LATEST UPDATES */}
-            <section
-              id="updates"
-              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
-                <div>
-                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
-                    <BellRing className="w-5 h-5 text-[#0F2A44]" />
-                    <span>Notifications &amp; Admission Bulletin</span>
-                  </h2>
-                  <p className="text-xs text-[#687086] mt-0.5">
-                    Official admission status, exam cutoffs, and verified fee announcements.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => openModal(`Admission & Cutoff Alerts (${college.college_type}): ${college.name}`)}
-                  className="tactile-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#15182D] hover:text-[#0F2A44] text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
-                >
-                  <Bell className="w-3.5 h-3.5 text-[#0F2A44]" />
-                  <span>Subscribe to Updates</span>
-                </button>
-              </div>
-
-              {/* Segmented Filter Control */}
-              <div className="inline-flex flex-wrap items-center gap-1 bg-[#F4F6FA] p-1 rounded-xl border border-[#E7E9F0]">
-                {(["All", "Admissions", "Exams & Cutoffs", "Fees & Aid", "General"] as const).map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setNoticeFilter(cat)}
-                    className={cn(
-                      "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
-                      noticeFilter === cat
-                        ? "bg-white text-[#15182D] shadow-2xs"
-                        : "text-[#687086] hover:text-[#15182D]"
-                    )}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-
-              {/* Clean Notice Bulletin List (No colorful side strips) */}
-              <div className="rounded-2xl border border-[#E7E9F0] divide-y divide-[#E7E9F0] overflow-hidden bg-white">
-                {filteredNotices.map((notice) => {
-                  const dotColor =
-                    notice.badgeTone === "red"
-                      ? "bg-[#E31E2B]"
-                      : notice.badgeTone === "emerald"
-                      ? "bg-emerald-500"
-                      : notice.badgeTone === "amber"
-                      ? "bg-amber-500"
-                      : "bg-slate-400";
-
-                  return (
-                    <div
-                      key={notice.id}
-                      className="p-4 sm:p-5 hover:bg-[#FAFBFD] transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-3"
-                    >
-                      <div className="space-y-1.5 flex-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F4F6FA] border border-[#E7E9F0] font-bold text-[#15182D]">
-                            <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", dotColor)} />
-                            {notice.badge}
-                          </span>
-                          <span className="font-semibold text-[#687086]">{notice.category}</span>
-                          <span className="text-gray-300">•</span>
-                          <span className="text-[#687086] inline-flex items-center gap-1">
-                            <Calendar className="w-3 h-3" />
-                            {notice.dateLabel}
-                          </span>
-                        </div>
-
-                        <h3 className="font-display text-sm sm:text-[15px] font-bold text-[#15182D] leading-snug">
-                          {notice.title}
-                        </h3>
-                        <p className="text-xs text-[#687086] leading-relaxed">{notice.summary}</p>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => openModal(`Notice Enquiry: ${college.name} — ${notice.title}`)}
-                        className="text-xs font-bold text-[#0F2A44] hover:text-[#B5121B] inline-flex items-center gap-1 shrink-0 self-start sm:mt-1 cursor-pointer"
-                      >
-                        <span>Check Eligibility</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  );
-                })}
               </div>
             </section>
 
@@ -2004,6 +1918,103 @@ export function CollegeDetailClientView({
               </section>
             )}
 
+            {/* SECTION 8: COLLEGE NOTIFICATIONS & LATEST UPDATES (LAST SECTION) */}
+            <section
+              id="updates"
+              className="scroll-mt-36 bg-white rounded-2xl border border-[#E7E9F0] p-6 sm:p-8 space-y-5 shadow-2xs"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
+                <div>
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D] flex items-center gap-2">
+                    <BellRing className="w-5 h-5 text-[#0F2A44]" />
+                    <span>Notifications &amp; Admission Bulletin</span>
+                  </h2>
+                  <p className="text-xs text-[#687086] mt-0.5">
+                    Official admission status, exam cutoffs, and verified fee announcements.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => openModal(`Admission & Cutoff Alerts (${college.college_type}): ${college.name}`)}
+                  className="tactile-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#15182D] hover:text-[#0F2A44] text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
+                >
+                  <Bell className="w-3.5 h-3.5 text-[#0F2A44]" />
+                  <span>Subscribe to Updates</span>
+                </button>
+              </div>
+
+              {/* Segmented Filter Control */}
+              <div className="inline-flex flex-wrap items-center gap-1 bg-[#F4F6FA] p-1 rounded-xl border border-[#E7E9F0]">
+                {(["All", "Admissions", "Exams & Cutoffs", "Fees & Aid", "General"] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setNoticeFilter(cat)}
+                    className={cn(
+                      "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                      noticeFilter === cat
+                        ? "bg-white text-[#15182D] shadow-2xs"
+                        : "text-[#687086] hover:text-[#15182D]"
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              {/* Clean Notice Bulletin List (No colorful side strips) */}
+              <div className="rounded-2xl border border-[#E7E9F0] divide-y divide-[#E7E9F0] overflow-hidden bg-white">
+                {filteredNotices.map((notice) => {
+                  const dotColor =
+                    notice.badgeTone === "red"
+                      ? "bg-[#E31E2B]"
+                      : notice.badgeTone === "emerald"
+                      ? "bg-emerald-500"
+                      : notice.badgeTone === "amber"
+                      ? "bg-amber-500"
+                      : "bg-slate-400";
+
+                  return (
+                    <div
+                      key={notice.id}
+                      className="p-4 sm:p-5 hover:bg-[#FAFBFD] transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+                    >
+                      <div className="space-y-1.5 flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F4F6FA] border border-[#E7E9F0] font-bold text-[#15182D]">
+                            <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", dotColor)} />
+                            {notice.badge}
+                          </span>
+                          <span className="font-semibold text-[#687086]">{notice.category}</span>
+                          <span className="text-gray-300">•</span>
+                          <span className="text-[#687086] inline-flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {notice.dateLabel}
+                          </span>
+                        </div>
+
+                        <h3 className="font-display text-sm sm:text-[15px] font-bold text-[#15182D] leading-snug">
+                          {notice.title}
+                        </h3>
+                        <p className="text-xs text-[#687086] leading-relaxed">{notice.summary}</p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => openModal(`Notice Enquiry: ${college.name} — ${notice.title}`)}
+                        className="text-xs font-bold text-[#0F2A44] hover:text-[#B5121B] inline-flex items-center gap-1 shrink-0 self-start sm:mt-1 cursor-pointer"
+                      >
+                        <span>Check Eligibility</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+
           </div>
 
           {/* ======================================================== */}
@@ -2319,13 +2330,18 @@ export function CollegeDetailClientView({
           <span>WhatsApp Desk</span>
         </a>
 
-        <Link
-          href={`/colleges/${college.slug}/apply`}
-          className="tactile-btn-red flex-1 py-2.5 px-3 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-1.5"
+        <button
+          type="button"
+          onClick={() =>
+            openModal(college.name, {
+              imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
+            })
+          }
+          className="tactile-btn-red flex-1 py-2.5 px-3 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
           <span>Apply for Seat</span>
-        </Link>
+        </button>
       </div>
     </div>
   );

@@ -324,9 +324,7 @@ export function HeroSection() {
             />
           </div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/55 to-slate-950/85" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_15%,rgba(2,6,23,0.72)_100%)]" />
-        <div className="absolute inset-0 shadow-[inset_0_-90px_140px_rgba(2,6,23,0.78),inset_0_50px_100px_rgba(2,6,23,0.55)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 via-slate-950/10 to-slate-950/60" />
       </div>
 
       {/* 2. CENTERED HERO CONTENT LAYER */}
@@ -334,7 +332,7 @@ export function HeroSection() {
         <div className="max-w-3xl mx-auto text-center space-y-6 relative min-w-0">
           {/* Typewriter Headline */}
           <div className="relative z-10 min-h-[72px] sm:min-h-[120px] flex items-center justify-center">
-            <h1 className="font-display text-[26px] sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.2] tracking-tight drop-shadow-[0_6px_24px_rgba(0,0,0,0.7)]">
+            <h1 className="font-display text-[26px] sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.2] tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
               {renderHighlightedHeadline(typedText)}
               <span className="inline-block w-[3px] h-[0.9em] bg-[#FF4D58] ml-1 align-middle animate-pulse" />
             </h1>

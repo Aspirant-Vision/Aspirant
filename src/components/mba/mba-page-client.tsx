@@ -520,6 +520,13 @@ export function MbaPageClient({
   const [selectedTier, setSelectedTier] = useState<string>("All");
   const [selectedRegion, setSelectedRegion] = useState<string>("All");
   const [searchFilter, setSearchFilter] = useState<string>("");
+  const [quickListSearch, setQuickListSearch] = useState<string>("");
+
+  const quickApplyColleges = React.useMemo(() => {
+    const q = quickListSearch.trim().toLowerCase();
+    if (!q) return allColleges;
+    return allColleges.filter((c) => c.name.toLowerCase().includes(q));
+  }, [allColleges, quickListSearch]);
 
   // Hero simple inquiry state
   const [heroName, setHeroName] = useState("");
@@ -1022,23 +1029,18 @@ export function MbaPageClient({
                   <span>Details</span>
                 </Link>
 
-                {college.slug ? (
-                  <Link
-                    href={`/colleges/${college.slug}/apply`}
-                    className="tactile-btn-red py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1"
-                  >
-                    <span>Apply Now</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                ) : (
-                  <button
-                    onClick={() => openModal(`Apply for MBA / PGDM: ${college.name}`)}
-                    className="tactile-btn-red py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1"
-                  >
-                    <span>Apply Now</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    openModal(`Apply for MBA / PGDM: ${college.name}`, {
+                      imageUrl: college.image || "/images/disciplines/management.jpg",
+                    })
+                  }
+                  className="tactile-btn-red py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1 cursor-pointer"
+                >
+                  <span>Apply Now</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
           ))}
@@ -1060,6 +1062,78 @@ export function MbaPageClient({
           </div>
         )}
       </section>
+
+      {/* ======================================================== */}
+      {/* 3B. QUICK APPLY — SIMPLE COLLEGE DIRECTORY (HIGH VOLUME) */}
+      {/* ======================================================== */}
+      {allColleges.length > 0 && (
+        <section className="py-10 sm:py-12 bg-[#F7F8FC] border-t border-[#E7E9F0]">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] tracking-tight">
+                  All MBA &amp; PGDM Colleges
+                </h2>
+                <p className="text-xs sm:text-sm text-[#687086] mt-0.5">
+                  Pick a college and click Apply Now to submit your enquiry.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <div className="relative flex-1 sm:w-64">
+                  <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={quickListSearch}
+                    onChange={(e) => setQuickListSearch(e.target.value)}
+                    placeholder="Find a college..."
+                    aria-label="Find a college"
+                    className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0F2A44]/15 focus:border-[#0F2A44]"
+                  />
+                </div>
+                <span className="px-2.5 py-1.5 rounded-lg bg-white border border-gray-200 text-xs font-bold text-[#0F2A44] shrink-0">
+                  {quickApplyColleges.length}
+                </span>
+              </div>
+            </div>
+
+            {quickApplyColleges.length === 0 ? (
+              <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-xs sm:text-sm text-[#687086]">
+                No colleges match &ldquo;{quickListSearch}&rdquo;.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto pr-1 [scrollbar-gutter:stable]">
+                {quickApplyColleges.map((college) => (
+                  <div
+                    key={`quick-${college.id}`}
+                    className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 px-4 py-3 flex items-center justify-between gap-3 transition-all hover:shadow-xs"
+                  >
+                    <Link
+                      href={college.slug ? `/colleges/${college.slug}` : "/colleges"}
+                      className="text-xs sm:text-sm font-semibold text-[#15182D] hover:text-[#E31E2B] transition-colors line-clamp-1 min-w-0 flex-1"
+                      title={college.name}
+                    >
+                      {college.name}
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openModal(college.name, {
+                          imageUrl: college.image || "/images/disciplines/management.jpg",
+                        })
+                      }
+                      className="tactile-btn-red px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-white shrink-0 whitespace-nowrap cursor-pointer"
+                    >
+                      Apply Now
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* ======================================================== */}
       {/* 4. IN-DEMAND MBA SPECIALIZATIONS IN 2027–2028 */}
