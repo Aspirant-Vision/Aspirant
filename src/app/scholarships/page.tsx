@@ -7,7 +7,7 @@ import { ScholarshipLandingClient } from "@/components/scholarships/scholarship-
 export const metadata: Metadata = {
   title: "Scholarships & Tuition Fee Waivers 2027 | Aspirant Vision",
   description:
-    "Explore merit scholarships, need-based grants, and tuition fee waivers across trusted colleges in India. Quick data-only application — no document upload required.",
+    "Explore merit scholarships, need-based grants, and tuition fee waivers across trusted colleges in India with a quick online application.",
   keywords: [
     "Scholarships in India",
     "College financial aid",

@@ -114,7 +114,7 @@ const BENEFITS = [
   },
   {
     icon: ShieldCheck,
-    title: "No Document Upload",
+    title: "Simple Online Form",
     desc: "Just share your basic academic details — simple and quick.",
   },
 ];
@@ -144,8 +144,8 @@ const STEPS = [
 
 const FAQS = [
   {
-    q: "Do I need to upload any documents right now?",
-    a: "No. This form only asks for your basic contact and academic details. You can share documents later directly with the college when you confirm admission.",
+    q: "How do I apply for a scholarship?",
+    a: "Fill in the short online form with your basic contact and academic details, and our team will guide you through the matching options.",
   },
   {
     q: "Who can apply for these scholarships?",
@@ -325,7 +325,7 @@ export function ScholarshipLandingClient({
             </h1>
 
             <p className="text-sm sm:text-base text-white/95 max-w-lg leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
-              Find merit waivers and fee support at trusted colleges across India — without any document uploads.
+              Find merit waivers and fee support at trusted colleges across India with a quick online application.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -359,7 +359,7 @@ export function ScholarshipLandingClient({
           </div>
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-[#E31E2B] shrink-0" />
-            <span>No document upload needed</span>
+            <span>Quick eligibility review</span>
           </div>
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-[#E31E2B] shrink-0" />
@@ -438,7 +438,7 @@ export function ScholarshipLandingClient({
 
               <div className="pt-2 flex items-center justify-between gap-4 border-t border-gray-100">
                 <span className="text-xs text-[#687086] font-medium">
-                  No paperwork upfront
+                  Simple online application
                 </span>
                 <button
                   type="button"
@@ -864,7 +864,7 @@ export function ScholarshipLandingClient({
               Ready to check your scholarship eligibility?
             </h2>
             <p className="text-xs sm:text-sm text-white/90">
-              No document uploads. Share your details once and hear back from our team.
+              Share your details once and hear back from our team.
             </p>
           </div>
 
@@ -971,7 +971,7 @@ export function ScholarshipLandingClient({
               <div className="relative z-10 h-full px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                    No Document Upload Required
+                    Quick Online Application
                   </p>
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-white leading-tight truncate mt-0.5">
                     {selectedSchemeName || "Scholarship Application"}
@@ -1275,7 +1275,7 @@ export function ScholarshipLandingClient({
 
                   <p className="text-[11px] text-center text-gray-500 flex items-center justify-center gap-1.5 pt-0.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>No document uploads needed. Your data stays private.</span>
+                    <span>Your data stays private and confidential.</span>
                   </p>
                 </form>
               )}

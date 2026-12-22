@@ -715,7 +715,7 @@ export function MbaPageClient({
               <div className="flex flex-wrap items-center gap-5 pt-2">
                 <a
                   href="#colleges-directory"
-                  className="tactile-btn-red text-white px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2"
+                  className="bg-amber-400 hover:bg-amber-300 text-[#15182D] px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2 shadow-md transition-colors"
                 >
                   <Building2 className="w-4 h-4" />
                   <span>Explore Top B-Schools</span>
@@ -1012,24 +1012,14 @@ export function MbaPageClient({
                     </h3>
                   </div>
 
-                  {/* 2 Stats Box: Average CTC & Total Fees */}
-                  <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0]">
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-[#687086] block">
-                        Average Package
-                      </span>
-                      <span className="text-xs sm:text-sm font-extrabold text-emerald-700">
-                        {college.avgPackage}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-[#687086] block">
-                        Total Course Fees
-                      </span>
-                      <span className="text-xs sm:text-sm font-extrabold text-[#15182D]">
-                        {college.fees}
-                      </span>
-                    </div>
+                  {/* Stats Box: Average CTC (Total Course Fees removed) */}
+                  <div className="p-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0]">
+                    <span className="text-[10px] uppercase font-bold text-[#687086] block">
+                      Average Package
+                    </span>
+                    <span className="text-xs sm:text-sm font-extrabold text-emerald-700">
+                      {college.avgPackage}
+                    </span>
                   </div>
 
                   {/* Exams Accepted */}
@@ -1323,7 +1313,7 @@ export function MbaPageClient({
                 <div className="px-5 sm:px-6 pb-5">
                   <button
                     onClick={() => openModal(`MBA Specialization Counselling: ${spec.title}`)}
-                    className="pt-3.5 border-t border-slate-100 w-full text-xs font-bold text-[#0F2A44] hover:text-[#1e4976] flex items-center justify-between cursor-pointer transition-colors"
+                    className="pt-3.5 border-t border-slate-100 w-full text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center justify-between cursor-pointer transition-colors"
                   >
                     <span>Explore B-Schools for {spec.title.split(" ")[0]}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

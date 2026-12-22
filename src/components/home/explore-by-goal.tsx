@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { MinimalLeadForm } from "@/components/home/minimal-lead-form";
 import {
   Cog,
   TrendingUp,
@@ -134,50 +134,16 @@ export function ExploreByGoal() {
         })}
       </div>
 
-      {/* Section 3: Direct Academic Advisory Visual Banner */}
-      <div className="mt-6 sm:mt-10 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-sm bg-slate-900 group">
-        <div className="relative min-h-[220px] sm:min-h-[240px] w-full flex items-center">
-          <Image
-            src="/images/academic advisory.webp"
-            alt="Direct Academic Advisory - Aspirant Vision"
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="relative z-10 w-full h-full bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/45 sm:via-slate-950/65 sm:to-transparent flex items-center p-5 sm:p-10">
-            <div className="max-w-2xl space-y-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-xs">
-                Direct Academic Advisory
-              </span>
-              <h3 className="text-lg sm:text-2xl font-extrabold text-white leading-snug">
-                Not Sure Which Course or College Is Right for You?
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-lg">
-                Speak with our counsellors to compare courses, fees, and colleges that fit your goals.
-              </p>
-              <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => openModal("Direct Academic Advisory Session")}
-                  className="tactile-btn-red text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shadow-md cursor-pointer"
-                >
-                  <span>Book Counselling</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-
-                <Link
-                  href="/mba"
-                  className="bg-white hover:bg-slate-100 text-[#15182D] px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shadow-md border border-slate-200 cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#E31E2B]" />
-                  <span className="text-[#15182D] font-extrabold">Explore MBA &amp; PGDM Colleges</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#E31E2B]" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Section 3: Career Guidance Support — Inline Admission Guidance Form */}
+      <MinimalLeadForm
+        badge="Career Guidance Support"
+        title="Admission Guidance"
+        subtitle="Not sure which course or college is right for you? Share your details to compare courses, fees, and colleges."
+        buttonLabel="Get Admission Guidance"
+        source="home_career_guidance_support"
+        defaultCourse="Engineering (B.Tech / M.Tech)"
+        className="px-0 sm:px-0 lg:px-0 py-0 sm:py-0 mt-6 sm:mt-10 max-w-none"
+      />
     </section>
   );
 }
