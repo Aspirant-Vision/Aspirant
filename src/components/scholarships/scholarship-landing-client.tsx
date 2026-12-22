@@ -640,7 +640,101 @@ export function ScholarshipLandingClient({
       </section>
 
       {/* ============================================================ */}
-      {/* 5. PARTNER COLLEGES STRIP (COMPACT)                          */}
+      {/* 5. SCHOLARSHIP TRACKS (Editorial Photo Cards)                */}
+      {/* ============================================================ */}
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 space-y-6">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#E31E2B]">
+            — Two Ways To Qualify
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight mt-1">
+            Find the support that fits your story
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Card 1: Merit-Based Scholarships */}
+          <div className="group bg-white rounded-3xl border border-[#E7E9F0] overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col">
+            <div className="relative h-60 sm:h-64 w-full overflow-hidden">
+              <Image
+                src="/images/scholarships/merit_library_study.jpg"
+                alt="Student studying in a modern university library"
+                fill
+                sizes="(max-width: 1024px) 100vw, 660px"
+                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-[#0F2A44] text-[11px] font-bold shadow-sm">
+                Merit-Based
+              </span>
+            </div>
+            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D]">
+                  Rewarding strong academics
+                </h3>
+                <p className="text-sm text-[#687086] leading-relaxed">
+                  Performed well in 10th, 12th, or graduation? You could qualify for merit waivers ranging from 15% up to 100% of tuition fees.
+                </p>
+              </div>
+              <div className="pt-2 flex items-center justify-between border-t border-gray-100">
+                <span className="text-xs font-semibold text-[#687086]">
+                  10th &amp; 12th marks considered
+                </span>
+                <button
+                  type="button"
+                  onClick={() => openApplyModal("Merit-Based Scholarship")}
+                  className="text-xs sm:text-sm font-bold text-[#E31E2B] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <span>Apply for Merit</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2: Need-Based & Guided Support */}
+          <div className="group bg-white rounded-3xl border border-[#E7E9F0] overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col">
+            <div className="relative h-60 sm:h-64 w-full overflow-hidden">
+              <Image
+                src="/images/scholarships/counselor_mentorship.jpg"
+                alt="Academic counselor guiding a student"
+                fill
+                sizes="(max-width: 1024px) 100vw, 660px"
+                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-[#0F2A44] text-[11px] font-bold shadow-sm">
+                Need-Based &amp; Guided
+              </span>
+            </div>
+            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D]">
+                  Real guidance for your budget
+                </h3>
+                <p className="text-sm text-[#687086] leading-relaxed">
+                  Speak with an advisor who listens to your family&apos;s budget and helps you discover genuine fee concessions and flexible payment options.
+                </p>
+              </div>
+              <div className="pt-2 flex items-center justify-between border-t border-gray-100">
+                <span className="text-xs font-semibold text-[#687086]">
+                  1-on-1 free consultation
+                </span>
+                <button
+                  type="button"
+                  onClick={() => openApplyModal("Need-Based Financial Aid")}
+                  className="text-xs sm:text-sm font-bold text-[#E31E2B] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <span>Apply for Aid</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 5B. PARTNER COLLEGES STRIP (COMPACT)                         */}
       {/* ============================================================ */}
       {colleges.length > 0 && (
         <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
@@ -744,6 +838,68 @@ export function ScholarshipLandingClient({
               <p className="text-xs text-[#687086] leading-relaxed">{st.desc}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 6B. WHO CAN APPLY (ELIGIBILITY SNAPSHOT)                     */}
+      {/* ============================================================ */}
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+        <div className="bg-white rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#E31E2B]">
+                — Who Can Apply
+              </p>
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#15182D] tracking-tight mt-1">
+                Open to students across streams
+              </h2>
+            </div>
+            <span className="text-xs text-[#687086] font-medium">
+              UG, PG, MBA, Engineering &amp; more
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                icon: GraduationCap,
+                title: "Class 12 Students",
+                desc: "Passed or appearing in 2027 board exams.",
+              },
+              {
+                icon: Users,
+                title: "Graduates & MBA",
+                desc: "Planning MBA, PGDM, or master's programs.",
+              },
+              {
+                icon: Award,
+                title: "High Scorers",
+                desc: "Strong 10th & 12th marks boost waiver odds.",
+              },
+              {
+                icon: HeartHandshake,
+                title: "Deserving Families",
+                desc: "Need-based fee relief for lower-income homes.",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="p-4 rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0] space-y-2"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-white border border-[#E7E9F0] text-[#0F2A44] flex items-center justify-center">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="font-display font-bold text-sm text-[#15182D]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#687086] leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
