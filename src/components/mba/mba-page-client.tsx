@@ -1013,24 +1013,21 @@ export function MbaPageClient({
                     </h3>
                   </div>
 
-                  {/* Stats Box: Average CTC (Total Course Fees removed) */}
-                  <div className="p-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0]">
-                    <span className="text-[10px] uppercase font-bold text-[#687086] block">
-                      Average Package
+                  {/* Specializations Box (replaces Average Package) */}
+                  <div className="p-3 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] space-y-1.5">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#687086] block">
+                      Specializations
                     </span>
-                    <span className="text-xs sm:text-sm font-extrabold text-emerald-700">
-                      {college.avgPackage}
-                    </span>
-                  </div>
-
-                  {/* Specializations Pills */}
-                  <div>
-                    <span className="text-[11px] font-bold text-[#687086] block mb-1">
-                      Key Streams:
-                    </span>
-                    <p className="text-xs text-[#475569] line-clamp-1">
-                      {college.specializations.join(" • ")}
-                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {college.specializations.map((spec) => (
+                        <span
+                          key={spec}
+                          className="px-2 py-0.5 rounded-md bg-white border border-[#E7E9F0] text-[11px] font-semibold text-[#15182D]"
+                        >
+                          {spec}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
