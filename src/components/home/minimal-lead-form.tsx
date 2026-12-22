@@ -239,21 +239,7 @@ export function MinimalLeadForm({
                 />
               </div>
 
-              {/* Field 3: City */}
-              <div className="relative">
-                <MapPin className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  required
-                  aria-label="City"
-                  value={city}
-                  placeholder="City"
-                  onChange={(e) => setCity(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
-                />
-              </div>
-
-              {/* Field 4: State */}
+              {/* Field 3: State */}
               <div className="relative">
                 <select
                   required
@@ -269,6 +255,20 @@ export function MinimalLeadForm({
                     </option>
                   ))}
                 </select>
+              </div>
+
+              {/* Field 4: City */}
+              <div className="relative">
+                <MapPin className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  required
+                  aria-label="City"
+                  value={city}
+                  placeholder="City"
+                  onChange={(e) => setCity(e.target.value)}
+                  className="w-full pl-10 pr-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-xl border border-gray-200 bg-[#F7F8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] transition-all shadow-inner"
+                />
               </div>
 
               {/* Field 5: Preferred Course */}

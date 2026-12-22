@@ -458,17 +458,6 @@ export default function ApplyLandingPage() {
                           </select>
                         </div>
                         <div className="grid grid-cols-2 gap-3">
-                          <div className="relative">
-                            <MapPin className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                            <input
-                              type="text"
-                              required
-                              placeholder="City"
-                              value={city}
-                              onChange={(e) => setCity(e.target.value)}
-                              className="w-full pl-9 pr-2 py-3 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-sm bg-[#FAFBFD]"
-                            />
-                          </div>
                           <div>
                             <select
                               required
@@ -490,6 +479,17 @@ export default function ApplyLandingPage() {
                                 </option>
                               ))}
                             </select>
+                          </div>
+                          <div className="relative">
+                            <MapPin className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <input
+                              type="text"
+                              required
+                              placeholder="City"
+                              value={city}
+                              onChange={(e) => setCity(e.target.value)}
+                              className="w-full pl-9 pr-2 py-3 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-sm bg-[#FAFBFD]"
+                            />
                           </div>
                         </div>
                         <button

@@ -9,6 +9,7 @@ interface CounselingTriggerButtonProps {
   collegeName: string;
   imageUrl?: string | null;
   logoUrl?: string | null;
+  courseName?: string | null;
   redirectUrl?: string | null;
   variant?: "primary" | "outline" | "white";
   size?: "sm" | "md" | "lg" | "xl";
@@ -21,6 +22,7 @@ export function CounselingTriggerButton({
   collegeName,
   imageUrl,
   logoUrl,
+  courseName,
   redirectUrl,
   variant = "primary",
   size = "md",
@@ -47,7 +49,9 @@ export function CounselingTriggerButton({
       type="button"
       variant={variant === "primary" ? "primary" : "outline"}
       size={size}
-      onClick={() => openModal(`Admission Guidance: ${collegeName}`, { imageUrl, logoUrl, redirectUrl })}
+      onClick={() =>
+        openModal(`Admission Guidance: ${collegeName}`, { imageUrl, logoUrl, courseName, redirectUrl })
+      }
       className={`${getVariantStyles()} ${className}`}
     >
       {showIcon && <Sparkles className="w-4 h-4 mr-1.5" />}

@@ -911,19 +911,6 @@ export function CollegeDetailClientView({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
                           <label className="block text-[11px] font-semibold text-gray-700 mb-1">
-                            City *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            value={leadCity}
-                            placeholder="City"
-                            onChange={(e) => setLeadCity(e.target.value)}
-                            className="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[11px] font-semibold text-gray-700 mb-1">
                             State *
                           </label>
                           <select
@@ -940,6 +927,19 @@ export function CollegeDetailClientView({
                               </option>
                             ))}
                           </select>
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-semibold text-gray-700 mb-1">
+                            City *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={leadCity}
+                            placeholder="City"
+                            onChange={(e) => setLeadCity(e.target.value)}
+                            className="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:border-[#0F2A44] outline-none text-xs sm:text-sm bg-[#FAFBFD] focus:bg-white"
+                          />
                         </div>
                       </div>
                       <button
@@ -1458,7 +1458,8 @@ export function CollegeDetailClientView({
                                 <CounselingTriggerButton
                                   collegeName={college.name}
                                   imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
-              logoUrl={college.logo_url}
+                                  logoUrl={college.logo_url}
+                                  courseName={cc.course_name_override || c.name}
                                   size="sm"
                                   label="Apply Now"
                                   showIcon={false}
@@ -1532,7 +1533,8 @@ export function CollegeDetailClientView({
                             <CounselingTriggerButton
                               collegeName={college.name}
                               imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
-              logoUrl={college.logo_url}
+                              logoUrl={college.logo_url}
+                              courseName={prog.title}
                               size="sm"
                               label="Apply Now"
                               showIcon={false}
@@ -2127,21 +2129,8 @@ export function CollegeDetailClientView({
                       </div>
                     </div>
 
-                    {/* City & State */}
+                    {/* State & City */}
                     <div className="grid grid-cols-2 gap-2.5">
-                      <div>
-                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
-                          City *
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={leadCity}
-                          placeholder="City"
-                          onChange={(e) => setLeadCity(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] text-xs text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium transition-all"
-                        />
-                      </div>
                       <div>
                         <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
                           State *
@@ -2160,6 +2149,19 @@ export function CollegeDetailClientView({
                             </option>
                           ))}
                         </select>
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                          City *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={leadCity}
+                          placeholder="City"
+                          onChange={(e) => setLeadCity(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] text-xs text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium transition-all"
+                        />
                       </div>
                     </div>
 

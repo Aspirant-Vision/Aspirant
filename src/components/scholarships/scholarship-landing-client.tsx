@@ -312,25 +312,22 @@ export function ScholarshipLandingClient({
         />
         <div className="absolute inset-0 bg-black/45" />
 
-        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             {/* Left Copy */}
-            <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-sm border border-white/25 text-xs font-bold uppercase tracking-wider text-amber-300">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Aspirant Vision • Scholarships 2027</span>
-              </span>
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                Aspirant Vision • Scholarships 2027
+              </p>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-white tracking-tight leading-[1.06] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
-                Your Dream Degree.
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                Support for the future
                 <br />
-                Real Support.
-                <br />
-                <span className="text-[#FF4D58]">Zero Barriers.</span>
+                you&apos;re <span className="text-[#FF4D58]">building.</span>
               </h1>
 
-              <p className="text-sm sm:text-base text-white/95 max-w-xl leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
-                Apply for merit scholarships and tuition fee waivers across trusted colleges in India. Just share your basic details — no document upload required.
+              <p className="text-sm sm:text-base text-white/95 max-w-md leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
+                Find merit waivers and fee support at trusted colleges across India — without any document uploads.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -349,31 +346,10 @@ export function ScholarshipLandingClient({
                   Browse Schemes
                 </a>
               </div>
-
-              <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-6 max-w-md border-t border-white/25">
-                <div>
-                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                    100%
-                  </div>
-                  <div className="text-[11px] text-white/85 mt-0.5">Up to full waiver</div>
-                </div>
-                <div>
-                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                    No Docs
-                  </div>
-                  <div className="text-[11px] text-white/85 mt-0.5">Data-only form</div>
-                </div>
-                <div>
-                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                    Free
-                  </div>
-                  <div className="text-[11px] text-white/85 mt-0.5">Eligibility check</div>
-                </div>
-              </div>
             </div>
 
-            {/* Right Clean Graduate Portrait Card */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            {/* Right Clean Graduate Portrait Card (Bottom-aligned with left copy) */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
               <div className="relative w-full max-w-[420px] aspect-[4/3] rounded-3xl overflow-hidden border-2 border-white/40 shadow-2xl">
                 <Image
                   src="/images/scholarships/graduate_portrait.jpg"
@@ -1126,22 +1102,6 @@ export function ScholarshipLandingClient({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-[11px] font-bold text-gray-700 mb-1">
-                          City *
-                        </label>
-                        <div className="relative">
-                          <MapPin className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                          <input
-                            type="text"
-                            required
-                            placeholder="Enter City"
-                            value={city}
-                            onChange={(e) => setCity(e.target.value)}
-                            className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm outline-none focus:border-[#0F2A44] bg-[#FAFBFD] focus:bg-white"
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <label className="block text-[11px] font-bold text-gray-700 mb-1">
                           State *
                         </label>
                         <select
@@ -1157,6 +1117,22 @@ export function ScholarshipLandingClient({
                             </option>
                           ))}
                         </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                          City *
+                        </label>
+                        <div className="relative">
+                          <MapPin className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <input
+                            type="text"
+                            required
+                            placeholder="Enter City"
+                            value={city}
+                            onChange={(e) => setCity(e.target.value)}
+                            className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm outline-none focus:border-[#0F2A44] bg-[#FAFBFD] focus:bg-white"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>

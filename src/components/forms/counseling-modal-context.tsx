@@ -6,6 +6,7 @@ import { CounselingModal } from "./counseling-modal";
 export interface CounselingModalOptions {
   imageUrl?: string | null;
   logoUrl?: string | null;
+  courseName?: string | null;
   redirectUrl?: string | null;
 }
 
@@ -16,6 +17,7 @@ interface CounselingModalContextType {
   collegePref: string;
   imageUrl: string | null;
   logoUrl: string | null;
+  courseName: string | null;
   redirectUrl: string | null;
 }
 
@@ -26,12 +28,14 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
   const [collegePref, setCollegePref] = useState("");
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [courseName, setCourseName] = useState<string | null>(null);
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
 
   const openModal = (pref = "", options?: CounselingModalOptions) => {
     setCollegePref(pref);
     setImageUrl(options?.imageUrl || null);
     setLogoUrl(options?.logoUrl || null);
+    setCourseName(options?.courseName || null);
     setRedirectUrl(options?.redirectUrl || null);
     setIsOpen(true);
   };
@@ -41,12 +45,13 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
     setCollegePref("");
     setImageUrl(null);
     setLogoUrl(null);
+    setCourseName(null);
     setRedirectUrl(null);
   };
 
   return (
     <CounselingModalContext.Provider
-      value={{ isOpen, openModal, closeModal, collegePref, imageUrl, logoUrl, redirectUrl }}
+      value={{ isOpen, openModal, closeModal, collegePref, imageUrl, logoUrl, courseName, redirectUrl }}
     >
       {children}
       <CounselingModal
@@ -55,6 +60,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
         initialCollege={collegePref}
         backgroundImageUrl={imageUrl}
         logoUrl={logoUrl}
+        preselectedCourse={courseName}
         redirectUrl={redirectUrl}
       />
     </CounselingModalContext.Provider>

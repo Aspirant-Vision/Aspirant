@@ -27,6 +27,7 @@ interface CounselingModalProps {
   initialCollege?: string;
   backgroundImageUrl?: string | null;
   logoUrl?: string | null;
+  preselectedCourse?: string | null;
   redirectUrl?: string | null;
 }
 
@@ -417,6 +418,7 @@ export function CounselingModal({
   initialCollege = "",
   backgroundImageUrl = null,
   logoUrl = null,
+  preselectedCourse = null,
   redirectUrl = null,
 }: CounselingModalProps) {
   const pathname = usePathname() || "/";
@@ -450,9 +452,9 @@ export function CounselingModal({
       ...prev,
       city: context.city || prev.city,
       interestedCollege: context.college || "",
-      interestedCourse: context.course || "",
+      interestedCourse: preselectedCourse || context.course || "",
     }));
-  }, [isOpen, context.city, context.college, context.course]);
+  }, [isOpen, context.city, context.college, context.course, preselectedCourse]);
 
   // Include exact custom/triggered course in select dropdown if not in standard list
   const selectOptions = useMemo(() => {
@@ -490,7 +492,7 @@ export function CounselingModal({
       return;
     }
 
-    if (!formData.interestedCourse) {
+    if (!redirectUrl && !formData.interestedCourse) {
       setErrorMessage("Please select your target program / stream.");
       return;
     }
@@ -539,9 +541,7 @@ export function CounselingModal({
       } else {
         setSubmitted(true);
         if (redirectUrl && typeof window !== "undefined") {
-          setTimeout(() => {
-            window.open(redirectUrl, "_blank", "noopener,noreferrer");
-          }, 800);
+          window.open(redirectUrl, "_blank", "noopener,noreferrer");
         }
       }
     } catch (err: unknown) {
@@ -596,11 +596,15 @@ export function CounselingModal({
                   <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight truncate">
                     {context.college}
                   </h2>
-                  {redirectUrl && (
+                  {redirectUrl ? (
                     <p className="text-[11px] text-amber-300 font-semibold truncate">
                       Submit details to visit official website
                     </p>
-                  )}
+                  ) : preselectedCourse ? (
+                    <p className="text-[11px] text-amber-300 font-semibold truncate">
+                      Applying for: {preselectedCourse}
+                    </p>
+                  ) : null}
                 </div>
               ) : (
                 <div className="space-y-0.5">
@@ -736,25 +740,8 @@ export function CounselingModal({
                 </div>
               </div>
 
-              {/* City & State Row */}
+              {/* State & City Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
-                    City <span className="text-[#E31E2B]">*</span>
-                  </label>
-                  <div className="relative">
-                    <MapPin className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="text"
-                      required
-                      placeholder="Enter City"
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
-                    />
-                  </div>
-                </div>
-
                 <div>
                   <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
                     State <span className="text-[#E31E2B]">*</span>
@@ -773,32 +760,51 @@ export function CounselingModal({
                     ))}
                   </select>
                 </div>
-              </div>
 
-              {/* Academic Target Row (Dynamically selects triggered program) */}
-              <div>
-                <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
-                  Target Program / Stream <span className="text-[#E31E2B]">*</span>
-                </label>
-                <div className="relative">
-                  <GraduationCap className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <select
-                    required
-                    value={formData.interestedCourse}
-                    onChange={(e) =>
-                      setFormData({ ...formData, interestedCourse: e.target.value })
-                    }
-                    className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white font-semibold text-gray-800 cursor-pointer"
-                  >
-                    <option value="">Select Desired Program...</option>
-                    {selectOptions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
+                    City <span className="text-[#E31E2B]">*</span>
+                  </label>
+                  <div className="relative">
+                    <MapPin className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Enter City"
+                      value={formData.city}
+                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                      className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
+                    />
+                  </div>
                 </div>
               </div>
+
+              {/* Academic Target Row — Hidden when a specific course was already clicked or redirecting to official website */}
+              {!preselectedCourse && !redirectUrl && (
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
+                    Target Program / Stream <span className="text-[#E31E2B]">*</span>
+                  </label>
+                  <div className="relative">
+                    <GraduationCap className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <select
+                      required
+                      value={formData.interestedCourse}
+                      onChange={(e) =>
+                        setFormData({ ...formData, interestedCourse: e.target.value })
+                      }
+                      className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white font-semibold text-gray-800 cursor-pointer"
+                    >
+                      <option value="">Select Desired Program...</option>
+                      {selectOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
 
               {/* Consent Checkbox */}
               <label className="flex items-start gap-2.5 text-[11px] text-gray-500 cursor-pointer select-none pt-1">

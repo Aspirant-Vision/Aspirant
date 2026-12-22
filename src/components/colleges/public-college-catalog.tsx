@@ -94,7 +94,7 @@ export function PublicCollegeCatalog({
   const [sortBy, setSortBy] = useState<"featured" | "placement" | "name">("featured");
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [page, setPage] = useState(1);
-  const pageSize = 8;
+  const pageSize = 9;
 
   const locationOptions = React.useMemo(() => {
     const seen = new Set(POPULAR_STATES.map((s) => s.toLowerCase()));
@@ -535,7 +535,7 @@ export function PublicCollegeCatalog({
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {colleges.map((college) => {
                 const hasRank = Boolean(college.nirf_rank);
                 const hasNaac = Boolean(college.naac_grade);
@@ -546,7 +546,7 @@ export function PublicCollegeCatalog({
                     className="bg-white rounded-2xl border border-gray-200/90 overflow-hidden hover:border-gray-400 transition-colors flex flex-col group"
                   >
                     {/* Cover Photography */}
-                    <div className="relative h-44 w-full bg-slate-900 overflow-hidden">
+                    <div className="relative h-32 w-full bg-slate-900 overflow-hidden">
                       <Image
                         src={college.cover_image_url || "/images/auth/auth_campus_highres.jpg"}
                         alt={college.name}
@@ -602,37 +602,37 @@ export function PublicCollegeCatalog({
                         </button>
                       </div>
 
-                      {/* City & State Tag (positioned cleanly to the right of the overlapping logo) */}
-                      <div className="absolute bottom-2.5 left-[88px] right-3 text-[11px] text-white/95 font-medium flex items-center gap-1 min-w-0">
-                        <MapPin className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                      {/* City & State Tag */}
+                      <div className="absolute bottom-2 left-[68px] right-2.5 text-[10.5px] text-white/95 font-medium flex items-center gap-1 min-w-0">
+                        <MapPin className="w-3 h-3 text-red-400 shrink-0" />
                         <span className="truncate">{college.city}, {college.state}</span>
                       </div>
                     </div>
 
                     {/* Content Section */}
-                    <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                      <div className="space-y-2">
+                    <div className="p-3.5 flex-1 flex flex-col justify-between space-y-3">
+                      <div className="space-y-1.5">
                         {/* Logo & Name */}
-                        <div className="flex items-start gap-3 -mt-10 relative z-10">
-                          <div className="w-14 h-14 rounded-xl bg-white border border-gray-200 shadow-sm overflow-hidden relative shrink-0">
+                        <div className="flex items-start gap-2.5 -mt-8 relative z-10">
+                          <div className="w-11 h-11 rounded-lg bg-white border border-gray-200 shadow-sm overflow-hidden relative shrink-0">
                             {college.logo_url ? (
                               <Image
                                 src={college.logo_url}
                                 alt={college.name}
                                 fill
-                                sizes="56px"
+                                sizes="44px"
                                 className="object-contain p-1"
                               />
                             ) : (
-                              <div className="w-full h-full bg-red-50 text-[#E31E2B] flex items-center justify-center font-bold text-lg">
+                              <div className="w-full h-full bg-red-50 text-[#E31E2B] flex items-center justify-center font-bold text-base">
                                 {college.name.charAt(0)}
                               </div>
                             )}
                           </div>
 
-                          <div className="pt-8 min-w-0 flex-1">
+                          <div className="pt-6 min-w-0 flex-1">
                             <Link href={`/colleges/${college.slug}`}>
-                              <h3 className="font-bold text-sm text-gray-900 hover:text-[#E31E2B] transition-colors line-clamp-2 leading-tight">
+                              <h3 className="font-bold text-xs sm:text-[13px] text-gray-900 hover:text-[#E31E2B] transition-colors line-clamp-2 leading-tight">
                                 {college.name}
                               </h3>
                             </Link>
@@ -640,12 +640,12 @@ export function PublicCollegeCatalog({
                         </div>
 
                         {/* Stream & Ownership Badges */}
-                        <div className="flex items-center gap-2 text-xs pt-1">
-                          <span className="font-semibold text-gray-800 bg-gray-100 px-2 py-0.5 rounded-md">
+                        <div className="flex items-center gap-1.5 text-[11px] pt-0.5">
+                          <span className="font-semibold text-gray-800 bg-gray-100 px-2 py-0.5 rounded-md truncate">
                             {college.college_type}
                           </span>
                           {college.ownership_type && (
-                            <span className="text-gray-500 capitalize">
+                            <span className="text-gray-500 capitalize truncate">
                               • {college.ownership_type}
                             </span>
                           )}
@@ -653,14 +653,14 @@ export function PublicCollegeCatalog({
 
                         {/* Description */}
                         {college.short_description && (
-                          <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed pt-1">
+                          <p className="text-[11px] text-gray-600 line-clamp-2 leading-snug">
                             {college.short_description}
                           </p>
                         )}
                       </div>
 
                       {/* Placement Package Highlights */}
-                      <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                      <div className="pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px]">
                         <div>
                           <span className="text-[10px] text-gray-400 block font-medium">Avg CTC</span>
                           <span className="font-bold text-gray-900">
