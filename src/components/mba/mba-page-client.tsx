@@ -36,6 +36,7 @@ import {
   Mail,
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
+import { MbaStudentRegistrationForm } from "@/components/mba/mba-student-registration-form";
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
 import { SubmissionSuccessView } from "@/components/ui/submission-success-view";
 import type { SanityExamDocument } from "@/lib/exams/data";
@@ -1022,23 +1023,6 @@ export function MbaPageClient({
                     </span>
                   </div>
 
-                  {/* Exams Accepted */}
-                  <div>
-                    <span className="text-[11px] font-bold text-[#687086] block mb-1">
-                      Exams Accepted:
-                    </span>
-                    <div className="flex flex-wrap gap-1">
-                      {college.exams.map((exam) => (
-                        <span
-                          key={exam}
-                          className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-gray-100 text-[#15182D]"
-                        >
-                          {exam}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
                   {/* Specializations Pills */}
                   <div>
                     <span className="text-[11px] font-bold text-[#687086] block mb-1">
@@ -1414,159 +1398,8 @@ export function MbaPageClient({
         </div>
       </section>
 
-      {/* ======================================================== */}
-      {/* 7. DEDICATED INLINE ADMISSION ENQUIRY FORM */}
-      {/* ======================================================== */}
-      <section className="py-10 sm:py-16 bg-[#F8FAFC] border-b border-[#E7E9F0]">
-        <div className="max-w-[800px] mx-auto px-4 sm:px-6">
-          <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-10 bg-white border border-[#E7E9F0]">
-            <div className="text-center mb-6">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#E31E2B] block mb-1">
-                Official Admission Desk
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D]">
-                Apply for MBA / PGDM Counselling 2027–28
-              </h2>
-              <p className="text-xs sm:text-sm text-[#687086] mt-1.5">
-                Submit your profile for instant seat allotment checks and verified cutoff guidance.
-              </p>
-            </div>
-
-            {isSubmitted ? (
-              <SubmissionSuccessView
-                title="Thank You!"
-                quote="Your MBA profile has been received. Our senior admissions mentor will reach out to you shortly."
-                onReset={() => setIsSubmitted(false)}
-                whatsappMessage={`Hello Aspirant Vision, I just submitted my MBA profile evaluation inquiry.`}
-              />
-            ) : (
-              <form onSubmit={handleLeadSubmit} className="space-y-4">
-                {formError && (
-                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold">
-                    {formError}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label className="text-xs font-bold text-[#15182D] block mb-1">
-                      Full Name <span className="text-[#E31E2B]">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={leadForm.name} placeholder="Full Name"
-                      onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
-                      className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-bold text-[#15182D] block mb-1">
-                      Mobile Number (WhatsApp) <span className="text-[#E31E2B]">*</span>
-                    </label>
-                    <input
-                      type="tel" placeholder="Mobile Number"
-                      required
-                      pattern="[0-9]{10}"
-                      value={leadForm.phone}
-                      onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
-                      className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label className="text-xs font-bold text-[#15182D] block mb-1">
-                      Email Address
-                    </label>
-                    <input
-                      type="email" placeholder="Email Address"
-                      value={leadForm.email}
-                      onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })}
-                      className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-bold text-[#15182D] block mb-1">
-                      Current City / State <span className="text-[#E31E2B]">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={leadForm.city}
-                      onChange={(e) => setLeadForm({ ...leadForm, city: e.target.value })}
-                      className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none focus:border-[#E31E2B]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label className="text-xs font-bold text-[#15182D] block mb-1">
-                      Target Exam
-                    </label>
-                    <select
-                      value={leadForm.targetExam}
-                      onChange={(e) => setLeadForm({ ...leadForm, targetExam: e.target.value })}
-                      className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none"
-                    >
-                      <option value="CAT / XAT / CMAT">CAT / XAT / CMAT</option>
-                      <option value="NMAT / SNAP">NMAT / SNAP</option>
-                      <option value="MAT / ATMA">MAT / ATMA</option>
-                      <option value="Direct Merit / Non-CAT">Direct Merit / Non-CAT</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-bold text-[#15182D] block mb-1">
-                      Target Specialization
-                    </label>
-                    <select
-                      value={leadForm.preferredSpecialization}
-                      onChange={(e) =>
-                        setLeadForm({ ...leadForm, preferredSpecialization: e.target.value })
-                      }
-                      className="w-full text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] outline-none"
-                    >
-                      <option value="Finance & Fintech">Finance & Fintech</option>
-                      <option value="Marketing & Digital Strategy">Marketing & Digital Strategy</option>
-                      <option value="Business Analytics & AI">Business Analytics & AI</option>
-                      <option value="Operations & Supply Chain">Operations & Supply Chain</option>
-                      <option value="Human Resources (HR)">Human Resources (HR)</option>
-                      <option value="General Management">General Management</option>
-                    </select>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="tactile-btn-red text-white w-full py-3 px-6 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all mt-2 cursor-pointer disabled:opacity-50 shadow-md"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Submitting Admission Request...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Submit Profile for Instant Evaluation</span>
-                    </>
-                  )}
-                </button>
-
-                <p className="text-[10px] text-center text-[#687086] pt-1">
-                  By clicking submit, you agree to receive personalized MBA admission updates and cutoff insights. No spam, ever.
-                </p>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* 7. STUDENT REGISTRATION FORM (MBA & PGDM) */}
+      <MbaStudentRegistrationForm />
 
       {/* ======================================================== */}
       {/* 8. FREQUENTLY ASKED QUESTIONS (ACCORDION) */}

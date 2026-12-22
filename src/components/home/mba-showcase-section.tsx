@@ -1,13 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { useCounselingModal } from "@/components/forms/counseling-modal-context";
+import { MbaStudentRegistrationForm } from "@/components/mba/mba-student-registration-form";
 
 export function MbaShowcaseSection() {
-  const { openModal } = useCounselingModal();
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
   return (
     <section className="py-8 sm:py-12 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -37,12 +37,8 @@ export function MbaShowcaseSection() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() =>
-                openModal("MBA / PGDM Specializations", {
-                  imageUrl: "/images/disciplines/management.jpg",
-                })
-              }
-              className="tactile-btn-red px-6 py-3 rounded-xl text-white text-sm font-bold inline-flex items-center gap-2 shadow-lg cursor-pointer whitespace-nowrap"
+              onClick={() => setIsFormOpen(true)}
+              className="bg-[#E31E2B] hover:bg-[#c81420] px-6 py-3 rounded-xl text-white text-sm font-bold inline-flex items-center gap-2 shadow-lg cursor-pointer whitespace-nowrap transition-colors"
             >
               <span>Start Application</span>
               <ArrowRight className="w-4 h-4" />
@@ -56,6 +52,21 @@ export function MbaShowcaseSection() {
           </div>
         </div>
       </div>
+
+      {/* MBA & PGDM Student Registration Form Modal */}
+      {isFormOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-sm"
+          onClick={() => setIsFormOpen(false)}
+        >
+          <div
+            className="w-full max-w-[1200px] max-h-[92vh] overflow-y-auto rounded-3xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <MbaStudentRegistrationForm inModal onClose={() => setIsFormOpen(false)} />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
