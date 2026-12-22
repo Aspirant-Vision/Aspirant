@@ -162,6 +162,7 @@ export function MbaStudentRegistrationForm({
   const [guardianPhone, setGuardianPhone] = useState("");
   const [stateName, setStateName] = useState("");
   const [city, setCity] = useState("");
+  const [otherCity, setOtherCity] = useState("");
   const [currentCollege, setCurrentCollege] = useState("");
   const [address, setAddress] = useState("");
   const [selectedCourses, setSelectedCourses] = useState<string[]>(isAllMode ? [] : ["MBA"]);
@@ -195,6 +196,7 @@ export function MbaStudentRegistrationForm({
     setGuardianPhone("");
     setStateName("");
     setCity("");
+    setOtherCity("");
     setCurrentCollege("");
     setAddress("");
     setSelectedCourses(isAllMode ? [] : ["MBA"]);
@@ -223,7 +225,12 @@ export function MbaStudentRegistrationForm({
       return;
     }
     if (!stateName.trim() || !city.trim()) {
-      setErrorMsg("Please select your state and enter your city.");
+      setErrorMsg("Please select your state and city.");
+      return;
+    }
+    const resolvedCity = city === "Other" ? otherCity.trim() : city.trim();
+    if (!resolvedCity) {
+      setErrorMsg("Please enter your city name.");
       return;
     }
     if (selectedCourses.length === 0) {
@@ -261,7 +268,7 @@ export function MbaStudentRegistrationForm({
         preferredUniversity.trim() ? `Preferred University: ${preferredUniversity.trim()}` : "",
         isAllMode && examsText ? `Entrance Exams: ${examsText}` : "",
         `State: ${stateName.trim()}`,
-        `City: ${city.trim()}`,
+        `City: ${resolvedCity}`,
       ]
         .filter(Boolean)
         .join(" | ");
@@ -270,7 +277,7 @@ export function MbaStudentRegistrationForm({
         fullName: fullName.trim(),
         phone: cleanPhone,
         email: email.trim() || `student_${cleanPhone}@aspirantvision.lead`,
-        preferredLocation: `${city.trim()}, ${stateName.trim()}`,
+        preferredLocation: `${resolvedCity}, ${stateName.trim()}`,
         currentQualification: currentCollege.trim() || coursesText,
         enquiryMessage: isAllMode
           ? `[Student Registration Form] ${details}`
@@ -293,9 +300,9 @@ export function MbaStudentRegistrationForm({
   };
 
   const card = (
-    <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xl grid grid-cols-1 lg:grid-cols-12">
-      {/* LEFT PANEL: Full-Frame Student Typing Cover Image (no top/bottom clip, no shift on toggle) */}
-      <div className="relative lg:col-span-5 min-h-[280px] sm:min-h-[340px] lg:self-start lg:sticky lg:top-20 lg:h-[660px] bg-neutral-900 rounded-t-3xl lg:rounded-tr-none lg:rounded-l-3xl overflow-hidden">
+    <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      {/* LEFT PANEL: Locked Full-Height Student Typing Cover Image */}
+      <div className="relative lg:col-span-5 min-h-[280px] sm:min-h-[340px] lg:min-h-[600px] bg-neutral-900 overflow-hidden">
         <Image
           src="/images/mba/student_typing.jpg"
           alt="Student filling out enquiry form on laptop"
@@ -490,7 +497,10 @@ export function MbaStudentRegistrationForm({
                       <select
                         required
                         value={city}
-                        onChange={(e) => setCity(e.target.value)}
+                        onChange={(e) => {
+                          setCity(e.target.value);
+                          if (e.target.value !== "Other") setOtherCity("");
+                        }}
                         className="w-full pl-3 pr-7 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none cursor-pointer transition-colors"
                       >
                         <option value="">Select City</option>
@@ -500,6 +510,16 @@ export function MbaStudentRegistrationForm({
                           </option>
                         ))}
                       </select>
+                      {city === "Other" && (
+                        <input
+                          type="text"
+                          required
+                          placeholder="Enter your city name"
+                          value={otherCity}
+                          onChange={(e) => setOtherCity(e.target.value)}
+                          className="mt-1.5 w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                        />
+                      )}
                     </div>
                   </div>
 
