@@ -259,17 +259,17 @@ export function MbaStudentRegistrationForm({
   };
 
   const card = (
-    <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:items-start">
-      {/* LEFT PANEL: Fixed-Height Student Typing Cover Image (never shifts on toggle) */}
-      <div className="relative lg:col-span-5 h-[260px] sm:h-[300px] lg:h-[620px] lg:sticky lg:top-24 bg-neutral-900 overflow-hidden">
+    <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xl grid grid-cols-1 lg:grid-cols-12">
+      {/* LEFT PANEL: Full-Frame Student Typing Cover Image (no top/bottom clip, no shift on toggle) */}
+      <div className="relative lg:col-span-5 min-h-[280px] sm:min-h-[340px] lg:self-start lg:sticky lg:top-20 lg:h-[660px] bg-neutral-900 rounded-t-3xl lg:rounded-tr-none lg:rounded-l-3xl overflow-hidden">
         <Image
           src="/images/mba/student_typing.jpg"
           alt="Student filling out enquiry form on laptop"
           fill
           sizes="(max-width: 1024px) 100vw, 480px"
-          className="object-cover object-center"
+          className="object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/30" />
 
         <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between">
           <div className="inline-flex items-center gap-2.5 bg-white/95 backdrop-blur-sm rounded-xl px-3.5 py-2 w-fit shadow-md">
@@ -417,21 +417,6 @@ export function MbaStudentRegistrationForm({
 
                     <div>
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
-                        Parent / Guardian Name
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="Enter parent or guardian name"
-                        value={guardianName}
-                        onChange={(e) => setGuardianName(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         Parent / Guardian Contact
                       </label>
                       <input
@@ -442,7 +427,9 @@ export function MbaStudentRegistrationForm({
                         className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                       />
                     </div>
+                  </div>
 
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         State <span className="text-[#E31E2B]">*</span>
