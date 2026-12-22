@@ -50,6 +50,40 @@ const INDIAN_STATES_LIST = [
   "Other",
 ];
 
+const CITY_OPTIONS = [
+  "Bhubaneswar",
+  "Cuttack",
+  "Rourkela",
+  "Berhampur",
+  "Sambalpur",
+  "Puri",
+  "Balasore",
+  "Bengaluru",
+  "Hyderabad",
+  "Pune",
+  "Mumbai",
+  "Delhi",
+  "Noida",
+  "Gurugram",
+  "Kolkata",
+  "Chennai",
+  "Ahmedabad",
+  "Jaipur",
+  "Lucknow",
+  "Indore",
+  "Patna",
+  "Ranchi",
+  "Guwahati",
+  "Kochi",
+  "Chandigarh",
+  "Dehradun",
+  "Nagpur",
+  "Visakhapatnam",
+  "Coimbatore",
+  "Bhopal",
+  "Other",
+] as const;
+
 const STUDY_LOCATIONS = [
   "Bhubaneswar",
   "Bangalore",
@@ -453,14 +487,19 @@ export function MbaStudentRegistrationForm({
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         City <span className="text-[#E31E2B]">*</span>
                       </label>
-                      <input
-                        type="text"
+                      <select
                         required
-                        placeholder="Enter city"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
-                      />
+                        className="w-full pl-3 pr-7 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none cursor-pointer transition-colors"
+                      >
+                        <option value="">Select City</option>
+                        {CITY_OPTIONS.map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
 
@@ -608,54 +647,6 @@ export function MbaStudentRegistrationForm({
                       className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                     />
                   </div>
-
-                  {isAllMode && (
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        Entrance Examination
-                      </label>
-                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                        {ENTRANCE_EXAMS.map((exam) => {
-                          const active = selectedExams.includes(exam);
-                          return (
-                            <button
-                              key={exam}
-                              type="button"
-                              onClick={() => toggleItem(selectedExams, setSelectedExams, exam)}
-                              className={cn(
-                                "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer",
-                                active
-                                  ? "bg-[#0F2A44]/10 text-[#0F2A44] border-[#0F2A44]"
-                                  : "bg-[#FAFBFD] text-slate-700 border-slate-200 hover:border-[#0F2A44]/40"
-                              )}
-                            >
-                              <span
-                                className={cn(
-                                  "w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 text-[9px]",
-                                  active
-                                    ? "bg-[#0F2A44] border-[#0F2A44] text-white"
-                                    : "bg-white border-slate-300"
-                                )}
-                              >
-                                {active ? "✓" : ""}
-                              </span>
-                              <span className="truncate">{exam}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {selectedExams.includes("Other") && (
-                        <input
-                          type="text"
-                          placeholder="Specify other entrance exam"
-                          value={otherExam}
-                          onChange={(e) => setOtherExam(e.target.value)}
-                          className="mt-2 w-full sm:w-64 px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none"
-                        />
-                      )}
-                    </div>
-                  )}
                 </div>
 
                 {/* 4. STUDENT DECLARATION */}
@@ -689,7 +680,7 @@ export function MbaStudentRegistrationForm({
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Submit Registration Form</span>
+                      <span>Submit Enquiry</span>
                     </>
                   )}
                 </button>
@@ -704,8 +695,22 @@ export function MbaStudentRegistrationForm({
   }
 
   return (
-    <section className="py-8 sm:py-10 bg-[#F4F6FA] border-b border-[#E7E9F0]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">{card}</div>
+    <section className="py-10 sm:py-14 bg-[#F4F6FA] border-b border-[#E7E9F0]">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
+        <div className="text-center max-w-2xl mx-auto space-y-1.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#E31E2B]">
+            — Admission Enquiry
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
+            Tell us about your goals.
+          </h2>
+          <p className="text-xs sm:text-sm text-[#687086]">
+            Share a few quick details below and our team will reach out with the right college options for you.
+          </p>
+        </div>
+
+        {card}
+      </div>
     </section>
   );
 }
