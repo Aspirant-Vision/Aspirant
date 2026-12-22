@@ -151,6 +151,11 @@ function TopNavBarContent() {
       special: true,
     },
     {
+      name: "Scholarships",
+      href: "/scholarships",
+      active: pathname === "/scholarships" || pathname.startsWith("/scholarships/"),
+    },
+    {
       name: "Exams & Mentor Desk",
       href: "/exams",
       active:
