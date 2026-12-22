@@ -213,6 +213,7 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
 
     publicationStatus: initialData?.publication_status ?? "draft",
     isFeatured: initialData?.is_featured ?? false,
+    showInMbaAssociated: initialExtras.showInMbaAssociated,
     programs: initialExtras.programs,
     detailedFacilities: initialExtras.detailedFacilities,
     notifications: initialExtras.notifications,
@@ -1800,6 +1801,23 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
               </label>
               <p className="text-[11px] text-gray-500 pl-6">
                 Featured institutions appear highlighted in hero cards and search discovery rankings.
+              </p>
+            </div>
+
+            {/* MBA / PGDM Associated Colleges Section Toggle */}
+            <div className="p-3 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1.5">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  {...register("showInMbaAssociated")}
+                  className="w-4 h-4 text-[#0F2A44] rounded border-gray-300 focus:ring-[#0F2A44]"
+                />
+                <span className="text-xs font-bold text-[#0F2A44]">
+                  Show in MBA / PGDM Associated Colleges
+                </span>
+              </label>
+              <p className="text-[11px] text-gray-600 pl-6">
+                Displays this college in the dedicated Associated MBA &amp; PGDM Colleges section with the Enquiry Now marks form.
               </p>
             </div>
 

@@ -28,6 +28,7 @@ interface CounselingModalProps {
   backgroundImageUrl?: string | null;
   logoUrl?: string | null;
   preselectedCourse?: string | null;
+  collectMarks?: boolean;
   redirectUrl?: string | null;
 }
 
@@ -92,7 +93,7 @@ const AREA_PROFILES: Record<AreaKey, AreaProfile> = {
   management: {
     key: "management",
     badge: "Management • 2027–28",
-    headerTitle: "MBA & PGDM Admissions Advisory",
+    headerTitle: "Explore MBA & PGDM Colleges",
     headerImage: "/images/disciplines/management.jpg",
     defaultCourse: "MBA / PGDM Specializations",
     scoreLabel: "Graduation % / Exam Percentile (Optional)",
@@ -419,6 +420,7 @@ export function CounselingModal({
   backgroundImageUrl = null,
   logoUrl = null,
   preselectedCourse = null,
+  collectMarks = false,
   redirectUrl = null,
 }: CounselingModalProps) {
   const pathname = usePathname() || "/";
@@ -437,6 +439,9 @@ export function CounselingModal({
     email: "",
     city: context.city || "",
     state: "",
+    marks10th: "",
+    marks12th: "",
+    gradMarks: "",
     interestedCollege: context.college || "",
     interestedCourse: context.course || "",
     consent: true,
@@ -492,7 +497,12 @@ export function CounselingModal({
       return;
     }
 
-    if (!redirectUrl && !formData.interestedCourse) {
+    if (collectMarks && (!formData.marks10th.trim() || !formData.marks12th.trim())) {
+      setErrorMessage("Please enter both your 10th and 12th marks.");
+      return;
+    }
+
+    if (!redirectUrl && !collectMarks && !formData.interestedCourse) {
       setErrorMessage("Please select your target program / stream.");
       return;
     }
@@ -509,19 +519,30 @@ export function CounselingModal({
       const referringPage = typeof document !== "undefined" ? document.referrer : null;
       const combinedLocation = [formData.city.trim(), formData.state.trim()].filter(Boolean).join(", ");
 
+      const marksSummary = collectMarks
+        ? ` | 10th: ${formData.marks10th.trim()} | 12th: ${formData.marks12th.trim()}${
+            formData.gradMarks.trim() ? ` | Latest/Grad: ${formData.gradMarks.trim()}` : ""
+          }`
+        : "";
+
       const res = await submitPublicEnquiryAction({
         fullName: formData.name.trim(),
         email: formData.email.trim(),
         phone: cleanPhone,
         preferredLocation: combinedLocation || context.city || "India",
+        currentQualification: collectMarks
+          ? `10th: ${formData.marks10th.trim()}, 12th: ${formData.marks12th.trim()}`
+          : undefined,
         enquiryMessage: `College: ${formData.interestedCollege || "Open to counseling"} | Program: ${
-          formData.interestedCourse
-        } | City: ${formData.city.trim()} | State: ${formData.state.trim()}${
+          formData.interestedCourse || (collectMarks ? "MBA / PGDM" : "General")
+        } | State: ${formData.state.trim()} | City: ${formData.city.trim()}${marksSummary}${
           redirectUrl ? ` | Action: Official Website Visit` : ""
         }`,
         consentStatus: formData.consent,
         source: redirectUrl
           ? "official_website_gate"
+          : collectMarks
+          ? "mba_enquiry_form"
           : initialCollege
           ? `modal_${initialCollege.slice(0, 30)}`
           : "website_modal",
@@ -614,7 +635,7 @@ export function CounselingModal({
                   <p className="text-[11px] text-white/80 truncate">
                     {context.city
                       ? `Regional desk for ${context.city}`
-                      : "Verified cutoffs & admission guidance"}
+                      : "Find colleges that match your goals"}
                   </p>
                 </div>
               )}
@@ -779,8 +800,54 @@ export function CounselingModal({
                 </div>
               </div>
 
-              {/* Academic Target Row — Hidden when a specific course was already clicked or redirecting to official website */}
-              {!preselectedCourse && !redirectUrl && (
+              {/* Marks Section (shown for MBA / PGDM & Associated College Enquiry Forms) */}
+              {collectMarks && (
+                <div className="space-y-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
+                        10th Marks (%) <span className="text-[#E31E2B]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. 88%"
+                        value={formData.marks10th}
+                        onChange={(e) => setFormData({ ...formData, marks10th: e.target.value })}
+                        className="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
+                        12th Marks (%) <span className="text-[#E31E2B]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. 84%"
+                        value={formData.marks12th}
+                        onChange={(e) => setFormData({ ...formData, marks12th: e.target.value })}
+                        className="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
+                      Graduation / Latest Marks (%) <span className="text-gray-400 font-normal">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 76% or 8.0 CGPA"
+                      value={formData.gradMarks}
+                      onChange={(e) => setFormData({ ...formData, gradMarks: e.target.value })}
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#E31E2B]/10 focus:border-[#E31E2B] text-xs sm:text-[13px] outline-none transition-all bg-white"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Academic Target Row — Hidden when a specific course was already clicked, collecting marks, or redirecting to official website */}
+              {!preselectedCourse && !redirectUrl && !collectMarks && (
                 <div>
                   <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wide mb-1">
                     Target Program / Stream <span className="text-[#E31E2B]">*</span>

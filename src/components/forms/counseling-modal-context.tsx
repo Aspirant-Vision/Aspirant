@@ -7,6 +7,7 @@ export interface CounselingModalOptions {
   imageUrl?: string | null;
   logoUrl?: string | null;
   courseName?: string | null;
+  collectMarks?: boolean;
   redirectUrl?: string | null;
 }
 
@@ -18,6 +19,7 @@ interface CounselingModalContextType {
   imageUrl: string | null;
   logoUrl: string | null;
   courseName: string | null;
+  collectMarks: boolean;
   redirectUrl: string | null;
 }
 
@@ -29,6 +31,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [courseName, setCourseName] = useState<string | null>(null);
+  const [collectMarks, setCollectMarks] = useState(false);
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
 
   const openModal = (pref = "", options?: CounselingModalOptions) => {
@@ -36,6 +39,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
     setImageUrl(options?.imageUrl || null);
     setLogoUrl(options?.logoUrl || null);
     setCourseName(options?.courseName || null);
+    setCollectMarks(Boolean(options?.collectMarks));
     setRedirectUrl(options?.redirectUrl || null);
     setIsOpen(true);
   };
@@ -46,12 +50,23 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
     setImageUrl(null);
     setLogoUrl(null);
     setCourseName(null);
+    setCollectMarks(false);
     setRedirectUrl(null);
   };
 
   return (
     <CounselingModalContext.Provider
-      value={{ isOpen, openModal, closeModal, collegePref, imageUrl, logoUrl, courseName, redirectUrl }}
+      value={{
+        isOpen,
+        openModal,
+        closeModal,
+        collegePref,
+        imageUrl,
+        logoUrl,
+        courseName,
+        collectMarks,
+        redirectUrl,
+      }}
     >
       {children}
       <CounselingModal
@@ -61,6 +76,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
         backgroundImageUrl={imageUrl}
         logoUrl={logoUrl}
         preselectedCourse={courseName}
+        collectMarks={collectMarks}
         redirectUrl={redirectUrl}
       />
     </CounselingModalContext.Provider>

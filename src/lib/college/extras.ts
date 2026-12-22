@@ -65,6 +65,7 @@ export interface CollegeExtrasPayload {
   detailedFacilities: DetailedFacilityItem[];
   notifications: CollegeNotificationItem[];
   topRecruiters: string[];
+  showInMbaAssociated: boolean;
 }
 
 export function extractCollegeExtras(college: any): CollegeExtrasPayload {
@@ -103,5 +104,6 @@ export function extractCollegeExtras(college: any): CollegeExtrasPayload {
     detailedFacilities,
     notifications,
     topRecruiters,
+    showInMbaAssociated: Boolean(rawInfo.showInMbaAssociated),
   };
 }

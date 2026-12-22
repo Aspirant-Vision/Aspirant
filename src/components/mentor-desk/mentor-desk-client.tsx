@@ -236,7 +236,7 @@ export function MentorDeskClient() {
               >
                 <div>
                   <h4 className="font-display text-lg sm:text-xl font-extrabold text-[#15182D]">
-                    Request a Free Callback
+                    Request a Callback
                   </h4>
                   <p className="text-xs text-[#687086] mt-0.5">
                     Share your details and our counsellor will reach out shortly.
@@ -371,7 +371,7 @@ export function MentorDeskClient() {
                   <span>{selectedExam.stream}</span>
                 </span>
                 <h3 className="font-display text-xl font-extrabold text-white">
-                  {selectedExam.name} Counselling
+                  Talk to Counsellor
                 </h3>
               </div>
             </div>

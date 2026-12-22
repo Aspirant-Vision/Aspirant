@@ -168,6 +168,7 @@ export const collegeSchema = z.object({
   // SECTION I: Publishing Settings
   publicationStatus: z.enum(PUBLICATION_STATUSES).default("draft"),
   isFeatured: z.boolean().default(false),
+  showInMbaAssociated: z.boolean().optional(),
 
   // SECTION J: Programs & Courses
   programs: z

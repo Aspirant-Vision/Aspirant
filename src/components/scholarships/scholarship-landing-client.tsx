@@ -312,67 +312,37 @@ export function ScholarshipLandingClient({
         />
         <div className="absolute inset-0 bg-black/45" />
 
-        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-            {/* Left Copy */}
-            <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                Aspirant Vision • Scholarships 2027
-              </p>
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+          <div className="max-w-2xl space-y-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
+              Aspirant Vision • Scholarships 2027
+            </p>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
-                Support for the future
-                <br />
-                you&apos;re <span className="text-[#FF4D58]">building.</span>
-              </h1>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-extrabold text-white tracking-tight leading-[1.06] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+              Support for the future
+              <br />
+              you&apos;re <span className="text-[#FF4D58]">building.</span>
+            </h1>
 
-              <p className="text-sm sm:text-base text-white/95 max-w-md leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
-                Find merit waivers and fee support at trusted colleges across India — without any document uploads.
-              </p>
+            <p className="text-sm sm:text-base text-white/95 max-w-lg leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
+              Find merit waivers and fee support at trusted colleges across India — without any document uploads.
+            </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => openApplyModal()}
-                  className="px-6 py-3.5 rounded-xl bg-[#E31E2B] hover:bg-[#c81420] text-white text-sm font-bold inline-flex items-center gap-2 shadow-lg cursor-pointer transition-colors"
-                >
-                  <span>Apply for Scholarship</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <a
-                  href="#schemes"
-                  className="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/35 text-white text-sm font-semibold transition-colors"
-                >
-                  Browse Schemes
-                </a>
-              </div>
-            </div>
-
-            {/* Right Clean Graduate Portrait Card (Bottom-aligned with left copy) */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
-              <div className="relative w-full max-w-[420px] aspect-[4/3] rounded-3xl overflow-hidden border-2 border-white/40 shadow-2xl">
-                <Image
-                  src="/images/scholarships/graduate_portrait.jpg"
-                  alt="Indian university graduate smiling with diploma"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover object-top"
-                />
-                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-2xl px-4 py-3 text-[#15182D] shadow-lg flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#E31E2B]">
-                      Merit &amp; Need-Based
-                    </p>
-                    <p className="font-display font-bold text-xs sm:text-sm">
-                      2027–28 Applications Open
-                    </p>
-                  </div>
-                  <span className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-4 h-4" />
-                  </span>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => openApplyModal()}
+                className="px-6 py-3.5 rounded-xl bg-[#E31E2B] hover:bg-[#c81420] text-white text-sm font-bold inline-flex items-center gap-2 shadow-lg cursor-pointer transition-colors"
+              >
+                <span>Apply for Scholarship</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <a
+                href="#schemes"
+                className="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/35 text-white text-sm font-semibold transition-colors"
+              >
+                Browse Schemes
+              </a>
             </div>
           </div>
         </div>
@@ -403,22 +373,24 @@ export function ScholarshipLandingClient({
       </div>
 
       {/* ============================================================ */}
-      {/* 3. HUMANIZED OVERVIEW + BENEFITS CARD                        */}
+      {/* 3. HUMANIZED OVERVIEW + BENEFITS CARD (Equal height bottom)  */}
       {/* ============================================================ */}
       <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#E31E2B]">
-              — About The Programme
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight leading-tight">
-              A scholarship that supports your ambition.
-            </h2>
-            <p className="text-sm sm:text-base text-[#687086] leading-relaxed max-w-lg">
-              Good talent shouldn&apos;t pause because of high tuition fees. Tell us where you want to study and how you&apos;ve performed so far — we&apos;ll help match you with real waivers and grants.
-            </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#E31E2B]">
+                — About The Programme
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#15182D] tracking-tight leading-tight">
+                A scholarship that supports your ambition.
+              </h2>
+              <p className="text-sm sm:text-base text-[#687086] leading-relaxed max-w-lg">
+                Good talent shouldn&apos;t pause because of high tuition fees. Tell us where you want to study and how you&apos;ve performed so far — we&apos;ll help match you with real waivers and grants.
+              </p>
+            </div>
 
-            <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[#E7E9F0] shadow-sm">
+            <div className="relative w-full min-h-[260px] flex-1 rounded-3xl overflow-hidden border border-[#E7E9F0] shadow-sm">
               <Image
                 src="/images/scholarships/students_commons.jpg"
                 alt="Students collaborating on campus"
@@ -429,8 +401,8 @@ export function ScholarshipLandingClient({
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="bg-white rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-6 flex">
+            <div className="w-full h-full bg-white rounded-3xl border border-[#E7E9F0] p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#E31E2B]">
                   What You Get
@@ -440,7 +412,7 @@ export function ScholarshipLandingClient({
                 </h3>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 {BENEFITS.map((b) => {
                   const Icon = b.icon;
                   return (

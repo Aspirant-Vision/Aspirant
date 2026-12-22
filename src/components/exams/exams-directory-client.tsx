@@ -39,8 +39,8 @@ export function ExamsDirectoryClient({ exams }: ExamsDirectoryClientProps) {
 
   return (
     <div className="bg-[#F7F8FC] pb-12">
-      {/* Header Banner */}
-      <section className="bg-[#121633] text-white relative overflow-hidden border-b border-[#E7E9F0]">
+      {/* Header Banner (Clean background photo, no blue tint) */}
+      <section className="bg-neutral-900 text-white relative overflow-hidden border-b border-[#E7E9F0]">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/images/auth/campus_library.jpg"
@@ -48,9 +48,9 @@ export function ExamsDirectoryClient({ exams }: ExamsDirectoryClientProps) {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-30"
+            className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0C1029]/95 via-[#13183A]/85 to-[#13183A]/75" />
+          <div className="absolute inset-0 bg-black/55" />
         </div>
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-4">

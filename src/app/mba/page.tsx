@@ -28,7 +28,7 @@ export default async function MbaLandingPage() {
       supabase
         .from("colleges")
         .select(
-          "id, name, slug, city, state, college_type, ownership_type, nirf_rank, naac_grade, average_placement, highest_placement, cover_image_url, entrance_exams, is_featured"
+          "id, name, slug, city, state, college_type, ownership_type, nirf_rank, naac_grade, average_placement, highest_placement, cover_image_url, logo_url, ranking_information, entrance_exams, is_featured"
         )
         .eq("publication_status", "published")
         .is("deleted_at", null)

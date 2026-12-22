@@ -57,6 +57,8 @@ interface BSchool {
   directMeritEligible: boolean;
   scholarshipAvailable: boolean;
   image: string;
+  logoUrl?: string | null;
+  showInMbaAssociated?: boolean;
   specializations: string[];
   slug?: string;
 }
@@ -509,6 +511,8 @@ export function MbaPageClient({
         directMeritEligible: true,
         scholarshipAvailable: true,
         image: c.cover_image_url || "/images/campuses/isb.png",
+        logoUrl: c.logo_url || null,
+        showInMbaAssociated: Boolean(c.ranking_information && c.ranking_information.showInMbaAssociated),
         specializations: ["MBA", "PGDM", "Finance", "Marketing", "Business Analytics"],
       };
     });
@@ -528,11 +532,25 @@ export function MbaPageClient({
     return allColleges.filter((c) => c.name.toLowerCase().includes(q));
   }, [allColleges, quickListSearch]);
 
-  // Hero simple inquiry state
+  const associatedMbaColleges = React.useMemo(
+    () => allColleges.filter((c) => c.showInMbaAssociated),
+    [allColleges]
+  );
+
+  const INDIAN_STATES_LIST = [
+  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Delhi NCR",
+  "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala",
+  "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland",
+  "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+  "Uttar Pradesh", "Uttarakhand", "West Bengal", "Chandigarh", "Puducherry", "Other",
+];
+
+// Hero simple inquiry state
   const [heroName, setHeroName] = useState("");
   const [heroPhone, setHeroPhone] = useState("");
   const [heroEmail, setHeroEmail] = useState("");
-  const [heroExam, setHeroExam] = useState("CAT");
+  const [heroState, setHeroState] = useState("");
+  const [heroCity, setHeroCity] = useState("");
   const [heroSubmitting, setHeroSubmitting] = useState(false);
   const [heroSubmitted, setHeroSubmitted] = useState(false);
   const [heroError, setHeroError] = useState<string | null>(null);
@@ -549,6 +567,10 @@ export function MbaPageClient({
       setHeroError("Please enter a valid 10-digit mobile number.");
       return;
     }
+    if (!heroState.trim() || !heroCity.trim()) {
+      setHeroError("Please select your state and enter your city.");
+      return;
+    }
 
     setHeroSubmitting(true);
     try {
@@ -556,13 +578,14 @@ export function MbaPageClient({
         heroEmail && heroEmail.includes("@")
           ? heroEmail.trim()
           : `student_${cleanPhone.replace(/[^0-9]/g, "")}@aspirantvision.in`;
+      const combinedLocation = `${heroCity.trim()}, ${heroState.trim()}`;
 
       const res = await submitPublicEnquiryAction({
         fullName: heroName.trim(),
         phone: cleanPhone,
         email,
-        preferredLocation: "MBA Hero Direct Form",
-        enquiryMessage: `MBA / PGDM Inquiry | Appeared Exam: ${heroExam}`,
+        preferredLocation: combinedLocation,
+        enquiryMessage: `MBA / PGDM Inquiry | State: ${heroState.trim()} | City: ${heroCity.trim()}`,
         source: "MBA Hero Simple Form",
         landingPage: "/mba",
         consentStatus: true,
@@ -734,7 +757,7 @@ export function MbaPageClient({
                       title="Request Logged!"
                       quote="Our MBA specialist will reach out with verified cutoffs and B-school matches shortly."
                       onReset={() => setHeroSubmitted(false)}
-                      whatsappMessage={`Hi Aspirant Vision, I need MBA/PGDM shortlist help (Exam: ${heroExam}).`}
+                      whatsappMessage={`Hi Aspirant Vision, I need MBA/PGDM shortlist help (${heroCity}, ${heroState}).`}
                     />
                   ) : (
                     <form onSubmit={handleHeroSubmit} className="space-y-3.5">
@@ -793,28 +816,46 @@ export function MbaPageClient({
                         </div>
                       </div>
 
-                      <div>
-                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
-                          Appeared / Expected Exam *
-                        </label>
-                        <select
-                          value={heroExam}
-                          onChange={(e) => setHeroExam(e.target.value)}
-                          className="w-full text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl bg-white border border-[#CBD5E1] text-[#15182D] outline-none focus:border-[#E31E2B] cursor-pointer"
-                        >
-                          <option value="CAT">CAT (IIMs &amp; Premier B-Schools)</option>
-                          <option value="XAT">XAT (XLRI &amp; Participating Institutes)</option>
-                          <option value="NMAT">NMAT by GMAC (NMIMS &amp; Partners)</option>
-                          <option value="SNAP">SNAP (Symbiosis Schools)</option>
-                          <option value="CMAT / MAT / ATMA">CMAT / MAT / ATMA</option>
-                          <option value="None / Direct Merit">No Exam / Direct Merit Profile</option>
-                        </select>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                            State *
+                          </label>
+                          <select
+                            required
+                            value={heroState}
+                            onChange={(e) => setHeroState(e.target.value)}
+                            aria-label="State"
+                            className="w-full text-xs sm:text-sm font-semibold pl-3 pr-8 py-2.5 rounded-xl bg-white border border-[#CBD5E1] text-[#15182D] outline-none focus:border-[#E31E2B] cursor-pointer"
+                          >
+                            <option value="">Select State</option>
+                            {INDIAN_STATES_LIST.map((st) => (
+                              <option key={st} value={st}>
+                                {st}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block mb-1">
+                            City *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="Enter City"
+                            value={heroCity}
+                            onChange={(e) => setHeroCity(e.target.value)}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#15182D] placeholder:text-[#94A3B8] focus:ring-2 focus:ring-[#E31E2B]/15 focus:border-[#E31E2B] outline-none bg-white font-medium"
+                          />
+                        </div>
                       </div>
 
                       <button
                         type="submit"
                         disabled={heroSubmitting}
-                        className="tactile-btn-red text-white w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                        className="bg-[#E31E2B] hover:bg-[#c81420] text-white w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 transition-colors"
                       >
                         {heroSubmitting ? (
                           <>
@@ -823,7 +864,7 @@ export function MbaPageClient({
                           </>
                         ) : (
                           <>
-                            <span>Request Callback</span>
+                            <span>Submit Enquiry</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
                         )}
@@ -1064,6 +1105,82 @@ export function MbaPageClient({
       </section>
 
       {/* ======================================================== */}
+      {/* 3A. ASSOCIATED MBA & PGDM COLLEGES (ADMIN CONTROLLED)    */}
+      {/* ======================================================== */}
+      {associatedMbaColleges.length > 0 && (
+        <section className="py-10 sm:py-12 bg-white border-t border-[#E7E9F0]">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
+                  — Partner B-Schools
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#15182D] tracking-tight">
+                  Associated MBA &amp; PGDM Colleges
+                </h2>
+              </div>
+              <span className="text-xs font-semibold text-[#687086]">
+                Direct admission enquiries open
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {associatedMbaColleges.map((college) => (
+                <div
+                  key={`assoc-${college.id}`}
+                  className="bg-[#F7F8FC] hover:bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all hover:shadow-md"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-12 h-12 rounded-xl bg-white border border-[#E7E9F0] relative overflow-hidden flex items-center justify-center shrink-0">
+                      {college.logoUrl ? (
+                        <Image
+                          src={college.logoUrl}
+                          alt={college.name}
+                          fill
+                          sizes="48px"
+                          className="object-contain p-1.5"
+                        />
+                      ) : (
+                        <span className="font-display font-extrabold text-sm text-[#0F2A44]">
+                          {college.name.charAt(0)}
+                        </span>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <Link
+                        href={college.slug ? `/colleges/${college.slug}` : "/colleges"}
+                        className="font-display font-bold text-sm sm:text-base text-[#15182D] hover:text-[#E31E2B] transition-colors line-clamp-1 block"
+                        title={college.name}
+                      >
+                        {college.name}
+                      </Link>
+                      <p className="text-xs text-[#687086] truncate mt-0.5">
+                        {college.location}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openModal(college.name, {
+                        imageUrl: college.image || "/images/disciplines/management.jpg",
+                        logoUrl: college.logoUrl,
+                        collectMarks: true,
+                      })
+                    }
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#E31E2B] hover:bg-[#c81420] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>Enquiry Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {/* ======================================================== */}
       {/* 3B. QUICK APPLY — SIMPLE COLLEGE DIRECTORY (HIGH VOLUME) */}
       {/* ======================================================== */}
       {allColleges.length > 0 && (
@@ -1121,11 +1238,13 @@ export function MbaPageClient({
                       onClick={() =>
                         openModal(college.name, {
                           imageUrl: college.image || "/images/disciplines/management.jpg",
+                          logoUrl: college.logoUrl,
+                          collectMarks: true,
                         })
                       }
-                      className="tactile-btn-red px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-white shrink-0 whitespace-nowrap cursor-pointer"
+                      className="bg-[#E31E2B] hover:bg-[#c81420] px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-white shrink-0 whitespace-nowrap cursor-pointer transition-colors"
                     >
-                      Apply Now
+                      Enquiry Now
                     </button>
                   </div>
                 ))}
@@ -1138,10 +1257,10 @@ export function MbaPageClient({
       {/* ======================================================== */}
       {/* 4. IN-DEMAND MBA SPECIALIZATIONS IN 2027–2028 */}
       {/* ======================================================== */}
-      <section className="py-10 sm:py-16 bg-white border-y border-[#E7E9F0]">
+      <section className="py-10 sm:py-16 bg-[#F7F8FC] border-y border-[#E7E9F0]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="text-[#E31E2B] font-bold text-xs uppercase tracking-wider block mb-1">
+            <span className="text-[#0F2A44] font-bold text-xs uppercase tracking-wider block mb-1">
               — Career Trajectory Insights
             </span>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#15182D] tracking-tight">
@@ -1152,54 +1271,64 @@ export function MbaPageClient({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {SPECIALIZATIONS.map((spec) => (
               <div
                 key={spec.title}
-                className="rounded-2xl p-5 sm:p-6 bg-[#F7F8FC] border border-[#E7E9F0] hover:border-[#E31E2B]/40 hover:bg-white transition-colors flex flex-col justify-between"
+                className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#0F2A44]/40 hover:shadow-lg transition-all duration-200 flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-[#E31E2B]">
-                      {spec.demand} Demand
-                    </span>
-                    <span className="text-xs font-black text-emerald-700">{spec.salary}</span>
-                  </div>
-
-                  <h3 className="font-display text-lg font-extrabold text-[#15182D] mb-2">
-                    {spec.title}
-                  </h3>
-
-                  <p className="text-xs text-[#687086] leading-relaxed mb-4">{spec.desc}</p>
-
-                  <div className="space-y-2 border-t border-gray-200/80 pt-3">
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-[#15182D] block">
-                        Popular Roles:
+                  {/* Executive Navy-Tinted Card Header (no red) */}
+                  <div className="bg-[#0F2A44] px-5 py-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-slate-100 border border-white/20">
+                        {spec.demand} Demand
                       </span>
-                      <p className="text-xs text-[#475569] font-medium">
-                        {spec.roles.slice(0, 3).join(" • ")}
-                      </p>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/25">
+                        {spec.salary}
+                      </span>
                     </div>
 
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-[#15182D] block">
-                        Top Recruiters:
-                      </span>
-                      <p className="text-xs text-[#475569] font-medium">
-                        {spec.recruiters.slice(0, 4).join(", ")}
-                      </p>
+                    <h3 className="font-display text-lg font-extrabold text-white leading-snug">
+                      {spec.title}
+                    </h3>
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="p-5 sm:p-6 space-y-4">
+                    <p className="text-xs text-[#64748B] leading-relaxed">{spec.desc}</p>
+
+                    <div className="space-y-3 border-t border-slate-100 pt-3.5">
+                      <div>
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-[#0F2A44] block mb-0.5">
+                          Popular Roles:
+                        </span>
+                        <p className="text-xs text-[#334155] font-medium">
+                          {spec.roles.slice(0, 3).join(" • ")}
+                        </p>
+                      </div>
+
+                      <div>
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-[#0F2A44] block mb-0.5">
+                          Top Recruiters:
+                        </span>
+                        <p className="text-xs text-[#334155] font-medium">
+                          {spec.recruiters.slice(0, 4).join(", ")}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <button
-                  onClick={() => openModal(`MBA Specialization Counselling: ${spec.title}`)}
-                  className="mt-4 pt-3 border-t border-gray-200/60 w-full text-xs font-bold text-[#E31E2B] flex items-center justify-between group cursor-pointer"
-                >
-                  <span>Explore B-Schools for {spec.title.split(" ")[0]}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                <div className="px-5 sm:px-6 pb-5">
+                  <button
+                    onClick={() => openModal(`MBA Specialization Counselling: ${spec.title}`)}
+                    className="pt-3.5 border-t border-slate-100 w-full text-xs font-bold text-[#0F2A44] hover:text-[#1e4976] flex items-center justify-between cursor-pointer transition-colors"
+                  >
+                    <span>Explore B-Schools for {spec.title.split(" ")[0]}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>

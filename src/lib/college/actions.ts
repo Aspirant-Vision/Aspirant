@@ -76,6 +76,7 @@ export async function createCollegeAction(
       detailedFacilities: data.detailedFacilities || [],
       notifications: data.notifications || [],
       topRecruiters: data.topRecruiters || [],
+      showInMbaAssociated: Boolean(data.showInMbaAssociated),
     };
 
     const { data: inserted, error: insertError } = await supabase
@@ -252,6 +253,7 @@ export async function updateCollegeAction(
       detailedFacilities: data.detailedFacilities || [],
       notifications: data.notifications || [],
       topRecruiters: data.topRecruiters || [],
+      showInMbaAssociated: Boolean(data.showInMbaAssociated),
     };
 
     const { error: updateError } = await supabase
