@@ -72,10 +72,10 @@ function SectionBar({
 }) {
   return (
     <div className="flex items-center gap-2.5 bg-[#0F2A44] text-white rounded-lg overflow-hidden">
-      <div className="bg-[#E31E2B] px-3 py-2.5 flex items-center justify-center shrink-0">
-        <Icon className="w-4 h-4 text-white" />
+      <div className="bg-[#E31E2B] px-2.5 py-1.5 flex items-center justify-center shrink-0">
+        <Icon className="w-3.5 h-3.5 text-white" />
       </div>
-      <span className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider pr-4">
+      <span className="text-[11px] font-extrabold uppercase tracking-wider pr-3">
         {title}
       </span>
     </div>
@@ -221,7 +221,7 @@ export function MbaStudentRegistrationForm({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/35" />
 
-        <div className="relative z-10 h-full p-6 sm:p-8 flex flex-col justify-between">
+        <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between">
           <div className="inline-flex items-center gap-2.5 bg-white/95 backdrop-blur-sm rounded-xl px-3.5 py-2 w-fit shadow-md">
             <Image
               src="/images/logo/aspirant_vision_real_logo.png"
@@ -248,7 +248,7 @@ export function MbaStudentRegistrationForm({
       </div>
 
       {/* RIGHT PANEL: Form Body */}
-      <div className="relative lg:col-span-7 p-5 sm:p-8">
+      <div className="relative lg:col-span-7 p-4 sm:p-5">
         {inModal && onClose && (
           <button
             type="button"
@@ -269,7 +269,7 @@ export function MbaStudentRegistrationForm({
                 )}.`}
               />
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-7">
+              <form onSubmit={handleSubmit} className="space-y-3.5">
                 {errorMsg && (
                   <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-[#C81420] font-semibold">
                     {errorMsg}
@@ -277,12 +277,12 @@ export function MbaStudentRegistrationForm({
                 )}
 
                 {/* 1. STUDENT PERSONAL INFORMATION */}
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <SectionBar icon={User} title="Student Personal Information" />
 
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-2">
                     <div className="md:col-span-7">
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         Student Full Name <span className="text-[#E31E2B]">*</span>
                       </label>
                       <input
@@ -291,12 +291,12 @@ export function MbaStudentRegistrationForm({
                         placeholder="Enter full name"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                       />
                     </div>
 
                     <div className="md:col-span-5">
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         Gender
                       </label>
                       <div className="grid grid-cols-3 gap-2">
@@ -306,7 +306,7 @@ export function MbaStudentRegistrationForm({
                             type="button"
                             onClick={() => setGender(g)}
                             className={cn(
-                              "py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer",
+                              "py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer",
                               gender === g
                                 ? "bg-[#0F2A44] text-white border-[#0F2A44]"
                                 : "bg-[#FAFBFD] text-slate-700 border-slate-200 hover:border-[#0F2A44]/40"
@@ -319,9 +319,9 @@ export function MbaStudentRegistrationForm({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         Student Mobile Number <span className="text-[#E31E2B]">*</span>
                       </label>
                       <input
@@ -330,12 +330,12 @@ export function MbaStudentRegistrationForm({
                         placeholder="10-digit mobile number"
                         value={mobile}
                         onChange={(e) => setMobile(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         WhatsApp Number
                       </label>
                       <input
@@ -343,14 +343,14 @@ export function MbaStudentRegistrationForm({
                         placeholder="Same or alternate WhatsApp"
                         value={whatsapp}
                         onChange={(e) => setWhatsapp(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         Email Address <span className="text-[#E31E2B]">*</span>
                       </label>
                       <input
@@ -359,12 +359,12 @@ export function MbaStudentRegistrationForm({
                         placeholder="student@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         Parent / Guardian Name
                       </label>
                       <input
@@ -372,14 +372,14 @@ export function MbaStudentRegistrationForm({
                         placeholder="Enter parent or guardian name"
                         value={guardianName}
                         onChange={(e) => setGuardianName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         Parent / Guardian Contact
                       </label>
                       <input
@@ -387,19 +387,19 @@ export function MbaStudentRegistrationForm({
                         placeholder="10-digit number"
                         value={guardianPhone}
                         onChange={(e) => setGuardianPhone(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         State <span className="text-[#E31E2B]">*</span>
                       </label>
                       <select
                         required
                         value={stateName}
                         onChange={(e) => setStateName(e.target.value)}
-                        className="w-full pl-3.5 pr-8 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none cursor-pointer transition-colors"
+                        className="w-full pl-3 pr-7 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none cursor-pointer transition-colors"
                       >
                         <option value="">Select State</option>
                         {INDIAN_STATES_LIST.map((st) => (
@@ -411,7 +411,7 @@ export function MbaStudentRegistrationForm({
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                         City <span className="text-[#E31E2B]">*</span>
                       </label>
                       <input
@@ -420,13 +420,13 @@ export function MbaStudentRegistrationForm({
                         placeholder="Enter city"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                       Currently Studied School / College Name
                     </label>
                     <input
@@ -434,16 +434,16 @@ export function MbaStudentRegistrationForm({
                       placeholder="Enter your current college or school name"
                       value={currentCollege}
                       onChange={(e) => setCurrentCollege(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                      className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 {/* 2. COURSE INTERESTED IN (ONLY MBA & PGDM) */}
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <SectionBar icon={GraduationCap} title="Course Interested In" />
 
-                  <div className="grid grid-cols-2 gap-3.5 max-w-md">
+                  <div className="grid grid-cols-2 gap-2.5 max-w-sm">
                     {COURSES.map((course) => {
                       const active = selectedCourses.includes(course);
                       return (
@@ -452,7 +452,7 @@ export function MbaStudentRegistrationForm({
                           type="button"
                           onClick={() => toggleItem(selectedCourses, setSelectedCourses, course)}
                           className={cn(
-                            "flex items-center gap-3 px-4 py-3.5 rounded-xl border text-sm font-bold transition-all cursor-pointer",
+                            "flex items-center gap-3 px-3 py-2 rounded-lg border text-xs font-bold transition-all cursor-pointer",
                             active
                               ? "bg-[#0F2A44] text-white border-[#0F2A44] shadow-sm"
                               : "bg-[#FAFBFD] text-slate-800 border-slate-200 hover:border-[#0F2A44]/40"
@@ -476,14 +476,14 @@ export function MbaStudentRegistrationForm({
                 </div>
 
                 {/* 3. ADMISSION PREFERENCES (NO ENTRANCE EXAM) */}
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <SectionBar icon={MapPin} title="Admission Preferences" />
 
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-2">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
                       Preferred Study Location
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {STUDY_LOCATIONS.map((loc) => {
                         const active = selectedLocations.includes(loc);
                         return (
@@ -494,7 +494,7 @@ export function MbaStudentRegistrationForm({
                               toggleItem(selectedLocations, setSelectedLocations, loc)
                             }
                             className={cn(
-                              "flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer",
+                              "flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer",
                               active
                                 ? "bg-[#0F2A44]/10 text-[#0F2A44] border-[#0F2A44]"
                                 : "bg-[#FAFBFD] text-slate-700 border-slate-200 hover:border-[#0F2A44]/40"
@@ -528,7 +528,7 @@ export function MbaStudentRegistrationForm({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                       Preferred University / Institution
                     </label>
                     <input
@@ -536,16 +536,16 @@ export function MbaStudentRegistrationForm({
                       placeholder="Enter preferred college or university (optional)"
                       value={preferredUniversity}
                       onChange={(e) => setPreferredUniversity(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                      className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 {/* 4. STUDENT DECLARATION */}
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <SectionBar icon={CheckSquare} title="Student Declaration" />
 
-                  <label className="flex items-start gap-3 p-4 rounded-xl bg-[#FAFBFD] border border-slate-200 cursor-pointer select-none">
+                  <label className="flex items-start gap-3 p-2.5 rounded-lg bg-[#FAFBFD] border border-slate-200 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       required
@@ -553,7 +553,7 @@ export function MbaStudentRegistrationForm({
                       onChange={(e) => setDeclaration(e.target.checked)}
                       className="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#E31E2B] focus:ring-[#E31E2B]"
                     />
-                    <span className="text-xs sm:text-[13px] text-slate-600 leading-relaxed italic">
+                    <span className="text-[11px] text-slate-600 leading-snug italic">
                       I hereby declare that the information provided above is true and correct to the best of my knowledge. I agree to receive career guidance and admission-related assistance from Aspirant Vision India via call, SMS, WhatsApp or email.
                     </span>
                   </label>
@@ -562,7 +562,7 @@ export function MbaStudentRegistrationForm({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#E31E2B] hover:bg-[#c81420] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 shadow-lg"
+                  className="w-full py-2.5 px-5 rounded-xl bg-[#E31E2B] hover:bg-[#c81420] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 shadow-lg"
                 >
                   {isSubmitting ? (
                     <>
@@ -587,7 +587,7 @@ export function MbaStudentRegistrationForm({
   }
 
   return (
-    <section className="py-12 sm:py-16 bg-[#F4F6FA] border-b border-[#E7E9F0]">
+    <section className="py-8 sm:py-10 bg-[#F4F6FA] border-b border-[#E7E9F0]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">{card}</div>
     </section>
   );
