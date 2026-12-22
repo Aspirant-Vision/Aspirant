@@ -56,7 +56,7 @@ export function AssociatedColleges({ colleges }: AssociatedCollegesProps) {
           const bannerSrc =
             college.cover_image_url ||
             college.logo_url ||
-            "/images/hero/campus_golden_hour.webp";
+            "/images/auth/campus_modern.jpg";
           const accreditation = college.nirf_rank
             ? `#${college.nirf_rank} NIRF`
             : college.naac_grade
