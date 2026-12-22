@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
 import { SubmissionSuccessView } from "@/components/ui/submission-success-view";
+import { MbaStudentRegistrationForm } from "@/components/mba/mba-student-registration-form";
 
 /* ------------------------------------------------------------------ */
 /* DATA                                                                */
@@ -84,7 +85,7 @@ const STEPS = [
   { icon: Search, title: "Share your goals", desc: "Tell us your course, score, and preferred city." },
   { icon: Headphones, title: "Talk to a counsellor", desc: "Get a shortlist with verified fees and cutoffs." },
   { icon: FileText, title: "Apply on time", desc: "We help with forms, documents, and deadlines." },
-  { icon: GraduationCap, title: "Confirm your seat", desc: "Finish formalities and get campus-ready." },
+  { icon: GraduationCap, title: "Get enrolled", desc: "Finish formalities and get campus-ready." },
 ];
 
 const CAMPUS_LIFE = [
@@ -766,6 +767,9 @@ export default function ApplyLandingPage() {
           })}
         </div>
       </section>
+
+      {/* 5B. FULL STUDENT REGISTRATION FORM (PDF) */}
+      <MbaStudentRegistrationForm mode="all" />
 
       {/* ============================================================ */}
       {/* 6. CAMPUS LIFE — BENTO GALLERY                               */}

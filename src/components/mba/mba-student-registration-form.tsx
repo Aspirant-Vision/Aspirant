@@ -61,7 +61,32 @@ const STUDY_LOCATIONS = [
   "Other",
 ] as const;
 
-const COURSES = ["MBA", "PGDM"] as const;
+const MBA_COURSES = ["MBA", "PGDM"] as const;
+const ALL_COURSES = [
+  "B.Tech",
+  "BBA",
+  "BCA",
+  "B.Com",
+  "LAW",
+  "MBA",
+  "MCA",
+  "M.Tech",
+  "PGDM",
+  "Other",
+] as const;
+
+const ENTRANCE_EXAMS = [
+  "JEE Main",
+  "OJEE",
+  "CAT",
+  "MAT",
+  "XAT",
+  "CMAT",
+  "CUET",
+  "NEET",
+  "CLAT",
+  "Other",
+] as const;
 
 function SectionBar({
   icon: Icon,
@@ -84,11 +109,16 @@ function SectionBar({
 
 export function MbaStudentRegistrationForm({
   inModal = false,
+  mode = "mba",
   onClose,
 }: {
   inModal?: boolean;
+  mode?: "mba" | "all";
   onClose?: () => void;
 } = {}) {
+  const isAllMode = mode === "all";
+  const courseList = isAllMode ? ALL_COURSES : MBA_COURSES;
+
   const [fullName, setFullName] = useState("");
   const [gender, setGender] = useState<"Male" | "Female" | "Other" | "">("");
   const [mobile, setMobile] = useState("");
@@ -99,10 +129,14 @@ export function MbaStudentRegistrationForm({
   const [stateName, setStateName] = useState("");
   const [city, setCity] = useState("");
   const [currentCollege, setCurrentCollege] = useState("");
-  const [selectedCourses, setSelectedCourses] = useState<string[]>(["MBA"]);
+  const [address, setAddress] = useState("");
+  const [selectedCourses, setSelectedCourses] = useState<string[]>(isAllMode ? [] : ["MBA"]);
+  const [otherCourse, setOtherCourse] = useState("");
   const [selectedLocations, setSelectedLocations] = useState<string[]>([]);
   const [otherLocation, setOtherLocation] = useState("");
   const [preferredUniversity, setPreferredUniversity] = useState("");
+  const [selectedExams, setSelectedExams] = useState<string[]>([]);
+  const [otherExam, setOtherExam] = useState("");
   const [declaration, setDeclaration] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -128,10 +162,14 @@ export function MbaStudentRegistrationForm({
     setStateName("");
     setCity("");
     setCurrentCollege("");
-    setSelectedCourses(["MBA"]);
+    setAddress("");
+    setSelectedCourses(isAllMode ? [] : ["MBA"]);
+    setOtherCourse("");
     setSelectedLocations([]);
     setOtherLocation("");
     setPreferredUniversity("");
+    setSelectedExams([]);
+    setOtherExam("");
     setDeclaration(false);
     setErrorMsg(null);
     setIsSubmitted(false);
@@ -155,7 +193,9 @@ export function MbaStudentRegistrationForm({
       return;
     }
     if (selectedCourses.length === 0) {
-      setErrorMsg("Please select MBA, PGDM, or both.");
+      setErrorMsg(
+        isAllMode ? "Please select at least one course." : "Please select MBA, PGDM, or both."
+      );
       return;
     }
     if (!declaration) {
@@ -165,19 +205,27 @@ export function MbaStudentRegistrationForm({
 
     setIsSubmitting(true);
     try {
+      const coursesText = selectedCourses
+        .map((c) => (c === "Other" && otherCourse.trim() ? `Other (${otherCourse.trim()})` : c))
+        .join(", ");
       const locs = selectedLocations
         .map((l) => (l === "Other" && otherLocation.trim() ? `Other (${otherLocation.trim()})` : l))
         .join(", ");
+      const examsText = selectedExams
+        .map((ex) => (ex === "Other" && otherExam.trim() ? `Other (${otherExam.trim()})` : ex))
+        .join(", ");
 
       const details = [
-        `Courses: ${selectedCourses.join(", ")}`,
+        `Courses: ${coursesText}`,
         gender ? `Gender: ${gender}` : "",
         whatsapp.trim() ? `WhatsApp: ${whatsapp.trim()}` : "",
         guardianName.trim() ? `Parent/Guardian: ${guardianName.trim()}` : "",
         guardianPhone.trim() ? `Guardian Contact: ${guardianPhone.trim()}` : "",
         currentCollege.trim() ? `Current School/College: ${currentCollege.trim()}` : "",
+        isAllMode && address.trim() ? `Address: ${address.trim()}` : "",
         locs ? `Preferred Study Locations: ${locs}` : "",
         preferredUniversity.trim() ? `Preferred University: ${preferredUniversity.trim()}` : "",
+        isAllMode && examsText ? `Entrance Exams: ${examsText}` : "",
         `State: ${stateName.trim()}`,
         `City: ${city.trim()}`,
       ]
@@ -189,10 +237,12 @@ export function MbaStudentRegistrationForm({
         phone: cleanPhone,
         email: email.trim() || `student_${cleanPhone}@aspirantvision.lead`,
         preferredLocation: `${city.trim()}, ${stateName.trim()}`,
-        currentQualification: currentCollege.trim() || selectedCourses.join(" / "),
-        enquiryMessage: `[MBA/PGDM Student Registration Form] ${details}`,
-        source: "mba_student_registration_form",
-        landingPage: "/mba",
+        currentQualification: currentCollege.trim() || coursesText,
+        enquiryMessage: isAllMode
+          ? `[Student Registration Form] ${details}`
+          : `[MBA/PGDM Student Registration Form] ${details}`,
+        source: isAllMode ? "apply_student_registration_form" : "mba_student_registration_form",
+        landingPage: isAllMode ? "/apply" : "/mba",
         consentStatus: true,
       });
 
@@ -209,12 +259,12 @@ export function MbaStudentRegistrationForm({
   };
 
   const card = (
-    <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-      {/* LEFT PANEL: Full-Height Student Typing Cover Image */}
-      <div className="relative lg:col-span-5 min-h-[260px] lg:min-h-full bg-neutral-900 overflow-hidden">
+    <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:items-start">
+      {/* LEFT PANEL: Fixed-Height Student Typing Cover Image (never shifts on toggle) */}
+      <div className="relative lg:col-span-5 h-[260px] sm:h-[300px] lg:h-[620px] lg:sticky lg:top-24 bg-neutral-900 overflow-hidden">
         <Image
           src="/images/mba/student_typing.jpg"
-          alt="Student filling out registration form on laptop"
+          alt="Student filling out enquiry form on laptop"
           fill
           sizes="(max-width: 1024px) 100vw, 480px"
           className="object-cover object-center"
@@ -235,13 +285,15 @@ export function MbaStudentRegistrationForm({
           <div className="space-y-2 pt-16">
             <div className="h-1 w-10 rounded-full bg-[#E31E2B]" />
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase leading-tight drop-shadow-sm">
-              Student Registration Form
+              Enquiry Form
             </h2>
             <p className="text-xs sm:text-sm font-medium text-amber-300 italic">
               Start Your Journey Towards a Successful Career
             </p>
             <p className="text-xs text-white/85 leading-relaxed pt-1 max-w-xs">
-              Share your details once to receive tailored MBA &amp; PGDM college options and admission support.
+              {isAllMode
+                ? "Share your details once to receive tailored college options and admission support across India."
+                : "Share your details once to receive tailored MBA & PGDM college options and admission support."}
             </p>
           </div>
         </div>
@@ -437,14 +489,34 @@ export function MbaStudentRegistrationForm({
                       className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                     />
                   </div>
+
+                  {isAllMode && (
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
+                        Address
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Enter your residential address (optional)"
+                        value={address}
+                        onChange={(e) => setAddress(e.target.value)}
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
+                      />
+                    </div>
+                  )}
                 </div>
 
-                {/* 2. COURSE INTERESTED IN (ONLY MBA & PGDM) */}
+                {/* 2. COURSE INTERESTED IN */}
                 <div className="space-y-2">
                   <SectionBar icon={GraduationCap} title="Course Interested In" />
 
-                  <div className="grid grid-cols-2 gap-2.5 max-w-sm">
-                    {COURSES.map((course) => {
+                  <div
+                    className={cn(
+                      "grid gap-2",
+                      isAllMode ? "grid-cols-2 sm:grid-cols-5" : "grid-cols-2 max-w-sm"
+                    )}
+                  >
+                    {courseList.map((course) => {
                       const active = selectedCourses.includes(course);
                       return (
                         <button
@@ -452,7 +524,7 @@ export function MbaStudentRegistrationForm({
                           type="button"
                           onClick={() => toggleItem(selectedCourses, setSelectedCourses, course)}
                           className={cn(
-                            "flex items-center gap-3 px-3 py-2 rounded-lg border text-xs font-bold transition-all cursor-pointer",
+                            "flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition-all cursor-pointer",
                             active
                               ? "bg-[#0F2A44] text-white border-[#0F2A44] shadow-sm"
                               : "bg-[#FAFBFD] text-slate-800 border-slate-200 hover:border-[#0F2A44]/40"
@@ -460,7 +532,7 @@ export function MbaStudentRegistrationForm({
                         >
                           <span
                             className={cn(
-                              "w-4 h-4 rounded border flex items-center justify-center shrink-0 text-[10px]",
+                              "w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 text-[9px]",
                               active
                                 ? "bg-[#E31E2B] border-[#E31E2B] text-white"
                                 : "bg-white border-slate-300"
@@ -468,11 +540,21 @@ export function MbaStudentRegistrationForm({
                           >
                             {active ? "✓" : ""}
                           </span>
-                          <span>{course}</span>
+                          <span className="truncate">{course}</span>
                         </button>
                       );
                     })}
                   </div>
+
+                  {isAllMode && selectedCourses.includes("Other") && (
+                    <input
+                      type="text"
+                      placeholder="Specify other course"
+                      value={otherCourse}
+                      onChange={(e) => setOtherCourse(e.target.value)}
+                      className="w-full sm:w-64 px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none"
+                    />
+                  )}
                 </div>
 
                 {/* 3. ADMISSION PREFERENCES (NO ENTRANCE EXAM) */}
@@ -539,6 +621,54 @@ export function MbaStudentRegistrationForm({
                       className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none transition-colors"
                     />
                   </div>
+
+                  {isAllMode && (
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Entrance Examination
+                      </label>
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        {ENTRANCE_EXAMS.map((exam) => {
+                          const active = selectedExams.includes(exam);
+                          return (
+                            <button
+                              key={exam}
+                              type="button"
+                              onClick={() => toggleItem(selectedExams, setSelectedExams, exam)}
+                              className={cn(
+                                "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer",
+                                active
+                                  ? "bg-[#0F2A44]/10 text-[#0F2A44] border-[#0F2A44]"
+                                  : "bg-[#FAFBFD] text-slate-700 border-slate-200 hover:border-[#0F2A44]/40"
+                              )}
+                            >
+                              <span
+                                className={cn(
+                                  "w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 text-[9px]",
+                                  active
+                                    ? "bg-[#0F2A44] border-[#0F2A44] text-white"
+                                    : "bg-white border-slate-300"
+                                )}
+                              >
+                                {active ? "✓" : ""}
+                              </span>
+                              <span className="truncate">{exam}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {selectedExams.includes("Other") && (
+                        <input
+                          type="text"
+                          placeholder="Specify other entrance exam"
+                          value={otherExam}
+                          onChange={(e) => setOtherExam(e.target.value)}
+                          className="mt-2 w-full sm:w-64 px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-[#FAFBFD] focus:bg-white focus:border-[#0F2A44] outline-none"
+                        />
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* 4. STUDENT DECLARATION */}

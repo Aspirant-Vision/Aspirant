@@ -6,37 +6,37 @@ import {
   ArrowRight,
   Check,
   Compass,
-  FileCheck2,
   FileText,
   GraduationCap,
-  Laptop,
+  Headphones,
+  Search,
 } from "lucide-react";
 import { useCounselingModal } from "@/components/forms/counseling-modal-context";
 
 const JOURNEY_STEPS = [
   {
-    icon: Laptop,
+    icon: Search,
     tag: "Stage 01",
-    title: "Apply online",
-    desc: "Check eligibility and complete the official application.",
+    title: "Share your goals",
+    desc: "Tell us your course, score, and preferred city.",
+  },
+  {
+    icon: Headphones,
+    tag: "Stage 02",
+    title: "Talk to a counsellor",
+    desc: "Get a shortlist with verified fees and cutoffs.",
   },
   {
     icon: FileText,
-    tag: "Stage 02",
-    title: "Upload documents",
-    desc: "Keep your photograph, signature, and academic documents ready.",
-  },
-  {
-    icon: FileCheck2,
     tag: "Stage 03",
-    title: "Entrance exam",
-    desc: "Follow the syllabus, admit card, and test instructions.",
+    title: "Apply on time",
+    desc: "We help with forms, documents, and deadlines.",
   },
   {
     icon: GraduationCap,
     tag: "Stage 04",
-    title: "Counselling & allotment",
-    desc: "Check your result and follow the published counselling process.",
+    title: "Get enrolled",
+    desc: "Finish formalities and get campus-ready.",
   },
 ];
 
