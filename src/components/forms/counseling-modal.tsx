@@ -575,7 +575,7 @@ export function CounselingModal({
     }
   };
 
-  const resolvedHeaderImage = backgroundImageUrl || "/images/auth/campus_modern.jpg";
+  const resolvedHeaderImage = backgroundImageUrl || "/images/modal/counsellor_cover.jpg";
 
   return (
     <div
@@ -597,7 +597,7 @@ export function CounselingModal({
             sizes="520px"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E132B]/95 via-[#0E132B]/78 to-[#0E132B]/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25" />
 
           <div className="relative z-10 h-full px-5 py-3.5 flex items-center justify-between gap-3">
             <div className="min-w-0 space-y-2">
