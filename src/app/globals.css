@@ -45,13 +45,7 @@
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.tactile-card:hover {
-  border-color: rgba(227, 30, 43, 0.3);
-  box-shadow: 
-    0 2px 4px rgba(23, 27, 82, 0.04),
-    0 8px 16px -4px rgba(23, 27, 82, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-}
+/* Card hover animations disabled site-wide */
 
 .tactile-pill {
   background: linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%);
@@ -129,12 +123,7 @@
   transition: border-color 0.15s ease;
 }
 
-.tactile-icon-box:hover {
-  border-color: rgba(227, 30, 43, 0.4);
-  box-shadow: 
-    0 4px 12px rgba(227, 30, 43, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-}
+/* Icon box hover animations disabled site-wide */
 
 /* Glassmorphism Surface */
 .glass-card {
@@ -269,4 +258,32 @@
 
 .animate-step-fill {
   animation: step-fill 3.5s linear;
+}
+
+@keyframes hero-zoom-forward {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.14);
+  }
+}
+
+.animate-hero-zoom-forward {
+  animation: hero-zoom-forward 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hero-content-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-content-reveal {
+  animation: hero-content-reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

@@ -10,6 +10,7 @@ interface CounselingTriggerButtonProps {
   imageUrl?: string | null;
   logoUrl?: string | null;
   courseName?: string | null;
+  courseOptions?: string[] | null;
   redirectUrl?: string | null;
   variant?: "primary" | "outline" | "white";
   size?: "sm" | "md" | "lg" | "xl";
@@ -23,6 +24,7 @@ export function CounselingTriggerButton({
   imageUrl,
   logoUrl,
   courseName,
+  courseOptions,
   redirectUrl,
   variant = "primary",
   size = "md",
@@ -50,7 +52,13 @@ export function CounselingTriggerButton({
       variant={variant === "primary" ? "primary" : "outline"}
       size={size}
       onClick={() =>
-        openModal(`Admission Guidance: ${collegeName}`, { imageUrl, logoUrl, courseName, redirectUrl })
+        openModal(`Admission Guidance: ${collegeName}`, {
+          imageUrl,
+          logoUrl,
+          courseName,
+          courseOptions,
+          redirectUrl,
+        })
       }
       className={`${getVariantStyles()} ${className}`}
     >

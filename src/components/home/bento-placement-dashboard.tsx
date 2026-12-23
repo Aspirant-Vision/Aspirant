@@ -39,7 +39,7 @@ export function BentoPlacementDashboard() {
             {RECRUITERS.map((company, i) => (
               <div
                 key={i}
-                className="bg-surface-container py-5 px-4 rounded-2xl flex items-center justify-center border border-outline-variant/20 hover:border-primary/30 hover:bg-white hover:shadow-md transition-all group cursor-default"
+                className="bg-surface-container py-5 px-4 rounded-2xl flex items-center justify-center border border-outline-variant/20 hover:border-primary/30 hover:bg-white transition-all group cursor-default"
               >
                 <span className="font-display font-extrabold text-primary/60 group-hover:text-primary transition-colors text-base tracking-wide">
                   {company}

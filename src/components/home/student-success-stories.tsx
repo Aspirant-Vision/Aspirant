@@ -133,7 +133,7 @@ export function StudentSuccessStories() {
         {filteredStories.map((story) => (
           <div
             key={story.id}
-            className="tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-[#E7E9F0] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group bg-white min-w-0"
+            className="tactile-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-[#E7E9F0] transition-all duration-300 flex flex-col justify-between group bg-white min-w-0"
           >
             <div>
               {/* Top Header: Student Avatar & Verified Badge */}

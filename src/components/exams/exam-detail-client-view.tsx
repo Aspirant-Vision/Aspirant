@@ -637,7 +637,7 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                   <Link
                     key={col.name}
                     href={col.collegeHref}
-                    className="rounded-2xl bg-[#FAFBFD] hover:bg-white border border-[#E7E9F0] hover:border-[#E31E2B]/40 transition-all hover:shadow-sm overflow-hidden flex items-stretch group"
+                    className="rounded-2xl bg-[#FAFBFD] hover:bg-white border border-[#E7E9F0] hover:border-[#E31E2B]/40 transition-all overflow-hidden flex items-stretch group"
                   >
                     {col.image && (
                       <div className="relative w-24 sm:w-28 bg-[#15182D] shrink-0 overflow-hidden">
@@ -646,7 +646,7 @@ export function ExamDetailClientView({ exam, otherExams }: ExamDetailClientViewP
                           alt={col.name}
                           fill
                           sizes="120px"
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="object-cover transition-transform duration-300"
                         />
                       </div>
                     )}

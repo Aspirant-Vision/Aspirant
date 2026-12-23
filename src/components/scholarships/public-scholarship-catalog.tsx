@@ -163,7 +163,7 @@ export function PublicScholarshipCatalog({
             return (
               <div
                 key={s.id}
-                className="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group"
+                className="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-xs transition-all flex flex-col justify-between space-y-4 group"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">

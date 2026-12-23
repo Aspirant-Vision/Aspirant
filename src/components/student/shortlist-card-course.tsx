@@ -51,7 +51,7 @@ export function CourseShortlistCard({ item }: CourseShortlistCardProps) {
   if (isRemoved) return null;
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between space-y-4 group">
+    <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs transition-all p-5 flex flex-col justify-between space-y-4 group">
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">

@@ -51,7 +51,7 @@ export function ComparisonPreview() {
                 onClick={() => openModal("College Comparison")}
                 variant="accent"
                 size="lg"
-                className="rounded-xl px-8 text-primary font-extrabold shadow-xl hover:shadow-2xl"
+                className="rounded-xl px-8 text-primary font-extrabold shadow-xl"
               >
                 Try Comparison Tool
               </Button>

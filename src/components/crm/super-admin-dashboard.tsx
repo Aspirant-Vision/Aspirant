@@ -91,7 +91,7 @@ export function SuperAdminDashboard({ data, displayName }: SuperAdminDashboardPr
         {/* Metric 1: Admissions Leads */}
         <Link
           href="/admin/leads"
-          className="group bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs hover:shadow-md hover:border-gray-300 transition-all cursor-pointer"
+          className="group bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs hover:border-gray-300 transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
@@ -124,7 +124,7 @@ export function SuperAdminDashboard({ data, displayName }: SuperAdminDashboardPr
         {/* Metric 2: Applications */}
         <Link
           href="/admin/applications"
-          className="group bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs hover:shadow-md hover:border-gray-300 transition-all cursor-pointer"
+          className="group bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs hover:border-gray-300 transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
@@ -154,7 +154,7 @@ export function SuperAdminDashboard({ data, displayName }: SuperAdminDashboardPr
         {/* Metric 3: Partner Colleges */}
         <Link
           href="/admin/colleges"
-          className="group bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs hover:shadow-md hover:border-gray-300 transition-all cursor-pointer"
+          className="group bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs hover:border-gray-300 transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
@@ -186,7 +186,7 @@ export function SuperAdminDashboard({ data, displayName }: SuperAdminDashboardPr
         {/* Metric 4: Verified Students */}
         <Link
           href="/admin/students"
-          className="group bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs hover:shadow-md hover:border-gray-300 transition-all cursor-pointer"
+          className="group bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs hover:border-gray-300 transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">

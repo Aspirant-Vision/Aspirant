@@ -428,7 +428,7 @@ export function FindIdealCollege() {
                   <Link
                     key={clg.id}
                     href={`/colleges/${clg.slug}`}
-                    className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#E31E2B]/40 hover:shadow-lg transition-all flex flex-col justify-between group"
+                    className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#E31E2B]/40 transition-all flex flex-col justify-between group"
                   >
                     <div>
                       <div className="relative h-40 w-full bg-[#15182D] overflow-hidden">
@@ -437,7 +437,7 @@ export function FindIdealCollege() {
                           alt={clg.name}
                           fill
                           sizes="(max-width: 768px) 100vw, 400px"
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="object-cover transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
                         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">

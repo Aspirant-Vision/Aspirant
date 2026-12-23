@@ -7,6 +7,7 @@ export interface CounselingModalOptions {
   imageUrl?: string | null;
   logoUrl?: string | null;
   courseName?: string | null;
+  courseOptions?: string[] | null;
   collectMarks?: boolean;
   redirectUrl?: string | null;
 }
@@ -19,6 +20,7 @@ interface CounselingModalContextType {
   imageUrl: string | null;
   logoUrl: string | null;
   courseName: string | null;
+  courseOptions: string[] | null;
   collectMarks: boolean;
   redirectUrl: string | null;
 }
@@ -31,6 +33,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [courseName, setCourseName] = useState<string | null>(null);
+  const [courseOptions, setCourseOptions] = useState<string[] | null>(null);
   const [collectMarks, setCollectMarks] = useState(false);
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
 
@@ -39,6 +42,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
     setImageUrl(options?.imageUrl || null);
     setLogoUrl(options?.logoUrl || null);
     setCourseName(options?.courseName || null);
+    setCourseOptions(options?.courseOptions || null);
     setCollectMarks(Boolean(options?.collectMarks));
     setRedirectUrl(options?.redirectUrl || null);
     setIsOpen(true);
@@ -50,6 +54,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
     setImageUrl(null);
     setLogoUrl(null);
     setCourseName(null);
+    setCourseOptions(null);
     setCollectMarks(false);
     setRedirectUrl(null);
   };
@@ -64,6 +69,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
         imageUrl,
         logoUrl,
         courseName,
+        courseOptions,
         collectMarks,
         redirectUrl,
       }}
@@ -76,6 +82,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
         backgroundImageUrl={imageUrl}
         logoUrl={logoUrl}
         preselectedCourse={courseName}
+        courseOptions={courseOptions}
         collectMarks={collectMarks}
         redirectUrl={redirectUrl}
       />

@@ -310,7 +310,7 @@ export function BlogDetailClientView({
                     <Link
                       key={rel._id}
                       href={`/blogs/${rel.slug}`}
-                      className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#E31E2B]/40 hover:shadow-md transition-all flex flex-col justify-between group"
+                      className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#E31E2B]/40 transition-all flex flex-col justify-between group"
                     >
                       <div>
                         <div className="relative aspect-[16/10] bg-[#15182D] overflow-hidden">
@@ -319,7 +319,7 @@ export function BlogDetailClientView({
                             alt={rel.coverAlt || rel.title}
                             fill
                             sizes="(max-width: 768px) 100vw, 280px"
-                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                            className="object-cover transition-transform duration-300"
                           />
                         </div>
                         <div className="p-4 space-y-1.5">

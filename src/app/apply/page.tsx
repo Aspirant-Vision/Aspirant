@@ -545,7 +545,7 @@ export default function ApplyLandingPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 100} className="h-full">
-              <div className="h-full bg-white rounded-xl sm:rounded-2xl border border-gray-200/80 p-3.5 sm:p-6 shadow-xs text-center lg:text-left hover:shadow-md transition-shadow flex flex-col justify-center">
+              <div className="h-full bg-white rounded-xl sm:rounded-2xl border border-gray-200/80 p-3.5 sm:p-6 shadow-xs text-center lg:text-left transition-shadow flex flex-col justify-center">
                 <div className="font-display text-2xl sm:text-4xl font-bold text-[#0F2A44] tracking-tight">
                   <CountUp value={s.value} suffix={s.suffix} />
                 </div>
@@ -802,7 +802,7 @@ export default function ApplyLandingPage() {
                     alt={c.title}
                     fill
                     sizes="(max-width: 768px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="object-cover transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                   <div className="relative z-10 h-full flex items-end p-4">
@@ -868,7 +868,7 @@ export default function ApplyLandingPage() {
                   alt={ex.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15" />
                 <div className="relative z-10 h-full p-6 flex flex-col justify-end text-white">
@@ -924,14 +924,14 @@ export default function ApplyLandingPage() {
               <Reveal key={hub.city} delay={i * 100}>
                 <Link
                   href="/colleges"
-                  className="group relative block rounded-2xl overflow-hidden h-44 sm:h-64 bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="group relative block rounded-2xl overflow-hidden h-44 sm:h-64 bg-slate-900 shadow-sm transition-all duration-300"
                 >
                   <Image
                     src={hub.img}
                     alt={hub.city}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="object-cover transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15" />
                   <div className="relative z-10 h-full p-6 flex flex-col justify-between text-white">
@@ -993,7 +993,7 @@ export default function ApplyLandingPage() {
                 const Icon = f.icon;
                 return (
                   <Reveal key={f.title} delay={i * 120}>
-                    <div className="flex gap-4 p-4 rounded-2xl hover:bg-white hover:shadow-sm transition-all">
+                    <div className="flex gap-4 p-4 rounded-2xl hover:bg-white transition-all">
                       <div className="w-12 h-12 shrink-0 rounded-xl bg-[#0F2A44] text-white flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>

@@ -28,6 +28,7 @@ interface CounselingModalProps {
   backgroundImageUrl?: string | null;
   logoUrl?: string | null;
   preselectedCourse?: string | null;
+  courseOptions?: string[] | null;
   collectMarks?: boolean;
   redirectUrl?: string | null;
 }
@@ -420,6 +421,7 @@ export function CounselingModal({
   backgroundImageUrl = null,
   logoUrl = null,
   preselectedCourse = null,
+  courseOptions = null,
   collectMarks = false,
   redirectUrl = null,
 }: CounselingModalProps) {
@@ -448,27 +450,45 @@ export function CounselingModal({
     honeypot: "",
   });
 
+  const hasCollegeCourseOptions = Array.isArray(courseOptions) && courseOptions.length > 0;
+
   // Always refresh modal context & desired program cleanly whenever opened or trigger changes
   useEffect(() => {
     if (!isOpen) return;
     setSubmitted(false);
     setErrorMessage(null);
+    const resolvedInitialCourse = preselectedCourse
+      ? preselectedCourse
+      : hasCollegeCourseOptions
+      ? courseOptions.includes(context.course)
+        ? context.course
+        : courseOptions.length === 1
+        ? courseOptions[0]
+        : ""
+      : context.course || "";
     setFormData((prev) => ({
       ...prev,
       city: context.city || prev.city,
       interestedCollege: context.college || "",
-      interestedCourse: preselectedCourse || context.course || "",
+      interestedCourse: resolvedInitialCourse,
     }));
-  }, [isOpen, context.city, context.college, context.course, preselectedCourse]);
+  }, [isOpen, context.city, context.college, context.course, preselectedCourse, hasCollegeCourseOptions, courseOptions]);
 
-  // Include exact custom/triggered course in select dropdown if not in standard list
+  // When opened on a college page with its own courses, show ONLY that college's courses
   const selectOptions = useMemo(() => {
+    if (hasCollegeCourseOptions) {
+      const list = [...courseOptions];
+      if (preselectedCourse && !list.includes(preselectedCourse)) {
+        list.unshift(preselectedCourse);
+      }
+      return list;
+    }
     const list = [...STANDARD_PROGRAMS];
     if (formData.interestedCourse && !list.includes(formData.interestedCourse)) {
       list.unshift(formData.interestedCourse);
     }
     return list;
-  }, [formData.interestedCourse]);
+  }, [hasCollegeCourseOptions, courseOptions, preselectedCourse, formData.interestedCourse]);
 
   if (!isOpen) return null;
 

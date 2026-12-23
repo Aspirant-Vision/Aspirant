@@ -1002,15 +1002,28 @@ export function MbaPageClient({
                       <span className="text-[#687086] truncate">{college.accreditation}</span>
                     </div>
 
-                    <h3 className="font-display text-base sm:text-lg font-extrabold text-[#15182D] leading-snug line-clamp-2">
-                      {college.slug ? (
-                        <Link href={`/colleges/${college.slug}`} className="hover:text-[#E31E2B] transition-colors">
-                          {college.name}
-                        </Link>
-                      ) : (
-                        college.name
+                    <div className="flex items-center gap-2.5">
+                      {college.logoUrl && (
+                        <div className="w-10 h-10 rounded-lg bg-white border border-[#E7E9F0] shadow-2xs p-1 relative overflow-hidden shrink-0">
+                          <Image
+                            src={college.logoUrl}
+                            alt={`${college.name} logo`}
+                            fill
+                            sizes="40px"
+                            className="object-contain p-0.5"
+                          />
+                        </div>
                       )}
-                    </h3>
+                      <h3 className="font-display text-base sm:text-lg font-extrabold text-[#15182D] leading-snug line-clamp-2 min-w-0">
+                        {college.slug ? (
+                          <Link href={`/colleges/${college.slug}`} className="hover:text-[#E31E2B] transition-colors">
+                            {college.name}
+                          </Link>
+                        ) : (
+                          college.name
+                        )}
+                      </h3>
+                    </div>
                   </div>
 
                   {/* Specializations Box (replaces Average Package) */}
@@ -1046,6 +1059,7 @@ export function MbaPageClient({
                   onClick={() =>
                     openModal(`Apply for MBA / PGDM: ${college.name}`, {
                       imageUrl: college.image || "/images/disciplines/management.jpg",
+                      logoUrl: college.logoUrl || null,
                     })
                   }
                   className="tactile-btn-red py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1 cursor-pointer"
@@ -1099,7 +1113,7 @@ export function MbaPageClient({
               {associatedMbaColleges.map((college) => (
                 <div
                   key={`assoc-${college.id}`}
-                  className="bg-[#F7F8FC] hover:bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all hover:shadow-md"
+                  className="bg-[#F7F8FC] hover:bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className="w-12 h-12 rounded-xl bg-white border border-[#E7E9F0] relative overflow-hidden flex items-center justify-center shrink-0">
@@ -1194,7 +1208,7 @@ export function MbaPageClient({
                 {quickApplyColleges.map((college) => (
                   <div
                     key={`quick-${college.id}`}
-                    className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 px-4 py-3 flex items-center justify-between gap-3 transition-all hover:shadow-xs"
+                    className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 px-4 py-3 flex items-center justify-between gap-3 transition-all"
                   >
                     <Link
                       href={college.slug ? `/colleges/${college.slug}` : "/colleges"}
@@ -1246,7 +1260,7 @@ export function MbaPageClient({
             {SPECIALIZATIONS.map((spec) => (
               <div
                 key={spec.title}
-                className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#0F2A44]/40 hover:shadow-lg transition-all duration-200 flex flex-col justify-between overflow-hidden"
+                className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#0F2A44]/40 transition-all duration-200 flex flex-col justify-between overflow-hidden"
               >
                 <div>
                   {/* Executive Navy-Tinted Card Header (no red) */}

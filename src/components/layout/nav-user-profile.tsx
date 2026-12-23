@@ -259,7 +259,7 @@ export function NavUserProfile() {
       {/* Clickable Person / Avatar Pill Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 p-1 sm:px-2.5 sm:py-1 rounded-full bg-white border border-gray-200 hover:border-red-200 hover:shadow-xs transition-all cursor-pointer"
+        className="flex items-center gap-2 p-1 sm:px-2.5 sm:py-1 rounded-full bg-white border border-gray-200 hover:border-red-200 transition-all cursor-pointer"
         aria-label="Student Profile Menu"
         aria-expanded={isOpen}
       >

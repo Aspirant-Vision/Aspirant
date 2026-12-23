@@ -86,11 +86,11 @@ export function TrustStatisticsBar() {
             return (
               <div
                 key={idx}
-                className={`flex items-center gap-2 sm:gap-3.5 group cursor-pointer min-w-0 transition-transform duration-200 hover:-translate-y-0.5 ${
+                className={`flex items-center gap-2 sm:gap-3.5 group cursor-pointer min-w-0 transition-transform duration-200 ${
                   idx !== 0 ? "lg:pl-6 xl:pl-8" : ""
                 }`}
               >
-                <div className="tactile-icon-box w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center text-[#E31E2B] shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#E31E2B]/10">
+                <div className="tactile-icon-box w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center text-[#E31E2B] shrink-0 transition-transform duration-200 group-hover:bg-[#E31E2B]/10">
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">

@@ -40,7 +40,7 @@ export function MetricCard({
   const Content = (
     <div
       className={cn(
-        "group relative bg-white border border-gray-200/80 rounded-2xl p-4.5 sm:p-5 transition-all duration-200 shadow-2xs hover:shadow-xs hover:border-gray-300",
+        "group relative bg-white border border-gray-200/80 rounded-2xl p-4.5 sm:p-5 transition-all duration-200 shadow-2xs hover:border-gray-300",
         href && "cursor-pointer",
         className
       )}
@@ -51,7 +51,7 @@ export function MetricCard({
         </span>
         <div
           className={cn(
-            "w-8 h-8 rounded-xl flex items-center justify-center border transition-transform duration-200 group-hover:scale-105",
+            "w-8 h-8 rounded-xl flex items-center justify-center border transition-transform duration-200",
             iconVariants[colorVariant]
           )}
         >

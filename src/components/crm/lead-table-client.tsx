@@ -941,7 +941,7 @@ export function LeadTableClient({
                               <Link
                                 href={`/admin/leads/${lead.id}`}
                                 className={cn(
-                                  "w-9 h-9 rounded-xl font-extrabold text-xs flex items-center justify-center shrink-0 border shadow-2xs transition-transform group-hover:scale-105",
+                                  "w-9 h-9 rounded-xl font-extrabold text-xs flex items-center justify-center shrink-0 border shadow-2xs transition-transform",
                                   lead.status === "admitted"
                                     ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                     : lead.status === "new"

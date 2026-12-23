@@ -690,7 +690,7 @@ export function AboutPageClient() {
                     "relative overflow-hidden tactile-card rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-white border transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-3 will-change-transform",
                     isActive
                       ? "border-[#E31E2B]/65 shadow-xl ring-2 ring-[#E31E2B]/10"
-                      : "border-[#E7E9F0] hover:border-[#E31E2B]/40 hover:shadow-lg",
+                      : "border-[#E7E9F0] hover:border-[#E31E2B]/40",
                     isRevealed
                       ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0"
                       : isReversed
@@ -769,7 +769,7 @@ export function AboutPageClient() {
                       fill
                       sizes="(max-width: 1024px) 100vw, 560px"
                       className={cn(
-                        "object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105",
+                        "object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]",
                         isRevealed ? "scale-100" : "scale-110"
                       )}
                     />
@@ -977,7 +977,7 @@ export function AboutPageClient() {
           {TURNING_POINTS.map((story) => (
             <article
               key={story.name}
-              className="tactile-card rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-6 flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform duration-300"
+              className="tactile-card rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-6 flex flex-col justify-between gap-4 transition-transform duration-300"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3">

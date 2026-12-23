@@ -96,7 +96,7 @@ export function HomeFaqSection() {
                       "rounded-2xl border transition-all duration-200 bg-white",
                       isOpen
                         ? "border-[#E31E2B]/50 shadow-md ring-1 ring-[#E31E2B]/10"
-                        : "border-[#E7E9F0] hover:border-gray-300 hover:shadow-xs"
+                        : "border-[#E7E9F0] hover:border-gray-300"
                     )}
                   >
                     <button

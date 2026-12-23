@@ -66,7 +66,7 @@ export function AssociatedColleges({ colleges }: AssociatedCollegesProps) {
           return (
             <div
               key={college.id}
-              className="tactile-card rounded-2xl overflow-hidden bg-white border border-[#E7E9F0] hover:border-[#C81420]/40 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg group min-w-0"
+              className="tactile-card rounded-2xl overflow-hidden bg-white border border-[#E7E9F0] hover:border-[#C81420]/40 flex flex-col justify-between transition-all duration-200 group min-w-0"
             >
               <div>
                 {/* Compact Banner Image */}
@@ -79,7 +79,7 @@ export function AssociatedColleges({ colleges }: AssociatedCollegesProps) {
                     alt={college.name}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent" />
 
@@ -104,13 +104,26 @@ export function AssociatedColleges({ colleges }: AssociatedCollegesProps) {
 
                 {/* Minimal Card Content */}
                 <div className="p-4 space-y-3">
-                  <Link
-                    href={`/colleges/${college.slug}`}
-                    className="block font-display font-bold text-sm sm:text-base text-[#15182D] group-hover:text-[#C81420] transition-colors line-clamp-1"
-                    title={college.name}
-                  >
-                    {college.name}
-                  </Link>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    {college.logo_url && (
+                      <div className="w-9 h-9 rounded-lg bg-white border border-[#E7E9F0] shadow-xs p-1 relative overflow-hidden shrink-0">
+                        <Image
+                          src={college.logo_url}
+                          alt={`${college.name} logo`}
+                          fill
+                          sizes="36px"
+                          className="object-contain p-0.5"
+                        />
+                      </div>
+                    )}
+                    <Link
+                      href={`/colleges/${college.slug}`}
+                      className="block font-display font-bold text-sm sm:text-base text-[#15182D] group-hover:text-[#C81420] transition-colors line-clamp-1 min-w-0"
+                      title={college.name}
+                    >
+                      {college.name}
+                    </Link>
+                  </div>
 
                   {/* 2-Column Compact Metric Strip (Entrance removed) */}
                   <div className="grid grid-cols-2 gap-2 py-2 px-3 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] text-[11px]">

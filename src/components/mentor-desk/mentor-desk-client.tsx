@@ -168,7 +168,7 @@ export function MentorDeskClient() {
               key={exam.id}
               type="button"
               onClick={() => openExamModal(exam)}
-              className="group bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#E31E2B] overflow-hidden text-left transition-all hover:shadow-lg cursor-pointer flex flex-col justify-between"
+              className="group bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#E31E2B] overflow-hidden text-left transition-all cursor-pointer flex flex-col justify-between"
             >
               <div className="relative h-24 sm:h-28 w-full bg-slate-900 overflow-hidden">
                 <Image
@@ -176,7 +176,7 @@ export function MentorDeskClient() {
                   alt={exam.name}
                   fill
                   sizes="(max-width: 640px) 50vw, 25vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                 <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">

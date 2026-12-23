@@ -100,7 +100,7 @@ export function EnquiriesClientView({
           {filteredEnquiries.map((enq) => (
             <div
               key={enq.id}
-              className="bg-white rounded-2xl border border-gray-200/80 p-5 shadow-xs hover:shadow-md hover:border-red-200 transition-all space-y-4"
+              className="bg-white rounded-2xl border border-gray-200/80 p-5 shadow-xs hover:border-red-200 transition-all space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">

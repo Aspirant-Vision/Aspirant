@@ -79,7 +79,7 @@ export function BlogsSection() {
           <div
             key={post.id}
             onClick={() => openModal(post.title)}
-            className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer flex flex-col"
+            className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm transition-all duration-300 group cursor-pointer flex flex-col"
           >
             {/* Blog Image */}
             <div className="relative h-44 w-full bg-gray-100 overflow-hidden">

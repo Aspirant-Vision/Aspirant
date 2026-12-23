@@ -522,7 +522,7 @@ export function ScholarshipLandingClient({
               {filteredScholarships.map((s) => (
                 <div
                   key={s.id}
-                  className="rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD] hover:bg-white hover:border-[#0F2A44]/35 p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all hover:shadow-md"
+                  className="rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD] hover:bg-white hover:border-[#0F2A44]/35 p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -602,14 +602,14 @@ export function ScholarshipLandingClient({
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Card 1: Merit-Based Scholarships */}
-          <div className="group bg-white rounded-3xl border border-[#E7E9F0] overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col">
+          <div className="group bg-white rounded-3xl border border-[#E7E9F0] overflow-hidden shadow-xs transition-all flex flex-col">
             <div className="relative h-60 sm:h-64 w-full overflow-hidden">
               <Image
                 src="/images/scholarships/merit_library_study.jpg"
                 alt="Student studying in a modern university library"
                 fill
                 sizes="(max-width: 1024px) 100vw, 660px"
-                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                className="object-cover object-top transition-transform duration-500"
               />
               <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-[#0F2A44] text-[11px] font-bold shadow-sm">
                 Merit-Based
@@ -641,14 +641,14 @@ export function ScholarshipLandingClient({
           </div>
 
           {/* Card 2: Need-Based & Guided Support */}
-          <div className="group bg-white rounded-3xl border border-[#E7E9F0] overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col">
+          <div className="group bg-white rounded-3xl border border-[#E7E9F0] overflow-hidden shadow-xs transition-all flex flex-col">
             <div className="relative h-60 sm:h-64 w-full overflow-hidden">
               <Image
                 src="/images/scholarships/counselor_mentorship.jpg"
                 alt="Academic counselor guiding a student"
                 fill
                 sizes="(max-width: 1024px) 100vw, 660px"
-                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                className="object-cover object-top transition-transform duration-500"
               />
               <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-[#0F2A44] text-[11px] font-bold shadow-sm">
                 Need-Based &amp; Guided
@@ -717,7 +717,7 @@ export function ScholarshipLandingClient({
             {colleges.slice(0, 5).map((col) => (
               <div
                 key={col.id}
-                className="bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 p-5 flex items-center justify-between gap-4 transition-all hover:shadow-md"
+                className="bg-white rounded-2xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-12 h-12 rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] relative overflow-hidden flex items-center justify-center shrink-0">

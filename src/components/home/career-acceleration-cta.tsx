@@ -10,7 +10,7 @@ export function CareerAccelerationCta() {
   return (
     <section className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-10">
       <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#171B52] via-[#10143E] to-[#0B0F30] p-5 sm:p-8 lg:p-11 text-white shadow-[0_24px_60px_-20px_rgba(16,20,62,0.45)] overflow-hidden border border-white/15 group">
-        <div className="absolute -top-24 -right-16 w-80 h-80 bg-[#E31E2B]/20 rounded-full blur-3xl pointer-events-none transition-transform duration-700 group-hover:scale-110" />
+        <div className="absolute -top-24 -right-16 w-80 h-80 bg-[#E31E2B]/20 rounded-full blur-3xl pointer-events-none transition-transform duration-700" />
         <div className="absolute -bottom-24 -left-16 w-72 h-72 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
         <div
           className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -38,7 +38,7 @@ export function CareerAccelerationCta() {
             <button
               type="button"
               onClick={() => openModal("Career Guidance Session")}
-              className="w-full sm:w-auto bg-white hover:bg-amber-50 text-[#15182D] px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl sm:rounded-2xl font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+              className="w-full sm:w-auto bg-white hover:bg-amber-50 text-[#15182D] px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl sm:rounded-2xl font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-lg transition-all duration-200 cursor-pointer"
             >
               <PhoneCall className="w-4 h-4 text-[#E31E2B] shrink-0" />
               <span>Book a Career Guidance Session</span>

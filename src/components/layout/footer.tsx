@@ -115,7 +115,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-lg bg-white/[0.07] hover:bg-[#E31E2B] border border-white/10 text-slate-200 hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5"
+                      className="w-8 h-8 rounded-lg bg-white/[0.07] hover:bg-[#E31E2B] border border-white/10 text-slate-200 hover:text-white flex items-center justify-center transition-all"
                       aria-label={social.label}
                     >
                       <Icon className="w-3.5 h-3.5" />

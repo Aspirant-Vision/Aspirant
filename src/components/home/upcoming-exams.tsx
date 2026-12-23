@@ -99,7 +99,7 @@ export function UpcomingExams({
           {filteredExams.map((exam) => (
             <div
               key={exam._id}
-              className="bg-white rounded-2xl p-3.5 sm:p-5 transition-all hover:shadow-md border border-[#E7E9F0] hover:border-[#E31E2B]/40 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 group min-w-0"
+              className="bg-white rounded-2xl p-3.5 sm:p-5 transition-all border border-[#E7E9F0] hover:border-[#E31E2B]/40 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 group min-w-0"
             >
               {/* Left Column: Exam Image + Calendar Badge + Exam Info */}
               <Link
@@ -113,7 +113,7 @@ export function UpcomingExams({
                     alt={exam.shortName}
                     fill
                     sizes="112px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute bottom-1 left-1.5 right-1.5 text-white text-[10px] font-extrabold leading-tight flex items-center justify-between">

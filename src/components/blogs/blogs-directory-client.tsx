@@ -69,7 +69,7 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
           {featuredBlog && !query && selectedCategory === "All" && (
             <Link
               href={`/blogs/${featuredBlog.slug}`}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-[#FAFBFD] rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#15182D]/30 hover:shadow-lg transition-all group"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-[#FAFBFD] rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#15182D]/30 transition-all group"
             >
               <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-[#15182D] overflow-hidden">
                 <Image
@@ -78,7 +78,7 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 760px"
-                  className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  className="object-cover transition-transform duration-500"
                 />
               </div>
 
@@ -189,7 +189,7 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
               <Link
                 key={post._id}
                 href={`/blogs/${post.slug}`}
-                className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#15182D]/30 hover:-translate-y-0.5 hover:shadow-lg transition-all flex flex-col justify-between group"
+                className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-[#15182D]/30 transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="relative aspect-[16/10] bg-[#15182D] overflow-hidden">
@@ -198,7 +198,7 @@ export function BlogsDirectoryClient({ blogs }: { blogs: BlogArticleDocument[] }
                       alt={post.coverAlt || post.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 420px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="object-cover transition-transform duration-300"
                     />
                   </div>
 

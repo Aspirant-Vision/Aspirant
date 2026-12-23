@@ -1084,7 +1084,7 @@ export default function ProfilePage() {
                       key={idx}
                       type="button"
                       onClick={() => handleRecommendedAction(step.href)}
-                      className="text-left group p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-red-200 hover:shadow-md transition-all flex flex-col justify-between gap-3 cursor-pointer"
+                      className="text-left group p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-red-200 transition-all flex flex-col justify-between gap-3 cursor-pointer"
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">

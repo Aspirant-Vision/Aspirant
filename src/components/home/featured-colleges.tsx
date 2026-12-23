@@ -23,6 +23,7 @@ export interface CollegeShowcase {
   location: string;
   type: string;
   image: string;
+  logoUrl?: string | null;
   rating: string;
   reviewCount: string;
   fees: string;
@@ -126,6 +127,7 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
       location: c.city && c.state ? `${c.city}, ${c.state}` : c.state || c.country || "India",
       type: `${c.college_type}${c.ownership_type ? ` • ${c.ownership_type}` : ""}`,
       image: c.cover_image_url || "/images/campuses/kiit.png",
+      logoUrl: c.logo_url || null,
       rating: "4.8",
       reviewCount: "Verified",
       fees: firstProgramFee || "Check Fee Schedule",
@@ -214,7 +216,7 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
         {allColleges.slice(currentIndex, currentIndex + 3).map((college) => (
           <div
             key={college.id}
-            onClick={() => openModal(college.name)}
+            onClick={() => openModal(college.name, { imageUrl: college.image, logoUrl: college.logoUrl })}
             className="tactile-card rounded-2xl sm:rounded-3xl overflow-hidden group cursor-pointer flex flex-col justify-between min-w-0"
           >
             <div>
@@ -228,6 +230,19 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+
+                {/* College Logo Badge */}
+                {college.logoUrl && (
+                  <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white p-1 shadow-md border border-white/60 overflow-hidden z-10">
+                    <Image
+                      src={college.logoUrl}
+                      alt={`${college.name} logo`}
+                      fill
+                      sizes="40px"
+                      className="object-contain p-1"
+                    />
+                  </div>
+                )}
 
                 {/* Shortlist Heart Button */}
                 <button
@@ -313,7 +328,7 @@ export function FeaturedColleges({ dbColleges = [] }: FeaturedCollegesProps) {
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  openModal(college.name, { imageUrl: college.image });
+                  openModal(college.name, { imageUrl: college.image, logoUrl: college.logoUrl });
                 }}
                 className="tactile-btn-red py-2 sm:py-2.5 px-3 rounded-xl text-white text-xs font-bold transition-all text-center cursor-pointer"
               >

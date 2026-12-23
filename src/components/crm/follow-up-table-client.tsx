@@ -305,7 +305,7 @@ export function FollowUpTableClient({
               <div
                 key={fu.id}
                 className={cn(
-                  "bg-white rounded-2xl p-4 border shadow-2xs hover:shadow-xs transition-shadow flex flex-col justify-between space-y-3",
+                  "bg-white rounded-2xl p-4 border shadow-2xs transition-shadow flex flex-col justify-between space-y-3",
                   isOverdue
                     ? "border-rose-200 bg-rose-50/20"
                     : fu.status === "completed"

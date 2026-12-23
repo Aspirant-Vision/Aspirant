@@ -63,6 +63,13 @@ const HERO_SLIDES = [
     line2: "Build Your Future.",
     sub: "From shortlisting to admission — personalised guidance at every step.",
   },
+  {
+    image: "/images/faf08343-50a2-4621-99c8-dfd9900004ef.png",
+    alt: "Modern University Campus Building",
+    line1: "One Vision. Endless Opportunities.",
+    line2: "Plan Your Future.",
+    sub: "Career Guidance, Admission Support, University Shortlisting & Application Assistance.",
+  },
 ];
 
 const HIGHLIGHT_WORDS = new Set([
@@ -201,9 +208,10 @@ export function HeroSection() {
     };
   }, [searchQuery, selectedLocation, activeTab, fetchSuggestions]);
 
-  // Smooth typewriter effect + synchronized 3-slide background rotation
+  // Smooth typewriter effect + synchronized background rotation
   useEffect(() => {
-    const fullText = `${HERO_SLIDES[slideIndex].line1} ${HERO_SLIDES[slideIndex].line2}`;
+    const active = HERO_SLIDES[slideIndex];
+    const fullText = `${active.line1} ${active.line2}`;
     let charIndex = 0;
     setTypedText("");
 
@@ -304,31 +312,34 @@ export function HeroSection() {
     <section className="relative w-full min-h-[480px] sm:min-h-[560px] lg:min-h-[600px] flex items-center justify-center overflow-x-clip bg-slate-900">
       {/* 1. SMOOTH 3-SLIDE UNIVERSITY CAMPUS BACKGROUND */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        {HERO_SLIDES.map((slide, idx) => (
-          <div
-            key={slide.image}
-            className={cn(
-              "absolute inset-0 transition-opacity duration-1000 ease-in-out",
-              idx === slideIndex ? "opacity-100" : "opacity-0"
-            )}
-          >
-            <Image
-              src={slide.image}
-              alt={slide.alt}
-              fill
-              priority={idx === 0}
-              fetchPriority={idx === 0 ? "high" : "low"}
-              quality={65}
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
-        ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/15 to-slate-950/80" />
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === slideIndex;
+          return (
+            <div
+              key={slide.image}
+              className={cn(
+                "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+                isActive ? "opacity-100 z-[1]" : "opacity-0 z-0"
+              )}
+            >
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={idx === 0}
+                fetchPriority={idx === 0 ? "high" : "low"}
+                quality={65}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
+          );
+        })}
+        <div className="absolute inset-0 z-[2] bg-gradient-to-r from-slate-950/80 via-slate-950/15 to-slate-950/80" />
       </div>
 
       {/* 2. CENTERED HERO CONTENT LAYER */}
-      <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-3xl mx-auto text-center space-y-6 relative min-w-0">
           {/* Typewriter Headline */}
           <div className="relative z-10 min-h-[72px] sm:min-h-[120px] flex items-center justify-center">
@@ -632,6 +643,23 @@ export function HeroSection() {
           </div>
         </div>
 
+        {/* Subtle Slide Indicator Dots */}
+        <div className="flex items-center justify-center gap-2 mt-8 sm:mt-10">
+          {HERO_SLIDES.map((slide, idx) => (
+            <button
+              key={slide.image}
+              type="button"
+              onClick={() => setSlideIndex(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={cn(
+                "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
+                idx === slideIndex
+                  ? "w-7 bg-amber-300"
+                  : "w-1.5 bg-white/45 hover:bg-white/75"
+              )}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

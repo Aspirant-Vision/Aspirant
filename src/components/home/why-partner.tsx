@@ -63,7 +63,7 @@ export function WhyPartner() {
             return (
               <div
                 key={idx}
-                className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-start gap-3.5"
+                className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm transition-all flex items-start gap-3.5"
               >
                 <div className="w-10 h-10 rounded-xl bg-red-50 text-[#DC2626] flex items-center justify-center shrink-0 border border-red-100">
                   <Icon className="w-5 h-5 stroke-[2.2]" />

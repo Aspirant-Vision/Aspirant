@@ -64,7 +64,7 @@ export function VoiceOfSuccess() {
         {TESTIMONIALS.map((t, idx) => (
           <div
             key={idx}
-            className="bg-white p-7 rounded-3xl border border-outline-variant/40 shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between"
+            className="bg-white p-7 rounded-3xl border border-outline-variant/40 shadow-card transition-all duration-300 flex flex-col justify-between"
           >
             <div>
               {/* Student Header */}

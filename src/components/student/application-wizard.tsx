@@ -411,7 +411,7 @@ export function ApplicationWizard({
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between space-y-3 ${
                     isSelected
                       ? "border-primary bg-red-50/20 shadow-md ring-2 ring-red-100"
-                      : "border-gray-200/80 hover:border-gray-300 hover:shadow-xs"
+                      : "border-gray-200/80 hover:border-gray-300"
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -494,7 +494,7 @@ export function ApplicationWizard({
                     className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between space-y-3 ${
                       isSelected
                         ? "border-primary bg-red-50/20 shadow-md ring-2 ring-red-100"
-                        : "border-gray-200/80 hover:border-gray-300 hover:shadow-xs"
+                        : "border-gray-200/80 hover:border-gray-300"
                     }`}
                   >
                     <div className="space-y-1">

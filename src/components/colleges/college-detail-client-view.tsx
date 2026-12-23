@@ -800,6 +800,7 @@ export function CollegeDetailClientView({
                     openModal(college.name, {
                       imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
                       logoUrl: college.logo_url,
+                      courseOptions: collegeProgramOptions,
                     })
                   }
                   className="bg-white text-[#0F2A44] hover:bg-slate-100 text-sm sm:text-base font-bold px-6 py-3 rounded-xl cursor-pointer shadow-md inline-flex items-center gap-2 transition-colors"
@@ -813,7 +814,8 @@ export function CollegeDetailClientView({
                     onClick={() =>
                       openModal(college.name, {
                         imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
-                      logoUrl: college.logo_url,
+                        logoUrl: college.logo_url,
+                        courseOptions: collegeProgramOptions,
                         redirectUrl: college.website_url,
                       })
                     }
@@ -1099,6 +1101,7 @@ export function CollegeDetailClientView({
               collegeName={college.name}
               imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
               logoUrl={college.logo_url}
+              courseOptions={collegeProgramOptions}
               size="sm"
               label="Apply Now"
               showIcon={false}
@@ -1381,7 +1384,8 @@ export function CollegeDetailClientView({
                           onClick={() =>
                             openModal(college.name, {
                               imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
-                      logoUrl: college.logo_url,
+                              logoUrl: college.logo_url,
+                              courseOptions: collegeProgramOptions,
                             })
                           }
                           className="tactile-btn-red inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl text-white mt-1 cursor-pointer"
@@ -1414,7 +1418,7 @@ export function CollegeDetailClientView({
                         return (
                           <div
                             key={cc.id}
-                            className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all shadow-2xs hover:shadow-sm"
+                            className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all shadow-2xs"
                           >
                             <div className="space-y-1 min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-1.5">
@@ -1481,7 +1485,7 @@ export function CollegeDetailClientView({
                       {filteredAdminPrograms.map((prog, i) => (
                         <div
                           key={`${prog.title}-${i}`}
-                          className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all shadow-2xs hover:shadow-sm"
+                          className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/40 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all shadow-2xs"
                         >
                           <div className="space-y-1 min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
@@ -1770,7 +1774,7 @@ export function CollegeDetailClientView({
                 {filteredShowcaseFacilities.map((item, idx) => (
                   <div
                     key={`${item.title}-${idx}`}
-                    className="rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD] overflow-hidden flex flex-col hover:border-gray-300 transition-all hover:shadow-sm"
+                    className="rounded-2xl border border-[#E7E9F0] bg-[#FAFBFD] overflow-hidden flex flex-col hover:border-gray-300 transition-all"
                   >
                     {item.imageUrl && (
                       <div className="relative w-full aspect-[16/9] bg-[#15182D] overflow-hidden">
@@ -1882,6 +1886,9 @@ export function CollegeDetailClientView({
                         </span>
                         <CounselingTriggerButton
                           collegeName={`${college.name} - ${s.name}`}
+                          imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
+                          logoUrl={college.logo_url}
+                          courseOptions={collegeProgramOptions}
                           size="sm"
                           label="Claim Aid"
                           showIcon={false}
@@ -1944,7 +1951,7 @@ export function CollegeDetailClientView({
 
                 <button
                   type="button"
-                  onClick={() => openModal(`Admission & Cutoff Alerts (${college.college_type}): ${college.name}`)}
+                  onClick={() => openModal(`Admission & Cutoff Alerts (${college.college_type}): ${college.name}`, { imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url), logoUrl: college.logo_url, courseOptions: collegeProgramOptions })}
                   className="tactile-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#15182D] hover:text-[#0F2A44] text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer"
                 >
                   <Bell className="w-3.5 h-3.5 text-[#0F2A44]" />
@@ -2010,7 +2017,7 @@ export function CollegeDetailClientView({
 
                       <button
                         type="button"
-                        onClick={() => openModal(`Notice Enquiry: ${college.name} — ${notice.title}`)}
+                        onClick={() => openModal(`Notice Enquiry: ${college.name} — ${notice.title}`, { imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url), logoUrl: college.logo_url, courseOptions: collegeProgramOptions })}
                         className="text-xs font-bold text-[#0F2A44] hover:text-[#B5121B] inline-flex items-center gap-1 shrink-0 self-start sm:mt-1 cursor-pointer"
                       >
                         <span>Check Eligibility</span>
@@ -2234,7 +2241,7 @@ export function CollegeDetailClientView({
             {relatedColleges.map((rel) => (
               <div
                 key={rel.id}
-                className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-gray-300 transition-all hover:shadow-md flex flex-col group shadow-2xs"
+                className="bg-white rounded-2xl border border-[#E7E9F0] overflow-hidden hover:border-gray-300 transition-all flex flex-col group shadow-2xs"
               >
                 <div className="relative h-40 w-full bg-[#15182D] overflow-hidden">
                   <Image
@@ -2344,7 +2351,8 @@ export function CollegeDetailClientView({
           onClick={() =>
             openModal(college.name, {
               imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
-                      logoUrl: college.logo_url,
+              logoUrl: college.logo_url,
+              courseOptions: collegeProgramOptions,
             })
           }
           className="tactile-btn-red flex-1 py-2.5 px-3 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"

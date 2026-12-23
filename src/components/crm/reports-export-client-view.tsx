@@ -249,7 +249,7 @@ export function ReportsExportClientView({ userRole }: ReportsExportClientViewPro
                     ? "opacity-55 cursor-not-allowed bg-gray-50 border-gray-200"
                     : isSelected
                     ? "bg-white border-red-500 ring-2 ring-red-500/20 shadow-md"
-                    : "bg-white border-gray-200 hover:border-gray-300 hover:shadow-xs"
+                    : "bg-white border-gray-200 hover:border-gray-300"
                 }`}
               >
                 <div className="space-y-3">

@@ -55,7 +55,7 @@ export function CollegeShortlistCard({ item }: CollegeShortlistCardProps) {
   if (isRemoved) return null;
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group">
+    <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs transition-all overflow-hidden flex flex-col justify-between group">
       {/* Cover / Visual Banner */}
       <div className="h-28 bg-gradient-to-r from-red-600/10 to-red-900/20 relative">
         {college.cover_image_url ? (

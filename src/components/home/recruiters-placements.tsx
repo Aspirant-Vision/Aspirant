@@ -68,7 +68,7 @@ export function RecruitersPlacements() {
           return (
             <div
               key={item.title}
-              className="group rounded-2xl border border-gray-200/90 bg-white overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col"
+              className="group rounded-2xl border border-gray-200/90 bg-white overflow-hidden transition-all duration-300 flex flex-col"
             >
               <div className="relative h-36 w-full bg-slate-100 overflow-hidden">
                 <Image
@@ -76,7 +76,7 @@ export function RecruitersPlacements() {
                   alt={item.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                 <div className="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 backdrop-blur-sm text-[#0F2A44] flex items-center justify-center shadow-sm">
