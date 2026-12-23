@@ -69,6 +69,7 @@ const HERO_SLIDES = [
     line1: "One Vision. Endless Opportunities.",
     line2: "Plan Your Future.",
     sub: "Career Guidance, Admission Support, University Shortlisting & Application Assistance.",
+    imageClassName: "object-cover object-[70%_25%] md:scale-[1.12] md:-translate-x-[4%]",
   },
 ];
 
@@ -330,7 +331,10 @@ export function HeroSection() {
                 fetchPriority={idx === 0 ? "high" : "low"}
                 quality={65}
                 sizes="100vw"
-                className="object-cover object-center"
+                className={cn(
+                  "object-cover object-center",
+                  "imageClassName" in slide && slide.imageClassName
+                )}
               />
             </div>
           );
@@ -341,8 +345,8 @@ export function HeroSection() {
       {/* 2. CENTERED HERO CONTENT LAYER */}
       <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-3xl mx-auto text-center space-y-6 relative min-w-0">
-          {/* Typewriter Headline */}
-          <div className="relative z-10 min-h-[72px] sm:min-h-[120px] flex items-center justify-center">
+          {/* Typewriter Headline (fixed height prevents search box from shifting) */}
+          <div className="relative z-10 h-[108px] sm:h-[136px] lg:h-[148px] flex items-center justify-center overflow-hidden">
             <h1 className="font-display text-[26px] sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.2] tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
               {renderHighlightedHeadline(typedText)}
               <span className="inline-block w-[3px] h-[0.9em] bg-[#FF4D58] ml-1 align-middle animate-pulse" />
