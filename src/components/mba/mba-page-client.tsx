@@ -507,7 +507,11 @@ export function MbaPageClient({
         accreditation: c.naac_grade ? `NAAC ${c.naac_grade} | AICTE / UGC` : "AICTE | UGC Approved",
         avgPackage: c.average_placement ? `₹${c.average_placement} LPA` : "Not Mentioned",
         highestPackage: c.highest_placement ? `₹${c.highest_placement} LPA` : "Not Mentioned",
-        fees: "View Fee Structure",
+        fees:
+          Array.isArray(c.ranking_information?.programs) &&
+          c.ranking_information.programs[0]?.fee
+            ? String(c.ranking_information.programs[0].fee).trim()
+            : "On Request",
         exams: examsArr.slice(0, 4),
         directMeritEligible: true,
         scholarshipAvailable: true,
@@ -1145,20 +1149,49 @@ export function MbaPageClient({
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openModal(college.name, {
-                        imageUrl: college.image || "/images/disciplines/management.jpg",
-                        logoUrl: college.logoUrl,
-                        collectMarks: true,
-                      })
-                    }
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#E31E2B] hover:bg-[#c81420] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <span>Enquiry Now</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openModal(`Fee Structure Enquiry: ${college.name}`, {
+                          imageUrl: college.image || "/images/disciplines/management.jpg",
+                          logoUrl: college.logoUrl,
+                          collectMarks: true,
+                        })
+                      }
+                      title={`Fees: ${college.fees}`}
+                      className="py-2 px-2 rounded-xl bg-white hover:bg-slate-50 border border-[#E7E9F0] text-[#0F2A44] text-[11px] font-bold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Fees</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openModal(`Placement Report Enquiry: ${college.name}`, {
+                          imageUrl: college.image || "/images/disciplines/management.jpg",
+                          logoUrl: college.logoUrl,
+                          collectMarks: true,
+                        })
+                      }
+                      title={`Avg Placement: ${college.avgPackage}`}
+                      className="py-2 px-2 rounded-xl bg-white hover:bg-slate-50 border border-[#E7E9F0] text-emerald-700 text-[11px] font-bold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Avg Placement</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openModal(college.name, {
+                          imageUrl: college.image || "/images/disciplines/management.jpg",
+                          logoUrl: college.logoUrl,
+                          collectMarks: true,
+                        })
+                      }
+                      className="py-2 px-2 rounded-xl bg-[#E31E2B] hover:bg-[#c81420] text-white text-[11px] font-bold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Enquiry Now</span>
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -1208,29 +1241,59 @@ export function MbaPageClient({
                 {quickApplyColleges.map((college) => (
                   <div
                     key={`quick-${college.id}`}
-                    className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 px-4 py-3 flex items-center justify-between gap-3 transition-all"
+                    className="bg-white rounded-xl border border-[#E7E9F0] hover:border-[#0F2A44]/35 p-3.5 flex flex-col gap-2.5 transition-all"
                   >
                     <Link
                       href={college.slug ? `/colleges/${college.slug}` : "/colleges"}
-                      className="text-xs sm:text-sm font-semibold text-[#15182D] hover:text-[#E31E2B] transition-colors line-clamp-1 min-w-0 flex-1"
+                      className="text-xs sm:text-sm font-semibold text-[#15182D] hover:text-[#E31E2B] transition-colors line-clamp-1"
                       title={college.name}
                     >
                       {college.name}
                     </Link>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openModal(college.name, {
-                          imageUrl: college.image || "/images/disciplines/management.jpg",
-                          logoUrl: college.logoUrl,
-                          collectMarks: true,
-                        })
-                      }
-                      className="bg-[#E31E2B] hover:bg-[#c81420] px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-white shrink-0 whitespace-nowrap cursor-pointer transition-colors"
-                    >
-                      Enquiry Now
-                    </button>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openModal(`Fee Structure Enquiry: ${college.name}`, {
+                            imageUrl: college.image || "/images/disciplines/management.jpg",
+                            logoUrl: college.logoUrl,
+                            collectMarks: true,
+                          })
+                        }
+                        title={`Fees: ${college.fees}`}
+                        className="py-1.5 px-2 rounded-lg bg-[#F7F8FC] hover:bg-slate-100 border border-[#E7E9F0] text-[#0F2A44] text-[11px] font-bold text-center whitespace-nowrap cursor-pointer transition-colors"
+                      >
+                        Fees
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openModal(`Placement Report Enquiry: ${college.name}`, {
+                            imageUrl: college.image || "/images/disciplines/management.jpg",
+                            logoUrl: college.logoUrl,
+                            collectMarks: true,
+                          })
+                        }
+                        title={`Avg Placement: ${college.avgPackage}`}
+                        className="py-1.5 px-2 rounded-lg bg-[#F7F8FC] hover:bg-slate-100 border border-[#E7E9F0] text-emerald-700 text-[11px] font-bold text-center whitespace-nowrap cursor-pointer transition-colors"
+                      >
+                        Avg Placement
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openModal(college.name, {
+                            imageUrl: college.image || "/images/disciplines/management.jpg",
+                            logoUrl: college.logoUrl,
+                            collectMarks: true,
+                          })
+                        }
+                        className="bg-[#E31E2B] hover:bg-[#c81420] py-1.5 px-2 rounded-lg text-[11px] font-bold text-white text-center whitespace-nowrap cursor-pointer transition-colors"
+                      >
+                        Enquiry Now
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

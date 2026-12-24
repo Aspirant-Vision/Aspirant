@@ -1,19 +1,23 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
+  Calendar,
   CheckCircle2,
   GraduationCap,
   Loader2,
   Mail,
   MapPin,
+  Newspaper,
   Sparkles,
   User,
   X,
 } from "lucide-react";
 import { submitPublicEnquiryAction } from "@/lib/crm/actions";
+import type { SanityExamDocument } from "@/lib/exams/data";
 
 interface EntranceExamTile {
   id: string;
@@ -55,8 +59,9 @@ const SHOWCASE_IMAGES = [
   },
 ];
 
-export function MentorDeskClient() {
+export function MentorDeskClient({ exams = [] }: { exams?: SanityExamDocument[] }) {
   const [selectedExam, setSelectedExam] = useState<EntranceExamTile | null>(null);
+  const [showModalForm, setShowModalForm] = useState(false);
   const [preFooterExamId, setPreFooterExamId] = useState<string>(ENTRANCE_EXAMS[0].id);
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -66,8 +71,23 @@ export function MentorDeskClient() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
 
+  const matchedExamDoc = useMemo(() => {
+    if (!selectedExam) return null;
+    const key = selectedExam.id.toLowerCase();
+    const label = selectedExam.name.toLowerCase();
+    return (
+      exams.find(
+        (doc) =>
+          doc.slug?.toLowerCase().includes(key) ||
+          doc.shortName?.toLowerCase() === label ||
+          doc.title?.toLowerCase().includes(label)
+      ) || null
+    );
+  }, [selectedExam, exams]);
+
   const openExamModal = (exam: EntranceExamTile) => {
     setSelectedExam(exam);
+    setShowModalForm(false);
     setErrorMessage(null);
     setIsSuccess(false);
   };
@@ -191,7 +211,7 @@ export function MentorDeskClient() {
                   {exam.stream}
                 </span>
                 <span className="text-[11px] font-bold text-[#E31E2B] shrink-0">
-                  Connect
+                  Latest News
                 </span>
               </div>
             </button>
@@ -336,23 +356,23 @@ export function MentorDeskClient() {
         </div>
       </section>
 
-      {/* 5. SIMPLE EXAM COUNSELLOR FORM MODAL */}
+      {/* 5. EXAM LATEST NEWS HERO CARD + COUNSELLOR FORM MODAL */}
       {selectedExam && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setSelectedExam(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-[#E7E9F0] relative overflow-hidden"
+            className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-[#E7E9F0] relative overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Exam Header with Exam Image */}
-            <div className="relative bg-[#0F2A44] px-6 py-6 text-white overflow-hidden">
+            {/* Hero News Card Header */}
+            <div className="relative bg-[#0F2A44] px-6 py-7 sm:px-8 sm:py-8 text-white overflow-hidden">
               <Image
-                src={selectedExam.image}
-                alt={selectedExam.name}
+                src={matchedExamDoc?.heroImage || selectedExam.image}
+                alt={matchedExamDoc?.title || selectedExam.name}
                 fill
-                sizes="450px"
+                sizes="680px"
                 className="object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2A44]/95 via-[#0F2A44]/75 to-[#0F2A44]/40" />
@@ -365,19 +385,110 @@ export function MentorDeskClient() {
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="relative z-10 pr-8 space-y-1">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E31E2B] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                  <GraduationCap className="w-3 h-3" />
-                  <span>{selectedExam.stream}</span>
-                </span>
-                <h3 className="font-display text-xl font-extrabold text-white">
-                  Talk to Counsellor
+              <div className="relative z-10 pr-8 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E31E2B] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                    <Newspaper className="w-3 h-3" />
+                    <span>{matchedExamDoc?.status || "Latest Update"}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-slate-100 text-[10px] font-bold">
+                    <GraduationCap className="w-3 h-3" />
+                    <span>{matchedExamDoc?.streamLabel || selectedExam.stream}</span>
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  {matchedExamDoc?.title || `${selectedExam.name} Latest News & Updates`}
                 </h3>
               </div>
             </div>
 
-            <div className="p-6">
-              {!isSuccess ? (
+            <div className="p-6 sm:p-7 space-y-5">
+              {!showModalForm ? (
+                <>
+                  {matchedExamDoc ? (
+                    <div className="space-y-4">
+                      <p className="text-sm text-[#475569] leading-relaxed">
+                        {matchedExamDoc.summary}
+                      </p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div className="rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] p-3">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
+                            Exam Date
+                          </span>
+                          <span className="text-xs sm:text-sm font-bold text-[#15182D] mt-0.5 block">
+                            {matchedExamDoc.examDate}
+                          </span>
+                        </div>
+                        <div className="rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] p-3">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
+                            Application Deadline
+                          </span>
+                          <span className="text-xs sm:text-sm font-bold text-[#E31E2B] mt-0.5 block">
+                            {matchedExamDoc.deadline}
+                          </span>
+                        </div>
+                        <div className="rounded-xl bg-[#F7F8FC] border border-[#E7E9F0] p-3">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#687086] block">
+                            Conducting Body
+                          </span>
+                          <span className="text-xs sm:text-sm font-bold text-[#15182D] mt-0.5 block truncate">
+                            {matchedExamDoc.conductingBody}
+                          </span>
+                        </div>
+                      </div>
+
+                      {matchedExamDoc.importantDates?.length > 0 && (
+                        <div className="rounded-2xl border border-[#E7E9F0] divide-y divide-[#E7E9F0] overflow-hidden">
+                          {matchedExamDoc.importantDates.slice(0, 3).map((d, i) => (
+                            <div
+                              key={`${d.event}-${i}`}
+                              className="px-4 py-2.5 flex items-center justify-between gap-3 text-xs bg-white"
+                            >
+                              <span className="font-semibold text-[#15182D] flex items-center gap-2 min-w-0">
+                                <Calendar className="w-3.5 h-3.5 text-[#E31E2B] shrink-0" />
+                                <span className="truncate">{d.event}</span>
+                              </span>
+                              <span className="font-bold text-[#0F2A44] shrink-0">
+                                {d.date}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl bg-[#F7F8FC] border border-[#E7E9F0] p-5 text-center space-y-1.5">
+                      <p className="text-sm font-bold text-[#15182D]">
+                        Latest {selectedExam.name} updates coming soon
+                      </p>
+                      <p className="text-xs text-[#687086]">
+                        Connect with our counsellor to get verified {selectedExam.name} dates, cutoffs, and college shortlists.
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-1">
+                    {matchedExamDoc?.slug && (
+                      <Link
+                        href={`/exams/${matchedExamDoc.slug}`}
+                        className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#0F2A44] hover:bg-[#1a3a5c] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                      >
+                        <span>View Full Exam Details</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setShowModalForm(true)}
+                      className="tactile-btn-red w-full sm:flex-1 py-3 px-4 rounded-xl text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <span>Talk to Counsellor</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </>
+              ) : !isSuccess ? (
                 <form onSubmit={handleSubmit} className="space-y-3.5">
                   {errorMessage && (
                     <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-[#E31E2B] text-xs font-semibold">

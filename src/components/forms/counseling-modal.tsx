@@ -922,7 +922,7 @@ export function CounselingModal({
                     </>
                   ) : (
                     <>
-                      <span>Submit Application for Official Counselling</span>
+                      <span>Submit Application</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}

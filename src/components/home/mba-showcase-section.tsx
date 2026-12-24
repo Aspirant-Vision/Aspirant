@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -8,6 +9,20 @@ import { MbaStudentRegistrationForm } from "@/components/mba/mba-student-registr
 
 export function MbaShowcaseSection() {
   const [isFormOpen, setIsFormOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isFormOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsFormOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isFormOpen]);
 
   return (
     <section className="py-8 sm:py-12 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -53,20 +68,23 @@ export function MbaShowcaseSection() {
         </div>
       </div>
 
-      {/* MBA & PGDM Student Registration Form Modal */}
-      {isFormOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-sm"
-          onClick={() => setIsFormOpen(false)}
-        >
+      {/* MBA & PGDM Student Registration Form Modal (Portal above navbar with clean blur) */}
+      {isFormOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="w-full max-w-[1200px] max-h-[92vh] overflow-y-auto rounded-3xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-md overflow-y-auto"
+            onClick={() => setIsFormOpen(false)}
           >
-            <MbaStudentRegistrationForm inModal onClose={() => setIsFormOpen(false)} />
-          </div>
-        </div>
-      )}
+            <div
+              className="relative w-full max-w-[1160px] max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <MbaStudentRegistrationForm inModal onClose={() => setIsFormOpen(false)} />
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

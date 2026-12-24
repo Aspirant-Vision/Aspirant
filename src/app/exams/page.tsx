@@ -18,7 +18,7 @@ export default async function ExamsDirectoryPage() {
     <div className="bg-[#F7F8FC]">
       <ExamsDirectoryClient exams={exams} />
       <section id="mentor-desk" className="scroll-mt-24 border-t border-[#E7E9F0]">
-        <MentorDeskClient />
+        <MentorDeskClient exams={exams} />
       </section>
     </div>
   );

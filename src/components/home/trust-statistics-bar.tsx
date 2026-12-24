@@ -49,14 +49,14 @@ export function TrustStatisticsBar() {
   const stats: StatItem[] = [
     {
       icon: Landmark,
-      targetValue: 2500,
+      targetValue: 100,
       suffix: "+",
-      label: "Colleges Listed",
+      label: "Associated Colleges",
       detail: "Across India",
     },
     {
       icon: Users,
-      targetValue: 50000,
+      targetValue: 20000,
       suffix: "+",
       label: "Students Guided",
       detail: "Academic & career advisory",
@@ -70,7 +70,7 @@ export function TrustStatisticsBar() {
     },
     {
       icon: Calendar,
-      targetValue: 20,
+      targetValue: 15,
       suffix: "+",
       label: "Years of Counselling Experience*",
       detail: "Senior academic guidance",

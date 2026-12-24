@@ -226,7 +226,7 @@ export function HeroSection() {
 
     const slideTimer = setTimeout(() => {
       setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
+    }, 8500);
 
     return () => {
       clearInterval(typeInterval);
@@ -319,7 +319,7 @@ export function HeroSection() {
             <div
               key={slide.image}
               className={cn(
-                "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+                "absolute inset-0 transition-opacity duration-[1500ms] ease-in-out",
                 isActive ? "opacity-100 z-[1]" : "opacity-0 z-0"
               )}
             >
@@ -647,8 +647,32 @@ export function HeroSection() {
           </div>
         </div>
 
+        {/* Reserved space for Four Services message on the 6th student slide (no layout shift) */}
+        <div className="min-h-[56px] sm:min-h-[44px] mt-5 flex items-center justify-center">
+          {HERO_SLIDES[slideIndex]?.image === "/images/faf08343-50a2-4621-99c8-dfd9900004ef.png" && (
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 animate-fade-in">
+              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300 mr-1">
+                Four Services:
+              </span>
+              {[
+                "1. Career Guidance",
+                "2. Admission Support",
+                "3. University Shortlisting",
+                "4. Application Assistance",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="px-3 py-1 rounded-full bg-slate-950/65 border border-white/25 backdrop-blur-md text-[11px] sm:text-xs font-semibold text-white"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
         {/* Subtle Slide Indicator Dots */}
-        <div className="flex items-center justify-center gap-2 mt-8 sm:mt-10">
+        <div className="flex items-center justify-center gap-2 mt-4 sm:mt-6">
           {HERO_SLIDES.map((slide, idx) => (
             <button
               key={slide.image}
