@@ -12,6 +12,8 @@ import {
   Landmark,
   GraduationCap,
   FileText,
+  FileCheck2,
+  Compass,
   Sparkles,
   Building2,
   Loader2,
@@ -647,26 +649,38 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Reserved space for Four Services message on the 6th student slide (no layout shift) */}
-        <div className="min-h-[56px] sm:min-h-[44px] mt-5 flex items-center justify-center">
+        {/* Reserved space for Four Services strip on the 6th student slide (no layout shift) */}
+        <div className="min-h-[112px] sm:min-h-[72px] mt-6 flex items-center justify-center">
           {HERO_SLIDES[slideIndex]?.image === "/images/faf08343-50a2-4621-99c8-dfd9900004ef.png" && (
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 animate-fade-in">
-              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300 mr-1">
-                Four Services:
-              </span>
-              {[
-                "1. Career Guidance",
-                "2. Admission Support",
-                "3. University Shortlisting",
-                "4. Application Assistance",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="px-3 py-1 rounded-full bg-slate-950/65 border border-white/25 backdrop-blur-md text-[11px] sm:text-xs font-semibold text-white"
-                >
-                  {item}
-                </span>
-              ))}
+            <div className="w-full max-w-4xl rounded-2xl bg-slate-950/55 border border-white/20 backdrop-blur-md p-2 sm:p-2.5 shadow-2xl animate-fade-in">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-0 lg:divide-x divide-white/15">
+                {[
+                  { num: "01", title: "Career Guidance", icon: Compass },
+                  { num: "02", title: "Admission Support", icon: ShieldCheck },
+                  { num: "03", title: "University Shortlisting", icon: Building2 },
+                  { num: "04", title: "Application Assistance", icon: FileCheck2 },
+                ].map((service) => {
+                  const Icon = service.icon;
+                  return (
+                    <div
+                      key={service.num}
+                      className="flex items-center gap-2.5 px-3 py-2 sm:py-2.5 rounded-xl lg:rounded-none"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-amber-300/15 border border-amber-300/35 flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 text-amber-300" />
+                      </div>
+                      <div className="min-w-0 text-left">
+                        <span className="block text-[9.5px] font-extrabold tracking-widest text-amber-300/90 leading-none mb-0.5">
+                          {service.num}
+                        </span>
+                        <span className="block text-[11.5px] sm:text-xs font-bold text-white leading-tight truncate">
+                          {service.title}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>
