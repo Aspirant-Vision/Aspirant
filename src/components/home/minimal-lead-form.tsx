@@ -328,12 +328,21 @@ export function MinimalLeadForm({
                 </div>
               )}
 
-              {/* Submit Button */}
-              <div className={extraFields === "exam_score" ? "" : extraFields === "preferred_college" ? "sm:col-span-2 lg:col-span-2" : "sm:col-span-2 lg:col-span-3"}>
+              {/* Submit Button (compact, right-aligned) */}
+              <div
+                className={cn(
+                  "flex items-center justify-end",
+                  extraFields === "exam_score"
+                    ? ""
+                    : extraFields === "preferred_college"
+                    ? "sm:col-span-2 lg:col-span-2"
+                    : "sm:col-span-2 lg:col-span-3"
+                )}
+              >
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="tactile-btn-red text-white w-full py-2.5 sm:py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 shadow-md whitespace-nowrap"
+                  className="tactile-btn-red text-white w-full sm:w-auto py-2.5 px-6 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 shadow-md whitespace-nowrap"
                 >
                   {isSubmitting ? (
                     <>
