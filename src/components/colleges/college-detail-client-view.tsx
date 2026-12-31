@@ -801,6 +801,7 @@ export function CollegeDetailClientView({
                       imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
                       logoUrl: college.logo_url,
                       courseOptions: collegeProgramOptions,
+                      applicationLink: collegeExtras.applicationLink,
                     })
                   }
                   className="bg-white text-[#0F2A44] hover:bg-slate-100 text-sm sm:text-base font-bold px-6 py-3 rounded-xl cursor-pointer shadow-md inline-flex items-center gap-2 transition-colors"
@@ -855,6 +856,7 @@ export function CollegeDetailClientView({
                       compact={true}
                       title="Request Confirmed!"
                       quote="Our advisor will share fee & cutoff details shortly."
+                      applicationLink={collegeExtras.applicationLink}
                       onReset={() => setLeadSuccess(false)}
                       whatsappMessage={`Hello Aspirant Vision, I just checked admission eligibility for ${college.name}.`}
                     />
@@ -1102,6 +1104,7 @@ export function CollegeDetailClientView({
               imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
               logoUrl={college.logo_url}
               courseOptions={collegeProgramOptions}
+              applicationLink={collegeExtras.applicationLink}
               size="sm"
               label="Apply Now"
               showIcon={false}
@@ -1464,6 +1467,7 @@ export function CollegeDetailClientView({
                                   imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
                                   logoUrl={college.logo_url}
                                   courseName={cc.course_name_override || c.name}
+                                  applicationLink={collegeExtras.applicationLink}
                                   size="sm"
                                   label="Apply Now"
                                   showIcon={false}
@@ -1539,6 +1543,7 @@ export function CollegeDetailClientView({
                               imageUrl={getCollegeCoverImage(college.college_type, college.cover_image_url)}
                               logoUrl={college.logo_url}
                               courseName={prog.title}
+                              applicationLink={collegeExtras.applicationLink}
                               size="sm"
                               label="Apply Now"
                               showIcon={false}
@@ -2061,6 +2066,7 @@ export function CollegeDetailClientView({
                     compact={true}
                     title="Request Confirmed!"
                     quote="Your seat eligibility request has been logged. Our senior advisor will share fee & cutoff details shortly."
+                    applicationLink={collegeExtras.applicationLink}
                     onReset={() => setLeadSuccess(false)}
                     whatsappMessage={`Hello Aspirant Vision, I just checked admission eligibility for ${college.name}.`}
                   />
@@ -2318,6 +2324,7 @@ export function CollegeDetailClientView({
                       collegeName={rel.name}
                       imageUrl={getCollegeCoverImage(rel.college_type, rel.cover_image_url)}
                       logoUrl={rel.logo_url}
+                      applicationLink={extractCollegeExtras(rel).applicationLink}
                       variant="primary"
                       size="sm"
                       label="Apply Now"
@@ -2353,6 +2360,7 @@ export function CollegeDetailClientView({
               imageUrl: getCollegeCoverImage(college.college_type, college.cover_image_url),
               logoUrl: college.logo_url,
               courseOptions: collegeProgramOptions,
+              applicationLink: collegeExtras.applicationLink,
             })
           }
           className="tactile-btn-red flex-1 py-2.5 px-3 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"

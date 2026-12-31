@@ -66,6 +66,7 @@ export interface CollegeExtrasPayload {
   notifications: CollegeNotificationItem[];
   topRecruiters: string[];
   showInMbaAssociated: boolean;
+  applicationLink: string | null;
 }
 
 export function extractCollegeExtras(college: any): CollegeExtrasPayload {
@@ -105,5 +106,9 @@ export function extractCollegeExtras(college: any): CollegeExtrasPayload {
     notifications,
     topRecruiters,
     showInMbaAssociated: Boolean(rawInfo.showInMbaAssociated),
+    applicationLink:
+      typeof rawInfo.applicationLink === "string" && rawInfo.applicationLink.trim()
+        ? rawInfo.applicationLink.trim()
+        : null,
   };
 }

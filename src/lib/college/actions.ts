@@ -77,6 +77,7 @@ export async function createCollegeAction(
       notifications: data.notifications || [],
       topRecruiters: data.topRecruiters || [],
       showInMbaAssociated: Boolean(data.showInMbaAssociated),
+      applicationLink: data.applicationLink?.trim() || null,
     };
 
     const { data: inserted, error: insertError } = await supabase

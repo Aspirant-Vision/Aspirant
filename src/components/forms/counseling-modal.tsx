@@ -31,6 +31,7 @@ interface CounselingModalProps {
   courseOptions?: string[] | null;
   collectMarks?: boolean;
   redirectUrl?: string | null;
+  applicationLink?: string | null;
 }
 
 const INDIAN_STATES_LIST = [
@@ -424,6 +425,7 @@ export function CounselingModal({
   courseOptions = null,
   collectMarks = false,
   redirectUrl = null,
+  applicationLink = null,
 }: CounselingModalProps) {
   const pathname = usePathname() || "/";
   const [submitted, setSubmitted] = useState(false);
@@ -683,6 +685,7 @@ export function CounselingModal({
                     ? `Your details are confirmed. Opening ${context.college || "the official college website"} in a new tab.`
                     : "Your request has been received. Our senior advisor will reach out to you shortly."
                 }
+                applicationLink={applicationLink}
                 onClose={() => {
                   setSubmitted(false);
                   onClose();

@@ -31,11 +31,12 @@ import { cn } from "@/lib/utils";
 
 const HERO_SLIDES = [
   {
-    image: "/images/hero/hero_campus_quad.jpg",
-    alt: "University Campus Main Quad at Sunrise",
-    line1: "Find Your Right College.",
+    image: "/images/faf08343-50a2-4621-99c8-dfd9900004ef.png",
+    alt: "Modern University Campus Building",
+    line1: "One Vision. Endless Opportunities.",
     line2: "Plan Your Future.",
-    sub: "Find top colleges, compare courses, and get 1-on-1 admission guidance across India.",
+    sub: "Career Guidance, University / College Shortlisted, Application Assistance, Career Counselling & Admission Support.",
+    imageClassName: "object-cover object-[70%_25%] md:scale-[1.12] md:-translate-x-[4%]",
   },
   {
     image: "/images/hero/hero_campus_amphitheatre.jpg",
@@ -64,14 +65,6 @@ const HERO_SLIDES = [
     line1: "Plan Your Courses.",
     line2: "Build Your Future.",
     sub: "From shortlisting to admission — personalised guidance at every step.",
-  },
-  {
-    image: "/images/faf08343-50a2-4621-99c8-dfd9900004ef.png",
-    alt: "Modern University Campus Building",
-    line1: "One Vision. Endless Opportunities.",
-    line2: "Plan Your Future.",
-    sub: "Career Guidance, Admission Support, University Shortlisting & Application Assistance.",
-    imageClassName: "object-cover object-[70%_25%] md:scale-[1.12] md:-translate-x-[4%]",
   },
 ];
 
@@ -649,16 +642,17 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Reserved space for Four Services strip on the 6th student slide (no layout shift) */}
+        {/* Reserved space for Five Services strip on the 1st student slide (no layout shift) */}
         <div className="min-h-[112px] sm:min-h-[72px] mt-6 flex items-center justify-center">
           {HERO_SLIDES[slideIndex]?.image === "/images/faf08343-50a2-4621-99c8-dfd9900004ef.png" && (
-            <div className="w-full max-w-4xl rounded-2xl bg-slate-950/55 border border-white/20 backdrop-blur-md p-2 sm:p-2.5 shadow-2xl animate-fade-in">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-0 lg:divide-x divide-white/15">
+            <div className="w-full max-w-5xl rounded-2xl bg-slate-950/55 border border-white/20 backdrop-blur-md p-2 sm:p-2.5 shadow-2xl animate-fade-in">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-0 lg:divide-x divide-white/15">
                 {[
-                  { num: "01", title: "Career Guidance", icon: Compass },
-                  { num: "02", title: "Admission Support", icon: ShieldCheck },
-                  { num: "03", title: "University Shortlisting", icon: Building2 },
-                  { num: "04", title: "Application Assistance", icon: FileCheck2 },
+                  { num: "01", title: "Career guidance", icon: Compass },
+                  { num: "02", title: "University /college shortlisted", icon: Building2 },
+                  { num: "03", title: "Application assistance", icon: FileCheck2 },
+                  { num: "04", title: "Career counselling", icon: GraduationCap },
+                  { num: "05", title: "Admission support", icon: ShieldCheck },
                 ].map((service) => {
                   const Icon = service.icon;
                   return (
@@ -673,7 +667,7 @@ export function HeroSection() {
                         <span className="block text-[9.5px] font-extrabold tracking-widest text-amber-300/90 leading-none mb-0.5">
                           {service.num}
                         </span>
-                        <span className="block text-[11.5px] sm:text-xs font-bold text-white leading-tight truncate">
+                        <span className="block text-[11.5px] sm:text-xs font-bold text-white leading-snug">
                           {service.title}
                         </span>
                       </div>

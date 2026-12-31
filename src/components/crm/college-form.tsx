@@ -87,6 +87,29 @@ const INDIAN_STATES = [
 
 const NAAC_GRADES = ["A++", "A+", "A", "B++", "B+", "B", "C", "Not Accredited"];
 
+const PROGRAM_PRESET_DEGREES = [
+  "B.Tech",
+  "M.Tech",
+  "B.E.",
+  "MBA",
+  "PGDM",
+  "BBA",
+  "B.Sc",
+  "M.Sc",
+  "B.Com",
+  "M.Com",
+  "BA",
+  "MA",
+  "MBBS",
+  "MD",
+  "B.Pharm",
+  "LLB",
+  "LLM",
+  "Ph.D",
+  "Diploma",
+  "Certificate",
+] as const;
+
 const FACILITY_PRESETS = [
   "Wi-Fi Campus",
   "Central Library",
@@ -148,6 +171,17 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
   const [newRecruiter, setNewRecruiter] = useState("");
 
   const initialExtras = extractCollegeExtras(initialData);
+  const standardCollegeTypes = COLLEGE_TYPES.filter((t) => t !== "Other");
+  const initialHasCustomType = Boolean(
+    initialData?.college_type &&
+      !standardCollegeTypes.includes(initialData.college_type as any)
+  );
+  const [isCustomCollegeType, setIsCustomCollegeType] = useState(initialHasCustomType);
+  const [customCollegeType, setCustomCollegeType] = useState(
+    initialHasCustomType && initialData?.college_type !== "Other"
+      ? initialData?.college_type ?? ""
+      : ""
+  );
 
   const defaultValues: Partial<CollegeInput> = {
     name: initialData?.name ?? "",
@@ -168,6 +202,7 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
     longitude: initialData?.longitude ?? undefined,
 
     websiteUrl: initialData?.website_url ?? "",
+    applicationLink: initialExtras.applicationLink ?? "",
     email: initialData?.email ?? "",
     phone: initialData?.phone ?? "",
     alternatePhone: initialData?.alternate_phone ?? "",
@@ -510,7 +545,20 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
                   College Category <span className="text-red-500">*</span>
                 </label>
                 <select
-                  {...register("collegeType")}
+                  value={isCustomCollegeType ? "Other" : watch("collegeType") || "Engineering"}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === "Other") {
+                      setIsCustomCollegeType(true);
+                      setValue("collegeType", customCollegeType.trim() || "Other", {
+                        shouldValidate: true,
+                      });
+                    } else {
+                      setIsCustomCollegeType(false);
+                      setCustomCollegeType("");
+                      setValue("collegeType", val, { shouldValidate: true });
+                    }
+                  }}
                   className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
                 >
                   {COLLEGE_TYPES.map((t) => (
@@ -519,6 +567,19 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
                     </option>
                   ))}
                 </select>
+                {isCustomCollegeType && (
+                  <input
+                    type="text"
+                    value={customCollegeType}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setCustomCollegeType(val);
+                      setValue("collegeType", val || "Other", { shouldValidate: true });
+                    }}
+                    placeholder="Type college category manually (e.g., BCA, Hotel Management, Dental)"
+                    className="mt-2 w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                  />
+                )}
                 {errors.collegeType && (
                   <p className="text-[11px] text-red-600 mt-1">{errors.collegeType.message}</p>
                 )}
@@ -714,6 +775,21 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
                 />
                 {errors.websiteUrl && (
                   <p className="text-[11px] text-red-600 mt-1">{errors.websiteUrl.message}</p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  Application Link <span className="text-gray-400 font-normal">(Shown after Apply Now form)</span>
+                </label>
+                <input
+                  type="url"
+                  {...register("applicationLink")}
+                  placeholder="https://apply.college.edu.in"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                />
+                {errors.applicationLink && (
+                  <p className="text-[11px] text-red-600 mt-1">{errors.applicationLink.message}</p>
                 )}
               </div>
 
@@ -1485,33 +1561,51 @@ export function CollegeForm({ mode, initialData }: CollegeFormProps) {
                       <label className="block text-xs font-semibold text-gray-700 mb-1">
                         Degree Type <span className="text-red-500">*</span>
                       </label>
-                      <select
-                        {...register(`programs.${index}.degreeType` as any)}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
-                      >
-                        <option value="">Select degree</option>
-                        <option value="B.Tech">B.Tech</option>
-                        <option value="M.Tech">M.Tech</option>
-                        <option value="B.E.">B.E.</option>
-                        <option value="MBA">MBA</option>
-                        <option value="PGDM">PGDM</option>
-                        <option value="BBA">BBA</option>
-                        <option value="B.Sc">B.Sc</option>
-                        <option value="M.Sc">M.Sc</option>
-                        <option value="B.Com">B.Com</option>
-                        <option value="M.Com">M.Com</option>
-                        <option value="BA">BA</option>
-                        <option value="MA">MA</option>
-                        <option value="MBBS">MBBS</option>
-                        <option value="MD">MD</option>
-                        <option value="B.Pharm">B.Pharm</option>
-                        <option value="LLB">LLB</option>
-                        <option value="LLM">LLM</option>
-                        <option value="Ph.D">Ph.D</option>
-                        <option value="Diploma">Diploma</option>
-                        <option value="Certificate">Certificate</option>
-                        <option value="Other">Other</option>
-                      </select>
+                      {(() => {
+                        const currentDegree =
+                          (watch(`programs.${index}.degreeType` as any) as string) || "";
+                        const isCustomDegree =
+                          currentDegree === "Other" ||
+                          (currentDegree !== "" &&
+                            !PROGRAM_PRESET_DEGREES.includes(currentDegree as any));
+                        return (
+                          <>
+                            <select
+                              value={isCustomDegree ? "Other" : currentDegree}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setValue(`programs.${index}.degreeType` as any, val, {
+                                  shouldValidate: true,
+                                });
+                              }}
+                              className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                            >
+                              <option value="">Select degree</option>
+                              {PROGRAM_PRESET_DEGREES.map((deg) => (
+                                <option key={deg} value={deg}>
+                                  {deg}
+                                </option>
+                              ))}
+                              <option value="Other">Other</option>
+                            </select>
+                            {isCustomDegree && (
+                              <input
+                                type="text"
+                                value={currentDegree === "Other" ? "" : currentDegree}
+                                onChange={(e) => {
+                                  setValue(
+                                    `programs.${index}.degreeType` as any,
+                                    e.target.value || "Other",
+                                    { shouldValidate: true }
+                                  );
+                                }}
+                                placeholder="Type degree / course manually (e.g., BCA, B.Arch, Pharm.D)"
+                                className="mt-2 w-full px-3 py-2 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E2B]/20 focus:border-[#E31E2B]"
+                              />
+                            )}
+                          </>
+                        );
+                      })()}
                     </div>
 
                     <div className="space-y-1.5">

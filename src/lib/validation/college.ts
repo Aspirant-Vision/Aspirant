@@ -100,6 +100,12 @@ export const collegeSchema = z.object({
     .optional()
     .or(z.literal(""))
     .nullable(),
+  applicationLink: z
+    .string()
+    .url("Please enter a valid application URL (e.g. https://apply.example.edu.in)")
+    .optional()
+    .or(z.literal(""))
+    .nullable(),
   email: z
     .string()
     .email("Please enter a valid email address")

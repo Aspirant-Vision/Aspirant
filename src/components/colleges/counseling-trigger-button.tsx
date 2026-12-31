@@ -12,6 +12,7 @@ interface CounselingTriggerButtonProps {
   courseName?: string | null;
   courseOptions?: string[] | null;
   redirectUrl?: string | null;
+  applicationLink?: string | null;
   variant?: "primary" | "outline" | "white";
   size?: "sm" | "md" | "lg" | "xl";
   className?: string;
@@ -26,6 +27,7 @@ export function CounselingTriggerButton({
   courseName,
   courseOptions,
   redirectUrl,
+  applicationLink,
   variant = "primary",
   size = "md",
   className = "",
@@ -58,6 +60,7 @@ export function CounselingTriggerButton({
           courseName,
           courseOptions,
           redirectUrl,
+          applicationLink,
         })
       }
       className={`${getVariantStyles()} ${className}`}

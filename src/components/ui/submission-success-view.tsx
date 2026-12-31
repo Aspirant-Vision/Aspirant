@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, Check } from "lucide-react";
+import { MessageCircle, Check, ExternalLink } from "lucide-react";
 
 interface SubmissionSuccessViewProps {
   title?: string;
@@ -9,6 +9,7 @@ interface SubmissionSuccessViewProps {
   onClose?: () => void;
   onReset?: () => void;
   whatsappMessage?: string;
+  applicationLink?: string | null;
   compact?: boolean;
 }
 
@@ -18,6 +19,7 @@ export function SubmissionSuccessView({
   onClose,
   onReset,
   whatsappMessage,
+  applicationLink,
   compact = false,
 }: SubmissionSuccessViewProps) {
   if (compact) {
@@ -67,7 +69,18 @@ export function SubmissionSuccessView({
         </div>
 
         {/* Minimal Action Buttons */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          {applicationLink && (
+            <a
+              href={applicationLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#E31E2B] hover:bg-[#c81824] text-white text-xs font-bold transition-all shadow-2xs"
+            >
+              <span>Complete Application</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
           {whatsappMessage && (
             <a
               href={`https://wa.me/919938362938?text=${encodeURIComponent(whatsappMessage)}`}
@@ -147,7 +160,18 @@ export function SubmissionSuccessView({
       </div>
 
       {/* Minimal Actions */}
-      <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+        {applicationLink && (
+          <a
+            href={applicationLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#E31E2B] hover:bg-[#c81824] text-white text-xs font-bold transition-all shadow-xs"
+          >
+            <span>Proceed to Application Link</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        )}
         {whatsappMessage && (
           <a
             href={`https://wa.me/919938362938?text=${encodeURIComponent(whatsappMessage)}`}

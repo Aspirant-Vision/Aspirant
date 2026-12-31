@@ -10,6 +10,7 @@ export interface CounselingModalOptions {
   courseOptions?: string[] | null;
   collectMarks?: boolean;
   redirectUrl?: string | null;
+  applicationLink?: string | null;
 }
 
 interface CounselingModalContextType {
@@ -23,6 +24,7 @@ interface CounselingModalContextType {
   courseOptions: string[] | null;
   collectMarks: boolean;
   redirectUrl: string | null;
+  applicationLink: string | null;
 }
 
 const CounselingModalContext = createContext<CounselingModalContextType | undefined>(undefined);
@@ -36,6 +38,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
   const [courseOptions, setCourseOptions] = useState<string[] | null>(null);
   const [collectMarks, setCollectMarks] = useState(false);
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
+  const [applicationLink, setApplicationLink] = useState<string | null>(null);
 
   const openModal = (pref = "", options?: CounselingModalOptions) => {
     setCollegePref(pref);
@@ -45,6 +48,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
     setCourseOptions(options?.courseOptions || null);
     setCollectMarks(Boolean(options?.collectMarks));
     setRedirectUrl(options?.redirectUrl || null);
+    setApplicationLink(options?.applicationLink || null);
     setIsOpen(true);
   };
 
@@ -57,6 +61,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
     setCourseOptions(null);
     setCollectMarks(false);
     setRedirectUrl(null);
+    setApplicationLink(null);
   };
 
   return (
@@ -72,6 +77,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
         courseOptions,
         collectMarks,
         redirectUrl,
+        applicationLink,
       }}
     >
       {children}
@@ -85,6 +91,7 @@ export function CounselingModalProvider({ children }: { children: React.ReactNod
         courseOptions={courseOptions}
         collectMarks={collectMarks}
         redirectUrl={redirectUrl}
+        applicationLink={applicationLink}
       />
     </CounselingModalContext.Provider>
   );
